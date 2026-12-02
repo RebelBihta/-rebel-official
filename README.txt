@@ -13,13 +13,10 @@ PAGES (all in the repository ROOT, with style.css, app.js, config.js, profile.jp
 1. Unzip this file.
 2. Open your GitHub repository. Add file > Upload files.
 3. Upload ALL files and the images folder (replace old index.html / profile.jpg). Commit.
-4. SEO step: in every .html file, robots.txt and sitemap.xml, replace
-   YOUR-USERNAME with your GitHub username and YOUR-REPO with the repository name
-   (if the repo is called USERNAME.github.io, the address is https://USERNAME.github.io/).
-   Without this, Google and WhatsApp/Facebook link previews will not work.
+4. SEO URLs are already set to https://rebelbihta.github.io/-rebel-official/ (no edit needed).
    Tip: GitHub's web editor (pencil icon) lets you edit each file; or edit before uploading.
 5. Settings > Pages > Source: "Deploy from a branch" > Branch main, folder / (root) > Save.
-6. After 1-2 minutes the site is live at https://YOUR-USERNAME.github.io/YOUR-REPO/
+6. After 1-2 minutes the site is live at https://rebelbihta.github.io/-rebel-official/
 All links are relative, so the site works in any repository name.
 
 === B. EDIT CONTENT (open config.js, edit, commit) ===
