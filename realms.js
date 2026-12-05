@@ -4,10 +4,10 @@ var CL=[['Snake Challenge','snake.html'],['Tic Tac Toe','tic-tac-toe.html'],['20
 var R={
 classic:{n:'Classic Arcade',t:'Pixel Hall',fx:'pixel',a:'#ffd93d',g:['#0b0a16','#1b1233'],l:'A retro hall of glowing cabinets, scanlines and high-score dreams. The original six games live here.',games:CL},
 city:{n:'Rebel City',t:'Neon Streets',fx:'rain',a:'#ff2e5b',g:['#07080d','#1a0c1f'],l:'Rain-soaked neon roads, endless traffic and sirens in the distance. Fast, loud and rebellious.',games:[['Street Racer','street-racer.html'],['Traffic Dodge','traffic-dodge.html'],['Police Escape','police-escape.html']]},
-norse:{n:'Norse Realm',t:'Frostbound Kingdoms',fx:'snow',a:'#4de1ff',g:['#06101f','#12355a'],l:'Frozen fjords, glowing runes and a sky of aurora. Survive the storm and earn your name.',games:[['Axe Throw'],['Rune Memory'],['Frost Survival']]},
-nightmare:{n:'Nightmare Zone',t:'Fog Line',fx:'fog',a:'#6bff9e',g:['#030404','#0c1511'],l:'A dead forest, a silent house and something moving in the fog. Keep the light close.',games:[['Haunted Escape'],['Hidden Object'],['Midnight Survival']]},
-dragon:{n:'Dragon Empire',t:'Ashen Throne',fx:'ember',a:'#ff8a1c',g:['#120606','#3a0f0a'],l:'Volcano ridges, rivers of lava and wings across a red sky. Only the bold reach the throne.',games:[['Ember Leap'],['Dragon Duel']]},
-galaxy:{n:'Galaxy X',t:'Orbit Station',fx:'star',a:'#9d7bff',g:['#04050f','#140b33'],l:'Nebula skies, drifting stations and meteor showers. Keep your orbit steady.',games:[['Gravity Drift'],['Meteor Shield']]}
+norse:{n:'Norse Realm',t:'Frostbound Kingdoms',fx:'snow',a:'#4de1ff',g:['#06101f','#12355a'],l:'Frozen fjords, glowing runes and a sky of aurora. Survive the storm and earn your name.',games:[['Axe Throw','realm-game.html?g=axe-throw'],['Rune Memory','realm-game.html?g=rune-memory'],['Frost Survival','realm-game.html?g=frost-survival']]},
+nightmare:{n:'Nightmare Zone',t:'Fog Line',fx:'fog',a:'#6bff9e',g:['#030404','#0c1511'],l:'A dead forest, a silent house and something moving in the fog. Keep the light close.',games:[['Haunted Escape','realm-game.html?g=haunted-escape'],['Hidden Object','realm-game.html?g=hidden-object'],['Midnight Survival','realm-game.html?g=midnight-survival']]},
+dragon:{n:'Dragon Empire',t:'Ashen Throne',fx:'ember',a:'#ff8a1c',g:['#120606','#3a0f0a'],l:'Volcano ridges, rivers of lava and wings across a red sky. Only the bold reach the throne.',games:[['Ember Leap','realm-game.html?g=ember-leap'],['Dragon Duel','realm-game.html?g=dragon-duel']]},
+galaxy:{n:'Galaxy X',t:'Orbit Station',fx:'star',a:'#9d7bff',g:['#04050f','#140b33'],l:'Nebula skies, drifting stations and meteor showers. Keep your orbit steady.',games:[['Gravity Drift','realm-game.html?g=gravity-drift'],['Meteor Shield','realm-game.html?g=meteor-shield']]}
 };
 window.REBEL_REALMS=R;
 var low=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
