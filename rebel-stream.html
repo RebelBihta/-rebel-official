@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="description" content="REBEL STREAM — an independent media hub with a built-in player for your own video sources.">
+<link rel="canonical" href="https://rebelbihta.github.io/-rebel-official/rebel-stream.html">
+<link rel="stylesheet" href="./rebel-stream.css">
+<title>REBEL STREAM | THE REBEL OFFICIAL</title>
+</head>
+<body>
+<header class="rs-top"><a class="rs-brand" href="./index.html">THE <b>REBEL</b> OFFICIAL</a><nav><a href="./movies.html">MOVIES</a><a href="./rebel-player.html">MEDIA PLAYER</a><a href="./index.html">HOME</a></nav></header>
+<main class="rs-wrap">
+<section class="rs-hero"><p class="rs-kicker">INDEPENDENT MEDIA HUB · NO BINGR ACCOUNT REQUIRED</p><h1>REBEL <span>STREAM</span></h1><p>Your own media space. Play direct video links and your locally added files inside The Rebel Official.</p><div class="rs-actions"><button id="open-url" class="rs-primary">＋ ADD VIDEO SOURCE</button><a class="rs-ghost" href="./rebel-player.html">OPEN FULL MEDIA PLAYER ↗</a></div></section>
+<section class="rs-player" id="player-section">
+<div class="rs-player-head"><div><small>NOW PLAYING</small><h2 id="now-title">Choose a video</h2><p id="now-meta">Select a library item or add your own direct video URL.</p></div><span id="player-status">READY</span></div>
+<div class="rs-screen"><video id="stream-video" controls playsinline preload="metadata" crossorigin="anonymous"></video><div id="player-empty"><span>▶</span><b>REBEL PLAYER</b><small>Your video plays here</small></div></div>
+<div class="rs-player-tools"><button id="pip">PICTURE IN PICTURE</button><button id="fullscreen">FULLSCREEN</button><label>QUALITY / SPEED <select id="speed"><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option><option value=".75">0.75×</option></select></label></div>
+<p class="rs-hint">Only direct media URLs and sources that permit playback/embedding work here. DRM-protected streams, login-only pages and sites that block cross-origin playback cannot be forced into this player.</p>
+</section>
+<section class="rs-library">
+<div class="rs-library-head"><div><p class="rs-kicker">YOUR COLLECTION</p><h2>STREAM <span>LIBRARY</span></h2></div><span id="library-count">0 TITLES</span></div>
+<div class="rs-filters"><input id="search" type="search" placeholder="Search your library…" aria-label="Search library"><select id="category"><option value="all">All categories</option><option>Movies</option><option>Series</option><option>Anime</option><option>Sports</option><option>Other</option></select><button id="show-favorites">♡ FAVORITES</button></div>
+<div id="library-grid" class="rs-grid"><p class="rs-empty">Loading your library…</p></div>
+</section>
+<section class="rs-own"><div><p class="rs-kicker">YOUR SOURCE, YOUR CONTROL</p><h2>PLAY A DIRECT <span>VIDEO URL</span></h2><p>Paste a direct MP4, WebM or HLS (.m3u8) URL. Your URL is used only in this browser session unless you save it to your library file yourself.</p></div><button class="rs-primary" id="open-url-bottom">ADD SOURCE</button></section>
+<footer>© <span id="year"></span> THE REBEL OFFICIAL · REBEL STREAM</footer>
+</main>
+<dialog id="source-dialog"><form method="dialog" id="source-form"><div class="dialog-head"><div><small>REBEL STREAM</small><h2>ADD VIDEO SOURCE</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><label>VIDEO URL<input id="source-url" type="url" required placeholder="https://example.com/video.mp4"></label><label>DISPLAY TITLE<input id="source-title" type="text" placeholder="My video"></label><label>CATEGORY<select id="source-category"><option>Movies</option><option>Series</option><option>Anime</option><option>Sports</option><option>Other</option></select></label><p class="dialog-note">Use a direct media file/stream URL, not a normal webpage URL. Add only content you own or are allowed to access.</p><button class="rs-primary" type="submit">PLAY VIDEO</button></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script><script src="./rebel-stream.js"></script>
+</body></html>
