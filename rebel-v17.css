@@ -26,3 +26,7 @@ body{background-color:var(--rv17-ink)}
 .rm-art-fallback span{font:clamp(14px,2vw,22px)/1.1 "Archivo Black",sans-serif;text-transform:uppercase;text-shadow:0 3px 18px #000}
 @media(max-width:560px){.rv17-dock{width:calc(100% - 18px);justify-content:space-around;gap:0}.rv17-dock a{padding:10px 9px;font-size:9px;gap:5px}.rv17-dock a span.rv17-label{display:none}.rv17-top{right:12px;bottom:76px}.rv17-bingr-hub{border-radius:14px;margin:18px 10px 24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv17-reveal{opacity:1;transform:none;transition:none}.rv17-dock a,.rv17-top{transition:none}}
+
+.rm-hero-bg,.rm-poster img,.rm-modal-img{background:radial-gradient(ellipse at 70% 20%,#a12c43aa,transparent 55%),linear-gradient(145deg,#29202a,#08090d 72%)}
+.rm-hero{background:radial-gradient(ellipse at 72% 25%,#7b1d32 0,transparent 46%),linear-gradient(135deg,#21121a,#08090d 72%)}
+.rm-poster{background:radial-gradient(ellipse at 70% 20%,#a12c43aa,transparent 55%),linear-gradient(145deg,#29202a,#08090d 72%)}
