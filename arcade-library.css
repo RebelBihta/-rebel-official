@@ -3,3 +3,23 @@
 .arcade-sound-toggle{font:inherit;cursor:pointer;color:#ff8992;border-color:#ef334066;background:#170d13}
 .arcade-sound-toggle[aria-pressed="true"]{background:#3a111b;border-color:#ff5964;box-shadow:0 0 18px #ef334044}
 @media(max-width:600px){.library-hero-actions .arcade-sound-toggle{width:100%;justify-content:center}}
+
+
+/* REBEL ARCADE — lightweight live thumbnail previews (no video downloads). */
+.preview-live{isolation:isolate}
+.preview-badge{position:absolute;z-index:5;top:9px;left:9px;padding:5px 7px;border:1px solid #ff596477;border-radius:3px;background:#090b10d9;color:#ff929a;font:800 8px Manrope,Arial,sans-serif;letter-spacing:1px}
+.preview-live:before{animation:rebel-preview-glow 3.2s ease-in-out infinite}
+.art-racer:after,.art-traffic:after,.art-police:after{animation:rebel-car-pulse 2.8s ease-in-out infinite}
+.art-racer:before,.art-traffic:before,.art-police:before{background-image:repeating-linear-gradient(180deg,transparent 0 25px,#ffffffb0 26px 40px,transparent 41px 68px);background-size:100% 150px;animation:rebel-road-flow 1.7s linear infinite}
+.art-traffic:after{animation-delay:-.8s}
+.art-police:after{animation:rebel-car-pulse 1.9s ease-in-out infinite}
+.art-snake{background-image:radial-gradient(circle at 35% 45%,#49d69b 0 3px,transparent 4px),radial-gradient(circle at 65% 58%,#49d69b 0 3px,transparent 4px),radial-gradient(circle,#144f3d,#0c1718);background-size:auto,auto,auto;animation:rebel-grid-pulse 3s ease-in-out infinite}
+.art-tictactoe,.art-2048,.art-flappy,.art-reaction,.art-memory{animation:rebel-preview-glow 3.8s ease-in-out infinite}
+.art-flappy{background-image:radial-gradient(ellipse at 30% 45%,#ffe08b 0 5px,transparent 6px),linear-gradient(180deg,#193b54,#101b2b)}
+.art-reaction{background-image:radial-gradient(circle at center,transparent 0 22%,#a7ffd055 23% 24%,transparent 25%),radial-gradient(circle,#315c47,#111a1c)}
+.library-game-card:focus-visible{outline:2px solid #ff6974;outline-offset:3px}
+@keyframes rebel-road-flow{from{background-position:0 0}to{background-position:0 150px}}
+@keyframes rebel-car-pulse{0%,100%{filter:drop-shadow(0 0 3px #ff334d88);transform:translateY(0)}50%{filter:drop-shadow(0 0 13px #ff334dcc);transform:translateY(-4px)}}
+@keyframes rebel-preview-glow{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.22)}}
+@keyframes rebel-grid-pulse{0%,100%{background-position:0 0,0 0,0 0}50%{background-position:12px -8px,-10px 9px,0 0}}
+@media(prefers-reduced-motion:reduce){.preview-live:before,.art-racer:after,.art-traffic:after,.art-police:after,.art-racer:before,.art-traffic:before,.art-police:before,.art-snake,.art-tictactoe,.art-2048,.art-flappy,.art-reaction,.art-memory{animation:none!important}}
