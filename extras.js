@@ -124,3 +124,14 @@
     io.observe(sec);
   } else { sec.querySelector('.rv').classList.add('in'); [].forEach.call(sec.querySelectorAll('[data-to]'), function (n) { n.textContent = n.getAttribute('data-to'); }); }
 })();
+
+(function () {
+  var C = window.SITE || {};
+  if (/^[0-9a-f-]{36}$/i.test(C.counterDevId || '')) {
+    var s = document.createElement('script');
+    s.src = 'https://cdn.counter.dev/script.js'; s.async = true;
+    s.setAttribute('data-id', C.counterDevId);
+    s.setAttribute('data-utcoffset', String(C.counterDevUtcOffset || '0'));
+    document.head.appendChild(s);
+  }
+})();

@@ -23,6 +23,10 @@ window.SITE = {
   /* Email for enquiries. Leave "" until you add your real email. */
   email: "shekharsumanbihta@gmail.com",
 
+  /* Counter.dev analytics (private dashboard at counter.dev). Leave id "" to turn off. */
+  counterDevId: "6c8dfeef-45fe-436e-a82d-1404971db086",
+  counterDevUtcOffset: "6",
+
   /* Optional free global page-view counter (goatcounter.com). Leave "" to turn off. */
   goatcounterCode: "",
 
