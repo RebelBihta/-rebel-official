@@ -42,3 +42,19 @@ h2{position:relative}.rv.in>h2:after{content:"";display:block;height:3px;width:5
 .bn{padding:30px 0;border:0}.bn img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 60px rgba(225,29,42,.2)}
 #pre img{width:clamp(110px,28vw,180px);border-radius:50%;animation:pulse 1s infinite alternate}
 .tag{font:700 clamp(12px,2.6vw,15px) var(--body);letter-spacing:3px;text-transform:uppercase;color:var(--gold2);min-height:1.6em;margin:0 0 18px}.tag:after{content:"|";animation:blink 1s infinite}
+
+/* Premium 3D Movies shortcut above the homepage profile portrait */
+.portrait{display:flex;flex-direction:column;gap:16px}
+.movies-3d-shortcut{position:relative;isolation:isolate;display:flex;align-items:center;gap:15px;min-height:112px;padding:17px 18px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid rgba(255,94,104,.78);border-radius:13px;background:linear-gradient(145deg,#ff3542 0%,#a90917 42%,#27080c 100%);box-shadow:0 7px 0 #520710,0 13px 25px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.48),inset 0 -9px 18px rgba(0,0,0,.3);transform:perspective(850px) rotateX(3deg);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.movies-3d-shortcut:hover,.movies-3d-shortcut:focus-visible{transform:perspective(850px) rotateX(0) translateY(-4px);box-shadow:0 10px 0 #520710,0 20px 34px rgba(225,29,42,.35),inset 0 1px 0 rgba(255,255,255,.55);border-color:#ff9da3;outline:none}
+.movies-3d-icon{flex:0 0 56px;width:56px;height:56px;display:grid;place-items:center;border-radius:16px;color:#fff;font-size:25px;background:linear-gradient(145deg,#ffb2b7,#d7192b 54%,#690813);border:1px solid rgba(255,255,255,.55);box-shadow:0 5px 0 #650b15,0 8px 16px #250308,inset 0 2px 5px #ffffff70;text-shadow:0 2px 4px #51000a}
+.movies-3d-copy{position:relative;z-index:2;display:flex;flex-direction:column;gap:5px;min-width:0}
+.movies-3d-copy small{font:800 8px/1.3 var(--body);letter-spacing:.17em;color:#ffd8da}
+.movies-3d-copy strong{font:900 clamp(14px,2.3vw,20px)/1.15 var(--head);letter-spacing:.025em;color:#fff;text-shadow:0 2px 0 #650b15,0 4px 10px #250308}
+.movies-3d-copy strong i{color:#ffd4a0;font-style:normal}
+.movies-3d-copy em{font:900 9px/1 var(--body);font-style:normal;letter-spacing:.18em;color:#fff;margin-top:3px}
+.movies-3d-copy em b{font-size:14px;margin-left:5px}
+.movies-3d-shine{position:absolute;z-index:1;inset:-80% auto -80% -25%;width:35%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);animation:moviesShine 5s ease-in-out infinite;pointer-events:none}
+@keyframes moviesShine{0%,55%{left:-35%}85%,100%{left:125%}}
+@media(max-width:860px){.portrait{gap:13px}.movies-3d-shortcut{width:min(100%,430px);min-height:104px;padding:14px 16px}.movies-3d-icon{width:50px;height:50px;flex-basis:50px}}
+@media(prefers-reduced-motion:reduce){.movies-3d-shine{animation:none}.movies-3d-shortcut{transition:none}}
