@@ -7,7 +7,7 @@ const audio=document.getElementById('aaa-audio');
 let muted=true, active='QdBZY2fkU-0';
 function load(video, data){
  active=video;
- frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video)+'?autoplay=1&mute='+(muted?'1':'0')+'&controls=0&loop=1&playlist=QdBZY2fkU-0,VQRLujxTm3c&playsinline=1&rel=0&modestbranding=1';
+ frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(video)+'?autoplay=1&mute='+(muted?'1':'0')+'&controls=0&loop=1&playlist=QdBZY2fkU-0,VQRLujxTm3c,BO8lX3hDU30,7pEjhaBjlj0&playsinline=1&rel=0&modestbranding=1';
  title.textContent=data.title;studio.textContent='FEATURED · '+data.studio;subtitle.textContent=data.subtitle;watch.href='https://www.youtube.com/results?search_query='+encodeURIComponent(data.search);
  picks.forEach(p=>{const on=p.dataset.video===video;p.classList.toggle('active',on);p.setAttribute('aria-pressed',String(on));});
 }
