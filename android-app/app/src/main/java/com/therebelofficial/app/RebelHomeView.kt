@@ -161,15 +161,47 @@ class RebelHomeView(
     }
 
     private fun tilt(view: View): View {
+        view.cameraDistance = dp(900).toFloat()
         view.setOnTouchListener { v, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
-                    v.animate().scaleX(0.985f).scaleY(0.985f).translationZ(dp(18).toFloat()).setDuration(100).start()
+                    v.animate().cancel()
+                    v.animate()
+                        .scaleX(0.985f)
+                        .scaleY(0.985f)
+                        .translationZ(dp(22).toFloat())
+                        .setDuration(90)
+                        .start()
                     true
                 }
-                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    v.animate().scaleX(1f).scaleY(1f).translationZ(dp(12).toFloat()).setDuration(180).start()
-                    if (event.action == MotionEvent.ACTION_UP) v.performClick()
+                MotionEvent.ACTION_MOVE -> {
+                    val nx = (event.x / v.width.coerceAtLeast(1) - 0.5f) * 2f
+                    val ny = (event.y / v.height.coerceAtLeast(1) - 0.5f) * 2f
+                    v.rotationY = nx * 8f
+                    v.rotationX = -ny * 6f
+                    true
+                }
+                MotionEvent.ACTION_UP -> {
+                    v.animate()
+                        .rotationX(0f)
+                        .rotationY(0f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .translationZ(dp(12).toFloat())
+                        .setDuration(190)
+                        .start()
+                    v.performClick()
+                    true
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    v.animate()
+                        .rotationX(0f)
+                        .rotationY(0f)
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .translationZ(dp(12).toFloat())
+                        .setDuration(190)
+                        .start()
                     true
                 }
                 else -> true
