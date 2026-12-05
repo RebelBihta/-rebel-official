@@ -6,7 +6,7 @@ stage.innerHTML='';
 var THREE=window.THREE,W=900,H=506,scene=new THREE.Scene();
 scene.background=new THREE.Color(0x070a12);scene.fog=new THREE.Fog(0x070a12,34,145);
 var camera=new THREE.PerspectiveCamera(60,W/H,.1,220);camera.position.set(0,8.5,15);camera.lookAt(0,0,-20);
-var renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W,H);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.className='rebel3d-canvas';renderer.domElement.setAttribute('aria-label','3D Traffic Dodge game');stage.appendChild(renderer.domElement);
+var renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W,H);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.domElement.className='rebel3d-canvas';renderer.domElement.setAttribute('aria-label','3D Traffic Dodge game');stage.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0x9dbdff,0x15101d,2.0));
 var sun=new THREE.DirectionalLight(0xffffff,2.0);sun.position.set(-8,14,8);sun.castShadow=true;scene.add(sun);
 var redGlow=new THREE.PointLight(0xff1738,25,40);redGlow.position.set(5,5,-18);scene.add(redGlow);
@@ -15,6 +15,9 @@ function mat(c,r,m){return new THREE.MeshStandardMaterial({color:c,roughness:r==
 var asphalt=mat(0x171b24,.94),laneMat=mat(0xb0b7c6,.45),redMat=mat(0xe92743,.3,.35),rubber=mat(0x07090d,.98),glass=mat(0x152a40,.18,.55);
 var road=new THREE.Mesh(new THREE.BoxGeometry(16,.3,190),asphalt);road.position.set(0,-.2,-48);road.receiveShadow=true;scene.add(road);
 var ground=new THREE.Mesh(new THREE.PlaneGeometry(260,240),mat(0x080d13,1));ground.rotation.x=-Math.PI/2;ground.position.set(0,-.39,-48);scene.add(ground);
+// REBEL CITY ATMOSPHERE: layered neon street lamps for added depth.
+(function(){var lampMat=new THREE.MeshStandardMaterial({color:0xff304f,emissive:0xff1738,emissiveIntensity:2.1,roughness:.3});var poleMat=new THREE.MeshStandardMaterial({color:0x303747,metalness:.72,roughness:.38});for(var side of [-1,1]){for(var li=0;li<9;li++){var z=-82+li*19;var x=side*10.1;var pole=new THREE.Mesh(new THREE.CylinderGeometry(.075,.11,5.8,8),poleMat);pole.position.set(x,2.7,z);scene.add(pole);var arm=new THREE.Mesh(new THREE.BoxGeometry(1.15,.09,.11),poleMat);arm.position.set(x-side*.48,5.45,z);scene.add(arm);var lamp=new THREE.Mesh(new THREE.BoxGeometry(.42,.12,.3),lampMat);lamp.position.set(x-side*.92,5.36,z);scene.add(lamp);var glow=new THREE.Mesh(new THREE.SphereGeometry(.19,8,8),new THREE.MeshBasicMaterial({color:0xff3456}));glow.position.set(x-side*.92,5.22,z);scene.add(glow)}}})();
+
 var dashes=[];for(var z=-135;z<22;z+=12){[-2.67,2.67].forEach(function(x){var d=new THREE.Mesh(new THREE.BoxGeometry(.12,.035,5),laneMat);d.position.set(x,-.035,z);scene.add(d);dashes.push(d)})}
 [-1,1].forEach(function(s){var rail=new THREE.Mesh(new THREE.BoxGeometry(.2,.55,190),redMat);rail.position.set(s*8,.12,-48);scene.add(rail)});
 for(var i=0;i<44;i++){var side=i%2?1:-1,bh=5+Math.random()*18,bw=3+Math.random()*6,bd=4+Math.random()*9,b=new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd),mat(i%3?0x111827:0x1c2032,.82,.12));b.position.set(side*(12+Math.random()*22),bh/2-.2,-i*5-8);scene.add(b);var strip=new THREE.Mesh(new THREE.BoxGeometry(bw*.55,.09,.08),mat(i%2?0x276bff:0xff2948,.3,.25));strip.position.set(b.position.x,bh*.68,b.position.z+bd/2+.05);scene.add(strip)}

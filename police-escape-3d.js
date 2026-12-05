@@ -5,11 +5,14 @@ if(!stage||!window.THREE||!window.RebelArcade)return;
 stage.innerHTML='';
 var T=window.THREE,W=900,H=506,scene=new T.Scene();scene.background=new T.Color(0x080b12);scene.fog=new T.Fog(0x080b12,38,130);
 var camera=new T.PerspectiveCamera(54,W/H,.1,200);camera.position.set(0,28,25);camera.lookAt(0,0,0);
-var renderer=new T.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W,H);renderer.shadowMap.enabled=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.domElement.className='rebel3d-canvas';renderer.domElement.setAttribute('aria-label','3D Police Escape game');stage.appendChild(renderer.domElement);
+var renderer=new T.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.6));renderer.setSize(W,H);renderer.shadowMap.enabled=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;renderer.domElement.className='rebel3d-canvas';renderer.domElement.setAttribute('aria-label','3D Police Escape game');stage.appendChild(renderer.domElement);
 scene.add(new T.HemisphereLight(0xa9c7ff,0x16101b,2.1));var sun=new T.DirectionalLight(0xffffff,1.8);sun.position.set(-10,20,12);sun.castShadow=true;scene.add(sun);
 function mat(c,r,m){return new T.MeshStandardMaterial({color:c,roughness:r===undefined?.6:r,metalness:m||0})}
 var roadMat=mat(0x1a1d26,.95),lineMat=mat(0x788293,.5),red=mat(0xf02743,.3,.4),blue=mat(0x256bff,.3,.35),glass=mat(0x172c42,.18,.5),rubber=mat(0x07090d,.98);
 var ground=new T.Mesh(new T.PlaneGeometry(180,180),mat(0x0a1117,1));ground.rotation.x=-Math.PI/2;ground.position.y=-.3;scene.add(ground);
+// REBEL CITY ATMOSPHERE: layered neon street lamps for added depth.
+(function(){var lampMat=new T.MeshStandardMaterial({color:0xff304f,emissive:0xff1738,emissiveIntensity:2.1,roughness:.3});var poleMat=new T.MeshStandardMaterial({color:0x303747,metalness:.72,roughness:.38});for(var side of [-1,1]){for(var li=0;li<9;li++){var z=-82+li*19;var x=side*24;var pole=new T.Mesh(new T.CylinderGeometry(.075,.11,5.8,8),poleMat);pole.position.set(x,2.7,z);scene.add(pole);var arm=new T.Mesh(new T.BoxGeometry(1.15,.09,.11),poleMat);arm.position.set(x-side*.48,5.45,z);scene.add(arm);var lamp=new T.Mesh(new T.BoxGeometry(.42,.12,.3),lampMat);lamp.position.set(x-side*.92,5.36,z);scene.add(lamp);var glow=new T.Mesh(new T.SphereGeometry(.19,8,8),new T.MeshBasicMaterial({color:0xff3456}));glow.position.set(x-side*.92,5.22,z);scene.add(glow)}}})();
+
 var road=new T.Mesh(new T.PlaneGeometry(42,150),roadMat);road.rotation.x=-Math.PI/2;road.position.y=-.27;scene.add(road);
 var cross=new T.Mesh(new T.PlaneGeometry(150,36),roadMat);cross.rotation.x=-Math.PI/2;cross.position.y=-.26;scene.add(cross);
 for(var z=-65;z<70;z+=12){var stripe=new T.Mesh(new T.BoxGeometry(.18,.035,5),lineMat);stripe.position.set(0,-.22,z);scene.add(stripe)}
