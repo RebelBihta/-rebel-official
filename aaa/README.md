@@ -1,37 +1,43 @@
 # REBEL AAA — dual-platform game development
 
-This work is isolated from the existing website and REBEL REALMS. The current branch is `feature/rebel-aaa-driving`; merge only after review and testing.
+The browser game and native Windows edition are separate targets. Existing website pages and REBEL REALMS remain untouched.
 
-## Platform targets
+## Browser edition — /aaa/
+Built with Three.js/WebGL for Android and desktop browsers.
 
-### Browser edition
-- Entry point: `/aaa/`
-- Three.js / WebGL prototype, playable on Android and desktop browsers.
-- Touch throttle, brake and steering; keyboard controls on desktop.
-- Current prototype: procedural highway scene, simple chase camera, speed display and basic acceleration/steering.
-- Next milestones: vehicle physics and suspension, wheel rotation, traffic AI, collision, garage, multiple vehicles, sound, checkpoints/races, world streaming and quality presets.
+### Playable systems in build 0.2
+- Responsive chase driving with keyboard and touch throttle, brake and steering.
+- Traffic vehicles with lane placement and collision impact / speed-loss response.
+- Five checkpoint run, distance counter and elapsed race timer.
+- Three camera views: chase, close chase and hood; press **C** or tap the camera control.
+- Pause/resume; press **P** or tap the pause control.
+- Automatic run reset after completion.
+- Android long-press text-selection suppression on the game viewport and controls.
 
-### Standalone Windows edition
-- Separate native game project; do not pretend the browser build is a native PC executable.
-- Recommended production path: Unreal Engine 5, Windows target, scalable quality settings, keyboard/controller input.
-- Keep gameplay rules, vehicle tuning data and progression specifications portable between editions where practical.
-- Native project packaging, assets and binaries require a Windows/Unreal build environment; GitHub Pages cannot host or execute a Windows game.
+### Controls
+- Mobile: hold left/right, throttle and brake controls.
+- Desktop: WASD or arrow keys; Space brakes; C changes camera; P pauses.
+
+### Next browser milestones
+1. Curved multi-sector roads, road boundaries and proper off-road handling.
+2. More detailed vehicle meshes, wheel steering/suspension and improved handling.
+3. Race opponents, start/finish gates, lap timing and event selection.
+4. Garage, selectable vehicles, tuning and persistent local settings.
+5. Audio, weather/time-of-day, environment variety and device quality presets.
+6. Accessibility, performance profiling and Android touch-device testing.
+
+## Standalone Windows edition
+A separate Unreal Engine 5 project is required for a native Windows game. GitHub Pages cannot build or host a Windows executable. The native project and packaged EXE have **not** been created or tested yet; they require a Windows/UE5 build environment and original production assets.
 
 ## Game pillars
-1. REBEL CITY — open-world driving/exploration and mission framework.
-2. REBEL MOST WANTED — street racing, pursuits, rivals and car tuning.
-3. REBEL HORIZON — scenic open-road events, dynamic weather and festival races.
-4. REBEL OFFROAD — 4x4 handling, terrain and trail challenges.
+- REBEL CITY — open-world driving and mission framework.
+- REBEL MOST WANTED — street racing, pursuits, rivals and tuning.
+- REBEL HORIZON — scenic road events, weather and festival races.
+- REBEL OFFROAD — 4x4 handling, terrain and trail challenges.
 
-These are original REBEL game concepts inspired by broad genre conventions, not copies of GTA, Need for Speed or Forza assets, maps, brands or code.
-
-## Quality and honesty gates
-- Never label a prototype as AAA/4K production quality.
-- Browser quality must adapt to device capability; 4K rendering is not guaranteed on mobile browsers.
-- Do not add fake multiplayer, online leaderboards or nonfunctional download buttons.
-- Preserve all existing site pages, game files, SEO metadata and REBEL REALMS.
-- Test touch, keyboard, resize, WebGL failure messaging and low-power mobile performance before release.
-
-## Current status
-- Browser driving prototype 0.1 added at `aaa/index.html`.
-- Windows native project has not yet been generated or packaged; it requires an Unreal Engine 5 Windows development/build environment.
+## Quality gates
+- Do not describe this evolving browser build as finished AAA/4K.
+- Browser rendering quality is device-dependent; mobile 4K is not guaranteed.
+- No fake multiplayer, online leaderboards or nonfunctional download links.
+- Preserve all website pages, SEO metadata, existing game files and REBEL REALMS.
+- Test on real Android Chrome and desktop browsers before claiming controls are verified.
