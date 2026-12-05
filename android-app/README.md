@@ -4,7 +4,7 @@ This native Android shell loads the live GitHub Pages website and its built-in R
 
 - Package: `com.therebelofficial.app`
 - Minimum Android: 8.0 (API 26)
-- Target SDK: 35
+- Target SDK: 34
 - WebView: JavaScript + DOM storage enabled; file system access disabled.
 - Supports Android file picker for selecting multiple audio/video files, external links, browser downloads, system back navigation and cached PWA pages.
 - Media playback uses the website's HTML5 audio/video player. Background and lock-screen media controls depend on Android System WebView support and media-session implementation.
