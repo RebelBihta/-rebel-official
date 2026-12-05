@@ -38,7 +38,7 @@ class RebelHomeView(
 
         page.addView(row {
             addView(label("THE REBEL OFFICIAL", 11, gold, true), LinearLayout.LayoutParams(0, dp(34), 1f))
-            addView(pill("V15  •  PREMIUM", red))
+            addView(pill("V16  •  CINEMATIC", red))
         })
         page.addView(label("ENTER YOUR", 13, muted, true).apply { setPadding(0, dp(16), 0, 0) })
         page.addView(label("REBEL\nUNIVERSE.", 39, Color.WHITE, true).apply {
@@ -46,7 +46,7 @@ class RebelHomeView(
             setShadowLayer(dp(18).toFloat(), 0f, dp(5).toFloat(), 0x88e51e36.toInt())
             setPadding(0, dp(2), 0, dp(5))
         })
-        page.addView(label("A world of entertainment. Built around you.", 13, muted, false))
+        page.addView(label("AAA gaming, movies and your creator universe — one destination.", 13, muted, false))
         page.addView(space(20))
 
         val hero = premiumPanel(
@@ -61,6 +61,8 @@ class RebelHomeView(
         hero.addView(label("Movies • Gaming • Music • Creator life", 12, 0xffd7cbd0.toInt(), false))
         hero.addView(space(15))
         hero.addView(primaryButton("EXPLORE REBEL CINEMA  ▶") { onNavigate("movies.html") }, matchWrap())
+        hero.addView(space(9))
+        hero.addView(primaryButton("ENTER AAA GAMING  ✦") { onNavigate("gaming.html") }, matchWrap())
         page.addView(tilt(hero))
         page.addView(space(15))
 
@@ -77,8 +79,8 @@ class RebelHomeView(
         val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         val hubs = listOf(
             listOf("01", "CINEMA", "Movies • Shows • Anime", "movies.html"),
-            listOf("02", "ARCADE", "Play • Compete • Explore", "arcade.html"),
-            listOf("03", "MUSIC", "Listen • Discover • Repeat", "music.html"),
+            listOf("02", "AAA GAMING", "Trailers • Games • Worlds", "gaming.html"),
+            listOf("03", "ARCADE", "Play • Compete • Explore", "arcade.html"),
             listOf("04", "REALMS", "Enter immersive worlds", "realms.html")
         )
         hubs.forEachIndexed { index, item ->
