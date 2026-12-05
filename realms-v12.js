@@ -11,7 +11,7 @@ dragon:{label:'ASHEN THRONE',base:65.4,scale:[0,3,7,10,14],wave:'sawtooth',tempo
 };
 function tritone(){return 6}
 var GAME_REALM={'axe-throw':'norse','rune-memory':'norse','frost-survival':'norse','haunted-escape':'nightmare','hidden-object':'nightmare','midnight-survival':'nightmare','ember-leap':'dragon','dragon-duel':'dragon','gravity-drift':'galaxy','meteor-shield':'galaxy'};
-var realm=new URLSearchParams(location.search).get('r')||GAME_REALM[new URLSearchParams(location.search).get('g')]||'classic';
+var page=location.pathname.split('/').pop(),PAGE_REALM={'street-racer.html':'city','traffic-dodge.html':'city','police-escape.html':'city','snake.html':'classic','tic-tac-toe.html':'classic','2048.html':'classic','flappy.html':'classic','reaction.html':'classic','memory.html':'classic'};var realm=new URLSearchParams(location.search).get('r')||GAME_REALM[new URLSearchParams(location.search).get('g')]||PAGE_REALM[page]||'classic';
 if(!themes[realm])realm='classic';
 var audio=null,master=null,playing=false,timer=0,step=0,voices=[],noise=null;
 function makeNoise(ctx){var b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.22;return b}
