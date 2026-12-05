@@ -103,7 +103,7 @@ class MainActivity : Activity() {
         listOf(
             "HOME" to { showHome() },
             "MOVIES" to { openPage("movies.html") },
-            "MUSIC" to { openPage("music.html") },
+            "GAMING" to { openPage("gaming.html") },
             "ARCADE" to { openPage("arcade.html") },
             "MORE" to { showMore() }
         ).forEach { item ->
