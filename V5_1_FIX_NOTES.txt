@@ -1,0 +1,14 @@
+THE REBEL OFFICIAL - V5.1 TOUCH FIX (full replacement, flat upload to repository ROOT)
+
+FIXED
+- Tic Tac Toe / Memory / Reaction taps could stop working on Android (JS blocked all touchstart on the game stage). Removed. Page scroll is now stopped inside the game stage by CSS touch-action only, so taps and swipes work and the page scrolls normally outside it.
+- "Arcade" link on arcade.html now opens arcade.html (was index.html).
+- Game pages: "Home" / brand / "Visit main website" now open index.html (were arcade.html).
+- Online status text selector fixed (id vs class).
+- Pinch-zoom re-enabled on game pages (accessibility).
+- Cache version bumped (?v=2) so phones load the new files.
+
+UNCHANGED: all 10 pages, URLs, SEO, sitemap, robots, images, social links, game logic.
+NOT INCLUDED: V10 3D website, new realms and 13 new games (not built yet).
+
+ROLLBACK: re-upload your previous V5 ZIP files over these.

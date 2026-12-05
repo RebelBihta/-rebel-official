@@ -22,3 +22,7 @@
 .game-stage button {
   touch-action: none;
 }
+
+/* V5.1: stop page scroll inside game stage via CSS only; taps/clicks still work */
+.game-stage{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.game-stage button{touch-action:manipulation}
