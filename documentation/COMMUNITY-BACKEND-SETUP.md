@@ -1,6 +1,6 @@
 # REBEL COMMUNITY backend setup
 
-This is a secure starter schema, not a live chat service. It requires a Supabase project and a frontend integration before users can sign in or chat.
+The repository now includes a basic Community frontend (community.html) for email magic-link sign-in, public room membership, profiles and realtime room messages. It remains offline until a Supabase project is configured and the schema is applied.
 
 ## Included schema
 - User profiles and protected member/moderator/admin roles
