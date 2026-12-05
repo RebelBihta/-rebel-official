@@ -1,0 +1,19 @@
+REBEL ARCADE — ANDROID FLAT UPLOAD PACKAGE
+
+IMPORTANT:
+This package is intentionally FLAT for GitHub uploads from Android.
+Upload ALL files in this ZIP to the ROOT of the repository.
+Do not create or upload folders. Do not upload the ZIP itself.
+
+The main website homepage is index.html.
+Arcade landing page: arcade.html
+Games: snake.html, tic-tac-toe.html, 2048.html, flappy.html, reaction.html, memory.html
+
+Arcade assets are at the repository root:
+arcade.css, arcade-core.js, arcade-config.js, arcade-games.js
+
+After uploading, wait for GitHub Pages deployment and open:
+https://rebelbihta.github.io/-rebel-official/arcade.html
+
+The online leaderboard is not active until Supabase is configured.
+Local high scores work in the visitor's browser.
