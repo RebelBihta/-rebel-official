@@ -1,13 +1,18 @@
 # THE REBEL OFFICIAL — Android App
 
-This native Android shell loads the live GitHub Pages website and its built-in REBEL Media Player.
+Premium Android shell for the official REBEL website.
 
 - Package: `com.therebelofficial.app`
-- Minimum Android: 8.0 (API 26)
-- Target SDK: 34
-- WebView: JavaScript + DOM storage enabled; file system access disabled.
-- Supports Android file picker for selecting multiple audio/video files, external links, browser downloads, system back navigation and cached PWA pages.
-- Media playback uses the website's HTML5 audio/video player. Background and lock-screen media controls depend on Android System WebView support and media-session implementation.
+- Version: 2.0.0
+- Minimum Android: 8.0 (API 26); target SDK 34.
+- Native black/red dashboard with shortcuts for Movies, REBEL STREAM, Music, Arcade, Gaming, Realms, Photography, Quotes and Community.
+- Native bottom navigation, favourites, last-page Continue Watching shortcut and app settings.
+- WebView keeps official website pages and permitted embedded media inside the app. Top-level external links open the appropriate external app/browser; HTTPS media iframes remain embedded.
+- HTML5 audio/video playback uses the site's existing player. Fullscreen video, file picker, downloads, cached-page loading and media-position resume support are included.
+- Downloads use Android Download Manager and appear in the system Downloads/notifications UI.
+- Website content and third-party playback still require internet and provider embedding permission. This app does not bypass provider restrictions or DRM.
 
-## Build APK
-GitHub Actions workflow: **Build REBEL Android App**. Run it from Actions → Build REBEL Android App → Run workflow. Download artifact **REBEL-OFFICIAL-Android-APK** when the workflow succeeds. This is a debug APK for direct installation; a signed release APK requires a private signing key.
+## Build and test
+GitHub Actions workflow: **Build REBEL Android App**. A push affecting `android-app/**` runs a Java 17 / Gradle 8.9 debug build. Download artifact **REBEL-OFFICIAL-Android-APK** after the workflow succeeds.
+
+A debug APK is for direct installation. A signed release APK requires a private signing key. Cloud build success confirms compilation; real-device playback, downloads, fullscreen and offline-cache behavior still need device testing.
