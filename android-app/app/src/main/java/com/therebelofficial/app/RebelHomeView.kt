@@ -90,9 +90,9 @@ class RebelHomeView(
             }
             val card = premiumPanel(colors, if (index == 2) gold else red)
             card.minimumWidth = dp(224)
-            card.addView(label(item.first, 10, gold, true))
-            card.addView(label(item.second, 22, Color.WHITE, true).apply { setPadding(0, dp(13), 0, dp(5)) })
-            card.addView(label(item.third, 11, muted, false))
+            card.addView(label(item[0], 10, gold, true))
+            card.addView(label(item[1], 22, Color.WHITE, true).apply { setPadding(0, dp(13), 0, dp(5)) })
+            card.addView(label(item[2], 11, muted, false))
             card.addView(space(14))
             card.addView(label("OPEN WORLD  ↗", 10, Color.WHITE, true))
             card.setOnClickListener { onNavigate(item[3]) }
