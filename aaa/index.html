@@ -13,12 +13,12 @@
 </style>
 </head>
 <body>
-<div id="hud"><div class="brand">REBEL <span style="color:#ff4055">AAA</span><small>OPEN ROAD / BROWSER BUILD</small></div><div class="hint">WASD / ARROWS TO DRIVE · SPACE TO BRAKE</div><div class="speed"><strong id="speed">000</strong><span>KM/H</span></div>
-<div class="racehud"><div>DISTANCE<b id="distance">0.0 <small>KM</small></b></div><div>CHECKPOINTS<b id="checks">0/5</b></div><div>TIME<b id="timer">00:00</b></div></div><div class="bottom">GAMEPLAY BUILD 0.2 · TRAFFIC RUN · MOBILE + DESKTOP</div></div>
+<div id="hud"><div class="brand">REBEL <span style="color:#ff4055">AAA</span><small>OPEN WORLD / BROWSER BUILD</small></div><div class="hint">WASD / ARROWS TO DRIVE · SPACE TO BRAKE</div><div class="speed"><strong id="speed">000</strong><span>KM/H</span></div>
+<div class="racehud"><div>DISTANCE<b id="distance">0.0 <small>KM</small></b></div><div>CHECKPOINTS<b id="checks">0/5</b></div><div>TIME<b id="timer">00:00</b></div></div><div class="bottom">OPEN WORLD BUILD 0.3 · CITY FREE ROAM · MOBILE + DESKTOP</div></div>
 <div class="steer"><button id="left" aria-label="Steer left">‹</button><button id="right" aria-label="Steer right">›</button></div>
 <div class="controls"><button id="brake">BRAKE</button><button id="gas">THROTTLE</button></div>
-<div class="actionbar"><button id="cameraBtn">CAM: CHASE</button><button id="pauseBtn">PAUSE</button></div><div class="toast" id="toast">CHECKPOINT</div>
-<div class="overlay" id="start"><div class="panel"><div class="eyebrow">REBEL AAA / DRIVING LAB</div><h1>OWN THE<br><span style="color:#ff4055">OPEN ROAD.</span></h1><p>A playable road challenge with traffic, checkpoints, collision response, distance tracking and camera modes. This is an evolving browser game build, not a finished AAA/4K production.</p><button id="startBtn">START ENGINE ↗</button></div></div>
+<div class="actionbar"><button id="cameraBtn">CAM: CHASE</button><button id="qualityBtn">GFX: HIGH</button><button id="timeBtn">TIME: DAY</button><button id="pauseBtn">PAUSE</button></div><div class="toast" id="toast">CHECKPOINT</div>
+<div class="overlay" id="start"><div class="panel"><div class="eyebrow">REBEL AAA / DRIVING LAB</div><h1>OWN THE<br><span style="color:#ff4055">OPEN ROAD.</span></h1><p>Explore a streamed procedural city district, drive its boulevard and side streets, dodge traffic and clear checkpoints. Browser graphics scale with your device; this is an evolving open-world prototype.</p><button id="startBtn">START ENGINE ↗</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
 // Stop Android long-press selection/copy UI from stealing held driving inputs.
@@ -30,13 +30,25 @@ for (const eventName of ['contextmenu','selectstart','dragstart']) {
 document.addEventListener('pointerdown', event => {
   if (event.target.closest('.controls,.steer')) event.preventDefault();
 }, {capture:true});
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x8ba4bd);scene.fog=new THREE.Fog(0x8ba4bd,70,280);
-const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,500);
-const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x8ba4bd);scene.fog=new THREE.Fog(0x8ba4bd,95,430);
+const camera=new THREE.PerspectiveCamera(66,innerWidth/innerHeight,.1,900);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;document.body.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xe5f2ff,0x35402c,2));const sun=new THREE.DirectionalLight(0xffedcf,2.2);sun.position.set(-35,65,25);scene.add(sun);
+const hemi=scene.children.find(o=>o.isHemisphereLight);
+const timePresets=[
+ {name:'DAY',sky:0x8ba4bd,fog:0x8ba4bd,sun:0xffedcf,hemi:2,sunPower:2.2,windows:0.08},
+ {name:'SUNSET',sky:0x9b6470,fog:0x9b6470,sun:0xff9a65,hemi:1.25,sunPower:1.45,windows:0.45},
+ {name:'NIGHT',sky:0x090f20,fog:0x10182b,sun:0x8aa8ff,hemi:.38,sunPower:.32,windows:1.8}
+];let timeIndex=0,qualityIndex=1;
+const qualityPresets=[{name:'LOW',mobile:1,desktop:1.1},{name:'HIGH',mobile:1.25,desktop:1.6},{name:'ULTRA',mobile:1.5,desktop:2}];
+function applyTime(){const p=timePresets[timeIndex];scene.background.setHex(p.sky);scene.fog.color.setHex(p.fog);sun.color.setHex(p.sun);sun.intensity=p.sunPower;hemi.intensity=p.hemi;windowMat.emissiveIntensity=p.windows;document.getElementById('timeBtn').textContent='TIME: '+p.name}
+function applyQuality(){const p=qualityPresets[qualityIndex];renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?p.mobile:p.desktop));renderer.setSize(innerWidth,innerHeight);document.getElementById('qualityBtn').textContent='GFX: '+p.name}
+document.getElementById('timeBtn').addEventListener('click',()=>{timeIndex=(timeIndex+1)%timePresets.length;applyTime()});
+document.getElementById('qualityBtn').addEventListener('click',()=>{qualityIndex=(qualityIndex+1)%qualityPresets.length;applyQuality()});
+
 const mat=(color,roughness=.75,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 const asphalt=mat(0x30343b),line=mat(0xe8e4d8),grass=mat(0x465b42),dark=mat(0x151a22),glass= new THREE.MeshStandardMaterial({color:0x172b3b,metalness:.65,roughness:.18});
-const ground=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.16;scene.add(ground);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(1600,1600),grass);ground.rotation.x=-Math.PI/2;ground.position.y=-.16;scene.add(ground);
 const road=new THREE.Mesh(new THREE.PlaneGeometry(18,700),asphalt);road.rotation.x=-Math.PI/2;road.position.set(0,0,-260);scene.add(road);
 for(let x of [-8.5,8.5]){const edge=new THREE.Mesh(new THREE.BoxGeometry(.16,.05,700),line);edge.position.set(x,.03,-260);scene.add(edge)}
 const dashes=[];for(let z=30;z>-590;z-=13){const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.035,6),line);m.position.set(0,.04,z);scene.add(m);dashes.push(m)}
@@ -47,6 +59,49 @@ for(const x of [-1,1])for(const z of [-1.35,1.35]){const wheel=new THREE.Mesh(ne
 for(const x of [-.68,.68]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.32,.15,.08),mat(0xfff2ce,.2));lamp.position.set(x,.78,-2.09);car.add(lamp)}
 car.position.set(0,0,9);scene.add(car);
 const roadside=[];for(let i=0;i<110;i++){const z=20-i*5.8;for(const side of [-1,1]){const h=2+Math.random()*7;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,h*.35,6),mat(0x51402e));trunk.position.set(side*(13+Math.random()*22),h*.175,z+(Math.random()-.5)*5);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.3+Math.random()*1.5,h*.65,7),mat(i%3?0x294a38:0x526044));crown.position.set(trunk.position.x,h*.65+h*.175,trunk.position.z);scene.add(crown);roadside.push({trunk,crown})}}
+
+// REBEL OPEN WORLD v0.3 — procedural urban district streamed around the player.
+const district = new THREE.Group(); scene.add(district);
+const concrete = mat(0x555b63), glassTower = new THREE.MeshStandardMaterial({color:0x33485b,metalness:.42,roughness:.28}), windowMat = new THREE.MeshStandardMaterial({color:0x9bb8c9,emissive:0x182d3b,roughness:.35});
+const roadMat = mat(0x252a31), sidewalkMat = mat(0x777b7d);
+function addBox(parent,w,h,d,x,y,z,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);parent.add(m);return m}
+function makeBuilding(x,z,w,d,h,idx){
+ const g=new THREE.Group();g.position.set(x,0,z);district.add(g);
+ const base=addBox(g,w,h,d,0,h/2,0,[concrete,glassTower,mat(0x77716a),mat(0x39424d)][idx%4]);
+ const roof=addBox(g,w*.92,.35,d*.92,0,h+.17,0,mat(idx%2?0x30363d:0x8a8d8c));
+ const floors=Math.max(2,Math.floor(h/3.2)), cols=Math.max(2,Math.floor(w/2.8));
+ for(let f=0;f<floors;f++)for(let col=0;col<cols;col++){
+  const wx=-w/2+1.2+col*(w-2.4)/Math.max(1,cols-1), wy=1.5+f*3.1;
+  if(wy<h-.5){addBox(g,.9,1.15,.045,wx,wy,-d/2-.025,windowMat);addBox(g,.9,1.15,.045,wx,wy,d/2+.025,windowMat)}
+ }
+}
+for(let block=0;block<11;block++){
+ const z=-block*58-20;
+ // Side streets and sidewalks create a traversable city grid around the boulevard.
+ for(const x of [-31,31]){
+  addBox(district,13,.06,700,x,.015,-300,roadMat);
+  addBox(district,1.8,.12,700,x+(x<0?-7.5:7.5),.08,-300,sidewalkMat);
+  for(let n=0;n<2;n++)addBox(district,.12,.035,700,x+(n?2.8:-2.8),.06,-300,line);
+ }
+ addBox(district,112,.055,10,0,.02,z,roadMat);
+ for(const x of [-55,55])addBox(district,2,.12,10,x,.08,z,sidewalkMat);
+ for(const side of [-1,1]){
+  for(let b=0;b<2;b++){
+   const x=side*(18+b*27), w=14+Math.random()*8, d=22+Math.random()*16, h=8+Math.random()*35;
+   makeBuilding(x+(Math.random()-.5)*5,z+(b?24:-22),w,d,h,block+b+(side>0?1:0));
+  }
+  const lampX=side*10.8;const pole=addBox(district,.16,6,.16,lampX,3,z,mat(0x252a2f));
+  addBox(district,2.2,.12,.16,lampX+side*.9,5.9,z,mat(0xffe5ad));
+ }
+ // Street trees and planted medians.
+ for(const side of [-1,1])for(let t=0;t<3;t++){
+  const tx=side*(16+Math.random()*8),tz=z-18+t*18;
+  const trunk=addBox(district,.35,2.2,.35,tx,1.1,tz,mat(0x60472e));
+  const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,1),mat(0x31513d));crown.position.set(tx,3.2,tz);district.add(crown);
+ }
+}
+const districtSpan=638;
+
 let speed=0,steer=0,started=false;const keys={};const speedEl=document.getElementById('speed');
 function hold(id,key){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(t=>el.addEventListener(t,()=>keys[key]=false))}
 hold('gas','gas');hold('brake','brake');hold('left','left');hold('right','right');
@@ -88,13 +143,13 @@ document.getElementById('cameraBtn').addEventListener('click',()=>{cameraMode=(c
 document.getElementById('startBtn').addEventListener('click',()=>{distance=0;elapsed=0;checkpoints=0;nextGate=850;damageCooldown=0;paused=false;speed=0;checksEl.textContent='0/5';distanceEl.innerHTML='0.0 <small>KM</small>';timerEl.textContent='00:00';document.getElementById('pauseBtn').textContent='PAUSE';document.querySelector('#start .eyebrow').textContent='REBEL AAA / DRIVING LAB';document.querySelector('#start h1').innerHTML='OWN THE<br><span style="color:#ff4055">OPEN ROAD.</span>';document.querySelector('#start p').textContent='A playable road challenge with traffic, checkpoints, collision response, distance tracking and camera modes. This is an evolving browser game build, not a finished AAA/4K production.';});
 document.getElementById('pauseBtn').addEventListener('click',()=>{paused=!paused;document.getElementById('pauseBtn').textContent=paused?'RESUME':'PAUSE';if(paused)showToast('PAUSED')});
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='c')document.getElementById('cameraBtn').click();if(e.key.toLowerCase()==='p')document.getElementById('pauseBtn').click()});
-let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started&&!paused){const gas=keys.gas||keys.w||keys.arrowup,brake=keys.brake||keys[' ']||keys.s||keys.arrowdown;speed+=gas?dt*32: -dt*8;if(brake)speed-=dt*62;speed=Math.max(0,Math.min(220,speed));const turn=(keys.left||keys.a||keys.arrowleft?-1:0)+(keys.right||keys.d||keys.arrowright?1:0);steer+=(turn-steer)*Math.min(1,dt*5);car.position.x=Math.max(-6.4,Math.min(6.4,car.position.x+steer*dt*(1.8+speed*.035)));car.rotation.y=-steer*.13*(speed/100);const travel=speed*dt*.105;for(const d of dashes){d.position.z+=travel;if(d.position.z>18)d.position.z-=624}for(const o of roadside){o.trunk.position.z+=travel;o.crown.position.z+=travel;if(o.trunk.position.z>24){o.trunk.position.z-=640;o.crown.position.z-=640}}}
+let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started&&!paused){const gas=keys.gas||keys.w||keys.arrowup,brake=keys.brake||keys[' ']||keys.s||keys.arrowdown;speed+=gas?dt*32: -dt*8;if(brake)speed-=dt*62;speed=Math.max(0,Math.min(220,speed));const turn=(keys.left||keys.a||keys.arrowleft?-1:0)+(keys.right||keys.d||keys.arrowright?1:0);steer+=(turn-steer)*Math.min(1,dt*5);car.position.x=Math.max(-48,Math.min(48,car.position.x+steer*dt*(1.8+speed*.035)));car.rotation.y=-steer*.13*(speed/100);const travel=speed*dt*.105;district.position.z+=travel;if(district.position.z>districtSpan)district.position.z-=districtSpan;for(const d of dashes){d.position.z+=travel;if(d.position.z>18)d.position.z-=624}for(const o of roadside){o.trunk.position.z+=travel;o.crown.position.z+=travel;if(o.trunk.position.z>24){o.trunk.position.z-=640;o.crown.position.z-=640}}}
 
 updateRace(dt);
 const camTargets=[new THREE.Vector3(car.position.x*.55,5.5,car.position.z+11.5),new THREE.Vector3(car.position.x*.7,3.2,car.position.z+7.2),new THREE.Vector3(car.position.x*.45,1.8,car.position.z-.2)];
 camera.position.lerp(camTargets[cameraMode],.1);camera.lookAt(car.position.x*.7,cameraMode===2?1.05:.75,car.position.z-(cameraMode===2?18:8));
 car.traverse(o=>{if(o.geometry&&o.geometry.type==='CylinderGeometry'&&o.position.y<.5)o.rotation.x-=speed*dt*.035});
 speedEl.textContent=String(Math.round(speed)).padStart(3,'0');renderer.render(scene,camera)}
-requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.7))});
+applyTime();applyQuality();requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);applyQuality()});
 </script>
 </body></html>

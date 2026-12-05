@@ -1,12 +1,17 @@
 # REBEL AAA — dual-platform game development
 
-The browser game and native Windows edition are separate targets. Existing website pages and REBEL REALMS remain untouched.
+The browser game is the primary target and runs directly in Android/desktop browsers using WebGL. No EXE or installation is required. Existing website pages and REBEL REALMS remain untouched.
 
 ## Browser edition — /aaa/
 Built with Three.js/WebGL for Android and desktop browsers.
 
-### Playable systems in build 0.2
+### Playable systems in build 0.3
 - Responsive chase driving with keyboard and touch throttle, brake and steering.
+- Procedurally generated city district with multi-storey buildings, windows, street lamps, sidewalks, trees and cross streets.
+- Streamed urban scenery that recycles around the player for continuous driving.
+- Wider steering range to reach the parallel city streets and explore beyond the main boulevard.
+- ACES filmic tone mapping plus selectable Low / High / Ultra render-resolution presets.
+- Day / Sunset / Night lighting presets with matching sky, fog, sun and building-window glow.
 - Traffic vehicles with lane placement and collision impact / speed-loss response.
 - Five checkpoint run, distance counter and elapsed race timer.
 - Three camera views: chase, close chase and hood; press **C** or tap the camera control.
@@ -19,15 +24,15 @@ Built with Three.js/WebGL for Android and desktop browsers.
 - Desktop: WASD or arrow keys; Space brakes; C changes camera; P pauses.
 
 ### Next browser milestones
-1. Curved multi-sector roads, road boundaries and proper off-road handling.
-2. More detailed vehicle meshes, wheel steering/suspension and improved handling.
-3. Race opponents, start/finish gates, lap timing and event selection.
-4. Garage, selectable vehicles, tuning and persistent local settings.
-5. Audio, weather/time-of-day, environment variety and device quality presets.
-6. Accessibility, performance profiling and Android touch-device testing.
+1. Free-roam navigation with a minimap, landmarks and world-sector streaming.
+2. Third-person on-foot character mode and enter/exit vehicle flow.
+3. Better vehicle meshes, wheel steering/suspension, handling and off-road physics.
+4. Mission system, race events, police/rival encounters and save progress.
+5. Weather, day/night cycle, ambient audio and graphics quality presets.
+6. Asset pipeline for optimized high-detail models, textures and LODs; Android/PC performance profiling.
 
 ## Standalone Windows edition
-A separate Unreal Engine 5 project is required for a native Windows game. GitHub Pages cannot build or host a Windows executable. The native project and packaged EXE have **not** been created or tested yet; they require a Windows/UE5 build environment and original production assets.
+The browser edition is **not** an Unreal Engine 5 build. It uses Three.js/WebGL to target an open-world driving experience with device-scaled graphics. UE5 Nanite/Lumen features are not available as a direct browser runtime promise.
 
 ## Game pillars
 - REBEL CITY — open-world driving and mission framework.
