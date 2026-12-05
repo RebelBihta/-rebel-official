@@ -94,7 +94,7 @@ for(let block=0;block<11;block++){
   addBox(district,2.2,.12,.16,lampX+side*.9,5.9,z,mat(0xffe5ad));
  }
  // Street trees and planted medians.
- for(let t=0;t<3;t++){
+ for(const side of [-1,1])for(let t=0;t<3;t++){
   const tx=side*(16+Math.random()*8),tz=z-18+t*18;
   const trunk=addBox(district,.35,2.2,.35,tx,1.1,tz,mat(0x60472e));
   const crown=new THREE.Mesh(new THREE.IcosahedronGeometry(1.8,1),mat(0x31513d));crown.position.set(tx,3.2,tz);district.add(crown);
