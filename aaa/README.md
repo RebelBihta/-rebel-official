@@ -5,11 +5,12 @@ The browser game is the primary target and runs directly in Android/desktop brow
 ## Browser edition — /aaa/
 Built with Three.js/WebGL for Android and desktop browsers.
 
-### Playable systems in build 0.3
+### Playable systems in build 0.4
 - Responsive chase driving with keyboard and touch throttle, brake and steering.
 - Procedurally generated city district with multi-storey buildings, windows, street lamps, sidewalks, trees and cross streets.
 - Streamed urban scenery that recycles around the player for continuous driving.
 - Wider steering range to reach the parallel city streets and explore beyond the main boulevard.
+- Third-person on-foot exploration with a simple animated character; press **E** or tap **ON FOOT / ENTER CAR** to switch between walking and driving (return near the vehicle to enter it).
 - ACES filmic tone mapping plus selectable Low / High / Ultra render-resolution presets.
 - Day / Sunset / Night lighting presets with matching sky, fog, sun and building-window glow.
 - Traffic vehicles with lane placement and collision impact / speed-loss response.
@@ -21,7 +22,8 @@ Built with Three.js/WebGL for Android and desktop browsers.
 
 ### Controls
 - Mobile: hold left/right, throttle and brake controls.
-- Desktop: WASD or arrow keys; Space brakes; C changes camera; P pauses.
+- Desktop: WASD or arrow keys; Space brakes; C changes camera; P pauses; E toggles on-foot / vehicle mode.
+- On foot: WASD / arrow keys to walk; move close to the parked car and press E to re-enter.
 
 ### Next browser milestones
 1. Free-roam navigation with a minimap, landmarks and world-sector streaming.
