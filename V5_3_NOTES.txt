@@ -1,0 +1,12 @@
+THE REBEL OFFICIAL - V5.3 REALMS (includes V5.1 touch fixes + V5.2 3D hero) - full replacement, flat upload to repo ROOT
+
+NEW: realms.html (hub of 6 realms, all open), realm.html?r=<classic|city|norse|nightmare|galaxy|dragon> (one page per realm),
+realms.css, realms.js. Each realm has its own colours, lore and Canvas 2D atmosphere:
+Classic = pixel + scanlines, City = rain + neon glow, Norse = snowfall, Nightmare = fog + flicker, Dragon = embers, Galaxy = stars + meteors.
+Hub cards tilt in 3D on desktop mouse; touch keeps normal scrolling. Graphics: auto Low/Medium; force with ?gfx=low. Reduced motion = still frame.
+Arcade page has a Realms link. sitemap.xml has realms.html. realm.html is noindex (one template, many views).
+
+WORKING GAMES: only Classic Arcade's six. Other realms show their game names as COMING SOON (not clickable on purpose).
+NOT YET BUILT: Three.js 3D realm scenes (these realms are 2D canvas atmospheres), 13 new games, XP/levels, per-realm entry transitions
+(all realms share one fade-in), sound.
+ROLLBACK: delete realms.html, realm.html, realms.css, realms.js and restore previous arcade.html/sitemap.xml from V5.2.
