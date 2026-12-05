@@ -359,24 +359,25 @@ class MainActivity : Activity() {
                         Toast.makeText(this, "Website cache cleared", Toast.LENGTH_SHORT).show()
                     }
                     3 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
-                        .setMessage("Premium entertainment app\nVersion 2.0\nMovies • Music • Gaming • Creator Universe")
+                        .setMessage("Premium entertainment app\nVersion 2.1.0\nMovies • Music • Gaming • Creator Universe")
                         .setPositiveButton("OK", null).show()
                 }
             }.setNegativeButton("Close", null).show()
     }
 
     private fun showMore() {
-        val options = arrayOf("REBEL STREAM", "Gaming", "Realms", "Photography", "Quotes", "My Favourites", "Settings")
+        val options = arrayOf("REBEL STREAM", "Gaming", "Music", "Realms", "Photography", "Quotes", "My Favourites", "Settings")
         AlertDialog.Builder(this).setTitle("Explore REBEL")
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> openPage("rebel-stream.html")
                     1 -> openPage("gaming.html")
-                    2 -> openPage("realms.html")
-                    3 -> openPage("photography.html")
-                    4 -> openPage("quotes.html")
-                    5 -> showFavorites()
-                    6 -> showSettings()
+                    2 -> openPage("music.html")
+                    3 -> openPage("realms.html")
+                    4 -> openPage("photography.html")
+                    5 -> openPage("quotes.html")
+                    6 -> showFavorites()
+                    7 -> showSettings()
                 }
             }.setNegativeButton("Close", null).show()
     }

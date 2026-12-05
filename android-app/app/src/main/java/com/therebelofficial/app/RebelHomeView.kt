@@ -115,6 +115,7 @@ class RebelHomeView(
             Triple("GAMING", "Gaming hub and immersive realms", "gaming.html"),
             Triple("PHOTOGRAPHY", "Photos, bikes and visual stories", "photography.html"),
             Triple("QUOTES", "Words, attitude and inspiration", "quotes.html"),
+            Triple("MUSIC", "Listen • Discover • Repeat", "music.html"),
             Triple("COMMUNITY", "Connect with the REBEL universe", "community.html")
         )
         secondary.forEachIndexed { index, item ->

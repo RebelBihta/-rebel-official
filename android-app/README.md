@@ -3,7 +3,7 @@
 Premium Android shell for the official REBEL website.
 
 - Package: `com.therebelofficial.app`
-- Version: 2.0.0
+- Version: 2.1.0
 - Minimum Android: 8.0 (API 26); target SDK 34.
 - Native black/red dashboard with shortcuts for Movies, REBEL STREAM, Music, Arcade, Gaming, Realms, Photography, Quotes and Community.
 - Native bottom navigation, favourites, last-page Continue Watching shortcut and app settings.
