@@ -2,7 +2,7 @@
 'use strict';
 const CACHE='rebel-official-shell-v1';
 const SHELL=[
- './','./index.html','./offline.html','./rebel-player.html','./rebel-player.css','./rebel-player.js',
+ './','./index.html','./offline.html','./rebel-player.html','./rebel-player.css','./rebel-player.js','./pwa.js','./music.html','./arcade.html',
  './manifest.webmanifest','./app-icon.svg','./style.css?v=4','./extras.css?v=4',
  './config.js?v=4','./app.js?v=4','./extras.js?v=4','./favicon.png','./logo.png','./profile.jpg','./banner.jpg'
 ];
