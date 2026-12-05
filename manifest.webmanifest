@@ -6,16 +6,74 @@
   "start_url": "./index.html?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",
-  "categories": ["entertainment", "music", "games"],
+  "categories": [
+    "entertainment",
+    "music",
+    "games"
+  ],
   "icons": [
-    { "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "Music & Media Player", "short_name": "Player", "url": "./rebel-player.html?mode=audio", "icons": [{ "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml" }] },
-    { "name": "REBEL ARCADE", "short_name": "Arcade", "url": "./arcade.html", "icons": [{ "src": "app-icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
+    {
+      "name": "Music & Media Player",
+      "short_name": "Player",
+      "url": "./rebel-player.html?mode=audio",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "REBEL ARCADE",
+      "short_name": "Arcade",
+      "url": "./arcade.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Movies & Entertainment",
+      "short_name": "Movies",
+      "url": "./movies.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "REBEL STREAM",
+      "short_name": "Stream",
+      "url": "./rebel-stream.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
   ]
 }

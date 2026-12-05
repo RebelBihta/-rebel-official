@@ -1,0 +1,24 @@
+/* REBEL V11 — global luxury interaction layer */
+:root{--rv11-gold:#d8bd83;--rv11-gold-soft:#f0dfb7;--rv11-ink:#090909}
+#rebel-v11-progress{position:fixed;z-index:9998;top:0;left:0;width:0;height:2px;background:linear-gradient(90deg,#8d6732,var(--rv11-gold-soft));box-shadow:0 0 12px #d8bd8366;pointer-events:none}
+#rebel-v11-launcher{position:fixed;z-index:9997;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #d8bd8377;border-radius:999px;background:rgba(12,12,12,.9);color:#f3e4c2;font:800 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.12em;box-shadow:0 12px 38px #0009;backdrop-filter:blur(16px);cursor:pointer;transition:transform .2s,border-color .2s}
+#rebel-v11-launcher:hover{transform:translateY(-3px);border-color:#f0dfb7}
+#rebel-v11-launcher .rv11-dot{width:7px;height:7px;border-radius:50%;background:#d8bd83;box-shadow:0 0 12px #d8bd83}
+#rebel-v11-dialog{position:fixed;z-index:10000;inset:0;display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 24px;background:#000b;backdrop-filter:blur(12px)}
+#rebel-v11-dialog.open{display:flex}
+.rv11-panel{width:min(680px,100%);max-height:76vh;overflow:hidden;border:1px solid #d8bd8355;border-radius:18px;background:linear-gradient(145deg,#171511,#090909 68%);box-shadow:0 30px 100px #000d;color:#f4eee2}
+.rv11-panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px 10px}
+.rv11-eyebrow{color:#d8bd83;font-size:10px;font-weight:900;letter-spacing:.2em}
+.rv11-close{border:1px solid #ffffff24;border-radius:50%;width:34px;height:34px;background:#ffffff08;color:#fff;font-size:20px;cursor:pointer}
+#rv11-search{display:block;width:calc(100% - 36px);margin:8px 18px 14px;padding:15px 16px;border:1px solid #d8bd8366;border-radius:10px;outline:none;background:#050505;color:#fff;font:500 16px Manrope,system-ui,sans-serif}
+#rv11-search:focus{box-shadow:0 0 0 3px #d8bd8322}
+#rv11-results{max-height:48vh;overflow:auto;padding:0 12px 14px}
+.rv11-result{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:13px 14px;border:0;border-top:1px solid #ffffff12;background:transparent;color:#f3eee4;text-align:left;cursor:pointer}
+.rv11-result:hover,.rv11-result:focus{outline:none;background:#d8bd8315}
+.rv11-result strong{display:block;font-size:13px}.rv11-result small{display:block;margin-top:4px;color:#aaa08d;font-size:10px;letter-spacing:.08em}
+.rv11-result kbd{color:#bba77f;font-size:10px}
+.rv11-hint{padding:0 20px 16px;color:#928a7c;font-size:10px}
+.rv11-empty{padding:24px 12px;text-align:center;color:#a79c89;font-size:13px}
+.rv11-toast{position:fixed;z-index:10001;left:50%;bottom:82px;transform:translateX(-50%);padding:10px 15px;border:1px solid #d8bd8366;border-radius:999px;background:#111;color:#f1dfb8;font:700 11px Manrope,system-ui,sans-serif;box-shadow:0 12px 35px #0009}
+@media(max-width:600px){#rebel-v11-launcher{right:12px;bottom:max(12px,env(safe-area-inset-bottom));padding:12px 14px;font-size:10px}#rebel-v11-dialog{padding-top:8vh}.rv11-panel{max-height:84vh;border-radius:14px}#rv11-results{max-height:57vh}}
+@media(prefers-reduced-motion:reduce){#rebel-v11-launcher{transition:none}}
