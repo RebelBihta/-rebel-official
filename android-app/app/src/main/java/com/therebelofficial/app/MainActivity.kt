@@ -83,6 +83,8 @@ class MainActivity : Activity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val uri = request?.url ?: return false
+                // Keep the official Vidly player iframe inside the app WebView.
+                if (request?.isForMainFrame == false && uri.scheme == "https" && uri.host == "vidly.pro") return false
                 if (uri.scheme == "https" && uri.host == siteHost) return false
                 if (uri.scheme == "http" || uri.scheme == "https") {
                     try { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
