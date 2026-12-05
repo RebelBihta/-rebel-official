@@ -1,0 +1,13 @@
+THE REBEL OFFICIAL - V5.5 REBEL CITY GAMES (includes V5.1-V5.4) - full replacement, flat upload to repo ROOT
+
+NEW GAMES (Canvas 2D, all use XP/profile system): 
+- street-racer.html  - hold left/right side (or arrows/A,D) to steer. 30 s clock, checkpoints +7 s every 4000 m, crashes -2 s, overtakes +50.
+- traffic-dodge.html - swipe or tap left/right (or arrows/A,D) to change lane. Endless, speed rises.
+- police-escape.html - floating touch joystick (or arrows/WASD), BOOST button / Space. Survive 45 s to win (+300 bonus). Up to 5 patrol cars.
+Each: Start (tap/key), Restart, Pause/Resume (button, P/Esc, auto-pause when tab hidden), Game over / Victory, difficulty Easy x1 / Normal x2 / Hard x3 score multiplier,
+personal best, XP. Canvas uses touch-action:none only inside the game area; page scrolls normally elsewhere.
+Rebel City realm now links to the 3 games (no Coming Soon there). Added to sitemap.xml and profile list.
+
+NOT BUILT: 3D (Three.js) versions, sound, vehicle models, per-difficulty separate bests (one best per game; multiplier keeps it comparable).
+Remaining COMING SOON: Norse (3), Nightmare (3), Dragon (2), Galaxy (2) = 10 games.
+ROLLBACK: delete street-racer/traffic-dodge/police-escape .html and city-games.js; restore V5.4 realms.js, player.js and sitemap.xml.

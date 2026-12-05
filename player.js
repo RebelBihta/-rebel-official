@@ -1,7 +1,7 @@
 /* REBEL ARCADE - shared player progression (profile, XP, levels, achievements, missions, local leaderboard). LOCAL to this device. */
 (function(){'use strict';
 var KEY='rebel_v10_player',V=1,ok=true,mem=null;
-var GAMES={'snake':'Snake Challenge','tic-tac-toe':'Tic Tac Toe','2048':'2048 Puzzle','flappy':'Flappy Challenge','reaction':'Reaction Test','memory':'Memory Match'};
+var GAMES={'snake':'Snake Challenge','tic-tac-toe':'Tic Tac Toe','2048':'2048 Puzzle','flappy':'Flappy Challenge','reaction':'Reaction Test','memory':'Memory Match','street-racer':'Street Racer','traffic-dodge':'Traffic Dodge','police-escape':'Police Escape'};
 var AV=['R','⚔','❄','⚡','☠','🐉','✦','♞'];
 var ACH=[['first_game','First Blood','Finish your first game'],['explorer','Explorer','Play 3 different games'],['master','Game Master','Play all six Classic games'],['record','Record Breaker','Beat your own best 3 times'],['streak3','On Fire','Play 3 days in a row'],['lvl5','Rising Rebel','Reach level 5']];
 var POOL=[{id:'play3',t:'Play 3 games today',goal:3},{id:'mix2',t:'Play 2 different games today',goal:2},{id:'pb1',t:'Set a new personal best today',goal:1},{id:'xp100',t:'Earn 100 XP today',goal:100}];
@@ -26,7 +26,7 @@ function onRun(g,score,isBest){var d=get();rollDay();var before=levelInfo(d.xp).
  d.day.list.forEach(function(m){if(m.done)return;if(m.id==='play3')m.p=Math.min(3,m.p+1);else if(m.id==='mix2')m.p=Math.min(2,Object.keys(d.day.seen).length);else if(m.id==='pb1'){if(isBest)m.p=1}else if(m.id==='xp100')m.p=Math.min(100,xpToday);
   var goal=POOL.filter(function(q){return q.id===m.id})[0].goal;if(m.p>=goal){m.done=true;gain+=25;out.missions.push(m.id)}});
  d.xp+=gain;out.xp=gain;var li=levelInfo(d.xp);out.level=li.level;out.levelUp=li.level>before;
- var done={first_game:d.plays>=1,explorer:Object.keys(d.games).filter(function(k){return d.games[k].plays>0}).length>=3,master:Object.keys(GAMES).every(function(k){return d.games[k]&&d.games[k].plays>0}),record:d.pb>=3,streak3:d.streak.n>=3,lvl5:li.level>=5};
+ var done={first_game:d.plays>=1,explorer:Object.keys(d.games).filter(function(k){return d.games[k].plays>0}).length>=3,master:['snake','tic-tac-toe','2048','flappy','reaction','memory'].every(function(k){return d.games[k]&&d.games[k].plays>0}),record:d.pb>=3,streak3:d.streak.n>=3,lvl5:li.level>=5};
  ACH.forEach(function(a){if(done[a[0]]&&!d.ach[a[0]]){d.ach[a[0]]=Date.now();out.newAch.push(a[1])}});
  var lb=d.lb[g]=d.lb[g]||[];lb.push({n:d.name,s:score,at:Date.now()});lb.sort(function(a,b){return g==='reaction'?a.s-b.s:b.s-a.s});d.lb[g]=lb.slice(0,10);
  save();return out}

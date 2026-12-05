@@ -3,7 +3,7 @@ var ORDER=['classic','city','norse','nightmare','galaxy','dragon'];
 var CL=[['Snake Challenge','snake.html'],['Tic Tac Toe','tic-tac-toe.html'],['2048 Puzzle','2048.html'],['Flappy Challenge','flappy.html'],['Reaction Test','reaction.html'],['Memory Match','memory.html']];
 var R={
 classic:{n:'Classic Arcade',t:'Pixel Hall',fx:'pixel',a:'#ffd93d',g:['#0b0a16','#1b1233'],l:'A retro hall of glowing cabinets, scanlines and high-score dreams. The original six games live here.',games:CL},
-city:{n:'Rebel City',t:'Neon Streets',fx:'rain',a:'#ff2e5b',g:['#07080d','#1a0c1f'],l:'Rain-soaked neon roads, endless traffic and sirens in the distance. Fast, loud and rebellious.',games:[['Street Racer'],['Traffic Dodge'],['Police Escape']]},
+city:{n:'Rebel City',t:'Neon Streets',fx:'rain',a:'#ff2e5b',g:['#07080d','#1a0c1f'],l:'Rain-soaked neon roads, endless traffic and sirens in the distance. Fast, loud and rebellious.',games:[['Street Racer','street-racer.html'],['Traffic Dodge','traffic-dodge.html'],['Police Escape','police-escape.html']]},
 norse:{n:'Norse Realm',t:'Frostbound Kingdoms',fx:'snow',a:'#4de1ff',g:['#06101f','#12355a'],l:'Frozen fjords, glowing runes and a sky of aurora. Survive the storm and earn your name.',games:[['Axe Throw'],['Rune Memory'],['Frost Survival']]},
 nightmare:{n:'Nightmare Zone',t:'Fog Line',fx:'fog',a:'#6bff9e',g:['#030404','#0c1511'],l:'A dead forest, a silent house and something moving in the fog. Keep the light close.',games:[['Haunted Escape'],['Hidden Object'],['Midnight Survival']]},
 dragon:{n:'Dragon Empire',t:'Ashen Throne',fx:'ember',a:'#ff8a1c',g:['#120606','#3a0f0a'],l:'Volcano ridges, rivers of lava and wings across a red sky. Only the bold reach the throne.',games:[['Ember Leap'],['Dragon Duel']]},
