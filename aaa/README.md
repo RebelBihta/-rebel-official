@@ -10,6 +10,8 @@ Built with Three.js/WebGL for Android and desktop browsers.
 - Procedurally generated city district with multi-storey buildings, windows, street lamps, sidewalks, trees and cross streets.
 - Streamed urban scenery that recycles around the player for continuous driving.
 - Wider steering range to reach the parallel city streets and explore beyond the main boulevard.
+- ACES filmic tone mapping plus selectable Low / High / Ultra render-resolution presets.
+- Day / Sunset / Night lighting presets with matching sky, fog, sun and building-window glow.
 - Traffic vehicles with lane placement and collision impact / speed-loss response.
 - Five checkpoint run, distance counter and elapsed race timer.
 - Three camera views: chase, close chase and hood; press **C** or tap the camera control.
