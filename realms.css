@@ -54,3 +54,31 @@ a.gcard:hover{border-color:var(--a);box-shadow:0 0 22px color-mix(in srgb,var(--
 @media(max-width:900px){.realm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.realm-intro{padding-top:50px}.realm-grid,.gcards{grid-template-columns:1fr}.realm-card{min-height:275px;padding:20px}.realm-section-head{align-items:start;flex-direction:column;gap:8px}.realm-card h3{margin-top:32px}.realm-card .realm-art{width:125px;height:125px;right:8px}.realm-note{align-items:flex-start;flex-direction:column;gap:8px}}
 @media(prefers-reduced-motion:reduce){.realm-enter{animation:none}.realm-card,.realm-cta{transition:none}}
+
+/* Realm detail portal — depth, atmosphere and sound controls */
+.realm-detail-hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(54px,9vw,100px);padding-bottom:54px;min-height:360px}
+.realm-detail-hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 82% 45%,color-mix(in srgb,var(--a) 22%,transparent),transparent 42%),linear-gradient(110deg,transparent 35%,color-mix(in srgb,var(--a) 7%,transparent));pointer-events:none}
+.realm-detail-hero .realm-orb{position:absolute;z-index:-1;right:7%;top:8%;width:clamp(160px,28vw,330px);aspect-ratio:1;border-radius:50%;border:1px solid color-mix(in srgb,var(--a) 48%,transparent);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--a) 22%,transparent),transparent 60%),radial-gradient(circle,#ffffff08 1px,transparent 1px);background-size:auto,9px 9px;box-shadow:0 0 70px color-mix(in srgb,var(--a) 18%,transparent),inset 0 0 45px color-mix(in srgb,var(--a) 16%,transparent);animation:realm-orbit 18s linear infinite}
+.realm-detail-hero .realm-orb:before,.realm-detail-hero .realm-orb:after{content:"";position:absolute;inset:12%;border:1px dashed color-mix(in srgb,var(--a) 55%,transparent);border-radius:50%;transform:rotateX(68deg) rotate(-25deg)}
+.realm-detail-hero .realm-orb:after{inset:28%;border-style:solid;transform:rotateY(68deg) rotate(25deg)}
+@keyframes realm-orbit{to{transform:rotate(360deg)}}
+.realm-detail-hero .arcade-kicker{position:relative}
+.realm-detail-hero h1{position:relative;font:400 clamp(42px,8vw,82px)/1.02 var(--head,"Archivo Black",sans-serif);margin:16px 0 8px;max-width:75%;text-shadow:0 8px 30px #000}
+.realm-detail-hero h1 span{color:var(--a);text-shadow:0 0 30px color-mix(in srgb,var(--a) 55%,transparent)}
+.realm-world-title{color:var(--a);font-weight:900;font-size:10px;letter-spacing:3px;margin:0 0 10px}
+.realm-detail-hero .rlead{max-width:560px;line-height:1.8;color:#c2c8d4}
+.realm-detail-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.realm-world-status{font-size:9px;letter-spacing:1.5px;color:#a9b2c1;font-weight:900;display:inline-flex;align-items:center;gap:8px}
+.realm-world-status i{width:7px;height:7px;border-radius:50%;background:#55e69b;box-shadow:0 0 12px #55e69b;display:inline-block}
+.realm-sound{border:1px solid color-mix(in srgb,var(--a) 55%,transparent);background:#08090cbf;color:var(--a);padding:10px 14px;border-radius:4px;font:800 10px var(--body,Manrope,sans-serif);letter-spacing:1px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.realm-sound:hover,.realm-sound[aria-pressed="true"]{background:color-mix(in srgb,var(--a) 16%,#08090c);box-shadow:0 0 22px color-mix(in srgb,var(--a) 20%,transparent)}
+.realm-games-section{padding-top:8px}
+.realm-games-heading{display:flex;justify-content:space-between;align-items:end;gap:18px;margin:0 0 18px}
+.realm-games-heading .arcade-kicker{font-size:9px;letter-spacing:2px;margin:0 0 6px;color:var(--a)}
+.realm-games-heading h2{font:400 clamp(22px,4vw,34px) var(--head,sans-serif);margin:0}
+.realm-games-heading h2 span{color:var(--a)}
+.realm-games-heading>small{font-size:9px;letter-spacing:1px;color:#929aaa;text-align:right}
+.realm-detail-hero+.realm-games-section .gcard{min-height:160px;transition:transform .18s,border-color .2s,box-shadow .2s;transform-style:preserve-3d}
+.realm-detail-hero+.realm-games-section .gcard h3{font-size:clamp(18px,2vw,22px)}
+@media(max-width:600px){.realm-detail-hero{min-height:0;padding-bottom:38px}.realm-detail-hero .realm-orb{right:-42px;top:10%;width:180px;opacity:.7}.realm-detail-hero h1{max-width:90%;font-size:clamp(38px,12vw,58px)}.realm-games-heading{align-items:flex-start;flex-direction:column;gap:7px}.realm-games-heading>small{text-align:left}.realm-detail-actions{gap:10px}}
+@media(prefers-reduced-motion:reduce){.realm-detail-hero .realm-orb{animation:none}}
