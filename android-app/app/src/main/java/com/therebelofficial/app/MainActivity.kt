@@ -383,12 +383,22 @@ class MainActivity : Activity() {
 
     private fun handleBack() {
         if (customView != null) {
-            webView.webChromeClient?.onHideCustomView()
+            exitCustomView()
         } else if (webView.visibility == View.VISIBLE && webView.canGoBack()) {
             webView.goBack()
         } else {
             showHome()
         }
+    }
+
+    private fun exitCustomView() {
+        val view = customView ?: return
+        (window.decorView as ViewGroup).removeView(view)
+        customView = null
+        customViewCallback?.onCustomViewHidden()
+        customViewCallback = null
+        root.visibility = View.VISIBLE
+        window.decorView.systemUiVisibility = 0
     }
 
     @Deprecated("Deprecated Android callback retained for broad device compatibility")
