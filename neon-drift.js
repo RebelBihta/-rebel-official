@@ -1,0 +1,38 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+(()=>{'use strict';
+const canvas=document.getElementById('nd-canvas'),stage=document.getElementById('nd-game'),overlay=document.getElementById('nd-overlay'),startBtn=document.getElementById('nd-start'),scoreEl=document.getElementById('nd-score'),bestEl=document.getElementById('nd-best'),speedEl=document.getElementById('nd-speed'),countEl=document.getElementById('nd-countdown');
+let renderer,scene,camera,player,road,lines=[],buildings=[],traffic=[],running=false,over=false,score=0,best=0,lane=1,targetLane=1,speed=25,last=0,spawn=0,boost=0,raf=0,quality=1;
+try{best=Number(localStorage.getItem('rebel_neon_best')||0)}catch(e){}bestEl.textContent=fmt(best);
+const mat=(color,emissive=0)=>new THREE.MeshStandardMaterial({color,roughness:.48,metalness:.45,emissive:color,emissiveIntensity:emissive});
+const mats={road:mat(0x171923),edge:mat(0x252638),white:mat(0xe6d7c5,.25),red:mat(0xff3156,.7),gold:mat(0xf0c987,.55),glass: new THREE.MeshStandardMaterial({color:0x142a40,metalness:.7,roughness:.12}),tire:mat(0x08090c),building:mat(0x15182a),cyan:mat(0x36d9f4,.8)};
+function car(color){const g=new THREE.Group(),body=new THREE.Mesh(new THREE.BoxGeometry(1.35,.48,2.45),mat(color,.22));body.position.y=.55;g.add(body);const hood=new THREE.Mesh(new THREE.BoxGeometry(1.2,.22,.68),mat(color,.25));hood.position.set(0,.82,-.65);g.add(hood);const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.02,.48,1.05),mats.glass);cabin.position.set(0,.94,.2);g.add(cabin);for(const x of [-.48,.48])for(const z of [-.78,.82]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.22,.22,.16,12),mats.tire);w.rotation.z=Math.PI/2;w.position.set(x,.31,z);g.add(w)}for(const x of [-.43,.43]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.22,.1,.05),mats.gold);lamp.position.set(x,.62,-1.24);g.add(lamp)}return g}
+function addBuilding(x,z){const h=8+Math.random()*24,w=3+Math.random()*4,d=3+Math.random()*5,m=mat([0x17172b,0x24152c,0x101b2d,0x201a28][Math.floor(Math.random()*4)]);const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,h/2-1,z);scene.add(b);const strips=new THREE.Group();for(let y=1.4;y<h-1;y+=2.4){const win=new THREE.Mesh(new THREE.BoxGeometry(.08,.55,.12),Math.random()>.5?mats.cyan:mats.gold);win.position.set(x+(Math.random()-.5)*w*.65,y,z-d/2-.07);strips.add(win)}scene.add(strips);buildings.push({mesh:b,extra:strips})}
+function init(){const w=stage.clientWidth,h=stage.clientHeight;renderer=new THREE.WebGLRenderer({canvas,antialias:!matchMedia('(max-width:700px)').matches,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(w,h,false);renderer.shadowMap.enabled=false;renderer.outputColorSpace=THREE.SRGBColorSpace;scene=new THREE.Scene();scene.background=new THREE.Color(0x090b17);scene.fog=new THREE.Fog(0x090b17,24,115);camera=new THREE.PerspectiveCamera(63,w/h,.1,180);camera.position.set(0,6.2,10.8);camera.lookAt(0,0,-12);
+scene.add(new THREE.HemisphereLight(0x8ba4ff,0x170a18,2));const key=new THREE.DirectionalLight(0xffd6a0,2.2);key.position.set(-5,12,8);scene.add(key);const neon=new THREE.PointLight(0xff2355,28,35);neon.position.set(0,4,-14);scene.add(neon);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),mat(0x080a11));ground.rotation.x=-Math.PI/2;ground.position.y=-.12;scene.add(ground);
+road=new THREE.Mesh(new THREE.PlaneGeometry(11,180),mats.road);road.rotation.x=-Math.PI/2;road.position.set(0,0,-40);scene.add(road);
+for(let x of [-5.65,5.65]){const e=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,180),mats.red);e.position.set(x,.05,-40);scene.add(e)}
+for(let x of [-1.85,1.85])for(let z=10;z>-150;z-=9){const l=new THREE.Mesh(new THREE.BoxGeometry(.07,.035,3.8),mats.white);l.position.set(x,.03,z);scene.add(l);lines.push(l)}
+for(let z=8;z>-150;z-=17){addBuilding(-9-Math.random()*5,z);addBuilding(9+Math.random()*5,z-7)}
+player=car(0xc52a4b);player.position.set(0,0,4);scene.add(player);
+window.addEventListener('resize',resize);draw(); }
+function resize(){if(!renderer)return;const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
+function fmt(n){return String(Math.floor(n)).padStart(6,'0')}
+function spawnCar(){const lane=Math.floor(Math.random()*3),c=car([0x28a9c8,0xd4a34e,0x8d5ad5,0xe7e7ee][Math.floor(Math.random()*4)]);c.scale.setScalar(.9);c.position.set((lane-1)*3.7,0,-95);scene.add(c);traffic.push(c)}
+function steer(n){if(!running)return;targetLane=Math.max(0,Math.min(2,targetLane+n))}
+function bindHold(id,fn){const el=document.getElementById(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.classList.add('active');fn()});['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,()=>el.classList.remove('active')))}
+bindHold('nd-left',()=>steer(-1));bindHold('nd-right',()=>steer(1));bindHold('nd-boost',()=>{if(running)boost=2.4});
+addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key)){e.preventDefault();steer(-1)}if(['ArrowRight','d','D'].includes(e.key)){e.preventDefault();steer(1)}if(e.code==='Space'&&running){e.preventDefault();boost=2.4}if(e.code==='Enter'&&!running)startGame()});
+function startGame(){if(running)return;score=0;speed=25;spawn=0;lane=targetLane=1;over=false;traffic.forEach(x=>scene.remove(x));traffic=[];player.position.x=0;overlay.hidden=true;running=true;last=performance.now();raf=requestAnimationFrame(loop)}
+function endGame(){running=false;over=true;if(score>best){best=score;try{localStorage.setItem('rebel_neon_best',String(best))}catch(e){}bestEl.textContent=fmt(best)}document.getElementById('nd-overlay-title').textContent='RUN OVER';document.getElementById('nd-overlay-copy').textContent='Distance '+fmt(score)+' · Best '+fmt(best)+'. One more run?';startBtn.innerHTML='RACE AGAIN <b>↗</b>';overlay.hidden=false}
+function loop(t){if(!running)return;const dt=Math.min((t-last)/1000,.04);last=t;score+=dt*(boost>0?42:22);speed=boost>0?210:Math.min(165,95+score*.055);if(boost>0)boost-=dt;scoreEl.textContent=fmt(score);speedEl.innerHTML=Math.round(speed)+' <i>KM/H</i>';
+player.position.x+=( (targetLane-1)*3.7-player.position.x)*Math.min(1,dt*8);player.rotation.z=(player.position.x-(targetLane-1)*3.7)*-.08;
+lines.forEach(l=>{l.position.z+=dt*speed*.42;if(l.position.z>12)l.position.z-=153});
+buildings.forEach(b=>{b.mesh.position.z+=dt*speed*.42;b.extra.position.z=b.mesh.position.z;if(b.mesh.position.z>20){b.mesh.position.z=-145-Math.random()*30;b.extra.position.z=b.mesh.position.z}});
+spawn-=dt;if(spawn<=0){spawnCar();spawn=Math.max(.52,1.5-score/1800)}
+for(let i=traffic.length-1;i>=0;i--){const c=traffic[i];c.position.z+=dt*speed*.42;if(c.position.z>12){scene.remove(c);traffic.splice(i,1);continue}if(Math.abs(c.position.z-player.position.z)<1.9&&Math.abs(c.position.x-player.position.x)<1.35){endGame();return}}
+camera.position.x+=(player.position.x*.18-camera.position.x)*dt*2;camera.lookAt(player.position.x*.15,0,-12);renderer.render(scene,camera);raf=requestAnimationFrame(loop)}
+function draw(){if(renderer&&scene)renderer.render(scene,camera)}
+startBtn.addEventListener('click',startGame);
+try{init()}catch(e){document.getElementById('nd-overlay-title').textContent='3D GRAPHICS UNAVAILABLE';document.getElementById('nd-overlay-copy').textContent='This browser could not start WebGL. Try a supported browser or another device.';startBtn.disabled=true}
+})();
