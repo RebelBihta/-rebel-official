@@ -76,10 +76,10 @@ class RebelHomeView(
         page.addView(sectionTitle("YOUR WORLDS", "Choose a destination"))
         val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         val hubs = listOf(
-            Triple("01", "CINEMA", "Movies • Shows • Anime", "movies.html"),
-            Triple("02", "ARCADE", "Play • Compete • Explore", "arcade.html"),
-            Triple("03", "MUSIC", "Listen • Discover • Repeat", "music.html"),
-            Triple("04", "REALMS", "Enter immersive worlds", "realms.html")
+            listOf("01", "CINEMA", "Movies • Shows • Anime", "movies.html"),
+            listOf("02", "ARCADE", "Play • Compete • Explore", "arcade.html"),
+            listOf("03", "MUSIC", "Listen • Discover • Repeat", "music.html"),
+            listOf("04", "REALMS", "Enter immersive worlds", "realms.html")
         )
         hubs.forEachIndexed { index, item ->
             val colors = when (index) {
@@ -95,7 +95,7 @@ class RebelHomeView(
             card.addView(label(item.third, 11, muted, false))
             card.addView(space(14))
             card.addView(label("OPEN WORLD  ↗", 10, Color.WHITE, true))
-            card.setOnClickListener { onNavigate(item.fourth) }
+            card.setOnClickListener { onNavigate(item[3]) }
             rail.addView(tilt(card), LinearLayout.LayoutParams(dp(238), dp(164)).apply {
                 rightMargin = dp(11)
             })
