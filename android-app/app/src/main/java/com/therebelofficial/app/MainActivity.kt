@@ -359,7 +359,7 @@ class MainActivity : Activity() {
                         Toast.makeText(this, "Website cache cleared", Toast.LENGTH_SHORT).show()
                     }
                     3 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
-                        .setMessage("Premium entertainment app\nVersion 2.1.0\nMovies • Music • Gaming • Creator Universe")
+                        .setMessage("Premium entertainment app\nVersion 2.2.0\nMovies • Music • Gaming • Creator Universe")
                         .setPositiveButton("OK", null).show()
                 }
             }.setNegativeButton("Close", null).show()
