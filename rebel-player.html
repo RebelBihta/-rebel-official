@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a"><meta name="description" content="Built-in REBEL audio and video player.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./app-icon.svg" type="image/svg+xml">
+<title>REBEL MEDIA PLAYER | THE REBEL OFFICIAL</title>
+<link rel="stylesheet" href="./rebel-player.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html"><img src="./app-icon.svg" alt="">THE <b>REBEL</b> OFFICIAL</a><a class="back" href="./index.html">← HOME</a></header>
+<main class="shell">
+<section class="intro"><p class="eyebrow">YOUR MEDIA · YOUR RULES</p><h1>REBEL <span>PLAYER</span></h1><p>Audio, video and your own media — in one place.</p></section>
+<div class="tabs" role="tablist" aria-label="Player mode"><button class="tab active" data-mode="audio" role="tab" aria-selected="true">♫ AUDIO</button><button class="tab" data-mode="video" role="tab" aria-selected="false">▣ VIDEO</button></div>
+<section class="player-card">
+<div class="visual" id="visual"><div class="disc" id="disc">R</div><div class="now"><small id="kind">NOW PLAYING</small><h2 id="title">Choose your media</h2><p id="subtitle">Add a file or open a media URL</p></div></div>
+<audio id="audio" preload="metadata" playsinline></audio>
+<video id="video" controls playsinline preload="metadata" hidden></video>
+<div class="transport" id="audioControls">
+<div class="time"><span id="current">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek audio"><span id="duration">0:00</span></div>
+<div class="buttons"><button id="prev" aria-label="Previous track">⏮</button><button id="play" class="play" aria-label="Play">▶</button><button id="next" aria-label="Next track">⏭</button></div>
+<div class="extras"><button id="shuffle" class="chip">SHUFFLE OFF</button><button id="repeat" class="chip">REPEAT OFF</button><label class="volume">VOL <input id="volume" type="range" min="0" max="1" step=".05" value="1"></label></div>
+</div>
+<div class="video-tools" id="videoControls" hidden><label>Speed <select id="speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><button id="pip" class="chip">PICTURE IN PICTURE</button><button id="fullscreen" class="chip">FULLSCREEN</button></div>
+<div class="actions"><label class="file-btn">＋ ADD FILES<input id="files" type="file" accept="audio/*,video/*" multiple hidden></label><button id="urlBtn" class="file-btn secondary">＋ ADD URL</button><button id="clear" class="file-btn secondary">CLEAR QUEUE</button></div>
+<div class="url-form" id="urlForm" hidden><input id="mediaUrl" type="url" placeholder="Paste direct audio/video URL (https://…)" autocomplete="url"><input id="mediaName" type="text" placeholder="Title (optional)"><button id="addUrl" class="file-btn">ADD</button></div>
+<div class="library-head"><h3>PLAY QUEUE <span id="count">0</span></h3><span id="status" role="status">Ready</span></div>
+<ol id="queue" class="queue"><li class="empty">Your queue is empty. Add audio or video files to begin.</li></ol>
+<p class="note">Tip: For background audio and lock-screen controls, start playback before leaving the app. Streaming services and protected media may restrict playback outside their own apps.</p>
+</section>
+</main>
+<footer>© <span id="year"></span> THE REBEL OFFICIAL · MEDIA PLAYER</footer>
+<script src="./rebel-player.js"></script><script src="./pwa.js"></script>
+</body></html>
