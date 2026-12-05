@@ -17,7 +17,7 @@
 <div class="racehud"><div>DISTANCE<b id="distance">0.0 <small>KM</small></b></div><div>CHECKPOINTS<b id="checks">0/5</b></div><div>TIME<b id="timer">00:00</b></div></div><div class="bottom">OPEN WORLD BUILD 0.3 · CITY FREE ROAM · MOBILE + DESKTOP</div></div>
 <div class="steer"><button id="left" aria-label="Steer left">‹</button><button id="right" aria-label="Steer right">›</button></div>
 <div class="controls"><button id="brake">BRAKE</button><button id="gas">THROTTLE</button></div>
-<div class="actionbar"><button id="cameraBtn">CAM: CHASE</button><button id="qualityBtn">GFX: HIGH</button><button id="timeBtn">TIME: DAY</button><button id="pauseBtn">PAUSE</button></div><div class="toast" id="toast">CHECKPOINT</div>
+<div class="actionbar"><button id="cameraBtn">CAM: CHASE</button><button id="modeBtn">ON FOOT</button><button id="qualityBtn">GFX: HIGH</button><button id="timeBtn">TIME: DAY</button><button id="pauseBtn">PAUSE</button></div><div class="toast" id="toast">CHECKPOINT</div>
 <div class="overlay" id="start"><div class="panel"><div class="eyebrow">REBEL AAA / DRIVING LAB</div><h1>OWN THE<br><span style="color:#ff4055">OPEN ROAD.</span></h1><p>Explore a streamed procedural city district, drive its boulevard and side streets, dodge traffic and clear checkpoints. Browser graphics scale with your device; this is an evolving open-world prototype.</p><button id="startBtn">START ENGINE ↗</button></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
@@ -58,6 +58,16 @@ const hood=new THREE.Mesh(new THREE.BoxGeometry(1.8,.12,1.05),mat(0xe43b50,.3,.5
 for(const x of [-1,1])for(const z of [-1.35,1.35]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.39,.39,.24,20),dark);wheel.rotation.z=Math.PI/2;wheel.position.set(x, .42,z);car.add(wheel)}
 for(const x of [-.68,.68]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.32,.15,.08),mat(0xfff2ce,.2));lamp.position.set(x,.78,-2.09);car.add(lamp)}
 car.position.set(0,0,9);scene.add(car);
+
+const character=new THREE.Group();character.visible=false;scene.add(character);
+const jacket=mat(0x171c27,.82),pants=mat(0x242a33),skin=mat(0xb77f5c),shoe=mat(0x101216);
+const torso=new THREE.Mesh(new THREE.BoxGeometry(.78,1.05,.42),jacket);torso.position.y=1.35;character.add(torso);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),skin);head.position.y=2.08;character.add(head);
+const leftLeg=new THREE.Mesh(new THREE.BoxGeometry(.28,.78,.32),pants),rightLeg=leftLeg.clone();leftLeg.position.set(-.22,.45,0);rightLeg.position.set(.22,.45,0);character.add(leftLeg,rightLeg);
+const leftArm=new THREE.Mesh(new THREE.BoxGeometry(.22,.72,.24),jacket),rightArm=leftArm.clone();leftArm.position.set(-.53,1.42,0);rightArm.position.set(.53,1.42,0);character.add(leftArm,rightArm);
+const leftShoe=new THREE.Mesh(new THREE.BoxGeometry(.32,.16,.48),shoe),rightShoe=leftShoe.clone();leftShoe.position.set(-.22,.08,-.07);rightShoe.position.set(.22,.08,-.07);character.add(leftShoe,rightShoe);
+let onFoot=false,walkPhase=0;
+
 const roadside=[];for(let i=0;i<110;i++){const z=20-i*5.8;for(const side of [-1,1]){const h=2+Math.random()*7;const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.12,.2,h*.35,6),mat(0x51402e));trunk.position.set(side*(13+Math.random()*22),h*.175,z+(Math.random()-.5)*5);scene.add(trunk);const crown=new THREE.Mesh(new THREE.ConeGeometry(1.3+Math.random()*1.5,h*.65,7),mat(i%3?0x294a38:0x526044));crown.position.set(trunk.position.x,h*.65+h*.175,trunk.position.z);scene.add(crown);roadside.push({trunk,crown})}}
 
 // REBEL OPEN WORLD v0.3 — procedural urban district streamed around the player.
@@ -122,7 +132,7 @@ const distanceEl=document.getElementById('distance'),checksEl=document.getElemen
 let distance=0,elapsed=0,checkpoints=0,nextGate=850,paused=false,cameraMode=0,lastToast=0,damageCooldown=0;
 function showToast(message){toastEl.textContent=message;toastEl.classList.add('show');lastToast=performance.now()}
 function updateRace(dt){
- if(!started||paused)return;
+ if(!started||paused||onFoot)return;
  elapsed+=dt;distance+=speed*dt/3600;
  const secs=Math.floor(elapsed);timerEl.textContent=String(Math.floor(secs/60)).padStart(2,'0')+':'+String(secs%60).padStart(2,'0');
  distanceEl.innerHTML=(distance.toFixed(1)+' <small>KM</small>');
@@ -139,17 +149,57 @@ function updateRace(dt){
  if(distance*1000>=nextGate){checkpoints++;nextGate+=850;checksEl.textContent=checkpoints+'/5';showToast(checkpoints>=5?'RUN COMPLETE':'CHECKPOINT '+checkpoints+' / 5');if(checkpoints>=5){started=false;document.getElementById('start').classList.remove('hidden');document.querySelector('#start .eyebrow').textContent='REBEL AAA / RUN COMPLETE';document.querySelector('#start h1').innerHTML='ROAD<br><span style="color:#ff4055">DOMINATED.</span>';document.querySelector('#start p').textContent='Five checkpoints cleared. Start a fresh run to beat your distance and time.';document.getElementById('startBtn').textContent='RACE AGAIN ↗';}}
  if(performance.now()-lastToast>1500)toastEl.classList.remove('show');
 }
-document.getElementById('cameraBtn').addEventListener('click',()=>{cameraMode=(cameraMode+1)%3;document.getElementById('cameraBtn').textContent=['CAM: CHASE','CAM: CLOSE','CAM: HOOD'][cameraMode]});
-document.getElementById('startBtn').addEventListener('click',()=>{distance=0;elapsed=0;checkpoints=0;nextGate=850;damageCooldown=0;paused=false;speed=0;checksEl.textContent='0/5';distanceEl.innerHTML='0.0 <small>KM</small>';timerEl.textContent='00:00';document.getElementById('pauseBtn').textContent='PAUSE';document.querySelector('#start .eyebrow').textContent='REBEL AAA / DRIVING LAB';document.querySelector('#start h1').innerHTML='OWN THE<br><span style="color:#ff4055">OPEN ROAD.</span>';document.querySelector('#start p').textContent='A playable road challenge with traffic, checkpoints, collision response, distance tracking and camera modes. This is an evolving browser game build, not a finished AAA/4K production.';});
-document.getElementById('pauseBtn').addEventListener('click',()=>{paused=!paused;document.getElementById('pauseBtn').textContent=paused?'RESUME':'PAUSE';if(paused)showToast('PAUSED')});
-addEventListener('keydown',e=>{if(e.key.toLowerCase()==='c')document.getElementById('cameraBtn').click();if(e.key.toLowerCase()==='p')document.getElementById('pauseBtn').click()});
-let last=performance.now();function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;if(started&&!paused){const gas=keys.gas||keys.w||keys.arrowup,brake=keys.brake||keys[' ']||keys.s||keys.arrowdown;speed+=gas?dt*32: -dt*8;if(brake)speed-=dt*62;speed=Math.max(0,Math.min(220,speed));const turn=(keys.left||keys.a||keys.arrowleft?-1:0)+(keys.right||keys.d||keys.arrowright?1:0);steer+=(turn-steer)*Math.min(1,dt*5);car.position.x=Math.max(-48,Math.min(48,car.position.x+steer*dt*(1.8+speed*.035)));car.rotation.y=-steer*.13*(speed/100);const travel=speed*dt*.105;district.position.z+=travel;if(district.position.z>districtSpan)district.position.z-=districtSpan;for(const d of dashes){d.position.z+=travel;if(d.position.z>18)d.position.z-=624}for(const o of roadside){o.trunk.position.z+=travel;o.crown.position.z+=travel;if(o.trunk.position.z>24){o.trunk.position.z-=640;o.crown.position.z-=640}}}
 
-updateRace(dt);
-const camTargets=[new THREE.Vector3(car.position.x*.55,5.5,car.position.z+11.5),new THREE.Vector3(car.position.x*.7,3.2,car.position.z+7.2),new THREE.Vector3(car.position.x*.45,1.8,car.position.z-.2)];
-camera.position.lerp(camTargets[cameraMode],.1);camera.lookAt(car.position.x*.7,cameraMode===2?1.05:.75,car.position.z-(cameraMode===2?18:8));
-car.traverse(o=>{if(o.geometry&&o.geometry.type==='CylinderGeometry'&&o.position.y<.5)o.rotation.x-=speed*dt*.035});
-speedEl.textContent=String(Math.round(speed)).padStart(3,'0');renderer.render(scene,camera)}
+function toggleMode(){
+ if(!started||paused)return;
+ if(!onFoot){
+  speed=0;character.position.set(car.position.x+2.6,0,car.position.z+1.2);character.rotation.y=0;character.visible=true;onFoot=true;
+  document.getElementById('modeBtn').textContent='ENTER CAR';document.querySelector('.hint').textContent='ON FOOT · WASD / ARROWS TO WALK · E TO ENTER CAR';showToast('ON FOOT');
+ }else{
+  const dx=character.position.x-car.position.x,dz=character.position.z-car.position.z;
+  if(Math.hypot(dx,dz)>7){showToast('MOVE CLOSER TO YOUR CAR');return}
+  onFoot=false;character.visible=false;speed=0;document.getElementById('modeBtn').textContent='ON FOOT';document.querySelector('.hint').textContent='WASD / ARROWS TO DRIVE · SPACE TO BRAKE';showToast('VEHICLE MODE');
+ }
+}
+document.getElementById('modeBtn').addEventListener('click',toggleMode);
+
+document.getElementById('cameraBtn').addEventListener('click',()=>{cameraMode=(cameraMode+1)%3;document.getElementById('cameraBtn').textContent=['CAM: CHASE','CAM: CLOSE','CAM: HOOD'][cameraMode]});
+document.getElementById('startBtn').addEventListener('click',()=>{distance=0;elapsed=0;checkpoints=0;nextGate=850;damageCooldown=0;paused=false;speed=0;checksEl.textContent='0/5';distanceEl.innerHTML='0.0 <small>KM</small>';timerEl.textContent='00:00';document.getElementById('pauseBtn').textContent='PAUSE';onFoot=false;character.visible=false;document.getElementById('modeBtn').textContent='ON FOOT';document.querySelector('.hint').textContent='WASD / ARROWS TO DRIVE · SPACE TO BRAKE';document.querySelector('#start .eyebrow').textContent='REBEL AAA / DRIVING LAB';document.querySelector('#start h1').innerHTML='OWN THE<br><span style="color:#ff4055">OPEN ROAD.</span>';document.querySelector('#start p').textContent='A playable road challenge with traffic, checkpoints, collision response, distance tracking and camera modes. This is an evolving browser game build, not a finished AAA/4K production.';});
+document.getElementById('pauseBtn').addEventListener('click',()=>{paused=!paused;document.getElementById('pauseBtn').textContent=paused?'RESUME':'PAUSE';if(paused)showToast('PAUSED')});
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='c')document.getElementById('cameraBtn').click();if(e.key.toLowerCase()==='p')document.getElementById('pauseBtn').click();if(e.key.toLowerCase()==='e')toggleMode()});
+let last=performance.now();
+function animate(now){
+ requestAnimationFrame(animate);const dt=Math.min((now-last)/1000,.04);last=now;
+ if(started&&!paused){
+  if(onFoot){
+   const forward=keys.w||keys.arrowup||keys.gas,back=keys.s||keys.arrowdown||keys.brake;
+   const left=keys.a||keys.arrowleft||keys.left,right=keys.d||keys.arrowright||keys.right;
+   const dx=(right?1:0)-(left?1:0),dz=(forward?-1:0)+(back?1:0);
+   if(dx||dz){const length=Math.hypot(dx,dz)||1;character.position.x+=dx/length*dt*8;character.position.z+=dz/length*dt*8;character.rotation.y=Math.atan2(dx,-dz);walkPhase+=dt*10}
+   character.position.x=Math.max(-72,Math.min(72,character.position.x));character.position.z=Math.max(-570,Math.min(75,character.position.z));
+   leftLeg.rotation.x=Math.sin(walkPhase)*.58;rightLeg.rotation.x=-leftLeg.rotation.x;leftArm.rotation.x=-leftLeg.rotation.x*.65;rightArm.rotation.x=-rightLeg.rotation.x*.65;
+  }else{
+   const gas=keys.gas||keys.w||keys.arrowup,brake=keys.brake||keys[' ']||keys.s||keys.arrowdown;
+   speed+=gas?dt*32:-dt*8;if(brake)speed-=dt*62;speed=Math.max(0,Math.min(220,speed));
+   const turn=(keys.left||keys.a||keys.arrowleft?-1:0)+(keys.right||keys.d||keys.arrowright?1:0);
+   steer+=(turn-steer)*Math.min(1,dt*5);car.position.x=Math.max(-48,Math.min(48,car.position.x+steer*dt*(1.8+speed*.035)));
+   car.rotation.y=-steer*.13*(speed/100);const travel=speed*dt*.105;district.position.z+=travel;
+   if(district.position.z>districtSpan)district.position.z-=districtSpan;
+   for(const d of dashes){d.position.z+=travel;if(d.position.z>18)d.position.z-=624}
+   for(const o of roadside){o.trunk.position.z+=travel;o.crown.position.z+=travel;if(o.trunk.position.z>24){o.trunk.position.z-=640;o.crown.position.z-=640}}
+  }
+ }
+ updateRace(dt);
+ if(onFoot){
+  camera.position.lerp(new THREE.Vector3(character.position.x,4.1,character.position.z+8.2),.12);
+  camera.lookAt(character.position.x,1.2,character.position.z-2.2);
+ }else{
+  const camTargets=[new THREE.Vector3(car.position.x*.55,5.5,car.position.z+11.5),new THREE.Vector3(car.position.x*.7,3.2,car.position.z+7.2),new THREE.Vector3(car.position.x*.45,1.8,car.position.z-.2)];
+  camera.position.lerp(camTargets[cameraMode],.1);camera.lookAt(car.position.x*.7,cameraMode===2?1.05:.75,car.position.z-(cameraMode===2?18:8));
+  car.traverse(o=>{if(o.geometry&&o.geometry.type==='CylinderGeometry'&&o.position.y<.5)o.rotation.x-=speed*dt*.035});
+ }
+ speedEl.textContent=String(Math.round(speed)).padStart(3,'0');renderer.render(scene,camera)
+}
 applyTime();applyQuality();requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);applyQuality()});
 </script>
 </body></html>
