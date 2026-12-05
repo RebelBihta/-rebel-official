@@ -5,7 +5,7 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
 
   /* preloader */
-  var pre = h('div', { id: 'pre', 'aria-hidden': 'true' }, [h('img', { src: 'images/logo.png', alt: '', width: 180, height: 180 }), h('i')]);
+  var pre = h('div', { id: 'pre', 'aria-hidden': 'true' }, [h('img', { src: 'logo.png', alt: '', width: 180, height: 180 }), h('i')]);
   D.body.appendChild(pre);
   var hide = function () { pre.classList.add('off'); setTimeout(function () { pre.remove(); }, 600); };
   if (D.readyState === 'complete') hide(); else window.addEventListener('load', hide);
