@@ -151,6 +151,13 @@ returns boolean language sql stable security definer set search_path = public as
   select exists(select 1 from public.profiles p where p.id=p_user and p.role in ('moderator','admin'));
 $;
 
+revoke all on function public.rebel_is_room_member(uuid,uuid) from public;
+revoke all on function public.rebel_is_dm_participant(uuid,uuid) from public;
+revoke all on function public.rebel_is_moderator(uuid) from public;
+grant execute on function public.rebel_is_room_member(uuid,uuid) to authenticated;
+grant execute on function public.rebel_is_dm_participant(uuid,uuid) to authenticated;
+grant execute on function public.rebel_is_moderator(uuid) to authenticated;
+
 alter table public.profiles enable row level security;
 alter table public.rooms enable row level security;
 alter table public.room_members enable row level security;
@@ -238,6 +245,11 @@ with check (from_user=auth.uid() and public.rebel_is_room_member(voice_signals.r
 drop policy if exists rebel_voice_signals_read on public.voice_signals;
 create policy rebel_voice_signals_read on public.voice_signals for select to authenticated
 using (from_user=auth.uid() or to_user=auth.uid());
+
+drop policy if exists rebel_reports_moderate on public.moderation_reports;
+create policy rebel_reports_moderate on public.moderation_reports for update to authenticated
+using (public.rebel_is_moderator(auth.uid()))
+with check (public.rebel_is_moderator(auth.uid()));
 
 -- Enable Realtime for room and DM messages; repeat safely.
 do $$ begin
