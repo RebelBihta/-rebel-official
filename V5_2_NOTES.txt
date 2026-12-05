@@ -1,0 +1,10 @@
+THE REBEL OFFICIAL - V5.2 (V5.1 touch fixes + 3D HOMEPAGE HERO) - full replacement, flat upload to repo ROOT
+
+NEW (homepage only): hero3d.js + hero3d.css. A Three.js (r128, loaded from cdnjs) scene behind the hero: 3D metallic red "R" logo,
+silver orbit ring, red/blue lights, particles, mouse/touch parallax. Pauses when off-screen or tab hidden.
+Graphics: auto-picks Low/Medium/High; force with  index.html?gfx=low  (or low/medium/high). Reduced-motion = one still frame.
+If Three.js or WebGL fails to load, the homepage works exactly as before.
+Also includes all V5.1 fixes (see V5_1_FIX_NOTES.txt).
+
+NOT YET BUILT: intro animation, 3D navigation, other page scenes, realms, new games, in-site graphics settings menu.
+ROLLBACK: re-upload the previous ZIP files (V5.1) over these; hero3d.* can simply be left unused.
