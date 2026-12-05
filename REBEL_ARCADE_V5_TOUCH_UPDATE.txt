@@ -1,0 +1,24 @@
+THE REBEL OFFICIAL - REBEL ARCADE V5 TOUCH UPDATE
+
+This is a complete flat-upload replacement package based on the supplied
+REBEL OFFICIAL V4 Android flat-upload ZIP.
+
+Included change:
+- Touch gestures inside the game play area no longer scroll the webpage.
+- Snake and 2048 swipe gestures remain available for in-game movement.
+- Flappy tap controls and other game-area taps remain available.
+- Normal page scrolling remains available outside the game stage.
+- CSS/JS files remain at repository root for Android flat upload.
+
+UPLOAD:
+1. Extract this ZIP.
+2. Upload all extracted files to the ROOT of the existing GitHub repository.
+3. Replace same-name files when prompted.
+4. Commit changes and wait for GitHub Pages deployment.
+
+Arcade: https://rebelbihta.github.io/-rebel-official/arcade.html
+
+NOTE:
+This package implements the mobile touch-scroll fix. The previously discussed
+cinematic worlds and additional nine games are a separate future development
+phase and are NOT represented as completed in this update.
