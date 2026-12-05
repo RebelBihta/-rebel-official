@@ -46,9 +46,21 @@ window.SITE = {
     /* , { src: "images/photo2.jpg", alt: "Describe the photo" } */
   ],
 
+  /* MUSIC ZONE - Spotify: paste your Spotify playlist / artist / album link here.
+     Example: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+     Leave "" if not using Spotify. Put all your songs in ONE Spotify playlist to show them together. */
+  spotifyLink: "",
+  /* Several Spotify players: spotifyLinks: ["https://open.spotify.com/artist/...", "https://open.spotify.com/artist/..."], */
+  spotifyLinks: ["https://open.spotify.com/artist/4YRxDV8wJFPHPTeXepOstw"],
+
   /* MUSIC ZONE: youtubeId and link are both optional */
   music: [
-    /* { title: "Song name", note: "About it", youtubeId: "ABCDEFGHIJK", link: "https://..." }, */
+    { title: "12 Saal - Bilal Saeed", note: "Bilal Saeed ka famous gaana 12 Saal.", links: [ { label: "Spotify", url: "https://open.spotify.com/search/Bilal%20Saeed%2012%20Saal" }, { label: "YouTube Music", url: "https://music.youtube.com/search?q=Bilal+Saeed+12+Saal" } ] },
+    { title: "Falak Shabir", note: "Falak Shabir ke songs.", links: [ { label: "Spotify", url: "https://open.spotify.com/search/Falak%20Shabir%20songs" }, { label: "YouTube Music", url: "https://music.youtube.com/search?q=Falak+Shabir+songs" } ] },
+    { title: "Arijit Singh", note: "Arijit Singh ke famous songs (player upar).", links: [ { label: "Spotify", url: "https://open.spotify.com/search/Arijit%20Singh" }, { label: "YouTube Music", url: "https://music.youtube.com/search?q=Arijit+Singh" } ] },
+    { title: "Pawan Singh", note: "Pawan Singh ke latest songs.", links: [ { label: "Spotify", url: "https://open.spotify.com/search/Pawan%20Singh%20latest%20songs" }, { label: "YouTube Music", url: "https://music.youtube.com/search?q=Pawan+Singh+latest+songs" } ] },
+    { title: "Shubh", note: "Shubh ke songs.", links: [ { label: "Spotify", url: "https://open.spotify.com/search/Shubh" }, { label: "YouTube Music", url: "https://music.youtube.com/search?q=Shubh" } ] },
+    { title: "Sidhu Moose Wala", note: "Sidhu Moose Wala ke songs.", links: [ { label: "Spotify", url: "https://open.spotify.com/search/Sidhu%20Moose%20Wala" }, { label: "YouTube Music", url: "https://music.youtube.com/search?q=Sidhu+Moose+Wala" } ] }
   ],
 
   /* QUOTES & ATTITUDE (these two are from your original site) */

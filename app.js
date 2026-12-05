@@ -68,13 +68,28 @@
       if (meta) k.push(h('p', { 'class': 'meta', text: meta }));
       if (x.note) k.push(h('p', { text: x.note }));
       if (safeUrl(x.link)) k.push(h('a', { 'class': 'btn ghost', href: x.link, target: '_blank', rel: 'noopener noreferrer', text: 'Open', style: 'margin-top:14px;padding:8px 16px' }));
+      if (x.links && x.links.length) {
+        var row = h('div', { 'class': 'row', style: 'margin-top:14px' });
+        x.links.forEach(function (l) { if (l && safeUrl(l.url)) row.appendChild(h('a', { 'class': 'btn ghost', href: l.url, target: '_blank', rel: 'noopener noreferrer', text: l.label || 'Open', style: 'padding:8px 16px' })); });
+        k.push(row);
+      }
       g.appendChild(h('div', { 'class': 'card item' }, k));
     });
     el.appendChild(g);
   }
   cards('#games', C.games, 'Game showcase coming soon.', 'Setup: add games in config.js.');
   cards('#bikes', C.bikes, 'Bike World is coming soon.', 'Setup: add bikes and rides in bikes in config.js.');
-  cards('#music', C.music, 'Music is coming soon.', 'Setup: add songs in music in config.js.');
+  var sp = q('#spotify');
+  if (sp) {
+    var sl = [].concat(C.spotifyLinks || [], C.spotifyLink || []);
+    sl.forEach(function (lnk) {
+      var sm = /^https:\/\/open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|artist|album|track|show)\/([A-Za-z0-9]{10,30})/.exec(String(lnk || ''));
+      if (!sm) return;
+      sp.appendChild(h('iframe', { src: 'https://open.spotify.com/embed/' + sm[1] + '/' + sm[2], title: 'Spotify player', width: '100%', height: sm[1] === 'track' ? 152 : 352, loading: 'lazy', allow: 'encrypted-media; fullscreen; picture-in-picture', style: 'border:0;border-radius:12px;margin-bottom:24px' }));
+    });
+  }
+  var hasSp = sp && sp.children.length;
+  if (!(hasSp && !(C.music || []).length)) cards('#music', C.music, 'Music is coming soon.', 'Setup: add a Spotify link (spotifyLink) or songs in music in config.js.');
   cards('#travel', C.travel, 'Travel stories are coming soon.', 'Setup: add trips in travel in config.js.');
 
   /* ---- YouTube section (Gaming page) ---- */
