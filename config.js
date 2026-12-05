@@ -6,6 +6,9 @@
    ===================================================================== */
 window.SITE = {
 
+  /* Shows a red LIVE button in the header, opens your YouTube live page. Set "" to hide. */
+  liveUrl: "https://www.youtube.com/@GamingR3BEL/live",
+
   /* Social links (your real profiles, must start with https://) */
   social: {
     instagram: "https://www.instagram.com/the_rebel__official?avpt=MXhlcmZ6ZW5zMGtrdQ==",
@@ -80,7 +83,11 @@ window.SITE = {
   /* QUOTES & ATTITUDE (these two are from your original site) */
   quotes: [
     { text: "Not made to follow." },
-    { text: "Own your vibe." }
+    { text: "Own your vibe." },
+    { text: "Bheed mein nahi, history mein milunga." },
+    { text: "Attitude meri pehchaan, swag meri style." },
+    { text: "Game ho ya zindagi, level full rakho." },
+    { text: "Rule follow nahi, rule banata hoon." }
     /* , { text: "Your own quote", by: "The Rebel Official" } */
   ],
 
