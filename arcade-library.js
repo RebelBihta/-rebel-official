@@ -2,7 +2,7 @@
 const search=document.getElementById('game-search'),chips=[...document.querySelectorAll('.filter-chip')],count=document.getElementById('visible-games'),empty=document.getElementById('library-empty');
 let cards=[],filter='all';
 // Add lightweight, offline CSS gameplay previews to each library thumbnail.
-cards.forEach(card=>{const art=card.querySelector('.game-art');if(!art)return;art.classList.add('preview-live');const badge=document.createElement('span');badge.className='preview-badge';badge.textContent=card.dataset.category==='racing'?'MOTION PREVIEW':'ARCADE PREVIEW';art.appendChild(badge);});
+document.querySelectorAll('.library-game-card').forEach(card=>{const art=card.querySelector('.game-art');if(!art)return;art.classList.add('preview-live');const badge=document.createElement('span');badge.className='preview-badge';badge.textContent=card.dataset.category==='racing'?'MOTION PREVIEW':'ARCADE PREVIEW';art.appendChild(badge);});
 function apply(){cards=[...document.querySelectorAll('.library-game-card')];const q=(search.value||'').trim().toLowerCase();let shown=0;cards.forEach(card=>{const okCat=filter==='all'||card.dataset.category===filter;const okText=!q||(card.dataset.name||'').includes(q)||card.textContent.toLowerCase().includes(q);const visible=okCat&&okText;card.hidden=!visible;if(visible)shown++});count.textContent=shown;empty.hidden=shown!==0}
 chips.forEach(btn=>btn.addEventListener('click',()=>{filter=btn.dataset.filter;chips.forEach(b=>{const active=b===btn;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});apply()}));
 search.addEventListener('input',apply);
