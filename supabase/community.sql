@@ -134,6 +134,23 @@ create table if not exists public.voice_signals (
   check(from_user <> to_user)
 );
 
+
+-- SECURITY DEFINER membership helpers avoid recursive RLS policies on membership tables.
+create or replace function public.rebel_is_room_member(p_room uuid, p_user uuid default auth.uid())
+returns boolean language sql stable security definer set search_path = public as $
+  select exists(select 1 from public.room_members m where m.room_id=p_room and m.user_id=p_user);
+$;
+
+create or replace function public.rebel_is_dm_participant(p_conversation uuid, p_user uuid default auth.uid())
+returns boolean language sql stable security definer set search_path = public as $
+  select exists(select 1 from public.dm_participants p where p.conversation_id=p_conversation and p.user_id=p_user);
+$;
+
+create or replace function public.rebel_is_moderator(p_user uuid default auth.uid())
+returns boolean language sql stable security definer set search_path = public as $
+  select exists(select 1 from public.profiles p where p.id=p_user and p.role in ('moderator','admin'));
+$;
+
 alter table public.profiles enable row level security;
 alter table public.rooms enable row level security;
 alter table public.room_members enable row level security;
@@ -153,11 +170,11 @@ create policy rebel_profiles_update on public.profiles for update to authenticat
 
 drop policy if exists rebel_rooms_read on public.rooms;
 create policy rebel_rooms_read on public.rooms for select to authenticated
-using (visibility='public' or exists(select 1 from public.room_members m where m.room_id=id and m.user_id=auth.uid()));
+using (visibility='public' or public.rebel_is_room_member(id,auth.uid()));
 
 drop policy if exists rebel_room_members_read on public.room_members;
 create policy rebel_room_members_read on public.room_members for select to authenticated
-using (user_id=auth.uid() or exists(select 1 from public.room_members mine where mine.room_id=room_id and mine.user_id=auth.uid()));
+using (user_id=auth.uid() or public.rebel_is_room_member(room_id,auth.uid()));
 
 drop policy if exists rebel_room_members_join on public.room_members;
 create policy rebel_room_members_join on public.room_members for insert to authenticated
@@ -168,11 +185,11 @@ create policy rebel_room_members_leave on public.room_members for delete to auth
 
 drop policy if exists rebel_messages_read on public.messages;
 create policy rebel_messages_read on public.messages for select to authenticated
-using (exists(select 1 from public.room_members m where m.room_id=messages.room_id and m.user_id=auth.uid()));
+using (public.rebel_is_room_member(messages.room_id,auth.uid()));
 
 drop policy if exists rebel_messages_send on public.messages;
 create policy rebel_messages_send on public.messages for insert to authenticated
-with check (sender_id=auth.uid() and exists(select 1 from public.room_members m where m.room_id=messages.room_id and m.user_id=auth.uid()));
+with check (sender_id=auth.uid() and public.rebel_is_room_member(messages.room_id,auth.uid()));
 
 drop policy if exists rebel_messages_moderate on public.messages;
 create policy rebel_messages_moderate on public.messages for update to authenticated
@@ -181,26 +198,26 @@ with check (sender_id=auth.uid() or exists(select 1 from public.profiles p where
 
 drop policy if exists rebel_dm_participants_read on public.dm_participants;
 create policy rebel_dm_participants_read on public.dm_participants for select to authenticated
-using (exists(select 1 from public.dm_participants mine where mine.conversation_id=dm_participants.conversation_id and mine.user_id=auth.uid()));
+using (public.rebel_is_dm_participant(dm_participants.conversation_id,auth.uid()));
 
 drop policy if exists rebel_dm_conversations_read on public.dm_conversations;
 create policy rebel_dm_conversations_read on public.dm_conversations for select to authenticated
-using (exists(select 1 from public.dm_participants p where p.conversation_id=id and p.user_id=auth.uid()));
+using (public.rebel_is_dm_participant(id,auth.uid()));
 
 drop policy if exists rebel_dm_conversations_create on public.dm_conversations;
 create policy rebel_dm_conversations_create on public.dm_conversations for insert to authenticated with check (true);
 
 drop policy if exists rebel_dm_participants_add on public.dm_participants;
 create policy rebel_dm_participants_add on public.dm_participants for insert to authenticated
-with check (user_id=auth.uid() or exists(select 1 from public.dm_participants p where p.conversation_id=conversation_id and p.user_id=auth.uid()));
+with check (user_id=auth.uid() or public.rebel_is_dm_participant(conversation_id,auth.uid()));
 
 drop policy if exists rebel_dm_messages_read on public.dm_messages;
 create policy rebel_dm_messages_read on public.dm_messages for select to authenticated
-using (exists(select 1 from public.dm_participants p where p.conversation_id=dm_messages.conversation_id and p.user_id=auth.uid()));
+using (public.rebel_is_dm_participant(dm_messages.conversation_id,auth.uid()));
 
 drop policy if exists rebel_dm_messages_send on public.dm_messages;
 create policy rebel_dm_messages_send on public.dm_messages for insert to authenticated
-with check (sender_id=auth.uid() and exists(select 1 from public.dm_participants p where p.conversation_id=dm_messages.conversation_id and p.user_id=auth.uid()));
+with check (sender_id=auth.uid() and public.rebel_is_dm_participant(dm_messages.conversation_id,auth.uid()));
 
 drop policy if exists rebel_blocks_manage on public.user_blocks;
 create policy rebel_blocks_manage on public.user_blocks for all to authenticated
@@ -212,11 +229,11 @@ with check (reporter_id=auth.uid());
 
 drop policy if exists rebel_reports_read on public.moderation_reports;
 create policy rebel_reports_read on public.moderation_reports for select to authenticated
-using (reporter_id=auth.uid() or exists(select 1 from public.profiles p where p.id=auth.uid() and p.role in ('moderator','admin')));
+using (reporter_id=auth.uid() or public.rebel_is_moderator(auth.uid()));
 
 drop policy if exists rebel_voice_signals_insert on public.voice_signals;
 create policy rebel_voice_signals_insert on public.voice_signals for insert to authenticated
-with check (from_user=auth.uid() and exists(select 1 from public.room_members m where m.room_id=voice_signals.room_id and m.user_id=auth.uid()) and exists(select 1 from public.room_members m where m.room_id=voice_signals.room_id and m.user_id=to_user));
+with check (from_user=auth.uid() and public.rebel_is_room_member(voice_signals.room_id,auth.uid()) and public.rebel_is_room_member(voice_signals.room_id,to_user));
 
 drop policy if exists rebel_voice_signals_read on public.voice_signals;
 create policy rebel_voice_signals_read on public.voice_signals for select to authenticated
