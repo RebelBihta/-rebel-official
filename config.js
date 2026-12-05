@@ -18,7 +18,7 @@ window.SITE = {
   whatsappMessage: "Hi! I found you through your website.",
 
   /* Email for enquiries. Leave "" until you add your real email. */
-  email: "",
+  email: "shekharsumanbihta@gmail.com",
 
   /* Optional free global page-view counter (goatcounter.com). Leave "" to turn off. */
   goatcounterCode: "",
@@ -32,12 +32,17 @@ window.SITE = {
     /* { id: "ABCDEFGHIJK", title: "Video title" }, */
   ],
   games: [
-    /* { title: "Game name", note: "What you do in it", link: "https://...", image: "images/game1.jpg" }, */
+    { title: "GTA 5", note: "Open world chaos. PC aur Android pe khelta hoon." },
+    { title: "Uncharted", note: "Cinematic action adventure, story aur gameplay dono top level." },
+    { title: "God of War", note: "Epic AAA experience. Hardcore gamer ki pehli pasand." },
+    { title: "Aur bhi Big AAA Titles", note: "Android aur PC, jahan bhi game wahan Rebel." }
+    /* , { title: "Game name", note: "What you do in it", link: "https://...", image: "images/game1.jpg" } */
   ],
 
   /* BIKE WORLD */
   bikes: [
-    /* { title: "Bike or ride name", note: "Details", date: "2026", image: "images/bike1.jpg", link: "https://..." }, */
+    { title: "Bajaj Pulsar N160", note: "Meri ride. Naked street fighter, power aur swag ek saath." }
+    /* , { title: "Ride name", note: "Details", date: "2026", image: "images/bike1.jpg" } */
   ],
 
   /* PHOTOGRAPHY (profile photo is included; add your own real photos) */
