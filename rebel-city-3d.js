@@ -42,6 +42,8 @@ $('speed').textContent=String(Math.round(speed*1.55)).padStart(3,'0');$('distanc
 function loop(){if(!running||paused)return;raf=requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.045);update(dt);renderer.render(scene,camera)}
 function start(){if(!renderer&&!init())return;running=true;paused=false;distance=0;speed=0;$('start').classList.add('hidden');$('paused').classList.add('hidden');$('pause').textContent='PAUSE';clock.getDelta();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
 $('play').addEventListener('click',start);$('pause').addEventListener('click',togglePause);$('resume').addEventListener('click',togglePause);bindControls();
+$('fullscreen').addEventListener('click',async()=>{try{if(!document.fullscreenElement){await document.documentElement.requestFullscreen()}else{await document.exitFullscreen()}}catch(e){$('toast').textContent='FULLSCREEN NOT AVAILABLE IN THIS BROWSER'}});
+document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'EXIT FULL':'FULLSCREEN'});
 $('quality').addEventListener('click',()=>{quality=quality==='auto'?'low':quality==='low'?'high':'auto';$('quality').textContent='GFX: '+quality.toUpperCase();if(renderer){renderer.setPixelRatio(Math.min(devicePixelRatio||1,quality==='low'?0.85:quality==='high'?1.7:mobile?1.25:1.5));renderer.shadowMap.enabled=quality==='high'}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&!paused)togglePause()});
 if(!init())$('start').classList.add('hidden');else{renderer.render(scene,camera);$('toast').textContent='NEON DISTRICT · HOLD ACCELERATE TO DRIVE'}
