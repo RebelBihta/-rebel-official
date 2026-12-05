@@ -1,0 +1,43 @@
+REBEL ARCADE — INSTALL & CONNECT
+================================
+
+WHAT IS INCLUDED
+- Homepage REBEL ARCADE section and Arcade navigation on existing pages.
+- Dedicated /arcade/ landing page and six standalone games.
+- Local personal bests, play count and nickname saved in browser localStorage.
+- Supabase SQL schema and Edge Function source for optional global leaderboard.
+- Existing site pages, config.js, social links, SEO metadata, sitemap and robots.txt retained.
+
+GAMES
+Snake (arrows/WASD/swipe), Tic Tac Toe vs CPU, 2048 (arrows/WASD/swipe),
+Flappy (tap/click/Space), Reaction Test, Memory Match.
+
+PUBLISH TO GITHUB PAGES
+1. Extract this ZIP.
+2. Upload all files and folders to the ROOT of repository -rebel-official.
+3. Commit changes. Keep GitHub Pages on main / (root).
+4. Wait for Pages deployment. Arcade URL: https://rebelbihta.github.io/-rebel-official/arcade/
+
+LOCAL SCORES
+Local records work immediately on each visitor's browser/device. They do not sync across devices.
+Clearing browser data can remove these local records.
+
+ENABLE GLOBAL LEADERBOARD (OPTIONAL, REQUIRES YOUR SUPABASE PROJECT)
+1. Create a Supabase project.
+2. Open SQL Editor and run supabase/schema.sql.
+3. Deploy supabase/functions/submit-score/index.ts as Edge Function named submit-score.
+4. Ensure function environment has SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (Supabase deployment normally supplies these).
+5. Open assets/js/arcade-config.js and set leaderboardEndpoint to:
+   https://YOUR_PROJECT_REF.supabase.co/functions/v1/submit-score
+6. Commit and redeploy the website. Test GET /?game=snake and a game score submission.
+
+SECURITY NOTES
+- Never put the Supabase service-role key in website files.
+- Database RLS is enabled and no public write policy is created. The Edge Function uses server credentials.
+- The function applies basic validation and score ceilings; client-side browser games cannot be made fully cheat-proof.
+- Nicknames are public on the leaderboard. Do not enter private information.
+
+SEO
+- Existing canonical URLs and verification metadata are preserved.
+- Arcade landing and each game have canonical, title and description metadata.
+- sitemap.xml includes the Arcade landing and all six games.
