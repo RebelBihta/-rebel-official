@@ -5,7 +5,7 @@
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
 
   /* preloader */
-  var pre = h('div', { id: 'pre', 'aria-hidden': 'true' }, [h('b', { text: 'REBEL' }), h('i')]);
+  var pre = h('div', { id: 'pre', 'aria-hidden': 'true' }, [h('img', { src: 'images/logo.png', alt: '', width: 180, height: 180 }), h('i')]);
   D.body.appendChild(pre);
   var hide = function () { pre.classList.add('off'); setTimeout(function () { pre.remove(); }, 600); };
   if (D.readyState === 'complete') hide(); else window.addEventListener('load', hide);
@@ -88,13 +88,19 @@
 
   /* home page only: particles, ticker, live widgets */
   var hero = D.getElementById('home'); if (!hero) return;
+  var lead = D.querySelector('.hero .lead');
+  if (lead) {
+    var tg = h('p', { 'class': 'tag', 'aria-label': 'Unbreakable. Unstoppable. Unapologetic.' }), txt = 'Unbreakable. Unstoppable. Unapologetic.', ti = 0;
+    lead.parentNode.insertBefore(tg, lead.nextSibling);
+    (function type() { tg.textContent = txt.slice(0, ti); ti++; if (ti <= txt.length) setTimeout(type, 70); else setTimeout(function () { ti = 0; type(); }, 3500); })();
+  }
   var cv = h('canvas', { id: 'fx', 'aria-hidden': 'true' }); hero.insertBefore(cv, hero.firstChild);
   var cx = cv.getContext('2d'), W, H, ps = [], run = true;
   function size() { W = cv.width = hero.offsetWidth; H = cv.height = hero.offsetHeight; }
   size(); addEventListener('resize', size);
   for (var i = 0; i < 55; i++) ps.push({ x: Math.random() * 1500, y: Math.random() * 900, r: Math.random() * 2 + .6, v: Math.random() * .5 + .15, a: Math.random() * .6 + .2 });
   (function draw() {
-    if (run) { cx.clearRect(0, 0, W, H); ps.forEach(function (p) { p.y -= p.v; p.x += Math.sin(p.y / 60) * .3; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; } cx.fillStyle = 'rgba(214,180,106,' + p.a + ')'; cx.beginPath(); cx.arc(p.x % W, p.y, p.r, 0, 6.3); cx.fill(); }); }
+    if (run) { cx.clearRect(0, 0, W, H); ps.forEach(function (p) { p.y -= p.v; p.x += Math.sin(p.y / 60) * .3; if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; } cx.fillStyle = 'rgba(225,29,42,' + p.a + ')'; cx.beginPath(); cx.arc(p.x % W, p.y, p.r, 0, 6.3); cx.fill(); }); }
     requestAnimationFrame(draw);
   })();
   D.addEventListener('visibilitychange', function () { run = !D.hidden; });

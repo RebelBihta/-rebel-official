@@ -1,7 +1,7 @@
 /* ===== Light theme ===== */
-[data-theme=light]{--bg:#f6f3ec;--card:#fff;--gold:#9a7424;--gold2:#7a5a16;--text:#16140f;--muted:#5d594f;--line:rgba(122,90,22,.3)}
+[data-theme=light]{--bg:#f6f3ec;--card:#fff;--gold:#c4161f;--gold2:#a30f18;--text:#16140f;--muted:#5d594f;--line:rgba(196,22,31,.3)}
 [data-theme=light] header{background:rgba(246,243,236,.92)}[data-theme=light] section{border-top-color:rgba(0,0,0,.08)}
-[data-theme=light] .primary{color:#fff;background:linear-gradient(135deg,#b58a3c,#7a5a16)}[data-theme=light] .portrait{background:#fff;box-shadow:0 20px 60px #0002}[data-theme=light] .portrait span{background:#fffe}
+[data-theme=light] .primary{color:#fff;background:linear-gradient(135deg,#b3121c,#a30f18)}[data-theme=light] .portrait{background:#fff;box-shadow:0 20px 60px #0002}[data-theme=light] .portrait span{background:#fffe}
 /* ===== Preloader, progress bar, floating buttons ===== */
 #pre{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;transition:opacity .5s,visibility .5s}#pre.off{opacity:0;visibility:hidden}
 #pre b{font:400 clamp(34px,9vw,64px) var(--head);color:var(--gold);letter-spacing:4px;animation:pulse 1s infinite alternate}
@@ -17,11 +17,11 @@
 @keyframes float{50%{transform:translateY(-12px)}}@keyframes shine{to{background-position:200% center}}@keyframes orb{50%{transform:translate(30px,-24px) scale(1.12)}}@keyframes up{from{opacity:0;transform:translateY(26px) scale(.97)}}
 .hero h1 span{background:linear-gradient(90deg,var(--gold),var(--gold2),#fff6d6,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 .portrait{animation:float 6s ease-in-out infinite}.hero:before{animation:orb 9s ease-in-out infinite}
-.hero:after{content:"";position:absolute;left:-6%;bottom:-8%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(214,180,106,.14),transparent 66%);animation:orb 11s ease-in-out infinite reverse;pointer-events:none}
-.primary{background-size:200% auto;transition:transform .2s,box-shadow .3s}.primary:hover{box-shadow:0 8px 26px rgba(214,180,106,.4)}
+.hero:after{content:"";position:absolute;left:-6%;bottom:-8%;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,42,.14),transparent 66%);animation:orb 11s ease-in-out infinite reverse;pointer-events:none}
+.primary{background-size:200% auto;transition:transform .2s,box-shadow .3s}.primary:hover{box-shadow:0 8px 26px rgba(225,29,42,.4)}
 .js .rv.in :is(.cat,.card,.social,.reel,.quote,.chips li,.steps li){animation:up .7s both}
 .rv.in :is(.cat,.card,.social,.reel,.quote,.chips li,.steps li):nth-child(2){animation-delay:.08s}.rv.in :is(.cat,.card,.social,.reel,.quote,.chips li,.steps li):nth-child(3){animation-delay:.16s}.rv.in :is(.cat,.card,.social,.reel,.quote,.chips li,.steps li):nth-child(4){animation-delay:.24s}.rv.in :is(.cat,.card,.social,.reel,.quote,.chips li,.steps li):nth-child(5){animation-delay:.32s}.rv.in :is(.cat,.card,.social,.reel,.quote,.chips li,.steps li):nth-child(n+6){animation-delay:.4s}
-.cat,.card.item,.social{transition:transform .25s,border-color .25s,box-shadow .25s}.cat:hover,.card.item:hover,.social:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(214,180,106,.18)}.cat:hover .ico{animation:float 1.2s ease-in-out infinite}
+.cat,.card.item,.social{transition:transform .25s,border-color .25s,box-shadow .25s}.cat:hover,.card.item:hover,.social:hover{transform:translateY(-6px);box-shadow:0 14px 34px rgba(225,29,42,.18)}.cat:hover .ico{animation:float 1.2s ease-in-out infinite}
 h2{position:relative}.rv.in>h2:after{content:"";display:block;height:3px;width:56px;margin-top:10px;background:var(--gold);animation:grow .8s both}@keyframes grow{from{width:0}}
 .qod{padding:26px;border:1px solid var(--gold);border-radius:8px;margin-bottom:30px;background:var(--card)}.qod small{color:var(--gold);font-weight:700;letter-spacing:2px}.qod p{font:400 clamp(22px,4vw,34px)/1.2 var(--head);margin:8px 0 0}
 .cform{display:grid;gap:12px;margin-top:26px}.cform input,.cform textarea,.cform select{width:100%;padding:12px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}.cform textarea{min-height:120px}
@@ -29,7 +29,7 @@ h2{position:relative}.rv.in>h2:after{content:"";display:block;height:3px;width:5
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}#pre{display:none}}
 /* ===== Live widgets & hooks ===== */
 #fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.hero .wrap{z-index:1}
-#glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(214,180,106,.16),transparent 65%);pointer-events:none;z-index:1;transition:opacity .3s}
+#glow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(225,29,42,.16),transparent 65%);pointer-events:none;z-index:1;transition:opacity .3s}
 .tick{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);background:var(--card);padding:14px 0}.tick div{display:inline-block;padding-left:100%;animation:mq 28s linear infinite;font:400 20px var(--head);color:var(--gold);letter-spacing:2px}.tick:hover div{animation-play-state:paused}@keyframes mq{to{transform:translateX(-100%)}}
 .lw{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:10px}.lw .card{text-align:center}
 .big{font:400 44px/1 var(--head);color:var(--gold2);display:block;margin:6px 0}.lw small{color:var(--muted)}
@@ -37,3 +37,8 @@ h2{position:relative}.rv.in>h2:after{content:"";display:block;height:3px;width:5
 .tilt{transform-style:preserve-3d;will-change:transform}
 .pop{position:fixed;z-index:80;pointer-events:none;font-size:22px;animation:pp .9s ease-out forwards}@keyframes pp{to{transform:translate(var(--x),var(--y)) scale(.4);opacity:0}}
 @media (hover:none){#glow{display:none}}
+
+.brand{display:inline-flex;align-items:center;gap:10px}.brand img{border-radius:50%;object-fit:cover}
+.bn{padding:30px 0;border:0}.bn img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 60px rgba(225,29,42,.2)}
+#pre img{width:clamp(110px,28vw,180px);border-radius:50%;animation:pulse 1s infinite alternate}
+.tag{font:700 clamp(12px,2.6vw,15px) var(--body);letter-spacing:3px;text-transform:uppercase;color:var(--gold2);min-height:1.6em;margin:0 0 18px}.tag:after{content:"|";animation:blink 1s infinite}
