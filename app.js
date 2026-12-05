@@ -118,6 +118,29 @@
     if (!vl.children.length) vl.style.display = 'none';
   }
 
+  /* ---- Instagram reels (Bike World) ---- */
+  var rl = q('#reels');
+  if (rl) {
+    var groups = {}, order = [];
+    (C.reels || []).forEach(function (r) {
+      if (!r || !/^[A-Za-z0-9_-]{6,20}$/.test(r.id || '')) return;
+      var gname = r.group || 'Reels';
+      if (!groups[gname]) { groups[gname] = []; order.push(gname); }
+      groups[gname].push(r.id);
+    });
+    order.forEach(function (gname) {
+      rl.appendChild(h('h2', { text: gname, style: 'margin-top:50px' }));
+      var grid = h('div', { 'class': 'reels' });
+      groups[gname].forEach(function (id) {
+        grid.appendChild(h('div', { 'class': 'reel' }, [
+          h('iframe', { src: 'https://www.instagram.com/reel/' + id + '/embed', title: gname + ' on Instagram', loading: 'lazy', scrolling: 'no', allowfullscreen: '' }),
+          h('a', { 'class': 'btn ghost', href: 'https://www.instagram.com/reel/' + id + '/', target: '_blank', rel: 'noopener noreferrer', text: 'Watch on Instagram', style: 'margin-top:10px;padding:8px 16px' })
+        ]));
+      });
+      rl.appendChild(grid);
+    });
+  }
+
   /* ---- Quotes ---- */
   var qs = q('#quotes');
   if (qs) (C.quotes || []).forEach(function (x) {

@@ -45,6 +45,15 @@ window.SITE = {
     /* , { title: "Ride name", note: "Details", date: "2026", image: "images/bike1.jpg" } */
   ],
 
+  /* REELS on Bike World (Instagram reel ID = the part after /reel/ in the link) */
+  reels: [
+    { id: "DfZsK9AufAw", group: "Bike Reels" },
+    { id: "DVYd5Rck3KW", group: "Bike Reels" },
+    { id: "Dd3iZAlzeXB", group: "Car Reels" },
+    { id: "DbdxR_MgsId", group: "Car Reels" },
+    { id: "DdYhD-3zJWt", group: "Cars and Bikes" }
+  ],
+
   /* PHOTOGRAPHY (profile photo is included; add your own real photos) */
   gallery: [
     { src: "profile.jpg", alt: "The Rebel Official profile photo" }
