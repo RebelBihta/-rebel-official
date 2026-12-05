@@ -16,7 +16,7 @@ GitHub Pages is static hosting. This Creator Studio intentionally does not colle
 2. Create content and tap Export JSON.
 3. In GitHub, upload/replace the file at content/rebel-content.json.
 4. Commit the change.
-5. Public Quotes/Music pages still need a feed-rendering integration before exported entries appear publicly. Do not describe export as live publishing until that integration is completed and tested.
+5. The Quotes and Music pages now read the published feed. Entries with status published appear after the JSON file is committed and GitHub Pages deploys. Browser/device runtime testing is still required.
 
 ## Data format
 The export is an object with schema rebel-content-v1, metadata and an items array. Each item has id, type, title, body, language, status, optional artist, link, image, tags, and timestamps.
