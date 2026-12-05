@@ -4,7 +4,7 @@ $('community-year').textContent=new Date().getFullYear();
 if(!window.supabase||!cfg.supabaseUrl||!cfg.supabaseAnonKey){$('community-setup').hidden=false;return}
 $('community-setup').hidden=true;
 const client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey);
-let user=null,activeRoom=null,subscription=null,profile=null;
+let user=null,activeRoom=null,subscription=null,profile=null,currentUserId=null;
 const status=(s)=>$('community-live-status').textContent=s;
 function showAuth(){ $('community-auth').hidden=false;$('community-app').hidden=true }
 function showApp(){ $('community-auth').hidden=true;$('community-app').hidden=false;$('community-user-email').textContent=user.email||'SIGNED IN';loadProfile();loadRooms() }
@@ -18,6 +18,7 @@ $('community-login').addEventListener('submit',async e=>{e.preventDefault();cons
 $('community-logout').addEventListener('click',()=>client.auth.signOut());
 $('community-send').addEventListener('submit',async e=>{e.preventDefault();const body=$('community-message').value.trim();if(!body||!activeRoom)return;$('community-send').querySelector('button').disabled=true;const {error}=await client.from('messages').insert({room_id:activeRoom.id,sender_id:user.id,body});$('community-send').querySelector('button').disabled=false;if(error){status('MESSAGE FAILED');return}$('community-message').value='';});
 $('community-save-profile').addEventListener('click',async()=>{const display_name=$('community-display-name').value.trim().slice(0,24);if(!display_name)return;const {error}=await client.from('profiles').update({display_name}).eq('id',user.id);status(error?'PROFILE UPDATE FAILED':'PROFILE SAVED')});
-client.auth.onAuthStateChange((_event,session)=>{user=session?.user||null;if(user)showApp();else showAuth()});
-client.auth.getSession().then(({data})=>{user=data.session?.user||null;if(user)showApp();else showAuth()});
+function syncSession(session){const next=session?.user||null;if((next?.id||null)===currentUserId)return;currentUserId=next?.id||null;user=next;if(user)showApp();else showAuth()}
+client.auth.onAuthStateChange((_event,session)=>syncSession(session));
+client.auth.getSession().then(({data})=>syncSession(data.session));
 })();
