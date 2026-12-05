@@ -21,7 +21,7 @@ All links are relative, so the site works in any repository name.
 
 === B. EDIT CONTENT (open config.js, edit, commit) ===
 Everything below starts EMPTY on purpose. Empty sections show "coming soon".
-  Gaming Zone     latestVideoId, videos, games
+  Gaming Zone     youtubeChannelId (auto Videos + Shorts), videos, games
   Bike World      bikes
   Photography     gallery
   Music Zone      music

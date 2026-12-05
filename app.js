@@ -82,6 +82,18 @@
   if (latest) {
     if (YT.test(C.latestVideoId || '')) latest.appendChild(video(C.latestVideoId, 'Latest video from The Rebel Official'));
     else latest.appendChild(h('div', { 'class': 'empty' }, [h('b', { text: 'Latest video coming soon.' }), hint('Setup: put a YouTube video ID in latestVideoId in config.js.')]));
+    /* Auto-updating channel feeds: UULF = long videos, UUSH = Shorts (from channel ID) */
+    var cid = String(C.youtubeChannelId || '');
+    if (/^UC[A-Za-z0-9_-]{22}$/.test(cid)) {
+      var feed = function (sel, prefix, title, cls) {
+        var box = q(sel); if (!box) return;
+        box.appendChild(h('div', { 'class': 'ratio ' + cls }, [h('iframe', { src: 'https://www.youtube-nocookie.com/embed/videoseries?list=' + prefix + cid.slice(2), title: title, loading: 'lazy', allow: 'encrypted-media; picture-in-picture; fullscreen', allowfullscreen: '', referrerpolicy: 'strict-origin-when-cross-origin' })]));
+        box.appendChild(h('p', { 'class': 'meta', text: 'Updates automatically when you upload on YouTube.' }));
+      };
+      latest.innerHTML = '';
+      feed('#chvideos', 'UULF', 'Latest videos from The Rebel Official', 'wide');
+      feed('#chshorts', 'UUSH', 'Shorts from The Rebel Official', 'tall');
+    }
     var vl = q('#vlist');
     (C.videos || []).forEach(function (v) {
       if (!v || !YT.test(v.id || '')) return;

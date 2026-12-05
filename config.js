@@ -23,6 +23,9 @@ window.SITE = {
   /* Optional free global page-view counter (goatcounter.com). Leave "" to turn off. */
   goatcounterCode: "",
 
+  /* YouTube channel ID (auto-shows your latest Videos and Shorts on the Gaming page) */
+  youtubeChannelId: "UCffDv3-yV4mv8iPmWGXq-cA",
+
   /* GAMING ZONE: YouTube video IDs (youtube.com/watch?v=ABCDEFGHIJK -> ABCDEFGHIJK) */
   latestVideoId: "",
   videos: [
