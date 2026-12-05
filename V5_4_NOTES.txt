@@ -1,0 +1,16 @@
+THE REBEL OFFICIAL - V5.4 PROGRESSION (includes V5.1 fixes, V5.2 3D hero, V5.3 realms) - full replacement, flat upload to repo ROOT
+
+NEW: player.js (shared progression API: window.RebelPlayer), profile.html + profile.js.
+- XP per finished run (score > 0), daily cap 150 XP per game, 50 levels (XP to next = 100 * level^1.4).
+- 6 achievements, 3 daily missions (+25 XP each), daily-play streak, local top-10 per game (LOCAL, this device only), 8 avatars.
+- Export / Import progress code, Reset with confirmation. Versioned storage (rebel_v10_player). Corrupted or blocked storage is handled safely.
+- Game over message now shows "+XP" and "LEVEL UP". Old scores/nickname are imported once.
+- New games only need to call RebelArcade.save(gameKey, score); XP, missions and achievements follow automatically
+  (add the new game key to GAMES in player.js).
+
+BUG FIXED (existed since V5): personal bests were never saved for Snake/2048/Flappy/Memory/Tic Tac Toe because the first run was never counted as a best.
+Zero-score runs no longer count as a best or earn XP.
+
+NOT BUILT: weekly challenges, unlockable skins and rewards, win counter, realm-based missions, online leaderboard (none exists), sound, intro,
+Three.js realms, 13 new games. Profile is LOCAL only.
+ROLLBACK: delete player.js, profile.html, profile.js and re-upload V5.3 files over the rest.
