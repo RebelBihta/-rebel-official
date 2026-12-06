@@ -161,3 +161,10 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 
 - `scripts/validate-site.mjs` checks the current service-worker cache identifier and current theme-layout and Goldmines asset versions. Do not pin the validator to an obsolete historical cache name; when `sw.js` advances, update the expected current cache identifier in the validator in the same change.
 \n\n## NetMirror portal integration — 2026-12-06\n\n- Added `netmirror.html`, a REBEL-branded portal that attempts to display `https://netmirror.gold/` in a standard sandboxed iframe and provides a direct external fallback.\n- Added entry points from REBEL MOVIES and Explore > Entertainment; added the page to the sitemap and PWA shell (cache v42).\n- Embedded playback is only possible if NetMirror itself permits iframe loading and video playback in that context. If it blocks framing, use the direct-site link; no frame restrictions, DRM, login gates or stream protections are bypassed.\n- The portal does not scrape, copy, proxy, download, or re-host third-party streams. No NetMirror movie stream is represented as a REBEL-hosted source.\n
+
+## REBEL CINEMA discovery filters — 2026-12-06
+
+- Added responsive combined search and filters for the featured REBEL movie collection: genre, release year, language metadata (when supplied), and sort by featured order/title/year.
+- Genre and year options are generated from the existing card metadata. Language filtering is automatically enabled when `data-language` tags exist; current featured cards do not provide language tags, so the language control clearly reports that metadata is unavailable rather than guessing.
+- Added a live result count, clear-filters control and a no-results state. The filters operate on the local featured collection; the full Bingr catalogue remains an external destination.
+- Added `rebel-cinema-filters.css` and `rebel-cinema-filters.js`; advanced the service-worker shell to cache v43 and included both assets.
