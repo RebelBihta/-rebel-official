@@ -223,3 +223,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added a catalogue audit document separating studio-attributed entries from legacy records that still need individual rights-holder verification.
 - Preserved all 28 existing movie entries; no unsupported rights claims or unverified metadata corrections were introduced.
 - Added a legal-source verification checklist and explicitly recorded that physical Android/desktop playback QA remains pending.
+
+
+## 2026-12-06 — REBEL CINEMA verified bulk expansion
+- Added official Goldmines entries for Thalaivaa (2013), Dashing Detective (2017) and Theri (2016), preserving official YouTube player/fallback behavior.
+- Reconciled nine existing catalogue records against the verified Goldmines channel and added source attribution: Sembi, My Dear Bhootham, Raja The Great, RDX Love, Uppena, Do Khiladi, U Turn 2, Bheeshma and Dear Comrade.
+- Catalogue grows from 28 to 31 entries; eight legacy entries remain un-attributed and are not labelled verified.
+- Bumped Goldmines JS to v7 and PWA cache to v34; aligned the validator.
+- Manual Android/desktop playback remains pending.

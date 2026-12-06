@@ -1,13 +1,13 @@
 /* REBEL OFFICIAL V11 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v33-cinema-expansion-v11';
+const CACHE='rebel-official-v34-cinema-verified-bulk-v11';
 const SHELL=[
  './','./index.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./music.html','./quotes.html',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./rebel-stream.html','./rebel-player.html','./live.html',
  './manifest.webmanifest','./app-icon.svg','./favicon.png','./logo.png','./profile.jpg','./banner.jpg',
  './style.css?v=4','./search.css?v=1','./search.js?v=1','./theme-studio.css?v=9','./theme-layouts.css?v=3','./rebel-v17.css?v=17','./realms-v18.css?v=18','./realms-v19.css?v=19','./rebel-aaa-showcase.css?v=1','./arcade-cinema.css?v=1','./arcade-nextgen.css?v=1','./theme-studio.js?v=10','./extras.css?v=4','./luxury.css?v=1','./rebel-v11.css?v=11','./rebel-v11.js?v=11',
  './config.js?v=4','./app.js?v=6','./music-hub.css?v=5','./music-hub.js?v=2','./music-library.js?v=6','./rebel-mini-browser.css?v=2','./rebel-mini-browser.js?v=2','./extras.js?v=4','./pwa.js','./rebel-player.css','./rebel-player.js',
- './rebel-stream.css','./rebel-stream.js','./arcade.css?v=3','./arcade-library.css?v=2','./arcade-audio.css?v=1','./realm-game.css?v=1','./game-details.css?v=1','./arcade-config.js','./player.js?v=3','./arcade-core.js?v=4','./arcade-audio.js?v=1','./arcade-library.js?v=3','./arcade-cinema.js?v=1','./rebel-aaa-showcase.js?v=1','./rebel-v17.js?v=17','./realms-v12.js?v=12','./realms-v18.js?v=18','./realms-v19.js?v=19','./arcade-nextgen.js?v=1','./realm-game.js?v=1','./game-details.js?v=1','./live.css?v=1','./live.js?v=1','./creator-studio.css?v=1','./creator-studio.js?v=11','./arcade.css?v=3','./community.css?v=1','./content-feed.css?v=11','./content-feed.js?v=11','./content/rebel-content.json','./goldmines.css?v=4','./goldmines.js?v=6','./rebel-player-ux-v2.js?v=2'
+ './rebel-stream.css','./rebel-stream.js','./arcade.css?v=3','./arcade-library.css?v=2','./arcade-audio.css?v=1','./realm-game.css?v=1','./game-details.css?v=1','./arcade-config.js','./player.js?v=3','./arcade-core.js?v=4','./arcade-audio.js?v=1','./arcade-library.js?v=3','./arcade-cinema.js?v=1','./rebel-aaa-showcase.js?v=1','./rebel-v17.js?v=17','./realms-v12.js?v=12','./realms-v18.js?v=18','./realms-v19.js?v=19','./arcade-nextgen.js?v=1','./realm-game.js?v=1','./game-details.js?v=1','./live.css?v=1','./live.js?v=1','./creator-studio.css?v=1','./creator-studio.js?v=11','./arcade.css?v=3','./community.css?v=1','./content-feed.css?v=11','./content-feed.js?v=11','./content/rebel-content.json','./goldmines.css?v=4','./goldmines.js?v=7','./rebel-player-ux-v2.js?v=2'
 ];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>{
