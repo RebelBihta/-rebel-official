@@ -1,6 +1,6 @@
 /* REBEL OFFICIAL V11 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v29-goldmines-catalogue-v11';
+const CACHE='rebel-official-v30-goldmines-front-shortcut-v11';
 const SHELL=[
  './','./index.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./music.html','./quotes.html',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./rebel-stream.html','./rebel-player.html','./live.html',
