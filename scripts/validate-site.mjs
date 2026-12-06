@@ -70,6 +70,12 @@ for(const file of pages){
     if(!fs.existsSync(target))errors.push('Broken local reference in '+path.relative(root,file)+': '+raw);
   }
 }
+
+const livePage=fs.existsSync(path.join(root,'live.html'))?fs.readFileSync(path.join(root,'live.html'),'utf8'):'';
+const liveJs=fs.existsSync(path.join(root,'live.js'))?fs.readFileSync(path.join(root,'live.js'),'utf8'):'';
+if(!livePage.includes('live.css?v=2')||!livePage.includes('live.js?v=3')||!livePage.includes('load-hindi-github'))errors.push('Live TV Hindi playlist controls or assets are missing');
+if(!liveJs.includes('https://iptv-org.github.io/iptv/languages/hin.m3u')||!liveJs.includes('https://iptv-org.github.io/iptv/index.m3u')||!liveJs.includes('parseGithubHindiM3U'))errors.push('IPTV-ORG Hindi playlist loader is missing');
+
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
   for(const error of errors)console.error(' - '+error);
@@ -77,11 +83,3 @@ if(errors.length){
 }
 console.log('REBEL SITE CHECKS PASSED');
 console.log('Validated '+js.length+' JavaScript files, '+json.length+' JSON files and local references in '+pages.length+' HTML pages.');
-
-const livePage=fs.existsSync(path.join(root,'live.html'))?fs.readFileSync(path.join(root,'live.html'),'utf8'):'';
-const liveJs=fs.existsSync(path.join(root,'live.js'))?fs.readFileSync(path.join(root,'live.js'),'utf8'):'';
-if(!livePage.includes('live.css?v=2')||!livePage.includes('live.js?v=3')||!livePage.includes('load-hindi-github'))errors.push('Live TV GitHub Hindi playlist controls or assets are missing');
-if(!liveJs.includes('GITHUB_PLAYLIST')||!liveJs.includes('parseGithubHindiM3U')||!liveJs.includes('HINDI_CHANNELS'))errors.push('Live TV GitHub Hindi playlist loader is incomplete');
-
-const liveJs=fs.existsSync(path.join(root,'live.js'))?fs.readFileSync(path.join(root,'live.js'),'utf8'):'';
-if(!liveJs.includes('https://iptv-org.github.io/iptv/languages/hin.m3u')||!liveJs.includes('https://iptv-org.github.io/iptv/index.m3u')||!liveJs.includes('parseGithubHindiM3U'))errors.push('IPTV-ORG Hindi playlist loader is missing');
