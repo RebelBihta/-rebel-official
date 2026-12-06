@@ -1,3 +1,11 @@
+## 2026-12-06 — REBEL Entertainment Home v1 (development branch)
+
+- Added `entertainment.html` as a central Movies, Anime, Live TV and Music landing page with a cinematic hero and responsive category cards.
+- Added device-local Recently Opened history for hub category shortcuts, including a clear-history action; no account or sync backend is used.
+- Linked Entertainment from the homepage navigation and quick links; added the page and assets to the PWA shell and sitemap.
+- Reused existing feature pages and playback/provider flows. No media catalogue, stream, or availability claim was fabricated.
+- Branch: `feature/entertainment-home-v1`. Automated CI, deployment and physical-device checks remain pending.
+
 ## 2026-12-06 — AdSense preparation and REBEL original editorial hub
 
 - Added `rebel-journal.html` with three original practical guides on gaming setup planning, mobile cinematic reels and motorcycle pre-ride checks.
