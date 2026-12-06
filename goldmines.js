@@ -1,6 +1,13 @@
 (()=>{'use strict';
 const movies=[
-{id:'0DLIN6uYdLA',title:'Mersal',year:'2026',stars:'Thalapathy Vijay, Kajal Aggarwal, Samantha',genre:'Action',tag:'NEW RELEASE'},
+{id:'0DLIN6uYdLA',title:'Mersal',year:'2026',stars:'Thalapathy Vijay, Kajal Aggarwal, Samantha Ruth Prabhu',genre:'Action',tag:'NEW RELEASE'},
+{id:'2iyH4GMTO98',title:'Sembi',year:'2026',stars:'Kovai Sarala, Ashwin Kumar Lakshmikanthan',genre:'Drama',tag:'NEW RELEASE'},
+{id:'WAzAx_iQQt8',title:'My Dear Bhootham',year:'2026',stars:'Prabhu Deva, Ashwanth Ashokkumar, Remya Nambeesan',genre:'Comedy',tag:'FAMILY FANTASY'},
+{id:'zsLMsPSbHNY',title:'Raja The Great',year:'2026',stars:'Ravi Teja, Mehreen Pirzada, Prakash Raj',genre:'Action',tag:'BLOCKBUSTER'},
+{id:'7_1ZGFxX3pI',title:'RDX Love',year:'2026',stars:'Tejus Kancherla, Payal Rajput',genre:'Drama',tag:'FULL MOVIE'},
+{id:'Xojf144alBo',title:'Uppena',year:'2026',stars:'Panja Vaisshnav Tej, Krithi Shetty, Vijay Sethupathi',genre:'Romance',tag:'FULL MOVIE'},
+{id:'uc9wd88XRF8',title:'Do Khiladi',year:'2026',stars:'Siddharth, G. V. Prakash Kumar, Lijomol Jose',genre:'Action',tag:'ACTION HIT'},
+{id:'Bon7e5C7KNU',title:'U Turn 2',year:'2026',stars:'Sundeep Kishan, Anya Singh, Divya Ganesh',genre:'Thriller',tag:'THRILLER'},
 {id:'B6h-kQLQqec',title:'Sarrainodu',year:'2022',stars:'Allu Arjun, Rakul Preet Singh, Catherine Tresa',genre:'Action',tag:'4K ULTRA HD'},
 {id:'js4HJnv4Zu4',title:'Magadheera',year:'2018',stars:'Ram Charan, Kajal Aggarwal, Dev Gill',genre:'Drama',tag:'BLOCKBUSTER'},
 {id:'AgwszFUm_yQ',title:'Yevadu',year:'2018',stars:'Ram Charan, Allu Arjun, Shruti Haasan',genre:'Action',tag:'SUPERHIT'}
