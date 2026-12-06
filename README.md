@@ -48,3 +48,12 @@ This repository is the canonical source of truth for the website and its compani
 - A fresh 2026-12-06 deployment/source snapshot was created and verified locally; see the backup manifest for scope and checksum. The ZIP itself is not yet stored as a GitHub Release asset.
 
 See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outstanding verification tasks.
+
+## Latest batch integration — 2026-12-06
+
+- REBEL Cinema Goldmines catalogue is merged into `main` (17 curated entries; official YouTube embeds remain subject to owner/embed/region restrictions).
+- REBEL MOVIES native player UX adds persistent speed (0.5×–2×), volume, keyboard controls and clearer buffering/error feedback in `rebel-player-ux-v2.js`.
+- Installed PWA update prompt and network-only update metadata handling are already present in the current main-branch `pwa.js` / `sw.js`; do not duplicate them.
+- Native Android app update checker/download/install guidance already exists in `android-app/.../MainActivity.kt`; current manifest uses fresh-install mode because the release signing key is not stable for in-place updates.
+- PWA manifest includes a Music Zone home-screen shortcut; the service-worker shell caches the movie player UX script.
+- Android update delivery is gated by a stable, permanent signing key. Do not publish a rotating-key APK as an in-place update.

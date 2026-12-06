@@ -1,3 +1,13 @@
+## 2026-12-06 — Batch integration: REBEL MOVIES UX and PWA shortcuts
+
+- Added the REBEL MOVIES player UX module with persistent speed and volume preferences, keyboard controls, and buffering/error status feedback.
+- Added the Music Zone home-screen shortcut to the PWA manifest.
+- Added the new player UX script to the PWA shell and bumped the cache to `rebel-official-v23-batch-release`.
+- Confirmed the installed-PWA update dialog and network-only `app-update.json` fetch already exist in main; the pending update-prompt PR is functionally superseded by current main code.
+- Confirmed Creator Studio/offline content-feed assets are already in the current PWA shell; only the missing Music shortcut was needed from the older media-studio PR.
+- Native Android updater is already implemented in `MainActivity.kt`; APK update remains fresh-install while release signing-key continuity is not guaranteed.
+- Android physical-device tests and production deployment checks remain separate release gates.
+
 ## 2026-12-06 — REBEL Cinema Goldmines Edition
 
 - Added dedicated `goldmines.html` page with responsive black/red/gold cinema styling, verified Goldmines catalogue cards, title/star search, genre filters and in-page YouTube playback.

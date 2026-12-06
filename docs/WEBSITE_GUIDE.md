@@ -98,3 +98,10 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The page embeds official YouTube playback; embedding restrictions, availability, ads, age gates and login requirements remain under YouTube's control. Never download/rehost copyrighted films or bypass platform controls.
 - See `REBEL-CINEMA-GOLDMINES.md` for the initial catalogue and QA checklist.
 
+
+## REBEL MOVIES player controls (batch integration)
+
+- `rebel-player-ux-v2.js` adds persistent playback speed from 0.5× to 2× and volume for the native REBEL video element.
+- Keyboard controls while the player modal is open: Space toggles play/pause, Left/Right seeks 10 seconds, M toggles mute. Inputs/selects/buttons retain normal keyboard behavior.
+- Buffering, playing and media error states update the player status text. Only configured authorised HTTPS MP4/HLS sources are used; no source scraping or provider bypass is added.
+- The PWA home-screen manifest includes a Music Zone shortcut. Service-worker cache version must be bumped when local shell assets change.
