@@ -1,3 +1,12 @@
+## 2026-12-06 — Unified My Entertainment Library v1 (development branch)
+
+- Rebuilt the existing My List page into a unified local-first library with All Saved, Movies, Anime, Music, Live TV and Recent views, search, sorting, counts and per-view clear controls.
+- Reads existing movie list, music favourites/recent, Live TV favourites/recent, Search recent terms and Entertainment Home recent sections without changing their original storage formats.
+- Added Anime save/unsave and recently opened history; added recently opened Cinema title history.
+- Unsave/remove actions update their original local storage collection. No account, cloud sync, paid API, new media source or playback promise is introduced.
+- Added My Library navigation links, responsive/keyboard/reduced-motion styling, PWA cache v57 and AI-readable documentation/validator coverage.
+- Branch: `feature/unified-my-library-v1`. CI, merge, deployment and physical-device testing pending.
+
 ## 2026-12-06 — Unified Entertainment Search v2 (development branch)
 
 - Upgraded the existing Search page rather than creating a duplicate search destination.
