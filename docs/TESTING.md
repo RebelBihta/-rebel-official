@@ -1,0 +1,38 @@
+# Testing and Verification Log
+
+Last repository inspection: 2026-12-06.
+
+## Automated checks present
+
+| Check | Workflow | Status from source inspection |
+|---|---|---|
+| Website JS/JSON/local page-reference validation | `.github/workflows/site-quality.yml` | Workflow configured; latest run not inspected |
+| Android Gradle build | `.github/workflows/android-app.yml` | Workflow configured; latest run not inspected |
+
+## Manual website smoke tests required
+
+- [ ] Homepage loads at production URL over HTTPS.
+- [ ] Navigation links and all major pages load.
+- [ ] Mobile layout checked at narrow phone width and desktop width.
+- [ ] Theme selection and persistence work across page navigation.
+- [ ] Music/media embeds obey provider restrictions and play as expected.
+- [ ] Arcade/game launch and touch controls work on Android.
+- [ ] PWA install, offline fallback and service-worker update behave correctly.
+- [ ] Sitemap, robots, canonical and metadata are valid.
+
+## Manual Android smoke tests required
+
+- [ ] Clean install on supported Android device.
+- [ ] Native navigation and all seven themes.
+- [ ] WebView navigation, external links and file chooser.
+- [ ] HTML5 audio/video, fullscreen and playback resume.
+- [ ] Download Manager integration and notification.
+- [ ] Offline cached-page behavior.
+- [ ] Update manifest fetch and update popup.
+- [ ] APK download and Android install confirmation.
+- [ ] In-place update only if same signing certificate is verified.
+- [ ] Fresh-install path if CI rotates signing key.
+
+## Evidence policy
+
+Do not mark a test as passed based only on source code or a successful CI configuration. Record the actual workflow run URL, device/browser, OS version, test date and outcome. Mark unexecuted checks as **NOT RUN**.
