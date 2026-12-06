@@ -347,10 +347,11 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle("REBEL V$versionName — FRESH INSTALL")
             .setMessage(
-                "A new REBEL version is ready!\\n\\n$notes\\n\\n" +
-                "IMPORTANT: This release uses a fresh app signature. First uninstall your current REBEL app. " +
-                "Then open the official download page, download the new APK and install it. " +
-                "Your locally saved favourites and app settings may be lost."
+                """A new REBEL version is ready!
+
+$notes
+
+IMPORTANT: This release uses a fresh app signature. First uninstall your current REBEL app. Then open the official download page, download the new APK and install it. Your locally saved favourites and app settings may be lost."""
             )
             .setPositiveButton("OPEN UPDATE PAGE") { _, _ ->
                 try {
