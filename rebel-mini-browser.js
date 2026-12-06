@@ -3,6 +3,7 @@ const frame=document.getElementById('rmb-frame');if(!frame)return;
 const input=document.getElementById('rmb-address'),form=document.getElementById('rmb-search-form');
 const back=document.getElementById('rmb-back'),forward=document.getElementById('rmb-forward'),reload=document.getElementById('rmb-reload'),home=document.getElementById('rmb-home'),external=document.getElementById('rmb-open-external');
 const HOME='https://music.youtube.com/';let history=[HOME],position=0;
+window.addEventListener('rebel:music-search',event=>{const q=String(event.detail?.query||'').trim();if(!q)return;input.value=q;navigate(HOME+'search?q='+encodeURIComponent(q));const section=document.getElementById('rebel-mini-browser');if(section)section.scrollIntoView({behavior:'smooth',block:'start'});});
 function setButtons(){back.disabled=position<=0;forward.disabled=position>=history.length-1;external.href=history[position];}
 function navigate(url,remember=true){let parsed;try{parsed=new URL(url)}catch(_){return}
 if(parsed.protocol!=='https:'||!(parsed.hostname==='music.youtube.com'||parsed.hostname==='www.youtube.com'||parsed.hostname==='youtube.com')){input.setCustomValidity('Please use the official YouTube Music destination.');input.reportValidity();return}
