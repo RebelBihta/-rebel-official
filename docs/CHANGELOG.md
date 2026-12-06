@@ -1,3 +1,12 @@
+## 2026-12-06 — Unified Entertainment Search v2 (development branch)
+
+- Upgraded the existing Search page rather than creating a duplicate search destination.
+- Added category filters for Movies, Anime, Live TV, Music, Gaming, Pages and Creator content.
+- Search indexes real catalogue cards from the existing Movies, Anime and Arcade pages, plus official live destinations from REBEL LIVE; it retains the existing music catalogue and published Creator feed.
+- Added year/genre refinements only where actual catalogue metadata exists, plus up to eight device-local recent searches and a clear-history action.
+- Added responsive refinements and bumped search asset/PWA cache versions. Provider links and playback behavior remain unchanged; no streams or availability are fabricated.
+- Branch: `feature/unified-entertainment-search-v2`. CI, merge, deployment and physical-device checks pending.
+
 ## 2026-12-06 — REBEL Entertainment Home v1 (development branch)
 
 - Added `entertainment.html` as a central Movies, Anime, Live TV and Music landing page with a cinematic hero and responsive category cards.
