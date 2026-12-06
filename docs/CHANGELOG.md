@@ -1,3 +1,9 @@
+## 2026-12-06 — Repair stale PWA validation expectations
+
+- Updated the site validator to check the active V41 service-worker cache and current theme-layout v3 assets instead of an obsolete V36 cache identifier.
+- Kept the Goldmines asset checks focused on the current `goldmines.css?v=4` and `goldmines.js?v=9` entries already present in the PWA shell.
+- No runtime player, catalogue or playback-source behavior changed.
+
 ## 2026-12-06 — REBEL CINEMA in-page player source workflow
 
 - Clarified the built-in native video player requirements: direct HTTPS MP4/HLS streams that REBEL is authorized to play, with optional WebVTT subtitles.
