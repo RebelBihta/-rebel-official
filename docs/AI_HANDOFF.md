@@ -212,3 +212,17 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - `sw.js` cache name is `rebel-official-v26-theme-layouts-v2`; shell references updated theme assets.
 - Site validator now checks the seven theme IDs, four layout profiles, ten core page references and service-worker cache version.
 - CI, production merge/deployment, browser screenshots and Android physical-device tests are still required. Keep all existing ZIP archives and historical releases unchanged.
+
+
+## 2026-12-06 — V10 Theme Studio v2 release state
+
+- PR #95 merged to `main`: https://github.com/RebelBihta/-rebel-official/pull/95.
+- Release commit: `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
+- Seven Theme Studio choices are preserved and mapped to four page-composition profiles: Luxury Editorial, Cinematic, Gaming HUD and Minimal.
+- Theme layout stylesheet v2 is loaded by Theme Studio; 33 theme-enabled pages now use refreshed CSS/JS cache URLs.
+- Service worker cache: `rebel-official-v26-theme-layouts-v2`.
+- Automated site validator passed in workflow `47652663067`; GitHub Pages build/deploy passed in workflow `47652662045`.
+- V10 source snapshot artifact: ID `15989130768`, run `47652625787`; inner ZIP SHA-256 `9e7a2b188d2b65f41f693b7b7f4bbea0c699c0d48e7caa6685252693de801e69`. Artifact retained until 2027-01-05T13:02:35Z.
+- Do not claim visual regression or Android physical-device tests passed. These remain manual release checks.
+- Preserve all prior ZIP archives and release backups. Future changes must update this handoff, changelog, testing evidence and backup manifest.
+
