@@ -30,7 +30,7 @@ function isYoutubeUrl(value) {
   try { const u=new URL(value); return u.protocol==='https:' && (u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be'); } catch (_) { return false; }
 }
 function parseGithubHindiM3U(text) {
-  const lines=text.replace(/^\\uFEFF/,'').split(/\\r?\\n/); const parsed=[]; let meta=null;
+  const lines=text.replace(/^\uFEFF/,'').split(/\\r?\\n/); const parsed=[]; let meta=null;
   for(const raw of lines){const line=raw.trim();if(!line)continue;
     if(line.startsWith('#EXTINF')){
       const comma=line.lastIndexOf(',');
@@ -47,7 +47,7 @@ function parseGithubHindiM3U(text) {
   return parsed;
 }
 async function loadHindiGithub(){
-  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING GITHUB PLAYLIST…';$('player-status').textContent='FETCHING IPTV-ORG HINDI PLAYLIST';
+  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING IPTV-ORG PLAYLIST…';$('player-status').textContent='FETCHING IPTV-ORG HINDI PLAYLIST';
   try{
     const response=await fetch(GITHUB_PLAYLIST,{cache:'no-store'});
     if(!response.ok)throw new Error('Playlist request failed');
