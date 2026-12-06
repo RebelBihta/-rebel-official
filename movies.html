@@ -58,6 +58,7 @@ body{margin:0;background:radial-gradient(ellipse at 70% -10%,#391116 0,transpare
 .rm-poster{position:relative;aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 20%,#56202a,#171114 65%)}
 .rm-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
 .rm-card:hover .rm-poster img{transform:scale(1.06)}
+.rm-hero-bg[src^="data:image/gif"]{opacity:0}.rm-poster img[src^="data:image/gif"]{display:none}.rm-poster-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:15px;background:radial-gradient(ellipse at 75% 18%,#a52a3b88,transparent 38%),linear-gradient(145deg,#28131a,#09090c 72%);color:#fff}.rm-poster-fallback:before{content:"REBEL FEATURED";position:absolute;top:14px;left:14px;padding:5px 7px;border:1px solid #ffffff45;border-radius:3px;color:#f1c9a2;font-size:8px;font-weight:900;letter-spacing:.18em}.rm-poster-fallback strong{max-width:95%;font:clamp(17px,2.3vw,25px)/1.02 "Archivo Black",sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-shadow:0 3px 18px #000}.rm-poster-fallback small{margin-top:8px;color:#d8b5b8;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
 .rm-poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#090809d9,transparent)}
 .rm-rating{position:absolute;z-index:1;top:10px;left:10px;padding:6px 8px;border:1px solid #ffffff36;border-radius:4px;background:#080808b8;color:#f3d99d;font-size:10px;font-weight:900}
 .rm-card-body{padding:12px}
@@ -106,14 +107,13 @@ body{margin:0;background:radial-gradient(ellipse at 70% -10%,#391116 0,transpare
 </nav></div></header>
 <main class="rm-page">
 <section class="rv17-bingr-hub" aria-labelledby="rv17-bingr-title"><span class="rv17-bingr-kicker">THE REBEL OFFICIAL × BINGR</span><h2 id="rv17-bingr-title">YOUR LIVE ENTERTAINMENT UNIVERSE.</h2><p>Browse Bingr’s live catalogue for current posters, search, title details and availability. REBEL’s featured picks below are a curated shortcut; the live catalogue opens directly on Bingr.</p><div class="rv17-bingr-links"><a class="primary" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN BINGR LIVE ↗</a><a href="https://bingr.st/explore" target="_blank" rel="noopener noreferrer">DISCOVER</a><a href="https://bingr.st/movies" target="_blank" rel="noopener noreferrer">MOVIES</a><a href="https://bingr.st/tv" target="_blank" rel="noopener noreferrer">TV SHOWS</a><a href="https://bingr.st/anime" target="_blank" rel="noopener noreferrer">ANIME</a><a href="https://bingr.st/sports" target="_blank" rel="noopener noreferrer">LIVE SPORTS</a></div></section>
-<div class="rm-head"><div class="rm-wordmark">REBEL <b>MOVIES</b></div><div class="r
+<div class="rm-head"><div class="rm-wordmark">REBEL <b>MOVIES</b></div><div class="rm-head-actions"><a class="rm-btn" href="index.html">← HOME</a><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">FULL BINGR CATALOGUE ↗</a></div></div>
 <section class="rm-bingr-live" id="rmBingrLive" aria-label="Live Bingr movie and entertainment catalogue">
  <div class="rm-bingr-live-head"><div><p class="rm-eyebrow"><span class="rm-live-dot"></span> LIVE CATALOGUE · POWERED BY BINGR</p><h2>DISCOVER <span>WHAT'S ON</span></h2><p>Live movies, shows, anime and sports catalogue — browse the current Bingr listings here.</p></div><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN FULL BINGR ↗</a></div>
  <div class="rm-bingr-frame-wrap"><iframe class="rm-bingr-frame" src="https://bingr.st/home" title="Bingr live entertainment catalogue" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
  <div class="rm-bingr-fallback"><span>If the catalogue does not appear inside this frame, open Bingr directly — its full live catalogue is still one tap away.</span><a href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">BROWSE BINGR ↗</a></div>
  <p class="rm-bingr-caption">Bingr supplies its own live listings, artwork and availability. REBEL does not copy or host third-party videos or catalogue assets.</p>
 </section>
-m-head-actions"><a class="rm-btn" href="index.html">← HOME</a><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener">FULL BINGR CATALOGUE ↗</a></div></div>
 <nav class="rm-nav" aria-label="Entertainment categories">
 <a class="active" href="#discover">DISCOVER</a><a href="https://bingr.st/movies" target="_blank" rel="noopener">MOVIES ↗</a><a href="https://bingr.st/tv" target="_blank" rel="noopener">TV SHOWS ↗</a><a href="https://bingr.st/anime" target="_blank" rel="noopener">ANIME ↗</a><a href="https://bingr.st/sports" target="_blank" rel="noopener">LIVE SPORTS ↗</a><a href="https://bingr.st/explore" target="_blank" rel="noopener">EXPLORE ↗</a>
 </nav>
@@ -170,6 +170,7 @@ m-head-actions"><a class="rm-btn" href="index.html">← HOME</a><a class="rm-btn
 <script>
 (function(){
 const grid=document.getElementById('rmGrid'),cards=[...grid.querySelectorAll('.rm-card')],query=document.getElementById('rmQuery'),empty=document.getElementById('rmEmpty');
+cards.forEach(card=>{const poster=card.querySelector('.rm-poster'),img=poster&&poster.querySelector('img');if(img&&img.getAttribute('src')&&img.getAttribute('src').startsWith('data:image/gif')){const fallback=document.createElement('div');fallback.className='rm-poster-fallback';const title=document.createElement('strong');title.textContent=card.dataset.title;const genre=document.createElement('small');genre.textContent=(card.dataset.genre||'FEATURED').split('·')[0].trim();fallback.append(title,genre);poster.appendChild(fallback)}});
 function filter(){const q=query.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const match=c.dataset.title.toLowerCase().includes(q)||c.dataset.genre.toLowerCase().includes(q)||c.dataset.year.includes(q);c.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'}
 document.getElementById('rmSearch').addEventListener('submit',e=>{e.preventDefault();filter();if(!cards.some(c=>c.style.display!=='none'))window.open('https://bingr.st/explore','_blank','noopener')});
 query.addEventListener('input',filter);
