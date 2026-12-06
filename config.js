@@ -24,7 +24,7 @@ window.SITE = {
   email: "shekharsumanbihta@gmail.com",
 
   /* Google AdSense publisher ID. Add your own ca-pub-XXXXXXXXXXXXXXXX after adding this site in AdSense. */
-  adsenseClientId: "",
+  adsenseClientId: "ca-pub-1172629988143668",
 
   /* Counter.dev analytics (private dashboard at counter.dev). Leave id "" to turn off. */
   counterDevId: "6c8dfeef-45fe-436e-a82d-1404971db086",
