@@ -1,3 +1,9 @@
+## 2026-12-06 — NetMirror iframe compatibility refresh
+
+- Removed extra iframe sandbox restrictions and enabled eager loading with a strict-origin referrer policy to avoid REBEL-imposed restrictions that can interfere with provider scripts.
+- Advanced PWA cache to v44 and updated the site validator and AI-readable guide.
+- NetMirror server-side frame restrictions remain outside REBEL's control; direct-site fallback remains available.
+
 ## 2026-12-06 — REBEL CINEMA discovery filters
 
 - Added responsive genre, release-year, language-metadata and sorting controls to the featured movie collection.
