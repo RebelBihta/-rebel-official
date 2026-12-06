@@ -262,3 +262,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - To connect: add `https://rebelbihta.github.io/-rebel-official/` in AdSense Sites, copy the publisher ID from the account, add it to `config.js`, commit, then request review in AdSense after the code is live. Complete payments/profile tasks in the account.
 - Google reviews the whole site; adding a script or articles does not guarantee approval. Before requesting review, audit third-party video/movie/TV/embed pages, remove misleading availability claims, and keep monetisation off pages with unlicensed or non-content material.
 - Do not click own ads, ask others to click, buy traffic or use click-exchange/autosurf services. AdSense activation and ads.txt status must be checked in the owner's account.
+
+
+## Google AdSense publisher integration — 2026-12-06
+
+- Configured the owner-supplied public publisher ID `ca-pub-1172629988143668` in `config.js`; the existing guarded `adsense.js` loader now activates on pages that include it.
+- Added root `ads.txt` with the matching Google seller authorization line: `google.com, pub-1172629988143668, DIRECT, f08c47fec0942fa0`.
+- The homepage and REBEL Journal load the guarded AdSense loader. No ad-unit slot IDs were supplied, so no manual ad units were fabricated; enable Auto ads or create ad units in the AdSense account after the site is added and verified.
+- GitHub Pages project-site path means the file is expected at `https://rebelbihta.github.io/-rebel-official/ads.txt`; confirm AdSense's requested domain/path and site verification for the exact property added in the account.
+- Publisher code presence is not content originality or approval. AdSense review, ads.txt crawl, and actual ad serving remain pending.
