@@ -92,14 +92,24 @@ async function loadIndia(){
 }
 function render(){
   const root=$('channel-list');root.replaceChildren();
-  if(!channels.length){const p=document.createElement('p');p.className='empty';p.textContent='No playable channel entries found. Import an M3U playlist.';root.append(p);return;}
-  channels.forEach(ch=>{
-    const b=document.createElement('button');b.className='channel-item';b.type='button';b.textContent=ch.name||'Live channel';
-    const s=document.createElement('small');s.textContent=ch.type==='youtube'?'OFFICIAL YOUTUBE · OPEN ↗':ch.type.toUpperCase()+' · PLAY';b.append(s);
+  const query=($('channel-search')?.value||'').trim().toLocaleLowerCase();
+  const filtered=channels.filter(ch=>(String(ch.name||'')+' '+String(ch.group||'')).toLocaleLowerCase().includes(query));
+  const count=$('channel-count');
+  if(count)count.textContent=channels.length?(query?(filtered.length+' MATCHES · '+channels.length+' CHANNELS'):(channels.length+' CHANNELS AVAILABLE')):'No channels loaded';
+  if(!channels.length||!filtered.length){
+    const p=document.createElement('p');p.className='empty';
+    p.textContent=!channels.length?'Load India Channels or import an M3U playlist to start searching.':'No channels match “'+query+'”. Try another channel name or category.';
+    root.append(p);return;
+  }
+  filtered.forEach(ch=>{
+    const b=document.createElement('button');b.className='channel-item';b.type='button';
+    const name=document.createElement('strong');name.textContent=ch.name||'Live channel';b.append(name);
+    const s=document.createElement('small');s.textContent=(ch.group||'INDIA')+' · '+(ch.type==='youtube'?'OFFICIAL YOUTUBE · OPEN ↗':ch.type.toUpperCase()+' · PLAY');b.append(s);
     b.addEventListener('click',()=>{if(ch.type==='youtube'){window.open(ch.url,'_blank','noopener,noreferrer');$('player-status').textContent='OPENING YOUTUBE';}else play(ch.url,ch.name||'Live channel');});root.append(b);
   });
 }
 $('load-hindi-github').addEventListener('click',loadIndia);
+$('channel-search').addEventListener('input',render);
 $('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom stream'));
 $('stream-url').addEventListener('keydown',e=>{if(e.key==='Enter')play($('stream-url').value,'Custom stream');});
 $('m3u-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{channels=parseM3U(await f.text());render();$('player-status').textContent=channels.length+' ENTRIES LOADED FROM FILE';}catch(_){$('player-status').textContent='PLAYLIST COULD NOT BE READ';}e.target.value='';});
