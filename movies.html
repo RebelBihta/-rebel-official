@@ -194,6 +194,9 @@ body{background:radial-gradient(ellipse at 80% -12%,#123a65 0,transparent 38%),l
 }
 html,body{overscroll-behavior-y:auto}
 
+
+/* REBEL one-tap movie player */
+.rm-watch-card{width:min(1100px,100%);background:#07111f;border-color:#31577b}.rm-watch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#dcecff;font-weight:900;letter-spacing:.08em;font-size:12px}.rm-watch-frame{width:100%;aspect-ratio:16/9;background:#000}.rm-watch-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}.rm-watch-note{margin:0;padding:10px 15px 14px;color:#9db2ca;font-size:10px;line-height:1.6}.rm-watch-card .rm-close{top:10px;right:10px;background:#07111f;border-color:#6d8eae}
 </style>
   <link rel="stylesheet" href="rebel-cinema-v15.css?v=15">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
@@ -276,7 +279,7 @@ html,body{overscroll-behavior-y:auto}
 </section>
 <footer class="rm-footer"><span>© <span class="yr"></span> THE REBEL OFFICIAL · REBELBIHTA</span><span><a href="index.html">HOME</a> · <a href="https://bingr.st/home" target="_blank" rel="noopener">BINGR CATALOGUE ↗</a></span></footer>
 </main>
-<div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><img class="rm-modal-img" id="rmModalImg" alt=""><div class="rm-modal-body"><h2 id="rmModalTitle"></h2><div class="rm-meta" id="rmModalMeta"></div><p id="rmModalDesc"></p><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener">▶ OPEN TITLE ON BINGR</a></div></div></div>
+<div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card rm-watch-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><div class="rm-watch-top"><span id="rmWatchTitle">NOW PLAYING</span><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener noreferrer">OPEN PROVIDER ↗</a></div><div class="rm-watch-frame"><iframe id="rmWatchFrame" title="Movie playback" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="rm-watch-note">Playback and autoplay depend on the provider and its embed permissions. If the player does not load here, use OPEN PROVIDER.</p></div></div>
 
 <script>
 (function(){
@@ -305,8 +308,9 @@ function showPosterFallback(card){const poster=card.querySelector('.rm-poster');
 function filter(){const q=query.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const match=c.dataset.title.toLowerCase().includes(q)||c.dataset.genre.toLowerCase().includes(q)||c.dataset.year.includes(q);c.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'}
 document.getElementById('rmSearch').addEventListener('submit',e=>{e.preventDefault();filter();if(!cards.some(c=>c.style.display!=='none'))window.open('https://bingr.st/explore','_blank','noopener')});
 query.addEventListener('input',filter);
-const modal=document.getElementById('rmModal'),close=()=>modal.classList.remove('open');
-cards.forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('.rm-card-link'))return;document.getElementById('rmModalTitle').textContent=card.dataset.title;document.getElementById('rmModalDesc').textContent=card.dataset.description;document.getElementById('rmModalMeta').innerHTML='<span>★ '+card.dataset.rating+'</span><span>'+card.dataset.year+'</span><span>'+card.dataset.genre+'</span>';const img=card.querySelector('img');document.getElementById('rmModalImg').src=img.src;document.getElementById('rmModalImg').alt=img.alt;document.getElementById('rmModalWatch').href=card.querySelector('.rm-card-link').href;modal.classList.add('open')})});
+const modal=document.getElementById('rmModal'),close=()=>{modal.classList.remove('open');document.getElementById('rmWatchFrame').src='about:blank'};
+function openMovie(card){const url=card.querySelector('.rm-card-link').href;document.getElementById('rmWatchTitle').textContent=card.dataset.title+' · REBEL PLAYER';document.getElementById('rmModalWatch').href=url;modal.classList.add('open');document.getElementById('rmWatchFrame').src=url}
+cards.forEach(card=>{card.addEventListener('click',e=>{e.preventDefault();openMovie(card)})});
 document.getElementById('rmClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
