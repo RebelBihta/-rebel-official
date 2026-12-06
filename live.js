@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id);
 const video = $('live-video');
 let hls = null, channels = [];
-const GITHUB_PLAYLIST = 'https://iptv-org.github.io/iptv/languages/hin.m3u';
+const GITHUB_PLAYLIST = 'https://iptv-org.github.io/iptv/countries/in.m3u';
+const HINDI_PLAYLIST = 'https://iptv-org.github.io/iptv/languages/hin.m3u';
 const MASTER_PLAYLIST = 'https://iptv-org.github.io/iptv/index.m3u';
 const validStream = value => {
   try {
@@ -29,8 +30,8 @@ function play(url, title) {
 function isYoutubeUrl(value) {
   try { const u=new URL(value); return u.protocol==='https:' && (u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be'); } catch (_) { return false; }
 }
-function parseGithubHindiM3U(text) {
-  const lines=text.replace(/^\uFEFF/,'').split(/\\r?\\n/); const parsed=[]; let meta=null;
+function parseGithubIndiaM3U(text) {
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/); const parsed=[]; let meta=null;
   for(const raw of lines){const line=raw.trim();if(!line)continue;
     if(line.startsWith('#EXTINF')){
       const comma=line.lastIndexOf(',');
@@ -47,17 +48,17 @@ function parseGithubHindiM3U(text) {
   return parsed;
 }
 async function loadHindiGithub(){
-  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING IPTV-ORG PLAYLIST…';$('player-status').textContent='FETCHING IPTV-ORG HINDI PLAYLIST';
+  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING INDIA CHANNELS…';$('player-status').textContent='FETCHING IPTV-ORG HINDI PLAYLIST';
   try{
     const response=await fetch(GITHUB_PLAYLIST,{cache:'no-store'});
     if(!response.ok)throw new Error('Playlist request failed');
-    const text=await response.text();const imported=parseGithubHindiM3U(text);
-    if(!imported.length)throw new Error('No matching channels found');
-    channels=imported;render();$('player-status').textContent=channels.length+' HINDI CHANNELS LOADED · IPTV-ORG';
+    const text=await response.text();const imported=parseGithubIndiaM3U(text);
+    if(!imported.length)throw new Error('No supported HLS or YouTube entries found');
+    channels=imported;render();$('player-status').textContent=channels.length+' INDIA CHANNELS LOADED · IPTV-ORG';
   }catch(error){
-    $('player-status').textContent='IPTV-ORG LIST UNAVAILABLE · OPEN MASTER M3U';
-    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='iptv-org Hindi playlist could not be fetched in this browser. Open the MASTER M3U link or retry later.';status.append(p);
-  }finally{button.disabled=false;button.textContent='LOAD HINDI CHANNELS FROM IPTV-ORG';}
+    $('player-status').textContent='INDIA PLAYLIST UNAVAILABLE · RETRY OR IMPORT M3U';
+    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='iptv-org India playlist could not be fetched or had no supported HLS/YouTube entries. Try again, open the source playlist, or import the M3U file.';status.append(p);
+  }finally{button.disabled=false;button.textContent='LOAD INDIA CHANNELS FROM IPTV-ORG';}
 }
 function render() {
   const root = $('channel-list'); root.replaceChildren();
