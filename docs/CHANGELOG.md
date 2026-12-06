@@ -331,3 +331,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Preserved the authorised REBEL Player source flow and existing provider links; no unverified cast, ratings or stream sources are fabricated.
 - Added responsive detail styling and PWA cache assets; cache advanced to v39.
 - CI and live browser/device rendering checks are pending for this commit.
+
+
+## 2026-12-06 — REBEL LIVE India playlist and M3U parser fix
+
+- Replaced the default Hindi-only source with iptv-org's India country playlist (`countries/in.m3u`), as requested.
+- Fixed the newline parser so actual M3U entries are separated correctly; the previous escaped regex could cause zero channels to load.
+- Updated Live TV labels/source link, site validator and PWA cache to `rebel-official-v48-iptv-org-india`.
+- HLS playback remains dependent on stream availability, CORS, browser/device support and broadcaster restrictions; unsupported formats are skipped.
