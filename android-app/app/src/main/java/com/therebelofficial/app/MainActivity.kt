@@ -541,6 +541,10 @@ class MainActivity : Activity() {
         val existing = prefs.getStringSet("recent_pages", emptySet())?.toMutableSet() ?: mutableSetOf()
         existing.remove(url)
         existing.add(url)
+        if (existing.size > 30) {
+            val oldest = existing.minByOrNull { prefs.getLong("recent_at:" + it, 0L) }
+            if (oldest != null) existing.remove(oldest)
+        }
         prefs.edit().putStringSet("recent_pages", existing)
             .putString("recent_title:" + url, title)
             .putLong("recent_at:" + url, System.currentTimeMillis())
