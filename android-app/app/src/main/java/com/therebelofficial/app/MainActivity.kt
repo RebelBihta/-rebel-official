@@ -550,9 +550,9 @@ class MainActivity : Activity() {
             .setPositiveButton("SEARCH") { _, _ ->
                 val query = field.text.toString().trim()
                 if (query.isNotEmpty()) {
-                    val url = "https://www.google.com/search?q=" + Uri.encode("site:rebelbihta.github.io/-rebel-official/ $query")
-                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) {
-                        Toast.makeText(this, "Search is unavailable", Toast.LENGTH_SHORT).show()
+                    val url = baseUrl + "search.html?q=" + Uri.encode(query)
+                    try { loadUrl(url) } catch (_: Exception) {
+                        Toast.makeText(this, "REBEL search is unavailable", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
