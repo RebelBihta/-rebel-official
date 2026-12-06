@@ -42,5 +42,7 @@ function show(card){
 document.addEventListener('click',event=>{const card=event.target.closest('#rmGrid .rm-card');if(card)show(card)},true);
 const close=document.getElementById('rmClose');close?.addEventListener('click',()=>{panel.innerHTML=''});
 modal.addEventListener('click',event=>{if(event.target===modal)panel.innerHTML=''});
+const resumeId=new URLSearchParams(location.search).get('resume');if(resumeId){const resumeCard=all.find(card=>{const url=card.querySelector('.rm-card-link')?.href||'';const id=(url.match(/\\/movie\\/(\\d+)/)||[])[1]||card.dataset.title||'';return String(id)===String(resumeId)});if(resumeCard)resumeCard.click()}
+
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!modal.classList.contains('open'))panel.innerHTML=''});
 })();
