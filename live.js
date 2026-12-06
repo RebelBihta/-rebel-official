@@ -4,7 +4,8 @@ const $ = id => document.getElementById(id);
 const video = $('live-video');
 let hls = null, channels = [];
 const STORE_FAV='rebel-live-favourites-v1', STORE_RECENT='rebel-live-recent-v1';
-let activeView='all', activeCategory='all', activeSort='default';
+let activeView='all', activeCategory='all', activeSort='default', activeLanguage='all', activeQuality='all';
+let epgPrograms=new Map();
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch(_){return fallback;}};
 let favourites=readStore(STORE_FAV,[]), recent=readStore(STORE_RECENT,[]);
 if(!Array.isArray(favourites))favourites=[];if(!Array.isArray(recent))recent=[];
@@ -63,7 +64,11 @@ function parseM3U(text){
   for(const raw of lines){const line=raw.trim();if(!line)continue;
     if(line.startsWith('#EXTINF')){
       const comma=line.lastIndexOf(',');
-      meta={name:comma>=0?line.slice(comma+1).trim():'Live channel',logo:(line.match(/tvg-logo="([^"]+)"/i)||[])[1]||'',id:(line.match(/tvg-id="([^"]+)"/i)||[])[1]||'',group:(line.match(/group-title="([^"]+)"/i)||[])[1]||'India'};
+      const name=comma>=0?line.slice(comma+1).trim():'Live channel';
+      const language=(line.match(/tvg-language="([^"]+)"/i)||[])[1]||'';
+      const qualityText=[name,(line.match(/tvg-name="([^"]+)"/i)||[])[1]||''].join(' ');
+      const quality=/(4k|uhd|2160p|1080[pi]|720p|hd)/i.test(qualityText)?'hd':/(480p|576p|sd)/i.test(qualityText)?'sd':'unknown';
+      meta={name,logo:(line.match(/tvg-logo="([^"]+)"/i)||[])[1]||'',id:(line.match(/tvg-id="([^"]+)"/i)||[])[1]||'',group:(line.match(/group-title="([^"]+)"/i)||[])[1]||'India',language,quality};
     }else if(!line.startsWith('#')){
       const type=streamKind(line)||(isYoutubeUrl(line)?'youtube':'');
       if(type&&!parsed.some(ch=>ch.url===line))parsed.push({... (meta||{name:'Live channel',logo:'',group:'India'}),url:line,type});
@@ -110,6 +115,37 @@ function playChannel(ch){
  else play(ch.url,ch.name||'Live channel');
  render();
 }
+function detectLanguage(ch){
+ const raw=String(ch.language||'').trim();if(raw)return raw.split(/[;,]/)[0].trim();
+ const t=(String(ch.name||'')+' '+String(ch.group||'')).toLowerCase();
+ const hints=[['Hindi',/hindi|hin|हिंदी/],['English',/english|eng/],['Bhojpuri',/bhojpuri|भोजपुरी/],['Tamil',/tamil|தமிழ்/],['Telugu',/telugu|తెలుగు/],['Malayalam',/malayalam|മലയാളം/],['Kannada',/kannada|ಕನ್ನಡ/],['Bengali',/bengali|বাংলা/],['Marathi',/marathi|मराठी/],['Punjabi',/punjabi|ਪੰਜਾਬੀ/],['Urdu',/urdu|اردو/]];
+ const hit=hints.find(x=>x[1].test(t));return hit?hit[0]:'';
+}
+function xmltvTime(v){
+ const m=String(v||'').match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(?:\s*([+-])(\d{2})(\d{2}))?/);
+ if(!m)return NaN;const off=m[7]?(m[7]==='+'?1:-1)*(+m[8]*60 + +m[9]):0;
+ return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])-off*60000;
+}
+async function loadEpg(){
+ const url=$('epg-url').value.trim();if(!isHttps(url)){$('epg-status').textContent='ENTER A VALID HTTPS XMLTV URL';return;}
+ const btn=$('load-epg');btn.disabled=true;$('epg-status').textContent='FETCHING PROGRAM GUIDE…';
+ try{
+  const r=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
+  const body=await r.text();if(!/<tv[\\s>]/i.test(body)||body.length>25000000)throw new Error('Invalid or oversized XMLTV');
+  const doc=new DOMParser().parseFromString(body,'application/xml');if(doc.querySelector('parsererror'))throw new Error('XML parse failed');
+  const map=new Map(),now=Date.now();
+  doc.querySelectorAll('programme').forEach(n=>{const id=n.getAttribute('channel'),start=xmltvTime(n.getAttribute('start')),stop=xmltvTime(n.getAttribute('stop'));if(!id||!Number.isFinite(start)||!Number.isFinite(stop)||stop<=now)return;const item={start,stop,title:n.querySelector('title')?.textContent?.trim()||'Untitled'};if(!map.has(id))map.set(id,[]);map.get(id).push(item);});
+  map.forEach(x=>x.sort((u,v)=>u.start-v.start));epgPrograms=map;render();
+  $('epg-status').textContent='GUIDE LOADED · '+map.size+' IDS · '+channels.filter(c=>c.id&&map.has(c.id)).length+' CHANNEL MATCHES';
+ }catch(e){$('epg-status').textContent='EPG LOAD FAILED · '+String(e.message||'CORS / SOURCE ERROR').slice(0,90);}
+ finally{btn.disabled=false;}
+}
+function renderLanguageOptions(){
+ const el=$('channel-language'),old=activeLanguage,langs=[...new Set(channels.map(detectLanguage).filter(Boolean))].sort();
+ el.replaceChildren();const all=document.createElement('option');all.value='all';all.textContent='All languages';el.append(all);
+ langs.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.append(o);});
+ if(langs.includes(old))el.value=old;else{activeLanguage='all';el.value='all';}
+}
 function renderCategories(){
  const host=$('channel-categories');host.replaceChildren();
  const groups=[...new Set(channels.map(ch=>String(ch.group||'India').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
@@ -121,6 +157,8 @@ function render(){
  const query=($('channel-search')?.value||'').trim().toLocaleLowerCase();
  let filtered=channels.filter(ch=>(String(ch.name||'')+' '+String(ch.group||'')+' '+String(ch.id||'')).toLocaleLowerCase().includes(query));
  if(activeCategory!=='all')filtered=filtered.filter(ch=>(ch.group||'India')===activeCategory);
+ if(activeLanguage!=='all')filtered=filtered.filter(ch=>detectLanguage(ch)===activeLanguage);
+ if(activeQuality!=='all')filtered=filtered.filter(ch=>(ch.quality||'unknown')===activeQuality);
  if(activeView==='favourites')filtered=filtered.filter(ch=>favourites.includes(channelKey(ch)));
  if(activeView==='recent'){const order=new Map(recent.map((item,index)=>[item.key,index]));filtered=filtered.filter(ch=>order.has(channelKey(ch))).sort((a,b)=>order.get(channelKey(a))-order.get(channelKey(b)));}
  if(activeSort==='az')filtered.sort((a,b)=>(a.name||'').localeCompare(b.name||'',undefined,{sensitivity:'base'}));
@@ -140,16 +178,18 @@ function render(){
   else logo.textContent=(ch.name||'TV').trim().slice(0,2).toUpperCase();
   const info=document.createElement('span');info.className='channel-info';
   const name=document.createElement('strong');name.textContent=ch.name||'Live channel';info.append(name);
-  const meta=document.createElement('small');meta.textContent=(ch.group||'INDIA')+' · '+(ch.type==='youtube'?'YOUTUBE':ch.type.toUpperCase());info.append(meta);
+  const meta=document.createElement('small');meta.textContent=(ch.group||'INDIA')+' · '+(detectLanguage(ch)||'LANGUAGE UNKNOWN')+' · '+((ch.quality||'unknown').toUpperCase())+' · '+(ch.type==='youtube'?'YOUTUBE':ch.type.toUpperCase());info.append(meta);
+  const guide=ch.id?epgPrograms.get(ch.id)||[]:[];if(guide.length){const now=Date.now(),cur=guide.find(x=>x.start<=now&&x.stop>now),next=guide.find(x=>x.start>now);const ep=document.createElement('small');ep.className='channel-epg';ep.textContent=(cur?'NOW: '+cur.title:'NOW: No listing')+(next?' · NEXT: '+next.title:'');info.append(ep);}
   main.append(logo,info);main.addEventListener('click',()=>playChannel(ch));
   const fav=document.createElement('button');fav.type='button';fav.className='channel-fav'+(favourites.includes(channelKey(ch))?' active':'');fav.textContent=favourites.includes(channelKey(ch))?'♥':'♡';fav.setAttribute('aria-label',favourites.includes(channelKey(ch))?'Remove favourite':'Add favourite');fav.addEventListener('click',()=>toggleFavourite(ch));
   card.append(main,fav);root.append(card);
  });
- renderCategories();
+ renderCategories();renderLanguageOptions();
 }
 $('load-hindi-github').addEventListener('click',loadIndia);
 $('channel-search').addEventListener('input',render);
 $('channel-sort').addEventListener('change',event=>{activeSort=event.target.value;render();});
+$('channel-language').addEventListener('change',e=>{activeLanguage=e.target.value;render();});$('channel-quality').addEventListener('change',e=>{activeQuality=e.target.value;render();});$('load-epg').addEventListener('click',loadEpg);$('epg-url').addEventListener('keydown',e=>{if(e.key==='Enter')loadEpg();});
 $('channel-tabs').addEventListener('click',event=>{const button=event.target.closest('[data-view]');if(!button)return;activeView=button.dataset.view;$('channel-tabs').querySelectorAll('[data-view]').forEach(tab=>tab.classList.toggle('active',tab===button));render();});
 $('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom stream'));
 $('stream-url').addEventListener('keydown',e=>{if(e.key==='Enter')play($('stream-url').value,'Custom stream');});
