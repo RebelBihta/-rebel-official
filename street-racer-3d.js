@@ -30,7 +30,7 @@ var traffic=[],lanes=[-4.8,0,4.8],clock=new THREE.Clock(),state='ready',score=0,
 var diff={easy:{speed:29,m:1},normal:{speed:35,m:2},hard:{speed:42,m:3}};
 function audioStart(){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();if(!engineOsc){engineOsc=audio.createOscillator();engineGain=audio.createGain();engineOsc.type='sawtooth';engineOsc.frequency.value=65;engineGain.gain.value=.018;engineOsc.connect(engineGain);engineGain.connect(audio.destination);engineOsc.start()}}catch(e){}}
 function beep(f,d){if(!soundOn)return;try{audioStart();var o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d)}catch(e){}}
-function hud(){scoreEl.textContent=Math.floor(score);$('game-message').textContent=msg.textContent;var t=document.getElementById('rebel3d-hud');if(t)t.innerHTML='<span>TIME <b>'+Math.ceil(time)+'s</b></span><span>BOOST <b>'+Math.round(speed*3)+' km/h</b></span><span>LIVES <b>'+('♥ '.repeat(lives)+'</span>')}
+function hud(){scoreEl.textContent=Math.floor(score);$('game-message').textContent=msg.textContent;var t=document.getElementById('rebel3d-hud');if(t)t.innerHTML='<span>TIME <b>'+Math.ceil(time)+'s</b></span><span>SPEED <b>'+Math.round(speed*3)+' km/h</b></span><span>LIVES <b>'+('♥ '.repeat(lives))+'</b></span>'}
 function setMessage(s){msg.textContent=s}
 function spawnCar(){var lane=lanes[Math.random()*3|0],car=makeCar([0x24a6ff,0xe4e8f0,0xffb21d,0x9b69ff][Math.random()*4|0],false);car.scale.setScalar(.9);car.position.set(lane,0,-105-Math.random()*15);scene.add(car);traffic.push({mesh:car,z:car.position.z,lane:lane,passed:false})}
 function clearTraffic(){traffic.forEach(function(c){scene.remove(c.mesh)});traffic=[]}
@@ -44,16 +44,19 @@ function loop(now){if(state!=='play')return;raf=requestAnimationFrame(loop);var 
 var steerInput=(keys.ArrowLeft||keys.a?-1:0)+(keys.ArrowRight||keys.d?1:0);if(touchDir)steerInput=touchDir;steer+=(steerInput-steer)*Math.min(1,dt*7);player.position.x=Math.max(-5.4,Math.min(5.4,player.position.x+steer*9*dt));player.rotation.z=-steer*.09;player.rotation.y=-steer*.035;
 speed=Math.min(diff[difficulty].speed+13,speed+dt*1.2);spawn-=dt;if(spawn<=0){spawnCar();spawn=Math.max(.48,1.18-(speed-diff[difficulty].speed)*.025)+Math.random()*.35}
 stripes.forEach(function(d){d.position.z+=speed*dt;if(d.position.z>16)d.position.z=-130});
-traffic.forEach(function(c){c.z+=speed*dt;c.mesh.position.z=c.z;if(!c.passed&&c.z>7){c.passed=true;score+=65*mult;beep(820,.07)}if(Math.abs(c.z-5)<2.3&&Math.abs(c.mesh.position.x-player.position.x)<1.35){c.z=30;c.mesh.position.z=30;lives--;beep(95,.28);if(lives<=0){finish();return}}});
+for(var ti=0;ti<traffic.length;ti++){var c=traffic[ti];c.z+=speed*dt;c.mesh.position.z=c.z;if(!c.passed&&c.z>7){c.passed=true;score+=65*mult;beep(820,.07)}if(Math.abs(c.z-5)<2.3&&Math.abs(c.mesh.position.x-player.position.x)<1.35){c.z=30;c.mesh.position.z=30;lives--;beep(95,.28);if(lives<=0){finish();return}}}
 traffic=traffic.filter(function(c){if(c.z>20){scene.remove(c.mesh);return false}return true});
 if(engineOsc&&audio)engineOsc.frequency.setTargetAtTime(55+speed*2,audio.currentTime,.08);
 hud();render()}
-var touchDir=0,downX=0;
-renderer.domElement.addEventListener('pointerdown',function(e){e.preventDefault();start();downX=e.clientX;var r=renderer.domElement.getBoundingClientRect();touchDir=(e.clientX-r.left<r.width/2)?-1:1;try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});
-renderer.domElement.addEventListener('pointermove',function(e){if(e.buttons){var dx=e.clientX-downX;if(Math.abs(dx)>12)touchDir=dx<0?-1:1}});
-function release(){touchDir=0}renderer.domElement.addEventListener('pointerup',release);renderer.domElement.addEventListener('pointercancel',release);
+var touchDir=0;
+function steerFromPointer(e){var r=renderer.domElement.getBoundingClientRect();touchDir=Math.max(-1,Math.min(1,((e.clientX-r.left)/Math.max(1,r.width)-.5)*2));}
+renderer.domElement.addEventListener('pointerdown',function(e){e.preventDefault();start();steerFromPointer(e);try{renderer.domElement.setPointerCapture(e.pointerId)}catch(_){}});
+renderer.domElement.addEventListener('pointermove',function(e){if(e.buttons||e.pointerType==='touch')steerFromPointer(e)});
+function release(){touchDir=0}renderer.domElement.addEventListener('pointerup',release);renderer.domElement.addEventListener('pointercancel',release);renderer.domElement.addEventListener('lostpointercapture',release);
 document.addEventListener('keydown',function(e){if(['ArrowLeft','ArrowRight','a','d','A','D',' '].indexOf(e.key)>=0)e.preventDefault();keys[e.key]=true;if(state==='ready')start();if(e.key==='p'||e.key==='Escape')togglePause()});
 document.addEventListener('keyup',function(e){keys[e.key]=false});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&state==='play')togglePause()});
+renderer.domElement.addEventListener('webglcontextlost',function(e){e.preventDefault();if(state==='play')togglePause();setMessage('Graphics paused. Return to the game when the display is ready.');});
 window.addEventListener('resize',function(){var w=Math.min(stage.clientWidth||W,960);camera.aspect=w/H;camera.updateProjectionMatrix();renderer.setSize(w,w/(W/H));});
 var style=document.createElement('style');style.textContent='.rebel3d-canvas{width:100%;height:auto;max-width:960px;border:1px solid #ef334066;border-radius:10px;touch-action:none;box-shadow:0 12px 50px #0009}.rebel3d-hud{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap;width:min(100%,960px);padding:10px;background:#10131c;border:1px solid #ffffff18;border-radius:8px;color:#9da8ba;font-size:12px}.rebel3d-hud b{color:#fff;margin-left:5px}.rebel3d-help{color:#9da8ba;font-size:12px;text-align:center;margin:8px 0}';document.head.appendChild(style);
 var hudEl=document.createElement('div');hudEl.id='rebel3d-hud';hudEl.className='rebel3d-hud';stage.appendChild(hudEl);var help=document.createElement('p');help.className='rebel3d-help';help.textContent='← → / A D to steer · Touch left/right side on mobile · Avoid traffic · 3 lives';stage.appendChild(help);
