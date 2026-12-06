@@ -334,7 +334,7 @@ class MainActivity : Activity() {
                     apkUrl.endsWith(".apk")
                 ) {
                     runOnUiThread {
-                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl)
+                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes)
                     }
                 }
             } catch (_: Exception) {
@@ -343,35 +343,26 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String) {
+    private fun showAppUpdateDialog(versionName: String, notes: String) {
         AlertDialog.Builder(this)
-            .setTitle("A NEW REBEL UPDATE IS HERE")
-            .setMessage("Latest version  $versionName\n\n$notes\n\nDownload the official APK directly from the REBEL website and install it on this device.")
-            .setPositiveButton("DOWNLOAD & UPDATE") { _, _ -> downloadAppUpdate(apkUrl, versionName) }
+            .setTitle("REBEL V$versionName — FRESH INSTALL")
+            .setMessage(
+                """A new REBEL version is ready!
+
+$notes
+
+IMPORTANT: This release uses a fresh app signature. First uninstall your current REBEL app. Then open the official download page, download the new APK and install it. Your locally saved favourites and app settings may be lost."""
+            )
+            .setPositiveButton("OPEN UPDATE PAGE") { _, _ ->
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(baseUrl + "download.html")))
+                } catch (_: Exception) {
+                    Toast.makeText(this, "Open the REBEL download page in your browser.", Toast.LENGTH_LONG).show()
+                }
+            }
             .setNegativeButton("LATER", null)
             .setCancelable(true)
             .show()
-    }
-
-    private fun downloadAppUpdate(apkUrl: String, versionName: String) {
-        try {
-            val fileName = "REBEL-OFFICIAL-$versionName.apk".replace(Regex("[^A-Za-z0-9._-]"), "_")
-            val request = DownloadManager.Request(Uri.parse(apkUrl)).apply {
-                setMimeType("application/vnd.android.package-archive")
-                setTitle("THE REBEL OFFICIAL $versionName")
-                setDescription("Downloading the latest official REBEL app update")
-                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
-                setAllowedOverMetered(true)
-                setAllowedOverRoaming(false)
-            }
-            val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
-            updateDownloadId = manager.enqueue(request)
-            prefs.edit().putLong("rebel_update_download_id", updateDownloadId).apply()
-            Toast.makeText(this, "Update downloading. You can keep using REBEL.", Toast.LENGTH_LONG).show()
-        } catch (_: Exception) {
-            Toast.makeText(this, "Could not start the update download. Please try again.", Toast.LENGTH_LONG).show()
-        }
     }
 
     private fun installDownloadedUpdate(downloadId: Long) {

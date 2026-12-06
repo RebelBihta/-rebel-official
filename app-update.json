@@ -1,6 +1,6 @@
 {
-  "versionCode": 5,
-  "versionName": "2.3.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/latest/download/app-debug.apk",
-  "releaseNotes": "• In-app update checker\n• Faster and smoother app experience\n• Latest REBEL website theme support\n• Bug fixes and stability improvements"
+  "versionCode": 6,
+  "versionName": "3.0.0",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk",
+  "releaseNotes": "• Seven native app themes including Liquid Glass\n• Redesigned Home, Explore, Music and Arcade navigation\n• Search shortcut and Recent Activity\n• Downloads Manager shortcut\n• Fresh install required: uninstall the previous app before installing V3.0.0"
 }
