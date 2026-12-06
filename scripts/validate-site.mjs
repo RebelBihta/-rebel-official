@@ -13,8 +13,8 @@ const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSyn
 const sw=fs.existsSync(path.join(root,'sw.js'))?fs.readFileSync(path.join(root,'sw.js'),'utf8'):'';
 for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','emerald','liquid-glass'])if(!themeJs.includes("id:'"+id+"'"))errors.push('Theme Studio is missing theme: '+id);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
-if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v2');
-if(!sw.includes('theme-layouts.css?v=2')||!sw.includes('rebel-official-v27-seven-distinct-layouts'))errors.push('PWA shell cache is not updated for theme layouts v2');
+if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v3');
+if(!sw.includes('theme-layouts.css?v=3')||!sw.includes('rebel-official-v27-seven-distinct-layouts'))errors.push('PWA shell cache is not updated for theme layouts v3');
 for(const file of themePages){const full=path.join(root,file);if(!fs.existsSync(full)){errors.push('Missing theme-enabled page: '+file);continue;}const html=fs.readFileSync(full,'utf8');if(!html.includes('theme-studio.css?v=9'))errors.push('Theme CSS cache version not refreshed in '+file);if(!html.includes('theme-studio.js?v=10'))errors.push('Theme JS cache version not refreshed in '+file);}
 
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
