@@ -1,0 +1,53 @@
+/* REBEL ARCADE · NEXT-GEN INTERACTION LAYER
+   Progressive enhancement: no external libraries, safe fallback for touch and reduced motion. */
+.rebel-library .library-game-card,
+.rebel-library .aaa-game-card,
+.rebel-library .featured-game {
+  --rx: 0deg; --ry: 0deg; --px: 50%; --py: 50%;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transform-style: preserve-3d;
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  will-change: transform;
+}
+.rebel-library .library-game-card { position:relative; isolation:isolate; }
+.rebel-library .featured-game { position:relative; overflow:hidden; isolation:isolate; }
+.rebel-library .aaa-game-card .aaa-game-art { position:relative; overflow:hidden; }
+.rebel-library .library-game-card::after,
+.rebel-library .aaa-game-card .aaa-game-art::after,
+.rebel-library .featured-game::after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:4;
+  opacity:0; transition:opacity .2s ease;
+  background:radial-gradient(circle at var(--px) var(--py),rgba(255,255,255,.2),transparent 38%);
+  mix-blend-mode:screen;
+}
+.rebel-library .library-game-card.is-3d-active,
+.rebel-library .aaa-game-card.is-3d-active,
+.rebel-library .featured-game.is-3d-active {
+  box-shadow:0 22px 55px rgba(0,0,0,.42),0 0 0 1px rgba(255,75,91,.3);
+}
+.rebel-library .library-game-card.is-3d-active::after,
+.rebel-library .aaa-game-card.is-3d-active .aaa-game-art::after,
+.rebel-library .featured-game.is-3d-active::after { opacity:1; }
+.rebel-library .library-game-card .game-art,
+.rebel-library .aaa-game-card .aaa-game-art,
+.rebel-library .featured-game .featured-art { transform:translateZ(12px); }
+.rebel-library .library-game-card:focus-visible,
+.rebel-library .aaa-game-card:focus-visible,
+.rebel-library .featured-game:focus-visible { outline:2px solid #ff5964; outline-offset:4px; }
+.rebel-library .library-game-card.is-pressed { filter:brightness(1.16); }
+@media (hover:none) {
+ .rebel-library .library-game-card,
+ .rebel-library .aaa-game-card,
+ .rebel-library .featured-game { transform:none; transition:filter .16s ease; }
+ .rebel-library .library-game-card:active,
+ .rebel-library .aaa-game-card:active,
+ .rebel-library .featured-game:active { filter:brightness(1.15); }
+}
+@media (prefers-reduced-motion:reduce) {
+ .rebel-library .library-game-card,
+ .rebel-library .aaa-game-card,
+ .rebel-library .featured-game { transform:none!important; transition:none!important; }
+ .rebel-library .library-game-card::after,
+ .rebel-library .aaa-game-card .aaa-game-art::after,
+ .rebel-library .featured-game::after { display:none; }
+}
