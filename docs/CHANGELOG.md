@@ -354,3 +354,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added sequential playlist fetch fallbacks through GitHub Pages, raw GitHub, jsDelivr and the Hindi playlist; improved M3U parsing for HLS, DASH and common direct video files.
 - Added DASH.js playback support, improved channel type labels and bumped Live TV asset references and PWA cache to v49.
 - Stream availability and broadcaster-side restrictions remain outside REBEL's control.
+
+
+## 2026-12-06 — REBEL LIVE instant channel search
+- Added a responsive channel search box to REBEL LIVE. Search filters the loaded playlist instantly by channel name or M3U group/category and shows matching/total counts.
+- Added a helpful empty result state; existing playlist loading, imports and stream playback behavior remain intact.
+- Bumped live.css to v4, live.js to v6 and PWA cache to rebel-official-v50-live-channel-search; updated automated site validation and website guide.
+- Search operates on channels already loaded/imported; it does not scrape or discover new streams.
