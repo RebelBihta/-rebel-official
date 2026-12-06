@@ -363,3 +363,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Catalogue grows from 36 to 41 unique video IDs; 36 entries carry named source attribution; five legacy entries remain pending: K.G.F: Chapter 1, DJ, Arya 2, Fidaa and Sivaji: The Boss.
 - Goldmines JS v9; PWA shell cache `rebel-official-v36-goldmines-bulk-round2-v11`; validator aligned.
 - Official YouTube embedded player and official watch fallback only. Manual Android/desktop playback remains pending.
+
+
+## REBEL LIVE channel sorting — 2026-12-06
+
+- Added a channel sort selector with Playlist order, Name A–Z, Name Z–A and Stream type options.
+- Sorting applies to the currently loaded playlist and composes with search, category, favourites and recent filters; the default preserves source playlist order.
+- Updated Live TV asset versions and PWA shell cache to `rebel-official-v52-live-channel-sorting`; extended automated validation and project documentation.
+- No streams or channel records were added; availability and access rights remain dependent on each listed source.
