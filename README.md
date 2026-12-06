@@ -20,6 +20,13 @@ This repository is the canonical source of truth for the website and its compani
 9. [Changelog](docs/CHANGELOG.md) and [Backup Policy](backups/README.md).
 10. [V4 Big Update Master Plan](docs/BIG_UPDATE_V4_MASTER_PLAN.md) — website, Android, music, arcade, Creator Studio, shared backend and release gates.
 
+## REBEL Cinema — Goldmines Edition
+
+- Dedicated page: `goldmines.html` with responsive styling in `goldmines.css` and catalogue/player logic in `goldmines.js`.
+- The initial verified catalogue includes Mersal, Sarrainodu, Magadheera and Yevadu from the official Goldmines Telefilms YouTube channel.
+- Playback uses YouTube's official privacy-enhanced embed. Embedding restrictions, ads, login gates, DRM and availability are not bypassed.
+- See `REBEL-CINEMA-GOLDMINES.md` for catalogue maintenance and QA.
+
 ## Repository rules
 
 - Never overwrite or delete an older release backup. Use versioned, dated names.

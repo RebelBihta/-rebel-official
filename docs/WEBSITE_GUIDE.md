@@ -89,3 +89,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - [ ] Update PWA manifest/service-worker cache references when needed.
 - [ ] Test Android WebView compatibility for changed pages.
 - [ ] Update this guide and `CHANGELOG.md`.
+
+## REBEL Cinema — Goldmines Edition
+
+- `goldmines.html` is the dedicated Goldmines Telefilms movie collection page, linked from `movies.html`.
+- `goldmines.css` contains its responsive black/red/gold presentation; `goldmines.js` contains the searchable/filterable catalogue and in-page YouTube player.
+- Add titles only after verifying that the video is an official upload from the Goldmines Telefilms channel. Update the `movies` array in `goldmines.js` with the video ID and metadata.
+- The page embeds official YouTube playback; embedding restrictions, availability, ads, age gates and login requirements remain under YouTube's control. Never download/rehost copyrighted films or bypass platform controls.
+- See `REBEL-CINEMA-GOLDMINES.md` for the initial catalogue and QA checklist.
+

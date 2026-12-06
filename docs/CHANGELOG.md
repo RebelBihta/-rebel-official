@@ -1,3 +1,11 @@
+## 2026-12-06 — REBEL Cinema Goldmines Edition
+
+- Added dedicated `goldmines.html` page with responsive black/red/gold cinema styling, verified Goldmines catalogue cards, title/star search, genre filters and in-page YouTube playback.
+- Seeded four verified official uploads: Mersal, Sarrainodu, Magadheera and Yevadu. Posters use YouTube thumbnails; playback uses the privacy-enhanced official embed host.
+- Added a Goldmines Cinema entry point from `movies.html`, sitemap entry and project documentation.
+- Playback restrictions, ads, authentication, regional availability and DRM remain controlled by YouTube; no downloading or bypassing is implemented.
+- Feature implementation is committed on `rebel-cinema-goldmines-edition`; merge and Pages deployment remain pending review and QA.
+
 # Changelog — THE REBEL OFFICIAL
 
 This log records repository/documentation changes. Feature completion and deployment status must be verified separately.
