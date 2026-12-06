@@ -1,132 +1,231 @@
-## 2026-12-06 — V10 Theme Studio global layout v2 merged and deployed
+# AI Handoff — THE REBEL OFFICIAL
 
-- Merged PR #95 to `main` at commit `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
-- Updated Theme Studio stylesheet loading to `theme-layouts.css?v=2`, with explicit ready/error markers.
-- Expanded the Luxury Editorial, Cinematic, Gaming HUD and Minimal layout profiles across shared site structures.
-- Refreshed Theme Studio CSS/JS cache versions across 33 theme-enabled pages.
-- Updated PWA cache to `rebel-official-v26-theme-layouts-v2`.
-- Added CI checks for seven theme IDs, four layout profiles, all 33 page asset versions and service-worker cache alignment.
-- Site quality workflow `47652663067` passed; GitHub Pages build/deploy workflow `47652662045` passed.
-- Created V10 source ZIP artifact `15989130768`; inner ZIP SHA-256: `9e7a2b188d2b65f41f693b7b7f4bbea0c699c0d48e7caa6685252693de801e69`.
-- Manual visual checks on real phones/desktops, per-theme page-by-page review and Android physical-device tests remain NOT RUN. Do not mark them as passed.
+> **Mandatory:** Read this file, `README.md`, `docs/PROJECT_INVENTORY.md` and the relevant technical guide before making changes. This document is the cross-AI continuity record.
 
-## 2026-12-06 — Theme Studio global layout v2 (V10 development)
+Last repository inspection/update: 2026-12-06.
 
-- Fixed the Theme Studio layout stylesheet loader to request `theme-layouts.css?v=2` and expose explicit ready/error markers for diagnosis.
-- Expanded the four design profiles so they affect shared page structure, generic content cards, section rhythm, headings, buttons and responsive behavior beyond the cinema-specific components.
-- Refreshed the Theme Studio asset query versions on Homepage, Gaming, Arcade, Realms, Movies, Music, Quotes, Creator Studio, Reels and REBEL Browser.
-- Bumped the PWA cache to `rebel-official-v26-theme-layouts-v2` and precached the matching stylesheet/script versions.
-- Added theme-system checks to `scripts/validate-site.mjs` for seven theme IDs, four layout profiles, key page asset versions and PWA cache alignment.
-- **Status:** Development branch only. Automated CI and real-device visual checks are pending; do not call this production-deployed until those gates pass.
+## 1. Identity and constraints
 
-## 2026-12-06 — Batch integration: REBEL MOVIES UX and PWA shortcuts
+- Project: **THE REBEL OFFICIAL**
+- Site title: **The Rebel Official | Gaming Creator, Music and Visuals**
+- Repository: https://github.com/RebelBihta/-rebel-official
+- Main branch: `main`
+- Production URL recorded in project: https://rebelbihta.github.io/-rebel-official/
+- Project identity: REBEL
+- Budget preference: free solutions; do not add paid services/subscriptions without explicit approval.
+- Working context: Android phone is an important working device; provide mobile-friendly instructions where possible.
 
-- Added the REBEL MOVIES player UX module with persistent speed and volume preferences, keyboard controls, and buffering/error status feedback.
-- Added the Music Zone home-screen shortcut to the PWA manifest.
-- Added the new player UX script to the PWA shell and bumped the cache to `rebel-official-v23-batch-release`.
-- Confirmed the installed-PWA update dialog and network-only `app-update.json` fetch already exist in main; the pending update-prompt PR is functionally superseded by current main code.
-- Confirmed Creator Studio/offline content-feed assets are already in the current PWA shell; only the missing Music shortcut was needed from the older media-studio PR.
-- Native Android updater is already implemented in `MainActivity.kt`; APK update remains fresh-install while release signing-key continuity is not guaranteed.
-- Android physical-device tests and production deployment checks remain separate release gates.
+## 2. Mission
 
-## 2026-12-06 — REBEL Cinema Goldmines Edition
+Maintain a premium creator website and companion Android app covering creator identity, gaming, music, entertainment, visual content and interactive experiences. Preserve existing working behavior and project history. This repository is the canonical source of truth, not chat history.
 
-- Added dedicated `goldmines.html` page with responsive black/red/gold cinema styling, verified Goldmines catalogue cards, title/star search, genre filters and in-page YouTube playback.
-- Seeded four verified official uploads: Mersal, Sarrainodu, Magadheera and Yevadu. Posters use YouTube thumbnails; playback uses the privacy-enhanced official embed host.
-- Added a Goldmines Cinema entry point from `movies.html`, sitemap entry and project documentation.
-- Playback restrictions, ads, authentication, regional availability and DRM remain controlled by YouTube; no downloading or bypassing is implemented.
-- Feature implementation is committed on `rebel-cinema-goldmines-edition`; merge and Pages deployment remain pending review and QA.
+## 3. Current repository facts inspected on 2026-12-06
 
-# Changelog — THE REBEL OFFICIAL
+- Git tree contains 219 entries (recursive tree response was not truncated).
+- Website is a static multi-page HTML/CSS/JavaScript project. Latest validated Pages artifact contains 69 HTML pages.
+- Main website areas: creator/profile, movies/trailers/anime/live/reels, music/player/stream, gaming/arcade/realms/AAA, quotes/photography/bike/travel, community and creator/admin tools.
+- Shared site configuration is in `config.js`; do not copy its private settings into documentation, issues or public examples.
+- Theme implementation files include `theme-studio.css` and `theme-studio.js`.
+- PWA files include `manifest.webmanifest`, `sw.js`, `pwa.js` and `offline.html`.
+- Cloudflare-related files: `wrangler.jsonc` and `cloudflare-worker/rebel-admin.js`.
+- Supabase-related files: SQL files and `supabase/functions/leaderboard/index.ts`.
+- CI workflows: `.github/workflows/site-quality.yml` and `.github/workflows/android-app.yml`.
+- Android source is present under `android-app/`.
+- Three historical ZIP archives are tracked at repository root. All passed ZIP integrity tests; SHA-256 checksums are recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
+- Public Android release `app-latest` contains `REBEL-OFFICIAL.apk`; its GitHub SHA-256 is recorded in the backup manifest. The release requires fresh installation due to signing-key rotation.
 
-This log records repository/documentation changes. Feature completion and deployment status must be verified separately.
+## 4. Website and feature requirements
 
-## 2026-12-06 — Backup verification and workflow audit
+### Brand and SEO
+- Website title and brand above.
+- Previously reported SEO work: canonical and Open Graph URLs, sitemap.xml, robots.txt, Google site verification and structured data.
+- Search Console ownership/sitemap/indexing were previously reported as successful; brand-query ranking remained a concern.
+- Verify current metadata and live status before claiming SEO or deployment success.
 
-- Downloaded latest available Pages artifact ID `15976474073` from run `47625075486`, commit `cb590bc116f806ae0e0db36dcd1bbb4131512884`.
-- Created refreshed source snapshot v2: `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06-v2.zip`, 1,845,993 bytes, SHA-256 `3b5ff7f9c56bdb0f33a82e1049484aa582b3a019669149db62fc130157c7353f`; 223 entries; ZIP integrity passed.
-- Validated v2 snapshot: 51 JavaScript files, 5 JSON files, local references in 69 HTML pages — PASSED.
-- Inspected workflow run `47624877596`: Pages build, artifact upload and deployment jobs all succeeded for commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`.
-- Inspected later Pages run `47625075486`: cancelled after artifact creation; do not claim that exact commit was deployed.
-- Inspected Android run `47623814759`: build job succeeded; permanent-signed release build skipped and one-run fresh-install signing key path succeeded. Physical install remains untested.
-- Three legacy ZIP files were integrity-checked and SHA-256 checksums recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
-- Updated AI handoff with test evidence, current release/signing caution and remaining deployment/device checks.
-- Binary upload to a permanent GitHub Release is not exposed by the available integration; the ZIP is available as a conversation attachment and its checksum/provenance is committed in Git.
+### Main requested site areas
+- Premium creator homepage and social presence.
+- REBEL ARCADE: top navigation, REALMS shortcut, PC/Android gaming sections, featured game, cards, categories/search, previews, detail pages and Play Now launching real games. Requested filters: Racing, Action, Adventure, Horror, Survival, Shooting and Sports.
+- Anime zone with trailers and artwork; reference site previously shared: https://hindi-anime.com/.
+- Movies and entertainment.
+- REBEL MUSIC with a streaming-style UX; playback should remain on the website where legally/technically supported. Only use authorized, licensed, public-domain or user-owned audio/artwork; do not bypass DRM/provider restrictions.
+- Quotes/attitude Shayari and creator content upload management were discussed as future improvements; verify current implementation before marking complete.
 
-## 2026-12-06 — Repository knowledge-base audit
+### Themes
+- Owner requested multiple selectable premium themes for website and Android app, with Liquid Glass as a design direction.
+- Theme changes should affect the full UI consistently, not only one accent color.
+- Android app README lists seven native theme names: REBEL RED, ROYAL GOLD, CYBER NEON, MIDNIGHT, PURE LIGHT, EMERALD, LIQUID GLASS.
+- Verify actual website theme names, persistence and page coverage in source.
 
-- Inspected the GitHub repository tree on branch `main`.
-- Confirmed static multi-page website source and supporting CSS/JS modules are tracked.
-- Confirmed Android source exists under `android-app/`; app README and Gradle configuration identify package `com.therebelofficial.app`, version 3.1.0 / versionCode 7.
-- Confirmed three historical ZIP files are tracked at repository root.
-- Confirmed `app-update.json`, Android build workflow, site validation workflow, Wrangler config and Supabase/Cloudflare integration source are present.
-- Added architecture, website, Android, build/release, deployment, testing and project-inventory guides.
-- Inspected the `app-latest` GitHub Release: `REBEL-OFFICIAL.apk` is present (720,805 bytes; GitHub SHA-256 `5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`); manifest version 3.1.0 / versionCode 7 points to it.
-- Release metadata states the current APK is fresh-install only because its signing key is rotated; uninstalling the old app is required.
+## 5. Android app — inspected configuration
 
-## Earlier releases
+- Project: `android-app/`
+- Package/application ID and namespace: `com.therebelofficial.app`
+- Version: `3.1.0`, versionCode `7`
+- minSdk 26, targetSdk 34, compileSdk 35
+- AGP 8.7.3; Kotlin Android plugin 2.0.21
+- CI uses Java 17 and Gradle 8.9
+- Kotlin sources include `MainActivity.kt` and `RebelHomeView.kt`.
+- App README describes native dashboard/navigation, themes, favourites, recent activity, Continue Watching, WebView, HTML5 media, fullscreen, file chooser, downloads and offline cache. Treat these as documented features; physical-device tests remain separate.
 
-Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt` and in `android-app/RELEASE_NOTES_V3.md`. Read the original notes for their claims; do not treat them as independent test evidence.
+### Update system
+- Website manifest: `app-update.json`; currently declares versionCode 7 / versionName 3.1.0.
+- APK URL in manifest points to the GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
+- App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
+- Android requires user confirmation to install; do not promise silent installation.
+- CI supports permanent signing only when all four production signing secrets are configured. The latest inspected Android workflow run skipped the permanent-signed release build, generated a one-run fresh-install signing key, and uploaded an APK artifact. This is confirmed by the job steps; do not assume in-place update compatibility.
+- Do not commit keystore/signing secrets. In-place updates require the same package and signing certificate as the installed app.
 
-## 2026-12-06 — V4 Big Update foundation (development branch)
+## 6. Backup audit completed on 2026-12-06
 
-- Created development branch `release/big-update-v4`; production `main` remains unchanged.
-- Added `docs/BIG_UPDATE_V4_MASTER_PLAN.md` as the single source of truth for the Website + Android V4 scope, acceptance criteria, delivery sequence and release gates.
-- Improved Android updater to read a validated `installMode` from `app-update.json`: `fresh-install` keeps the uninstall warning; `in-place` opens Android's package installer and handles the per-source install permission flow.
-- Added `installMode: fresh-install` and official release page metadata to the current update manifest. This preserves the current release's verified signing-key limitation; it does not claim seamless updating.
-- Added visible keyboard-focus styling and reduced-motion support to the shared Theme Studio stylesheet used by the main visitor-facing page set.
-- Android CI run `47625851713` completed successfully for commit `e42ed34236d3996c351018ab6510d72a06217262`; APK artifact `15977881174` was downloaded and ZIP integrity checked. Extracted APK size: 721,241 bytes; SHA-256: `96a5d9c9276828cfa2889c2d9a76ff68aa2555ec283c4fdae8ffee2cf0424527`.
-- CI used the fresh-install signing path on the feature branch; the permanent-signed release step was skipped. This is a CI build artifact, not a public release.
-- **Verification status:** Android CI build PASSED; physical-device install/update and accessibility checks remain pending. Website changes are not deployed.
+See `docs/BACKUP_MANIFEST_2026-12-06.md` for checksums and artifact identifiers.
 
-- Added a validated `POST /api/content/publish` route to the existing Cloudflare Worker; it validates published quotes/Shayari/music entries, backs up the prior feed, and updates `content/rebel-content.json` through the server-side GitHub token.
-- Added secure-publish controls to Creator Studio. The Worker URL may be saved locally; the admin password is sent only over HTTPS for the request and is not persisted. Manual JSON backup/export remains available.
-- **Deployment status:** Worker source and UI are committed on the V4 branch only. Cloudflare Worker deployment and secret configuration have not been performed; cross-device publishing is not yet live.
+- Downloaded GitHub Pages artifact ID `15977202339` from successful Pages run `47624877596`, source commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`.
+- The Pages build, artifact upload and deploy jobs in run `47624877596` all completed successfully.
+- Ran `node scripts/validate-site.mjs` on the extracted snapshot: PASSED (51 JavaScript files, 5 JSON files, local references in 68 HTML pages).
+- All three historical ZIPs passed `unzip -t`; SHA-256 checksums are committed in the backup manifest.
+- Created local source snapshot v1 and then refreshed v2: `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06-v2.zip`, 1,845,993 bytes, SHA-256 `3b5ff7f9c56bdb0f33a82e1049484aa582b3a019669149db62fc130157c7353f`. It contains 223 entries and passed ZIP integrity testing.
+- V2 uses Pages artifact ID `15976474073`, run `47625075486`, commit `cb590bc116f806ae0e0db36dcd1bbb4131512884`. That Pages run was cancelled after artifact creation; therefore v2 is a locally validated source/build snapshot, not proof that that exact commit was deployed.
+- V2 validation passed (51 JavaScript files, 5 JSON files and local references in 69 HTML pages).
+- The ZIP excludes `.git` and `.github/workflows/`; GitHub main remains the canonical full source.
+- Binary upload to a permanent GitHub Release is not exposed by the available GitHub integration. The archive is available in the current ChatGPT conversation; its checksum and provenance are committed in Git.
+- Android workflow run `47623814759` completed successfully, but generated a fresh-install APK using a one-run key. Physical device installation remains untested.
 
-- Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; repository JavaScript syntax, JSON and local page references validated successfully, including the new Creator Studio client and Worker code.
+## 7. Required change record
 
-- Added internal REBEL Search across key website destinations, music discovery, gaming and the published Creator Studio feed; added homepage navigation, sitemap entry and PWA shell caching.
-- Routed the Android app's search dialog to the same internal REBEL Search page instead of sending users to an external Google results page.
-- Search implementation is on the V4 branch; PR CI and device/browser regression checks remain required. Not deployed.
+Every accepted change must record:
+- What and why changed.
+- Exact files/folders changed.
+- Dependencies/configuration changes.
+- Build/run instructions.
+- Tests actually executed and results/device/browser.
+- Separate implementation, test, merge and deployment statuses.
+- Release version/date, commit SHA, artifact URL/checksum and rollback path.
 
-- Hardened Android release workflow on the V4 branch: added pull-request build trigger and blocked public `app-latest` publishing when permanent signing secrets are absent. Temporary-key builds remain CI artifacts only, preventing accidental replacement of the public APK with an incompatible signature.
+Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 
-- Added installed-PWA update prompts: standalone users see Update Now / Later when a replacement service worker is waiting; Update Now activates the new worker and reloads the app. First install remains automatic, and `app-update.json` bypasses the service-worker cache.
+## 8. Known historical notes from project context
 
-- Expanded REBEL Music's in-page player with seven additional official YouTube video embeds for tracks that were previously marked unavailable; other tracks retain official provider links. Updated Music page messaging and PWA cache entries for the hub/library assets.
+- PR #71 (Movies) and PR #72 (Arcade/Racing) were previously reported merged; verify current PR status if relying on that.
+- Earlier PRs #67, #68 and #13 were reported closed/replaced.
+- Prior website version notes exist in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt`.
+- Android release notes are in `android-app/RELEASE_NOTES_V3.md`.
+- Historical notes are owner/project records, not proof of current test status.
 
-- Added PWA home-screen shortcuts for Search and Creator Studio, and expanded the internal search index with the remaining artist names and current featured song titles.
+## 9. Outstanding verification
 
-- Connected published Creator Studio feed items to the public Quotes/Shayari and REBEL Music pages so authenticated publishing has visible website destinations.
+- [ ] Upload the new dated source ZIP to a permanent GitHub Release asset.
+- [ ] Inspect the latest workflow status after the documentation commits; a later Pages run was cancelled after artifact creation.
+- [ ] Verify GitHub Pages currently serves the latest main commit.
+- [ ] Verify Cloudflare/Supabase deployments and required environment variable names without exposing secret values.
+- [ ] Build Android from the canonical main source tree.
+- [ ] Test website and APK on real devices.
+- [ ] Verify update popup/download/install path and signing continuity.
+- [ ] Create a separate Android source-only archive if required.
 
-- Expanded REBEL ARCADE from 19 to 21 browser games with playable Target Strike (Shooting) and Penalty Shootout (Sports), added game detail profiles and search entries, and added their pages/assets to the PWA shell.
+## 10. Instructions to every future AI/developer
 
-- Added the PWA registration/update client to the main visitor-facing pages so installed users continue to receive update prompts while navigating Music, Quotes, Arcade, Creator Studio, Search and media pages.
+1. Read this handoff and linked guides first.
+2. Inspect current source and Git history before planning.
+3. Never assume a feature is complete because it was requested or documented.
+4. Never fabricate tests, builds, deployments, APIs, media rights or release artifacts.
+5. Preserve existing behavior and historical backups; branch before risky refactors.
+6. Prefer free/open solutions and explain costs before adding them.
+7. Make reviewable changes; do not force-push or delete history.
+8. Keep this handoff, inventory, guides and changelog updated continuously.
 
-- Final V4 website quality run `47627336575` passed for PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`, including the new Arcade games, Search index and PWA visitor-page integrations.
+## 8. Active V4 development — 2026-12-06
 
-- Upgraded REBEL Music player with previous/next playback, shuffle, upcoming queue preview, favourites and recently-played filtering/history.
+- Development branch: `release/big-update-v4`; keep production `main` unchanged until review and verification.
+- Master scope and acceptance criteria: `docs/BIG_UPDATE_V4_MASTER_PLAN.md`.
+- Implemented on the V4 branch: Android updater now understands `installMode=fresh-install|in-place`; current `app-update.json` explicitly remains `fresh-install` because the published APK signing key was rotated. The in-place path requests Android's install-from-this-source permission and launches the package installer after download.
+- Android CI run `47625851713` completed successfully for updater commit `e42ed34236d3996c351018ab6510d72a06217262`; artifact `15977881174` passed ZIP integrity. Extracted APK SHA-256: `96a5d9c9276828cfa2889c2d9a76ff68aa2555ec283c4fdae8ffee2cf0424527`. CI used the fresh-install signing path; this is not a public release. Physical-device testing remains pending. Do not set manifest mode to `in-place` until permanent signing key continuity is verified against the installed production APK.
+- Creator Studio retains device-local drafts, JSON import/export and public-feed reading, and now has an optional authenticated publish client. `cloudflare-worker/rebel-admin.js` adds `POST /api/content/publish`, which validates the content schema, backs up `content/rebel-content.json`, then commits the new feed. The Worker must be deployed with its existing `ADMIN_PASSWORD`, `GITHUB_TOKEN`, `SITE_ORIGIN`, `GITHUB_OWNER`, `GITHUB_REPO` and `GITHUB_BRANCH` configuration before this can work live. No Worker deployment or secret configuration has been performed from this chat. The password is request-only and is not stored by Creator Studio. Do not expose GitHub tokens or admin credentials in client-side code.
+- Music has artist/provider discovery and a local media player foundation. Only user-owned/licensed/public-domain tracks may be hosted and played directly; third-party catalogue tracks must use authorized provider links/embeds.
+- Continue by reviewing the V4 master plan, running site quality and Android CI, then implementing and testing each connected feature without claiming completion prematurely.
 
-- Latest V4 Android CI run `47627536630` passed; temporary-key APK artifact `15978067630` passed ZIP integrity. Extracted APK: 721,185 bytes, SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094`. It is a feature-branch CI artifact, not a public release APK.
-- Latest website quality run `47627536631` passed for the Search, Music queue, Arcade and PWA updates.
+- Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; JavaScript syntax, JSON and local references passed. Android CI run `47625851713` also passed. The Creator Studio Worker source/UI are still not deployed or tested against live Cloudflare secrets.
+
+- V4 now includes `search.html` / `search.js` / `search.css`: local search covers key pages, artist/song discovery, arcade/gaming and the public Creator Studio content feed. Homepage navigation and the Android app search dialog route to it. `sitemap.xml` and `sw.js` include the new search experience. Verify CI and test search on mobile before release.
+
+- PWA update lifecycle is now implemented in V4: installed standalone PWA users receive Update Now / Later when a new service worker waits; user confirmation sends `SKIP_WAITING`, and the app reloads on controller change. The worker bypasses cache for `app-update.json`. Browser visitors are not shown the update dialog. Physical PWA install/update testing remains pending.
+
+- V4 Music implementation now adds official YouTube in-page embeds for additional library entries and caches Music hub/library assets in the PWA shell. The player uses the privacy-enhanced YouTube embed host; tracks without an approved embed still use official provider links. Test actual embed availability and mobile playback before release; no music files are copied into the repository.
+
+- The PWA manifest now adds direct Search and Creator Studio shortcuts. Internal search includes the current artist roster and featured song list; the PWA service-worker cache includes Search, Creator Studio and Music assets.
+
+- Public Creator Studio feed rendering is wired to Quotes/Shayari (quotes.html) and Music (music.html has the #music feed container). End-to-end visibility still depends on publishing content/rebel-content.json through a deployed Worker or manual repository update.
+
+- Arcade V4 adds Target Strike and Penalty Shootout through the shared canvas mini-game engine. They are included in arcade.html filters, game-details.js, search.js and PWA offline cache. Verify both games on touch and mouse before release.
+
+- The PWA update client has been added to the main visitor-facing pages, including Search, Music, Quotes, Arcade, Creator Studio, game details, media and profile pages; verify there are no duplicate pwa.js tags during final HTML audit.
+
+- Latest website quality run `47627336575` passed for V4 PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`. It covers JavaScript syntax, JSON and local page references after the Search, Music, Arcade and PWA updates.
+
+- REBEL Music now includes previous/next transport, shuffle, upcoming queue preview, favourites and recently-played history/filter. Recent and favourites data are local to the device. Verify player control behavior and YouTube embed playback on mobile.
+
+- Latest V4 CI evidence: Android run `47627536630` passed; artifact `15978067630` passed ZIP integrity. Extracted APK SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094` (temporary-key CI artifact only, not a public release). Website quality run `47627536631` passed after the latest Music queue, Arcade and PWA edits.
+
+## 2026-12-06 — Current in-progress feature
+
+- REBEL Cinema Goldmines Edition is implemented on branch `rebel-cinema-goldmines-edition` and awaiting PR review/QA. Files: `goldmines.html`, `goldmines.css`, `goldmines.js`, `REBEL-CINEMA-GOLDMINES.md`; existing `movies.html`, `sitemap.xml`, and README are updated on that branch.
+- The catalogue currently seeds four verified Goldmines uploads (Mersal, Sarrainodu, Magadheera, Yevadu). Movie selection loads the official YouTube privacy-enhanced iframe inside the page. YouTube owner embedding restrictions and other playback controls are not bypassed.
+- Do not mark as deployed until the PR is merged and a successful GitHub Pages deployment is verified. Test Android Chrome and desktop playback; some videos may disallow embeds.
 
 
-## 2026-12-06 — REBEL CINEMA catalogue expansion
-- Expanded Goldmines poster-first catalogue to 17 full-movie entries.
-- Added K.G.F: Chapter 1, Dear Comrade, DJ, Bheeshma, Arya 2, Fidaa and Sivaji: The Boss using official Goldmines uploads.
-- Removed Mersal promo ID from the movie catalogue because it resolves to a short promotional clip, not the complete film.
-- Kept one-tap poster/title playback in the embedded YouTube player.
-- Updated `REBEL-CINEMA-GOLDMINES.md` with sources and verification rules.
-\n\n## 2026-12-06 — REBEL MUSIC Mini Browser\n\n- Added an in-page REBEL MINI BROWSER panel targeting the official YouTube Music website, with back/forward history, reload, home, search and an official-site fallback link.\n- Navigation is restricted to HTTPS YouTube/YouTube Music hosts. Added responsive browser styling and PWA shell assets; third-party content is not cached.\n- **Compatibility note:** YouTube may block its full website from being embedded through browser security headers or app policies. The OPEN link is provided as a compliant fallback; no restriction is bypassed.\n- **Status:** Source committed to a clean branch from current main. CI, Android iframe compatibility testing and deployment remain pending.\n
+
+## REBEL CINEMA — Goldmines catalogue status (2026-12-06)
+- Current poster-first Goldmines collection contains 17 curated full-movie entries.
+- Each card shows only its poster and movie title; selecting it loads the official YouTube embed in-page.
+- Do not list clips, Shorts, trailers, teasers or songs as movies.
+- Mersal promo video ID `0DLIN6uYdLA` was confirmed to be a short promo and excluded. Add Mersal only after locating its complete official full-movie upload ID.
+- YouTube embed permissions and regional/account restrictions remain controlled by YouTube and the rights holder; do not bypass them.
+- Detailed catalogue and verification notes: `REBEL-CINEMA-GOLDMINES.md`.
+
+## 2026-12-06 — Batch integration status
+
+- REBEL Cinema Goldmines expansion was merged to main at `495040dacc45a4429529988462f1c7538c777f66`; curated catalogue count: 17. YouTube embed restrictions remain external constraints.
+- REBEL MOVIES player UX batch adds persistent playback speed (0.5×–2×), volume, Space play/pause, left/right 10-second seek, M mute, and clearer player status messages. Source: `rebel-player-ux-v2.js`.
+- PWA update dialog, waiting-worker activation handshake, and network-only `app-update.json` fetch are already present on main; do not re-implement them. Keep the service-worker cache version incremented when shell assets change.
+- Manifest home-screen shortcuts include Music Zone; Creator Studio offline assets were already present in the main service-worker shell.
+- Native Android `MainActivity.kt` already checks `app-update.json`, compares version codes, downloads the official APK and guides the user through installation. Current release manifest uses `fresh-install` because release signing key continuity is not established. Never claim seamless/in-place APK updates until the same permanent signing key is configured and verified.
+- Build/deployment status must be read from the exact commit's workflow runs. A green site-quality check is not proof of Cloudflare build success, Pages deployment, APK install, or device playback.
+\n\n- 2026-12-06: REBEL MINI BROWSER added on `feature/rebel-mini-browser-main`, branched from current `main`. It targets `https://music.youtube.com/` in an iframe and provides back/forward, reload, home, search, and official-site external fallback. Files: `music.html`, `rebel-mini-browser.css`, `rebel-mini-browser.js`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`. YouTube can block full-site iframe embedding; this provider restriction is not bypassed. Validate on target Android browser/PWA before release.\n
 
 ## 2026-12-06 — Full website theme layout profiles (development branch)
 
-- Added `theme-layouts.css` with four distinct composition profiles: Luxury Editorial, Cinematic, Gaming HUD and Minimal.
-- Connected existing Theme Studio choices to layout profiles through `data-rebel-layout`; Royal Gold maps to Luxury, Cyber Neon to Gaming, Pure Light to Minimal, and the remaining dark/immersive themes to Cinematic.
-- Theme Studio now loads the layout stylesheet dynamically so pages that already load the theme script can receive the full layout system without duplicating stylesheet tags.
-- Updated the PWA shell cache name to v25 and added the new stylesheet to the shell cache.
-- Existing page content, media/player code and Creator Studio were not intentionally changed.
-- **Status:** Development branch only. CI, cross-page visual regression, mobile testing, merge and Pages deployment remain pending. This does not yet establish that every page has been visually verified.
+- Branch: `feature/full-website-theme-designs`, based on current main commit `7acf11b8cab891066f5152873ecc99bc2ab86a01`.
+- Added four layout profiles in `theme-layouts.css`: Luxury Editorial, Cinematic, Gaming HUD and Minimal. These adjust page composition, hero sizing/alignment, navigation treatment, card geometry, content rails/grids, spacing and mobile behavior while leaving existing page markup/features in place.
+- Updated `theme-studio.js` to map existing theme IDs to a layout profile using `data-rebel-layout` and dynamically load the new stylesheet.
+- Updated `sw.js` cache to `rebel-official-v25-full-theme-layouts` and precache `theme-layouts.css?v=1`.
+- Mapping: Royal Gold → Luxury; Cyber Neon → Gaming; Pure Light → Minimal; REBEL Red, Midnight, Emerald and Liquid Glass → Cinematic. Existing accent/theme color variables remain active.
+- Do not claim all pages are visually correct until CI and a page-by-page mobile/desktop visual review are completed. Watch for page-specific inline styles or high-specificity CSS that may override the profile rules.
+- Existing Creator Studio was not edited. Do not add Creator Studio 2.0 as part of this work unless the owner reopens that scope.
+- Next: run site quality checks, inspect the CSS cascade on homepage, Movies, Music, Gaming, Arcade, Quotes and secondary pages, correct any regressions, then open a PR. Merge/deploy only after CI passes.
+
+
+## 2026-12-06 — Theme Studio global layout v2 work (V10 development branch)
+
+- Active work branch: `v10-final-build-20261206` (created from the then-current `main` commit `879f98967cf046c5cce36ef28ae5c2800f26098f`).
+- `theme-studio.js` now loads `theme-layouts.css?v=2` and records stylesheet readiness/failure on the root element.
+- `theme-layouts.css` retains four design profiles (Luxury Editorial, Cinematic, Gaming HUD, Minimal) and adds broad selectors for non-cinema pages and generic cards/sections/buttons.
+- Refreshed Theme Studio cache-busting URLs across 33 theme-enabled site pages: Home, Gaming, Arcade, Realms, Movies, Music, Quotes, Creator Studio, Reels, REBEL Browser, About, Anime, Bike, Community, Contact, Live, Photography, Profile, REBEL Player, REBEL Stream, Social, Source Studio, Trailers, Travel, Download, Realm, Realm Game, Realm Ops, REBEL City 3D, Game Details, Memory, Search and Offline.
+- `sw.js` cache name is `rebel-official-v26-theme-layouts-v2`; shell references updated theme assets.
+- Site validator now checks the seven theme IDs, four layout profiles, ten core page references and service-worker cache version.
+- CI, production merge/deployment, browser screenshots and Android physical-device tests are still required. Keep all existing ZIP archives and historical releases unchanged.
+
+
+## 2026-12-06 — V10 Theme Studio v2 release state
+
+- PR #95 merged to `main`: https://github.com/RebelBihta/-rebel-official/pull/95.
+- Release commit: `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
+- Seven Theme Studio choices are preserved and mapped to four page-composition profiles: Luxury Editorial, Cinematic, Gaming HUD and Minimal.
+- Theme layout stylesheet v2 is loaded by Theme Studio; 33 theme-enabled pages now use refreshed CSS/JS cache URLs.
+- Service worker cache: `rebel-official-v26-theme-layouts-v2`.
+- Automated site validator passed in workflow `47652663067`; GitHub Pages build/deploy passed in workflow `47652662045`.
+- V10 source snapshot artifact: ID `15989130768`, run `47652625787`; inner ZIP SHA-256 `9e7a2b188d2b65f41f693b7b7f4bbea0c699c0d48e7caa6685252693de801e69`. Artifact retained until 2027-01-05T13:02:35Z.
+- Do not claim visual regression or Android physical-device tests passed. These remain manual release checks.
+- Preserve all prior ZIP archives and release backups. Future changes must update this handoff, changelog, testing evidence and backup manifest.
+
 
 
 ## 2026-12-06 — Seven unique theme compositions refinement (active branch)
