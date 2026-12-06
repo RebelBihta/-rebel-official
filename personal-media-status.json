@@ -1,0 +1,24 @@
+{
+  "project": "THE REBEL OFFICIAL — Personal Instagram Archive",
+  "status": "partial-recovery; media files recovered locally, not yet hosted on website",
+  "source_parts_received": [
+    1,
+    2,
+    10
+  ],
+  "archive_integrity": "passed",
+  "recovered_file_count": 162,
+  "recovered_total_bytes": 381147670,
+  "video_count": 119,
+  "video_counts_by_collection": {
+    "reels": 52,
+    "stories": 54,
+    "posts": 11,
+    "igtv": 1,
+    "archived_posts": 1
+  },
+  "subtitle_count": 32,
+  "metadata_json_count": 11,
+  "photos_recovered": 0,
+  "note": "The uploaded split archive is incomplete. Photos and remaining media may be in missing parts."
+}
