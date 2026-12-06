@@ -226,3 +226,13 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Do not claim visual regression or Android physical-device tests passed. These remain manual release checks.
 - Preserve all prior ZIP archives and release backups. Future changes must update this handoff, changelog, testing evidence and backup manifest.
 
+
+
+## 2026-12-06 — Seven unique theme compositions refinement (active branch)
+
+- Active branch: `v10-seven-distinct-themes-20261206`, based on deployed main commit `40dcf1014a58fdacd9805f4b1b8c73cb68a61e47`.
+- One-to-one theme/layout mapping: REBEL RED → Cinematic; ROYAL GOLD → Luxury Editorial; CYBER NEON → Gaming HUD; MIDNIGHT → Monochrome Editorial; PURE LIGHT → Minimal; EMERALD → Organic Forest; LIQUID GLASS → Translucent Glass.
+- New dedicated CSS profiles added for Midnight, Emerald and Glass. This removes the prior shared Cinematic mapping for those three choices.
+- Theme CSS `theme-layouts.css?v=3`; Theme Studio script `theme-studio.js?v=10`; PWA cache `rebel-official-v27-seven-distinct-layouts`.
+- All 33 theme-enabled pages have the script cache version refreshed. Validator expects seven profiles.
+- Await CI, PR merge, Pages deployment and final artifact. Do not state the refinement is live until those succeed.
