@@ -1,0 +1,63 @@
+# Website Guide — THE REBEL OFFICIAL
+
+Last repository inspection: 2026-12-06.
+
+## Production identity
+
+- Website title: The Rebel Official | Gaming Creator, Music and Visuals
+- GitHub repository: https://github.com/RebelBihta/-rebel-official
+- GitHub Pages URL: https://rebelbihta.github.io/-rebel-official/
+- Main branch: `main`
+
+## Source layout
+
+This is a static multi-page site. Root-level HTML pages are supported by shared and feature-specific CSS/JS files. Do not migrate frameworks or rename pages without checking navigation, service-worker cache lists, sitemap, PWA shortcuts and Android deep links.
+
+Key entry points:
+- `index.html` — homepage
+- `config.js` — site content and profile/social configuration; keep private values out of docs and commits
+- `style.css` — base site styles
+- `app.js` — shared site behavior
+- `theme-studio.css` and `theme-studio.js` — theme system
+- `manifest.webmanifest`, `sw.js`, `pwa.js`, `offline.html` — PWA/offline support
+- `sitemap.xml`, `robots.txt` — search crawler configuration
+
+## Main content areas observed in repository
+
+Creator/profile: About, Profile, Contact, Social, Photography, Bike, Travel and Quotes.
+
+Entertainment/media: Movies, Trailers, Anime, Live, Reels, Music, REBEL Player and REBEL Stream.
+
+Gaming: Gaming, Arcade, Game Details, Realms, AAA showcase and individual games including 2048, Flappy, Snake, Tic-Tac-Toe, Street Racer, Traffic Dodge, Police Escape, Neon Drift and other game pages.
+
+Creator/admin: Creator Studio, Source Studio, Admin, Memory and Community.
+
+This is a source-tree inventory, not a statement that every external feed, embedded title or backend feature is fully operational.
+
+## Theme system
+
+The repository contains `theme-studio.css` and `theme-studio.js`; the Android app guide documents seven native theme labels from the Android README. Verify the actual website theme names, persistence, per-page coverage and responsive behavior in code before altering or advertising exact theme parity. Liquid Glass is a requested/recorded design direction and is listed in the Android theme set.
+
+## Content editing
+
+- Start by reading comments and schema in `config.js`; it is intended as a central settings/content file.
+- Images referenced by the site should be checked against actual tracked assets and paths.
+- Do not add commercial songs, films or other copyrighted media files unless the project has rights. External links/embeds must respect provider restrictions and DRM.
+- Keep SEO metadata, canonical URLs, sitemap and robots directives synchronized when adding/removing public pages.
+
+## Local validation
+
+Run the repository workflow check from the repository root with Node.js 20:
+```sh
+node scripts/validate-site.mjs
+```
+The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pushes to `main`, pull requests and manual dispatch.
+
+## Change checklist
+
+- [ ] Check links and navigation on desktop and mobile.
+- [ ] Check page-specific script/style dependencies.
+- [ ] Update `sitemap.xml` and relevant SEO tags when needed.
+- [ ] Update PWA manifest/service-worker cache references when needed.
+- [ ] Test Android WebView compatibility for changed pages.
+- [ ] Update this guide and `CHANGELOG.md`.
