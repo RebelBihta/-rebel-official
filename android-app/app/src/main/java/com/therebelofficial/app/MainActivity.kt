@@ -239,6 +239,7 @@ class MainActivity : Activity() {
                     prefs.edit().putString("last_url", url)
                         .putString("last_title", view?.title?.takeIf { it.isNotBlank() } ?: "Continue your last page")
                         .apply()
+                    injectThemePreference()
                     injectPlaybackResume()
                     updateFavoriteIcon()
                 }
@@ -299,6 +300,13 @@ class MainActivity : Activity() {
         showWebView()
         if (!isOnline()) Toast.makeText(this, "Offline — trying cached page", Toast.LENGTH_SHORT).show()
         webView.loadUrl(url)
+    }
+
+
+    private fun injectThemePreference() {
+        val theme = (prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red").replace(Regex("[^a-z-]"), "")
+        val script = "try{localStorage.setItem('rebelThemeChoiceV1','" + theme + "');document.documentElement.setAttribute('data-rebel-theme','" + theme + "');if(window.RebelTheme){window.RebelTheme.apply('" + theme + "',localStorage.getItem('rebelGlassAccentV1')||'red');}}catch(e){}"
+        webView.evaluateJavascript(script, null)
     }
 
     private fun injectPlaybackResume() {
