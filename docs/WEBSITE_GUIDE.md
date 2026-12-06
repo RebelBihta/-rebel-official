@@ -226,3 +226,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Added live match/total counts and a clear no-match message; channel selection and existing stream handling remain unchanged.
 - Search is local to the playlist already loaded in the browser; it does not fetch a new catalogue or alter stream URLs.
 - Updated Live TV asset versions, PWA shell cache and automated validation checks.
+
+
+## REBEL LIVE channel hub — 2026-12-06
+
+- Displays channel logos from M3U tvg-logo metadata with HTTPS-only lazy-loaded images and initials fallback.
+- Adds category chips from M3U group-title metadata and All, Favourites and Recent views. Search combines with the selected view/category filters.
+- Favourites and up to 30 recently selected channels are stored locally on the current browser/device; they are not synced. Recent records selection, not successful playback.
+- Updated Live TV assets, PWA cache and automated validation. Stream rights and availability remain upstream-dependent; no scraping or access-control bypass is added.
