@@ -52,13 +52,24 @@ jobs:
           gradle --no-daemon assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
-      - name: Build debug APK (temporary, not published as an update)
+      - name: Generate one-release signing key for fresh-install distribution
+        if: steps.signing.outputs.ready != 'true'
+        run: |
+          STORE_PASS=$(openssl rand -hex 24)
+          KEY_PASS=$(openssl rand -hex 24)
+          KEYSTORE="$RUNNER_TEMP/rebel-fresh-install.jks"
+          keytool -genkeypair -v -keystore "$KEYSTORE" -storepass "$STORE_PASS" -alias rebel-release -keypass "$KEY_PASS" -dname "CN=THE REBEL OFFICIAL, OU=Android, O=REBEL, L=Patna, ST=Bihar, C=IN" -keyalg RSA -keysize 2048 -validity 10000
+          echo "REBEL_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
+          echo "REBEL_KEYSTORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "REBEL_KEY_ALIAS=rebel-release" >> "$GITHUB_ENV"
+          echo "REBEL_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+      - name: Build fresh-install release APK
         if: steps.signing.outputs.ready != 'true'
         working-directory: android-app
         run: |
-          gradle --no-daemon assembleDebug
+          gradle --no-daemon assembleRelease
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/REBEL-OFFICIAL-DEBUG.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -79,3 +90,18 @@ jobs:
           files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: true
           make_latest: true
+      - name: Publish fresh-install latest APK
+        if: steps.signing.outputs.ready != 'true' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-latest
+          name: REBEL OFFICIAL Android - Latest
+          target_commitish: main
+          body: |
+            Fresh-install release of THE REBEL OFFICIAL Android app.
+            IMPORTANT: Uninstall any previous REBEL OFFICIAL app before installing this APK.
+            The signing key is rotated for each fresh-install release.
+          files: android-app/dist/REBEL-OFFICIAL.apk
+          overwrite_files: true
+          make_latest: true
+
