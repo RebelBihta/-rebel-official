@@ -146,3 +146,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Visitors can remove individual titles, clear the local list, and switch between newest-first and oldest-first ordering.
 - The list is browser/device-local and is not account-synced. Provider links open the saved provider URL; REBEL does not claim provider availability.
 - Movies navigation, Explore Entertainment shortcuts and the PWA shell link to the new page. The detail script now stores poster URLs for newly saved titles.
+
+
+## REBEL CINEMA in-page video playback
+
+- `movies.html` includes the REBEL native HTML5 video player with MP4 and HLS (.m3u8) support, HLS.js where needed, subtitle tracks, fullscreen/landscape request, and device-local Continue Watching position.
+- `movie-sources.json` maps catalogue movie IDs to direct HTTPS media URLs. The repository's current manifest is intentionally empty; therefore no catalogue movie is currently playable through the native player until an authorized source is supplied.
+- `source-studio.html` is the phone-friendly local editor/exporter for this manifest. It accepts direct HTTPS MP4/HLS URLs and optional WebVTT subtitles, then exports JSON for a repository commit. A catalogue/watch-page URL is not a video source.
+- Bingr's in-page iframe is a separate provider-owned embed attempt. Playback can be blocked by provider frame policy, login, ads or DRM; REBEL cannot bypass those controls. Do not copy streams from NetMirror or other unauthorized catalogues.
+- Service worker cache v41 includes Source Studio and the REBEL smart-player helper; streamed media and third-party pages remain uncached.
