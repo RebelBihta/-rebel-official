@@ -6,7 +6,7 @@
         android:allowBackup="false"
         android:usesCleartextTraffic="false"
         android:label="THE REBEL OFFICIAL"
-        android:icon="@drawable/rebel_icon"
+        android:icon="@drawable/rebel_logo"
         android:theme="@style/AppTheme"
         android:supportsRtl="true">
         <activity
