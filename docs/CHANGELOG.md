@@ -1,3 +1,15 @@
+## 2026-12-06 — V10 Theme Studio global layout v2 merged and deployed
+
+- Merged PR #95 to `main` at commit `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
+- Updated Theme Studio stylesheet loading to `theme-layouts.css?v=2`, with explicit ready/error markers.
+- Expanded the Luxury Editorial, Cinematic, Gaming HUD and Minimal layout profiles across shared site structures.
+- Refreshed Theme Studio CSS/JS cache versions across 33 theme-enabled pages.
+- Updated PWA cache to `rebel-official-v26-theme-layouts-v2`.
+- Added CI checks for seven theme IDs, four layout profiles, all 33 page asset versions and service-worker cache alignment.
+- Site quality workflow `47652663067` passed; GitHub Pages build/deploy workflow `47652662045` passed.
+- Created V10 source ZIP artifact `15989130768`; inner ZIP SHA-256: `9e7a2b188d2b65f41f693b7b7f4bbea0c699c0d48e7caa6685252693de801e69`.
+- Manual visual checks on real phones/desktops, per-theme page-by-page review and Android physical-device tests remain NOT RUN. Do not mark them as passed.
+
 ## 2026-12-06 — Theme Studio global layout v2 (V10 development)
 
 - Fixed the Theme Studio layout stylesheet loader to request `theme-layouts.css?v=2` and expose explicit ready/error markers for diagnosis.
