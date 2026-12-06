@@ -1,3 +1,9 @@
+## 2026-12-06 — REBEL LIVE Hindi IPTV directory
+
+- Added a GitHub playlist importer to Live TV that fetches Free-TV/IPTV's India M3U and filters a curated Hindi channel allowlist.
+- HLS sources play through the existing player; YouTube live links open on YouTube. Added source link and availability/rights messaging.
+- Advanced PWA cache to v46 and updated the site validator and AI-readable guide.
+
 ## 2026-12-06 — REBEL CINEMA source-to-player handoff
 
 - Added a dedicated Play in REBEL Player action to the movie details panel. It opens the existing native player for the selected catalogue title and resolves authorized sources by movie ID from movie-sources.json.
