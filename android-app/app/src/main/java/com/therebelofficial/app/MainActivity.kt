@@ -79,17 +79,39 @@ class MainActivity : Activity() {
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(8), dp(10), dp(8))
-            setBackgroundColor(Color.rgb(15, 15, 18))
+            setPadding(dp(16), dp(9), dp(14), dp(9))
+            setBackgroundColor(Color.rgb(10, 11, 14))
         }
-        val brand = TextView(this).apply {
-            text = "REBEL  /  OFFICIAL"
-            textSize = 15f
+        val brandMark = TextView(this).apply {
+            text = "R"
+            textSize = 19f
+            gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            typeface = Typeface.DEFAULT_BOLD
-            letterSpacing = 0.04f
+            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
+            background = GradientDrawable().apply {
+                setColor(red)
+                cornerRadius = dp(13).toFloat()
+            }
         }
-        toolbar.addView(brand, LinearLayout.LayoutParams(0, dp(44), 1f))
+        toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(40), dp(40)))
+        val brandStack = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(10), 0, 0, 0)
+            addView(TextView(this@MainActivity).apply {
+                text = "THE REBEL OFFICIAL"
+                textSize = 12f
+                setTextColor(Color.WHITE)
+                typeface = Typeface.create("sans-serif", Typeface.BOLD)
+                letterSpacing = .045f
+            })
+            addView(TextView(this@MainActivity).apply {
+                text = "ENTERTAINMENT  •  GAMING  •  MUSIC"
+                textSize = 7f
+                setTextColor(Color.rgb(158, 160, 170))
+                letterSpacing = .08f
+            })
+        }
+        toolbar.addView(brandStack, LinearLayout.LayoutParams(0, -2, 1f))
         toolbarView = toolbar
         val back = smallButton("‹")
         back.setOnClickListener { handleBack() }
@@ -120,30 +142,59 @@ class MainActivity : Activity() {
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(dp(4), dp(5), dp(4), dp(5))
-            setBackgroundColor(Color.rgb(15, 15, 18))
+            setPadding(dp(8), dp(7), dp(8), dp(7))
+            setBackgroundColor(Color.rgb(10, 11, 14))
+            elevation = dp(12).toFloat()
         }
-        listOf(
-            "HOME" to { showHome() },
-            "EXPLORE" to { openPage("movies.html") },
-            "MUSIC" to { openPage("music.html") },
-            "ARCADE" to { openPage("arcade.html") },
-            "MORE" to { showMore() }
-        ).forEach { item ->
-            val b = Button(this).apply {
-                text = item.first
-                textSize = 9f
-                isAllCaps = false
-                setTextColor(if (item.first == "HOME") Color.WHITE else Color.LTGRAY)
-                typeface = Typeface.DEFAULT_BOLD
-                background = android.graphics.drawable.ColorDrawable(Color.TRANSPARENT)
-                minHeight = dp(46)
-                minWidth = 0
-                setPadding(dp(2), 0, dp(2), 0)
-                stateListAnimator = null
-                setOnClickListener { item.second() }
+        val navItems = listOf(
+            Triple("⌂", "HOME", { showHome() }),
+            Triple("▤", "EXPLORE", { openPage("movies.html") }),
+            Triple("♫", "MUSIC", { openPage("music.html") }),
+            Triple("▦", "ARCADE", { openPage("arcade.html") }),
+            Triple("•••", "MORE", { showMore() })
+        )
+        navItems.forEachIndexed { index, item ->
+            val selected = index == 0
+            val nav = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+                setPadding(dp(3), dp(5), dp(3), dp(5))
+                background = GradientDrawable().apply {
+                    setColor(if (selected) Color.rgb(47, 18, 25) else Color.TRANSPARENT)
+                    cornerRadius = dp(12).toFloat()
+                }
+                addView(TextView(this@MainActivity).apply {
+                    text = item.first
+                    gravity = Gravity.CENTER
+                    textSize = if (index == 4) 15f else 20f
+                    setTextColor(if (selected) Color.WHITE else Color.rgb(145, 148, 158))
+                    typeface = Typeface.DEFAULT_BOLD
+                })
+                addView(TextView(this@MainActivity).apply {
+                    text = item.second
+                    gravity = Gravity.CENTER
+                    textSize = 8f
+                    letterSpacing = .04f
+                    setTextColor(if (selected) Color.WHITE else Color.rgb(145, 148, 158))
+                    typeface = Typeface.create("sans-serif", Typeface.BOLD)
+                })
+                setOnClickListener {
+                    for (childIndex in 0 until bottom.childCount) {
+                        val child = bottom.getChildAt(childIndex) as? LinearLayout ?: continue
+                        val active = childIndex == index
+                        child.background = GradientDrawable().apply {
+                            setColor(if (active) Color.rgb(47, 18, 25) else Color.TRANSPARENT)
+                            cornerRadius = dp(12).toFloat()
+                        }
+                        (child.getChildAt(0) as? TextView)?.setTextColor(if (active) Color.WHITE else Color.rgb(145, 148, 158))
+                        (child.getChildAt(1) as? TextView)?.setTextColor(if (active) Color.WHITE else Color.rgb(145, 148, 158))
+                    }
+                    item.third.invoke()
+                }
             }
-            bottom.addView(b, LinearLayout.LayoutParams(0, dp(48), 1f))
+            bottom.addView(nav, LinearLayout.LayoutParams(0, dp(54), 1f).apply {
+                if (index > 0) leftMargin = dp(4)
+            })
         }
         root.addView(bottom)
         bottomBarView = bottom
@@ -786,16 +837,17 @@ class MainActivity : Activity() {
 
     private fun smallButton(label: String): Button = Button(this).apply {
         text = label
-        textSize = 20f
+        textSize = 19f
         isAllCaps = false
         setTextColor(Color.WHITE)
         background = GradientDrawable().apply {
-            setColor(Color.rgb(34, 24, 27))
+            setColor(Color.rgb(24, 25, 30))
             cornerRadius = dp(12).toFloat()
-            setStroke(dp(1), Color.rgb(80, 38, 44))
+            setStroke(dp(1), Color.rgb(53, 55, 64))
         }
-        minWidth = dp(42)
-        minHeight = dp(42)
+        minWidth = dp(40)
+        minHeight = dp(40)
+        setPadding(0, 0, 0, 0)
         stateListAnimator = null
     }
 
