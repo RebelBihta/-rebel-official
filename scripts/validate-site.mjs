@@ -7,6 +7,12 @@ const ignored=new Set(['.git','node_modules']);
 const required=['index.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html'];
 const errors=[];
 
+for(const file of ['device-optimization.css','device-optimization.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing device optimization asset: '+file);
+const appSource=fs.existsSync(path.join(root,'app.js'))?fs.readFileSync(path.join(root,'app.js'),'utf8'):'';
+if(!appSource.includes('device-optimization.css?v=1')||!appSource.includes('device-optimization.js?v=1'))errors.push('Shared device optimization is not loaded by the core app shell');
+const deviceJs=fs.existsSync(path.join(root,'device-optimization.js'))?fs.readFileSync(path.join(root,'device-optimization.js'),'utf8'):'';
+if(!deviceJs.includes('rebel-tv')||!deviceJs.includes('ArrowRight')||!deviceJs.includes('ArrowLeft'))errors.push('Android TV remote navigation support is incomplete');
+if(!sw.includes('rebel-official-v54-device-optimization')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 const adsenseLoader=fs.existsSync(path.join(root,'adsense.js'))?fs.readFileSync(path.join(root,'adsense.js'),'utf8'):'';
 const siteConfig=fs.existsSync(path.join(root,'config.js'))?fs.readFileSync(path.join(root,'config.js'),'utf8'):'';
 if(!adsenseLoader.includes('adsbygoogle.js')||!adsenseLoader.includes('adsenseClientId'))errors.push('Guarded AdSense loader is missing or incomplete');
