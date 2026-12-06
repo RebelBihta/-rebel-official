@@ -392,3 +392,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Sitemap includes the new pages. Before requesting AdSense review, audit all media/third-party pages and ensure all content and embeds comply with Google Publisher Policies and applicable rights.
 - Next owner input required: public AdSense publisher ID in the format `ca-pub-XXXXXXXXXXXXXXXX` (never request passwords, login codes, bank details or secret keys).
 - Site review, payment verification, ads.txt authorization and live ad serving are pending. Do not claim approval or earnings.
+
+
+## 2026-12-06 — AdSense publisher ID configured
+
+- Added the owner-supplied public publisher ID `ca-pub-1172629988143668` to `config.js`; the existing guarded loader is now enabled on pages that include `adsense.js`.
+- Added `ads.txt` with `google.com, pub-1172629988143668, DIRECT, f08c47fec0942fa0`.
+- No ad slot IDs were supplied, so manual ad units were not invented. Site/account verification, Auto ads setup, ads.txt crawl and approval remain pending.
