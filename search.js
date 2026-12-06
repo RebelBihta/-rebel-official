@@ -40,8 +40,7 @@ const base=[
 {kind:'music',title:'Tu Hi Haqeeqat',description:'Javed Ali · Tum Mile.',url:'music.html',keywords:'emraan hashmi pritam romantic'},
 {kind:'music',title:'Aashiq Banaya Aapne',description:'Himesh Reshammiya · Aashiq Banaya Aapne.',url:'music.html',keywords:'emraan hashmi melody'},
 {kind:'music',title:'Jhalak Dikhla Ja',description:'Himesh Reshammiya · Aksar.',url:'music.html',keywords:'emraan hashmi melody'},
-{kind:'music',title:'Tera Suroor',description:'Himesh Reshammiya · Aap Kaa Surroor.',url:'music.html',keywords:'melody'}
-
+{kind:'music',title:'Tera Suroor',description:'Himesh Reshammiya · Aap Kaa Surroor.',url:'music.html',keywords:'melody'},
 {kind:'game',title:'Gaming Zone',description:'Explore PC and Android gaming.',url:'gaming.html',keywords:'pc android games'},
 {kind:'game',title:'REBEL Arcade',description:'Game library, categories and playable arcade titles.',url:'arcade.html',keywords:'racing action adventure horror survival shooting sports'},
 {kind:'game',title:'REBEL REALMS',description:'Enter the REBEL gaming universe.',url:'realms.html',keywords:'battle royale realms'},
