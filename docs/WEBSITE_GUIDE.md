@@ -288,3 +288,13 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Android TV / Google TV: user-agent class `rebel-tv`, larger typography and navigation, visible focus ring, spatial Arrow-key navigation, Enter activation, and Escape/Back handling for open dialogs/menu.
 - PWA cache key: `rebel-official-v54-device-optimization`.
 - This is progressive enhancement. Pages without `app.js` do not receive the shared device layer. Physical-device testing is still required; do not claim universal TV/browser compatibility based only on code.
+
+
+## REBEL Entertainment Home — first entertainment-first implementation
+
+- `entertainment.html` is the unified entertainment landing page for Movies, Anime, Live TV and Music. It is linked from the homepage primary navigation and PWA shell.
+- `entertainment-home.css` provides a responsive cinematic hero and four category cards with keyboard-visible focus; the layout collapses for mobile and remains link-first for Android TV remote navigation.
+- `entertainment-home.js` records the last category opened from this hub in `rebel-entertainment-recent-v1` localStorage and provides a clear-history action. This is device-local and is not cross-device sync.
+- The page routes to existing media destinations; it does not claim to host content, invent catalogue entries, or guarantee provider playback.
+- PWA cache key advanced to `rebel-official-v55-entertainment-home`; sitemap includes the new page.
+- Automated checks and deployment are pending. Physical Android / PC / Android TV testing has not been performed.
