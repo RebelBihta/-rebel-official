@@ -186,3 +186,12 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Dailymotion's current iframe integration requires a valid configured Player ID; a generic legacy iframe is not used. Internet Archive items must be public-domain or appropriately licensed before adding an embed record.
 - QA scope: source-level validation and CI are required; real-device playback, regional availability and publisher-side embed permissions must be checked separately.
 - Official implementation references: YouTube IFrame Player docs (https://developers.google.com/youtube/player_parameters), YouTube embed help (https://support.google.com/youtube/answer/171780), Dailymotion iframe docs (https://developers.dailymotion.com/docs/iframe-web), Dailymotion migration requirements (https://developers.dailymotion.com/reference/migration-guide-new-embed-endpoint), and Internet Archive embed guidance (https://archivesupport.zendesk.com/hc/en-us/articles/360016634811-Managing-and-Editing-Your-Items-Tips-Troubleshooting).
+
+
+## 2026-12-07 — Free Hindi Cinema hub integration
+
+- Integrated a Free Hindi Cinema discovery section into the existing movies.html page instead of creating a duplicate movie page.
+- The section routes viewers to the existing Goldmines official-player collection, REBEL SERIES ZONE, the official Goldmines channel and Prime Video's Free with Ads catalogue.
+- No placeholder YouTube IDs or unverified iframe sources were added. Existing dedicated movie and series players remain the playback destinations.
+- Availability, language, regional access, ads and publisher embed settings remain controlled by the official providers. Discovery links are not a guarantee that every title or episode is currently free in every region.
+- Sitemap did not require changes because movies.html, goldmines.html and series.html are already listed.
