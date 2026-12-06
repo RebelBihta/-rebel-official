@@ -32,3 +32,12 @@
 
 /* Search-first in-page-only music discovery */
 .mh-hero>p{max-width:760px}.mh-card{min-height:145px}.mh-card h3{margin:0 0 8px}.mh-card p{margin:0 0 14px}.mh-player{display:none!important}.ml-controls>button{min-height:42px}.ml-controls input{min-height:44px}.ml-song{min-width:0}.ml-info{overflow-wrap:anywhere}
+
+/* Compact YouTube Music mini experience */
+.mh-ytmusic-mini{margin:16px 0 6px;padding:14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:linear-gradient(135deg,rgba(30,30,30,.96),rgba(10,10,10,.98));}
+.mh-ytmusic-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mh-ytmusic-top button{border:1px solid rgba(255,50,65,.65);border-radius:999px;background:#171010;color:#fff;padding:9px 15px;font-weight:800;letter-spacing:.05em}
+.mh-ytmusic-frame{margin-top:12px;overflow:hidden;border-radius:12px;background:#111}
+.mh-ytmusic-frame iframe{display:block;width:100%;height:min(68vh,640px);min-height:440px;border:0;background:#111}
+.mh-ytmusic-note{margin:9px 0 0;color:rgba(255,255,255,.58);font-size:12px}
+@media(max-width:520px){.mh-ytmusic-mini{padding:11px}.mh-ytmusic-frame iframe{height:68vh;min-height:420px}}
