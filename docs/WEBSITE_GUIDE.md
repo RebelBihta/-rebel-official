@@ -113,3 +113,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The four top-level categories are Entertainment (watch), Gaming (play), Music & Creator (listen/create), and REBEL & Community (connect).
 - The homepage primary navigation is intentionally reduced to Home, Explore, Search, Movies, Gaming, Music, REALMS and Download App. Secondary destinations remain accessible from Explore.
 - Keep feature pages in their existing paths; this is an information-architecture change, not a file migration. Do not rename pages or break deep links.
+
+
+## Premium OTT visual layer — 2026-12-06
+
+- Added `premium-ott.css` to the homepage and REBEL Movies page for a shared premium streaming-inspired visual language: dark cinematic surfaces, glass navigation, horizontal snap rails, poster depth, hover lift and responsive mobile shelves.
+- Added `ott-motion.js` for restrained pointer-based 3D card tilt, hero parallax and reveal-on-scroll. It respects reduced-motion settings and does not autoplay audio/video.
+- Updated the PWA shell cache to include the new assets and Explore category hub. Existing source pages, provider embeds and playback logic remain intact.
+- This is an original REBEL visual implementation inspired by common OTT interaction patterns, not a copy of Netflix, JioHotstar or Prime Video branding/assets.
