@@ -66,7 +66,7 @@ function parseM3U(text){
       const comma=line.lastIndexOf(',');
       const name=comma>=0?line.slice(comma+1).trim():'Live channel';
       const language=(line.match(/tvg-language="([^"]+)"/i)||[])[1]||'';
-      const qualityText=[name,(line.match(/tvg-name="([^"]+)"/i)||[])[1]||''].join(' ');
+      const qualityText=[name,(line.match(/tvg-name="([^"]+)"/i)||[])[1]||'',line].join(' ');
       const quality=/(4k|uhd|2160p|1080[pi]|720p|hd)/i.test(qualityText)?'hd':/(480p|576p|sd)/i.test(qualityText)?'sd':'unknown';
       meta={name,logo:(line.match(/tvg-logo="([^"]+)"/i)||[])[1]||'',id:(line.match(/tvg-id="([^"]+)"/i)||[])[1]||'',group:(line.match(/group-title="([^"]+)"/i)||[])[1]||'India',language,quality};
     }else if(!line.startsWith('#')){
@@ -131,7 +131,7 @@ async function loadEpg(){
  const btn=$('load-epg');btn.disabled=true;$('epg-status').textContent='FETCHING PROGRAM GUIDE…';
  try{
   const r=await fetch(url,{mode:'cors',credentials:'omit',cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);
-  const body=await r.text();if(!/<tv[\\s>]/i.test(body)||body.length>25000000)throw new Error('Invalid or oversized XMLTV');
+  const body=await r.text();if(!/<tv(?:\s|>)/i.test(body)||body.length>25000000)throw new Error('Invalid or oversized XMLTV');
   const doc=new DOMParser().parseFromString(body,'application/xml');if(doc.querySelector('parsererror'))throw new Error('XML parse failed');
   const map=new Map(),now=Date.now();
   doc.querySelectorAll('programme').forEach(n=>{const id=n.getAttribute('channel'),start=xmltvTime(n.getAttribute('start')),stop=xmltvTime(n.getAttribute('stop'));if(!id||!Number.isFinite(start)||!Number.isFinite(stop)||stop<=now)return;const item={start,stop,title:n.querySelector('title')?.textContent?.trim()||'Untitled'};if(!map.has(id))map.set(id,[]);map.get(id).push(item);});
