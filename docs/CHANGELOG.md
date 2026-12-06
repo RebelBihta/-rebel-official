@@ -35,4 +35,7 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added `docs/BIG_UPDATE_V4_MASTER_PLAN.md` as the single source of truth for the Website + Android V4 scope, acceptance criteria, delivery sequence and release gates.
 - Improved Android updater to read a validated `installMode` from `app-update.json`: `fresh-install` keeps the uninstall warning; `in-place` opens Android's package installer and handles the per-source install permission flow.
 - Added `installMode: fresh-install` and official release page metadata to the current update manifest. This preserves the current release's verified signing-key limitation; it does not claim seamless updating.
-- **Verification status:** source edits committed to the development branch; Android CI build and physical-device installation/update testing are still pending. Not deployed.
+- Added visible keyboard-focus styling and reduced-motion support to the shared Theme Studio stylesheet used by the main visitor-facing page set.
+- Android CI run `47625851713` completed successfully for commit `e42ed34236d3996c351018ab6510d72a06217262`; APK artifact `15977881174` was downloaded and ZIP integrity checked. Extracted APK size: 721,241 bytes; SHA-256: `96a5d9c9276828cfa2889c2d9a76ff68aa2555ec283c4fdae8ffee2cf0424527`.
+- CI used the fresh-install signing path on the feature branch; the permanent-signed release step was skipped. This is a CI build artifact, not a public release.
+- **Verification status:** Android CI build PASSED; physical-device install/update and accessibility checks remain pending. Website changes are not deployed.
