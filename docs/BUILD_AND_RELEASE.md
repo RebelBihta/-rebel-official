@@ -57,3 +57,9 @@ If configured, CI builds a signed release APK and publishes the `app-latest` Git
 ## Backups
 
 Do not overwrite the three historical ZIP files currently at repository root. Keep new backups versioned and immutable. Large binaries should generally be attached to GitHub Releases; source files and manifests remain in Git. Never add build caches, secrets or private signing material.
+
+## V4 Android release safety
+
+- The Android workflow runs on pull requests touching `android-app/**` or the workflow itself, and on matching pushes/manual dispatch.
+- If all four permanent signing secrets are unavailable, CI may build a temporary-key APK artifact for compilation/testing, but must not publish or overwrite the public `app-latest` release.
+- Publish only with the permanent production keystore that matches the installed app certificate. Set `app-update.json` to `installMode: in-place` only after signing-certificate continuity is verified. Keep `fresh-install` when a different key is used.
