@@ -1,0 +1,33 @@
+/* REBEL CINEMA — MovieBox-inspired discovery presentation.
+   Original REBEL styling; no MovieBox assets, scraping, or playback endpoints. */
+:root{--rm-red:#e11d2a;--rm-gold:#d7bd83}
+.rm-nav{position:sticky;top:0;z-index:30;padding:12px 2px 15px;background:linear-gradient(180deg,#080808f5 75%,#08080800);backdrop-filter:blur(12px)}
+.rm-hero{border-radius:18px;min-height:clamp(420px,58vw,660px);border-color:#57343a;box-shadow:0 28px 90px #000b,0 0 0 1px #ffffff08 inset}
+.rm-hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#e11d2a18,transparent 42%);mix-blend-mode:screen}
+.rm-hero h1{max-width:850px;text-wrap:balance}
+.rm-hero-actions .rm-btn{min-height:48px;border-radius:999px;padding-inline:20px}
+.rm-section{scroll-margin-top:78px}
+.rm-section-head{padding-bottom:10px;border-bottom:1px solid #ffffff12}
+.rm-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.rm-card{position:relative;border-radius:12px;background:#111;border-color:#ffffff18;box-shadow:0 12px 30px #0005}
+.rm-card:hover{transform:translateY(-7px);border-color:#c34b58;box-shadow:0 20px 42px #0009,0 0 24px #e11d2a18}
+.rm-poster{aspect-ratio:2/3;background:#171014}
+.rm-poster img{object-fit:cover}
+.rm-poster:after{inset:55% 0 0;background:linear-gradient(0deg,#070607ed,transparent)}
+.rm-poster-fallback{justify-content:flex-end}
+.rm-poster-fallback:before{content:"REBEL PICK";background:#090909a8}
+.rm-rating{border-radius:999px;padding:6px 9px;backdrop-filter:blur(8px)}
+.rm-card-body{padding:13px}
+.rm-card h3{font-size:clamp(12px,1.1vw,14px);min-height:2.7em}
+.rm-card-foot{padding-top:9px;border-top:1px solid #ffffff12}
+.rm-category{border-radius:13px;min-height:170px}
+.rm-category .symbol{filter:drop-shadow(0 5px 15px #000)}
+.rm-searchbar{border-radius:999px;padding:7px 8px 7px 18px}
+.rm-searchbar button{border-radius:999px;padding:12px 18px}
+.rm-modal-card{border-radius:16px}
+.rm-modal-img{height:clamp(190px,30vw,300px)}
+.rm-bingr-live{border-radius:15px}
+@media(max-width:1000px){.rm-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}}
+@media(max-width:760px){.rm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}}
+@media(max-width:520px){.rm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rm-card-body{padding:10px}.rm-card h3{min-height:0}.rm-poster{aspect-ratio:2/3}.rm-category{min-height:135px}}
+@media(prefers-reduced-motion:reduce){.rm-card:hover{transform:none}}
