@@ -152,3 +152,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - V4 Music implementation now adds official YouTube in-page embeds for additional library entries and caches Music hub/library assets in the PWA shell. The player uses the privacy-enhanced YouTube embed host; tracks without an approved embed still use official provider links. Test actual embed availability and mobile playback before release; no music files are copied into the repository.
 
 - The PWA manifest now adds direct Search and Creator Studio shortcuts. Internal search includes the current artist roster and featured song list; the PWA service-worker cache includes Search, Creator Studio and Music assets.
+
+- Public Creator Studio feed rendering is wired to Quotes/Shayari (quotes.html) and Music (music.html has the #music feed container). End-to-end visibility still depends on publishing content/rebel-content.json through a deployed Worker or manual repository update.
