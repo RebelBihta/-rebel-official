@@ -30,7 +30,7 @@ The channel contains many thousands of uploads, including clips, songs, trailers
 
 
 ## Expanded catalogue update — 6 December 2026
-The poster-first catalogue now contains 14 movie entries. Newly added official full-length Goldmines uploads:
+The poster-first catalogue now contains 17 movie entries. Newly added official full-length Goldmines uploads:
 - K.G.F: Chapter 1 — `ULEQb_l-N08`
 - Dear Comrade — `zzhfvt5vZHI`
 - DJ — `BzTFg0m1l_8`
@@ -39,3 +39,7 @@ The poster-first catalogue now contains 14 movie entries. Newly added official f
 Other included titles: Sembi, My Dear Bhootham, Raja The Great, RDX Love, Uppena, Do Khiladi, U Turn 2, Sarrainodu, Magadheera and Yevadu.
 
 **Important verification rule:** only add an entry after confirming the upload is from the verified Goldmines channel and is a complete movie (not a trailer, teaser, song, clip or Short). Mersal's currently confirmed ID `0DLIN6uYdLA` is a short promo clip, so it was deliberately excluded until the full-film video ID is confirmed. YouTube may still block embedding for an individual upload; in that case the in-page player may show YouTube's own restriction and the official watch link remains available.
+
+- Arya 2 — `zKcXLEnDTRc`
+- Fidaa — `I3o-UeFZFKo`
+- Sivaji: The Boss — `NenlQz-FkLY`
