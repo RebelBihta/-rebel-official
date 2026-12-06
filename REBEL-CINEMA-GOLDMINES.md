@@ -54,3 +54,11 @@ The catalogue has five additional full-movie entries from verified rights-holder
 - Singham Returns — Shemaroo Movies — `JtRBRHIiDdg`.
 
 Each new catalogue entry displays its source studio. Continue to verify the channel and full-movie title/duration before adding further entries. An official upload does not guarantee that YouTube permits embedding on every device or in every region.
+
+
+## Verified studio additions — 6 December 2026 (expansion 2)
+- Khiladi 786 (2012) — Shemaroo Movies — `JUeVsALVgU4`.
+- Dhol (2007) — Shemaroo Movies — `j-MxmDFVuA4`.
+- Deewane Huye Paagal (2005) — Shemaroo — `VYNLlBqMOgo`.
+
+These are full-movie uploads found on verified Shemaroo rights-holder channels. The source is shown on each card. The official YouTube player and watch link remain the only playback path; embedding may be restricted by YouTube.
