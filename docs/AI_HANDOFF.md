@@ -250,3 +250,13 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Manual visual regression across all pages/themes and Android physical-device checks remain NOT RUN. Do not claim those passed.
 - Preserve previous ZIPs and update this handoff, changelog, testing evidence and backup manifest for every future change.
 
+
+
+## 11. V11 music mini-browser work — 2026-12-06 (development branch)
+
+- Branch: `v11-music-mini-browser-upgrade-20261206`; production `main` is unchanged until review/merge.
+- Music Zone quick search now emits `rebel:music-search`, which the in-page REBEL Mini Browser handles by navigating its iframe to the official YouTube Music search URL.
+- Each song row has a **YT MUSIC** action to search that song in the embedded mini browser. Songs with known official YouTube video IDs keep the existing in-page YouTube privacy-enhanced player.
+- Spotify, JioSaavn and Gaana remain external official provider links. YouTube Music iframe embedding is provider-controlled and may be refused; keep the OPEN ↗ fallback and never claim playback is guaranteed inside the iframe.
+- Asset versions: `music-hub.css?v=5`, `music-hub.js?v=2`, `music-library.js?v=6`, `rebel-mini-browser.css?v=2`, `rebel-mini-browser.js?v=2`; PWA cache `rebel-official-v28-music-mini-browser-v11`.
+- Validator now checks event wiring, versions and PWA shell references. CI and manual Android/desktop tests are still pending until run; do not mark them passed without evidence.
