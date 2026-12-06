@@ -1,6 +1,10 @@
 name: Build REBEL Android App
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'android-app/**'
+      - '.github/workflows/android-app.yml'
   push:
     paths:
       - 'android-app/**'
@@ -89,18 +93,10 @@ jobs:
           files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: true
           make_latest: true
-      - name: Publish fresh-install latest APK
+      - name: Block public release until permanent signing is configured
         if: steps.signing.outputs.ready != 'true' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: app-latest
-          name: REBEL OFFICIAL Android - Latest
-          target_commitish: main
-          body: |
-            Fresh-install release of THE REBEL OFFICIAL Android app.
-            IMPORTANT: Uninstall any previous REBEL OFFICIAL app before installing this APK.
-            The signing key is rotated for each fresh-install release.
-          files: android-app/dist/REBEL-OFFICIAL.apk
-          overwrite_files: true
-          make_latest: true
+        run: |
+          echo "## APK release not published" >> "$GITHUB_STEP_SUMMARY"
+          echo "Permanent Android signing secrets are missing. The APK was built as a CI artifact only; app-latest was not overwritten with a rotating signing key." >> "$GITHUB_STEP_SUMMARY"
+          echo "Configure the same permanent production keystore used by the installed app before publishing an in-place update." >> "$GITHUB_STEP_SUMMARY"
 
