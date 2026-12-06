@@ -247,3 +247,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Catalogue now has 41 unique video IDs; 36 source-attributed entries and five legacy entries still pending verification.
 - Bumped Goldmines JS to v9 and PWA cache to v36; aligned automated validator and audit documentation.
 - No videos are downloaded or rehosted; playback stays on the official YouTube player/fallback. Device playback remains pending.
+
+
+## 2026-12-06 — Website information architecture
+
+- Added `explore.html` as a four-category directory: Entertainment, Gaming, Music & Creator, and REBEL & Community.
+- Simplified homepage primary navigation and quick links to reduce duplication and visual clutter.
+- Added Explore to the XML sitemap. Existing page URLs and feature destinations remain unchanged.
