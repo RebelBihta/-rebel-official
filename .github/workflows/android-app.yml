@@ -26,26 +26,50 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build debug APK
+      - name: Configure permanent release signing
+        id: signing
+        if: ${{ secrets.REBEL_KEYSTORE_BASE64 != '' && secrets.REBEL_KEYSTORE_PASSWORD != '' && secrets.REBEL_KEY_ALIAS != '' && secrets.REBEL_KEY_PASSWORD != '' }}
+        env:
+          REBEL_KEYSTORE_BASE64: ${{ secrets.REBEL_KEYSTORE_BASE64 }}
+        run: |
+          echo "$REBEL_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/rebel-release.jks"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+      - name: Build signed release APK
+        if: steps.signing.outputs.ready == 'true'
         working-directory: android-app
-        run: gradle --no-daemon assembleDebug
-      - name: Upload installable APK
+        env:
+          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-release.jks
+          REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
+          REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
+          REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
+        run: |
+          gradle --no-daemon assembleRelease
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
+      - name: Build debug APK (temporary, not published as an update)
+        if: steps.signing.outputs.ready != 'true'
+        working-directory: android-app
+        run: |
+          gradle --no-daemon assembleDebug
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/REBEL-OFFICIAL-DEBUG.apk
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: REBEL-OFFICIAL-Android-APK
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          path: android-app/dist/*.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish latest APK download
-        if: github.ref == 'refs/heads/main'
+      - name: Publish signed latest APK
+        if: steps.signing.outputs.ready == 'true' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: app-latest
           name: REBEL OFFICIAL Android - Latest
           target_commitish: main
           body: |
-            Latest installable Android build of The REBEL Official app.
+            Latest permanently signed Android build of The REBEL Official app.
             Download REBEL-OFFICIAL.apk and install it on your Android device.
-          files: android-app/app/build/outputs/apk/debug/app-debug.apk
+          files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: true
           make_latest: true
