@@ -1,3 +1,12 @@
+## 2026-12-06 — REBEL MUSIC in-page search and playback
+
+- Replaced the static mixed-provider song list with YouTube Data API search and the official privacy-enhanced YouTube embedded player.
+- Search results are filtered to public videos whose YouTube status permits embedding; non-embeddable tracks are not shown as playable items.
+- Artist cards and the hero search now search and play within the REBEL MUSIC page. Removed external music-provider search actions from the active UI.
+- Preserved favourites, recent history, shuffle and previous/next controls; playback and ad availability remain subject to YouTube and rights-holder restrictions.
+- Added `SITE.youtubeApiKey` configuration. A YouTube Data API v3 key must be added and HTTP-referrer restricted to the GitHub Pages site; no API key or secret is committed.
+- Validation pending: API key configuration, live API quota/search, Android Chrome playback, desktop playback and Pages deployment. This feature is not production-ready until those gates pass.
+
 ## 2026-12-06 — Batch integration: REBEL MOVIES UX and PWA shortcuts
 
 - Added the REBEL MOVIES player UX module with persistent speed and volume preferences, keyboard controls, and buffering/error status feedback.
