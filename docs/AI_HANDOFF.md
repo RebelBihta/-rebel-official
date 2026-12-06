@@ -1,153 +1,141 @@
 # AI Handoff — THE REBEL OFFICIAL
 
-> Read this file before making changes. This is the cross-AI handoff document and must be maintained as the project evolves.
+> **Mandatory:** Read this file, `README.md`, `docs/PROJECT_INVENTORY.md` and the relevant technical guide before making changes. This document is the cross-AI continuity record.
 
-## 1. Project identity
+Last repository inspection/update: 2026-12-06.
 
-- Project name: **THE REBEL OFFICIAL**
-- Website title: **The Rebel Official | Gaming Creator, Music and Visuals**
+## 1. Identity and constraints
+
+- Project: **THE REBEL OFFICIAL**
+- Site title: **The Rebel Official | Gaming Creator, Music and Visuals**
 - Repository: https://github.com/RebelBihta/-rebel-official
-- Default/production branch: `main`
-- Live website URL: https://rebelbihta.github.io/-rebel-official/
-- Owner/creator's preferred project identity: **REBEL**
-- Budget constraint repeatedly stated by the owner: prefer free solutions; do not introduce paid services or subscriptions without explicit approval.
-- Primary working device context: Android phone; keep instructions practical for mobile workflows where possible.
+- Main branch: `main`
+- Production URL recorded in project: https://rebelbihta.github.io/-rebel-official/
+- Project identity: REBEL
+- Budget preference: free solutions; do not add paid services/subscriptions without explicit approval.
+- Working context: Android phone is an important working device; provide mobile-friendly instructions where possible.
 
 ## 2. Mission
 
-Build and maintain a premium-feeling creator website and companion Android app under The Rebel Official brand. The site includes creator identity and social presence, gaming, music, visual content and interactive sections. Preserve existing working features and visual identity when adding features.
+Maintain a premium creator website and companion Android app covering creator identity, gaming, music, entertainment, visual content and interactive experiences. Preserve existing working behavior and project history. This repository is the canonical source of truth, not chat history.
 
-## 3. Known website requirements and history
+## 3. Current repository facts inspected on 2026-12-06
 
-The following are requirements or previously reported project decisions. They are not all independently verified against the current source tree; inspect the code before changing them.
+- Git tree contains 219 entries (recursive tree response was not truncated).
+- Website is a static multi-page HTML/CSS/JavaScript project, with 49 HTML pages including the `aaa/` subfolder pages.
+- Main website areas: creator/profile, movies/trailers/anime/live/reels, music/player/stream, gaming/arcade/realms/AAA, quotes/photography/bike/travel, community and creator/admin tools.
+- Shared site configuration is in `config.js`; do not copy its private settings into documentation, issues or public examples.
+- Theme implementation files include `theme-studio.css` and `theme-studio.js`.
+- PWA files include `manifest.webmanifest`, `sw.js`, `pwa.js` and `offline.html`.
+- Cloudflare-related files: `wrangler.jsonc` and `cloudflare-worker/rebel-admin.js`.
+- Supabase-related files: SQL files and `supabase/functions/leaderboard/index.ts`.
+- CI workflows: `.github/workflows/site-quality.yml` and `.github/workflows/android-app.yml`.
+- Android source is present under `android-app/`.
+- Three historical ZIP archives are already tracked at repository root: `the_rebel_official_vip5.zip`, `the_rebel_official_vv6.zip`, `the_rebel_official_vvs.zip`. They are preserved, but their internal contents and SHA-256 checksums have not yet been verified.
+- No APK/AAB file was found in the recursive Git tree. CI is configured to upload a 30-day Actions artifact and publish a GitHub Release APK. Latest release status was not checked in this audit.
 
-### Brand, SEO and deployment
-- Homepage title: `The Rebel Official | Gaming Creator, Music and Visuals`.
-- Previously used meta description: `Official website of The Rebel Official: gaming, bikes, photography, music, travel and collaborations. Not made to follow.`
-- Previously reported SEO work: canonical URLs and Open Graph URLs on 10 pages; sitemap.xml and robots.txt; Google site verification; structured data; profile image at `https://rebelbihta.github.io/-rebel-official/profile.jpg`.
-- Search Console ownership was reported verified, sitemap submitted, and URL inspection reported the homepage URL as on Google. Search visibility by brand name remained a separate concern.
-- GitHub Pages live URL is listed above. A Cloudflare Pages connection/automatic deployment was discussed as a plan, not verified as active.
-- VERIFY current hosting workflow, domain settings, canonical URLs, sitemap, robots and SEO metadata against the current repository and live site.
+See `docs/PROJECT_INVENTORY.md` for file names, sizes, IDs and open audit tasks.
 
-### Website sections and features requested
-- Premium creator homepage and social links.
-- Gaming and arcade area; upgrade the existing `arcade.html` into a premium REBEL ARCADE experience.
-- Arcade requirements previously specified: top navigation, prominent REALMS shortcut, PC Gaming and Android Gaming sections, featured game banner, game cards, categories/search, gameplay previews, game detail pages and Play Now launching real games.
-- Game Library filters requested: Racing, Action, Adventure, Horror, Survival, Shooting and Sports.
-- Anime area, including live anime trailers and artwork; a reference site was shared at https://hindi-anime.com/.
-- Movies section was developed through a pull request previously reported as merged.
-- Arcade/Racing section was developed through a pull request previously reported as merged.
-- Music area branded **REBEL MUSIC**. Owner wants a streaming-service-style experience similar in usability to JioSaavn/Gaana/Spotify, with playback on this website itself. Do not assume the owner owns commercial music rights. Use only properly licensed, public-domain, user-owned or otherwise authorized audio and artwork.
-- Music artist/genre discovery requests included Arijit Singh, Pawan Singh, Shubh, Sidhu Moose Wala, Emraan Hashmi-related tracks, Himesh Reshammiya and more. These are discovery preferences, not proof that tracks are licensed or available.
-- Quotes, attitude Shayari and music/content upload management were discussed as future capabilities. Confirm whether these are implemented before describing them as live.
+## 4. Website and feature requirements
 
-### Themes and UI
-- Owner requested 5–6 selectable premium themes for both the website and Android app.
-- **Liquid Glass** is a requested theme direction.
-- Changing a theme should update the full website UI, not just a small color accent; each theme should have a coherent, distinct UI treatment.
-- Premium/luxury visual quality is a key design requirement.
-- VERIFY exact theme names, theme tokens, persistence mechanism and current implementation from source.
+### Brand and SEO
+- Website title and brand above.
+- Previously reported SEO work: canonical and Open Graph URLs, sitemap.xml, robots.txt, Google site verification and structured data.
+- Search Console ownership/sitemap/indexing were previously reported as successful; brand-query ranking remained a concern.
+- Verify current metadata and live status before claiming SEO or deployment success.
 
-## 4. Android companion app and update-system requirements
+### Main requested site areas
+- Premium creator homepage and social presence.
+- REBEL ARCADE: top navigation, REALMS shortcut, PC/Android gaming sections, featured game, cards, categories/search, previews, detail pages and Play Now launching real games. Requested filters: Racing, Action, Adventure, Horror, Survival, Shooting and Sports.
+- Anime zone with trailers and artwork; reference site previously shared: https://hindi-anime.com/.
+- Movies and entertainment.
+- REBEL MUSIC with a streaming-style UX; playback should remain on the website where legally/technically supported. Only use authorized, licensed, public-domain or user-owned audio/artwork; do not bypass DRM/provider restrictions.
+- Quotes/attitude Shayari and creator content upload management were discussed as future improvements; verify current implementation before marking complete.
 
-An Android app is part of the broader project. The latest Android source/build configuration and package identity must be verified from the authoritative project files before building.
+### Themes
+- Owner requested multiple selectable premium themes for website and Android app, with Liquid Glass as a design direction.
+- Theme changes should affect the full UI consistently, not only one accent color.
+- Android app README lists seven native theme names: REBEL RED, ROYAL GOLD, CYBER NEON, MIDNIGHT, PURE LIGHT, EMERALD, LIQUID GLASS.
+- Verify actual website theme names, parity, persistence and page coverage in source.
 
-Previously discussed requirements:
-- App should check the website for a newer APK/version.
-- When a new version is published, show an in-app popup/notification with version details and What's New.
-- An Update Now action should download the APK from the official website and guide the user through Android's install flow.
-- Show current/latest version and download progress where supported.
-- Verify downloaded APK integrity using a published checksum/signature where feasible.
-- Android may require the user to approve installation; do not promise silent installation or one-tap installation without confirming platform permissions and signing continuity.
-- Owner has discussed uninstalling the old app and installing a new APK as a possible release process. Prefer a signed in-place update when package name and signing key remain consistent; document when a clean reinstall is actually required.
-- Keep the update manifest/version metadata on the website in sync with each published APK.
-- No update popup, APK download, or automatic update should be marked complete until tested on a real Android device.
+## 5. Android app — inspected configuration
 
-## 5. GitHub repository structure target
+- Project: `android-app/`
+- Package/application ID and namespace: `com.therebelofficial.app`
+- Version: `3.1.0`, versionCode `7`
+- minSdk 26, targetSdk 34, compileSdk 35
+- AGP 8.7.3; Kotlin Android plugin 2.0.21
+- CI uses Java 17 and Gradle 8.9
+- Kotlin sources include `MainActivity.kt` and `RebelHomeView.kt`.
+- App README describes native dashboard/navigation, themes, favourites, recent activity, Continue Watching, WebView, HTML5 media, fullscreen, file chooser, downloads and offline cache. Treat these as documented features; physical-device tests remain separate.
 
-Maintain a clear structure similar to this (adapt to the real source layout; do not move working files blindly):
+### Update system
+- Website manifest: `app-update.json`; currently declares versionCode 7 / versionName 3.1.0.
+- APK URL in manifest: GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
+- App README describes checking manifest on open/resume at most every six hours, showing a popup and downloading through Android Download Manager.
+- Android requires user confirmation to install; do not promise silent installation.
+- CI supports permanent signing only when secrets `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, `REBEL_KEY_PASSWORD` are configured. Without them, CI creates an ephemeral key and the APK is fresh-install only; user must uninstall old app before installing it.
+- Do not commit keystore/signing secrets. In-place updates require the same package and signing certificate as the installed app.
 
-```text
-/
-├── README.md
-├── docs/
-│   ├── AI_HANDOFF.md
-│   ├── ARCHITECTURE.md
-│   ├── WEBSITE_GUIDE.md
-│   ├── ANDROID_APP_GUIDE.md
-│   ├── BUILD_AND_RELEASE.md
-│   ├── DEPLOYMENT.md
-│   ├── TESTING.md
-│   ├── CHANGELOG.md
-│   └── decisions/
-├── backups/
-│   └── README.md
-├── releases/
-│   └── README.md
-└── [existing website and Android source directories]
-```
+## 6. Backup and release facts
 
-This is a target documentation layout, not a claim that all listed files/directories already exist.
+Historical ZIPs already present:
+- `the_rebel_official_vip5.zip` — 335,920 bytes
+- `the_rebel_official_vv6.zip` — 131,125 bytes
+- `the_rebel_official_vvs.zip` — 541,399 bytes
 
-## 6. Backup and release policy
+Git blob SHAs are recorded in `docs/PROJECT_INVENTORY.md`; they are not SHA-256 checksums. Do not rename, overwrite or delete these archives. Download and inspect them, then calculate real SHA-256 values before assigning exact release identities.
 
-- Keep the complete editable source code in Git, not only compiled ZIP/APK files.
-- Before a substantial upgrade, preserve a clean snapshot of the last known-good source.
-- Use immutable versioned archive names, e.g. `website-vX.Y-YYYY-MM-DD.zip` and `android-vX.Y-YYYY-MM-DD.zip`. Never reuse a filename for different contents.
-- Store release ZIP/APK binaries in GitHub Releases when large; keep checksums, release notes, source commit SHA and download links in the repository.
-- If binaries are small enough for repository storage, use a clearly versioned archive folder. Avoid committing generated build caches, temporary files or duplicate node_modules/build folders.
-- Keep a `SHA256SUMS.txt` or equivalent checksum record for each release archive.
-- A backup is not valid until its upload is verified by downloading/checking the artifact or otherwise confirming the stored object.
-- Keep at least the latest release and previous known-good release easy to identify.
-- Do not store secrets, keystores, signing passwords, API keys, private tokens or user personal data in public Git history. If any secret was committed, rotate it; deleting the file alone is not enough.
+For every new release:
+1. Preserve previous source snapshot.
+2. Use immutable, unique version/date filenames.
+3. Keep complete editable source in Git.
+4. Store large binaries in GitHub Releases with checksums and source commit.
+5. Record included/excluded files, build/test status and rollback instructions.
+6. Never commit secrets, keystores, tokens or private user data.
 
-## 7. Required documentation for every future change
+## 7. Required change record
 
-For each feature/change, record:
-1. What changed and why.
-2. Exact files/folders changed.
-3. Dependencies and configuration changes.
-4. How to build/run it.
-5. How it was tested, on which device/browser and with what result.
-6. Whether it is implemented, tested, merged and deployed (these are separate statuses).
-7. Screenshots or a short demo link where useful.
-8. Release version, date, commit SHA and rollback instructions.
+Every accepted change must record:
+- What and why changed.
+- Exact files/folders changed.
+- Dependencies/configuration changes.
+- Build/run instructions.
+- Tests actually executed and results/device/browser.
+- Separate implementation, test, merge and deployment statuses.
+- Release version/date, commit SHA, artifact URL/checksum and rollback path.
 
-Update the changelog and the relevant feature guide in the same PR/commit as the code change.
+Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 
-## 8. Current known Git history notes
+## 8. Known historical notes from project context
 
-- Production branch was reported as `main`.
-- PR #71 (Movies) and PR #72 (Arcade/Racing) were previously reported as merged into `main`. Verify their current GitHub status if relying on this.
+- PR #71 (Movies) and PR #72 (Arcade/Racing) were previously reported merged; verify current PR status if relying on that.
 - Earlier PRs #67, #68 and #13 were reported closed/replaced.
-- Do not assume a PR being merged proves the feature is fully tested or deployed.
+- Prior website version notes exist in `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt`.
+- Android release notes are in `android-app/RELEASE_NOTES_V3.md`.
+- Historical notes are owner/project records, not proof of current test status.
 
-## 9. Current state and verification checklist
+## 9. Outstanding verification
 
-The current source tree has not yet been audited as part of creating this handoff file. The latest authoritative V5.3/V10 ZIP/source snapshot was not available in the earlier project context. Therefore, treat these as **VERIFY / NOT YET ARCHIVED** until checked:
+- [ ] Download and inspect the three existing ZIPs; calculate SHA-256 and identify exact version/source contents.
+- [ ] Identify authoritative latest website source snapshot (owner previously referenced V5.3/V10; verify against archive contents and current tree).
+- [ ] Inspect all website assets and nested directories, including images and content.
+- [ ] Inspect latest GitHub Actions runs and latest GitHub Release.
+- [ ] Verify GitHub Pages configuration and current live deployment.
+- [ ] Verify Cloudflare/Supabase deployments and required environment variable names without exposing secret values.
+- [ ] Run `node scripts/validate-site.mjs`.
+- [ ] Run Android CI build and record result.
+- [ ] Test website and Android APK on real devices.
+- [ ] Verify update popup/download/install path and signing continuity.
+- [ ] Add checksummed release archive manifests and preserve known-good APK.
 
-- [ ] Inventory all website source files and explain every page/major module.
-- [ ] Inventory Android app source, package ID, app version, Gradle/AGP/Kotlin/JDK/SDK requirements.
-- [ ] Identify all APIs, external services, environment variables and data sources; document names and safe setup steps, never secret values.
-- [ ] Record actual theme names and implementation.
-- [ ] Record actual music playback/storage/licensing approach.
-- [ ] Record current APK update mechanism and test status.
-- [ ] Record current GitHub Pages deployment workflow and production URL health.
-- [ ] Import the latest verified complete source ZIP into the repository and tag its source version.
-- [ ] Add verified historical ZIP/APK release backups and checksums.
-- [ ] Create architecture, build, deployment, testing and changelog documents from the actual code.
-- [ ] Run a clean build and browser/device smoke tests; record exact results.
+## 10. Instructions to every future AI/developer
 
-## 10. Instructions to any future AI/developer
-
-1. Read this file and the repository README first.
-2. Inspect the actual source tree, Git history, open PRs and release artifacts. Do not trust undocumented assumptions.
-3. Preserve the current working implementation; make a backup/branch before risky refactors.
-4. Do not fabricate files, test results, deployment status, APIs, music catalog rights or feature completion.
-5. Ask only for missing source files or access that cannot be recovered from the repository.
-6. Prefer free/open solutions and explain any unavoidable cost before introducing it.
-7. Make changes in small, reviewable commits/PRs. Do not force-push or delete historical backups.
-8. Update this handoff and related docs whenever project facts change.
-
-**Last documentation update:** 2026-12-06  
-**Status:** Initial AI handoff created; full source/archive inventory still required.
+1. Read this handoff and linked guides first.
+2. Inspect current source and Git history before planning.
+3. Never assume a feature is complete because it was requested or documented.
+4. Never fabricate tests, builds, deployments, APIs, media rights or release artifacts.
+5. Preserve existing behavior and historical backups; branch before risky refactors.
+6. Prefer free/open solutions and explain costs before adding them.
+7. Make reviewable changes; do not force-push or delete history.
+8. Keep this handoff, inventory, guides and changelog updated continuously.
