@@ -346,3 +346,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - India country playlist stays primary; Hindi language playlist is now a fallback when the India file yields no supported entries.
 - Hardened browser fetch options and made HTTP/network/CORS failures visible. Added safe local M3U download/import guidance instead of silently showing an empty channel list.
 - Removed duplicate IPTV CSS rules and updated validation/docs.
+
+
+## 2026-12-06 — REBEL LIVE player visibility and playlist fallback
+
+- Fixed the video element CSS rule that unintentionally hid HLS.js playback when the media source was attached without a `src` attribute.
+- Added sequential playlist fetch fallbacks through GitHub Pages, raw GitHub, jsDelivr and the Hindi playlist; improved M3U parsing for HLS, DASH and common direct video files.
+- Added DASH.js playback support, improved channel type labels and bumped Live TV asset references and PWA cache to v49.
+- Stream availability and broadcaster-side restrictions remain outside REBEL's control.
