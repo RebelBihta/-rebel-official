@@ -66,6 +66,15 @@ This is a source-tree inventory, not a statement that every external feed, embed
 - Homepage navigation links to Search; the Android app's native search dialog opens this same internal page.
 - `sitemap.xml` and the PWA service-worker shell include the search page and its assets.
 
+## Unified My Entertainment Library
+
+- `my-list.html`, `my-list.css` and `my-list.js` provide one local-first library for saved Movies, Anime, Music and Live TV items, plus a Recent view.
+- The library reads the existing storage formats in place: `rebel-my-list-v1`, `rebelMusicFavouritesV1`, `rebelMusicRecentV1`, `rebel-live-favourites-v1` and `rebel-live-recent-v1`. Existing movie and music favourites are not migrated or overwritten.
+- Anime now has local save/unsave and recently opened history. Cinema title detail views record recently opened titles. Search history and Entertainment Home recently opened sections also appear in the Recent view.
+- Removing an item in the unified library updates its original local list. Clear Current View only clears the active category; all data remains browser/device-specific and is not cloud-synced.
+- The page includes responsive phone/desktop layouts, keyboard focus styles, reduced-motion support and standard D-pad-compatible controls. Physical Android / PC / Android TV testing remains pending.
+- PWA shell cache is `rebel-official-v57-unified-library` and includes `my-list.css?v=2` and `my-list.js?v=2`.
+
 ## Theme system
 
 The repository contains `theme-studio.css` and `theme-studio.js`; the Android app guide documents seven native theme labels from the Android README. Verify the actual website theme names, persistence, per-page coverage and responsive behavior in code before altering or advertising exact theme parity. Liquid Glass is a requested/recorded design direction and is listed in the Android theme set.
