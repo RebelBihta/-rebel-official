@@ -251,3 +251,14 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Added language filtering using explicit `tvg-language` metadata first, then conservative channel-name/group hints. Unknown language remains included under All languages.
 - Added HD / SD / Unspecified filtering based on explicit resolution/quality hints; unlabelled channels are never guessed as HD or SD.
 - Updated live.css v7, live.js v9, PWA cache `rebel-official-v53-live-epg-language-quality`, automated validation and project handoff notes. Source metadata and stream availability remain upstream-dependent.
+
+
+## AdSense readiness and original editorial content — 2026-12-06
+
+- `rebel-journal.html` is the original REBEL editorial hub. It currently contains three practical guides: choosing a balanced gaming setup, planning a cinematic mobile reel, and a general pre-ride motorcycle checklist.
+- `privacy.html` and `terms.html` provide visitor-facing policy pages. Review the privacy text against the exact analytics, hosting, contact and advertising providers actually enabled before relying on it as legal compliance.
+- `adsense.js` is a guarded AdSense loader. It loads Google's official AdSense script only when `window.SITE.adsenseClientId` in `config.js` contains a valid `ca-pub-XXXXXXXXXXXXXXXX` publisher ID. The current value is intentionally blank until the owner supplies their ID.
+- The homepage and REBEL Journal load this guarded script. No ad requests are sent while the publisher ID is blank. No placeholder `ads.txt` line is published; create the file only with the exact seller line supplied by AdSense for the owner's account.
+- To connect: add `https://rebelbihta.github.io/-rebel-official/` in AdSense Sites, copy the publisher ID from the account, add it to `config.js`, commit, then request review in AdSense after the code is live. Complete payments/profile tasks in the account.
+- Google reviews the whole site; adding a script or articles does not guarantee approval. Before requesting review, audit third-party video/movie/TV/embed pages, remove misleading availability claims, and keep monetisation off pages with unlicensed or non-content material.
+- Do not click own ads, ask others to click, buy traffic or use click-exchange/autosurf services. AdSense activation and ads.txt status must be checked in the owner's account.
