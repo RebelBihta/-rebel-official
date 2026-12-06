@@ -51,6 +51,7 @@
   }
 
   function apply() {
+    try { w.localStorage.setItem('rebel-gfx', legacyQuality()); } catch (e) {}
     try { w.__rebelApplyQuality && w.__rebelApplyQuality(legacyQuality()); } catch (e) {}
     try { w.dispatchEvent(new CustomEvent('rebel:qualitychange', { detail: { quality: legacyQuality(), preset: quality() } })); } catch (e) {}
     if (fpsEl) fpsEl.style.display = state.showFps ? 'block' : 'none';
@@ -199,6 +200,6 @@
     get level() { return level(); }, get musicVolume() { return state.muted ? 0 : state.master * state.music; }
   };
   w.RebelSettings = api;
-  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', build, { once: true }); else build();
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { build(); apply(); }, { once: true }); else { build(); apply(); }
   w.requestAnimationFrame(tick);
 })(window, document);
