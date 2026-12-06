@@ -45,3 +45,12 @@ Production baseline: `main` at `879f98967cf046c5cce36ef28ae5c2800f26098f`
 ## Current status
 
 Theme Studio v2 implementation is on the development branch. CI, production merge/deployment, complete page-by-page visual review, Android physical-device testing and final ZIP generation are **pending**. A branch or pull request is not a production release.
+
+
+## Seven distinct theme layouts — final refinement
+
+- The seven Theme Studio choices now map one-to-one to seven composition profiles: REBEL RED → Cinematic; ROYAL GOLD → Luxury Editorial; CYBER NEON → Gaming HUD; MIDNIGHT → Monochrome Editorial; PURE LIGHT → Minimal; EMERALD → Organic Forest; LIQUID GLASS → Translucent Glass.
+- Added dedicated Midnight, Emerald and Glass layouts rather than reusing the Cinematic profile for those themes.
+- Theme stylesheet URL: `theme-layouts.css?v=3`; Theme Studio script cache version: `v=10`; PWA cache: `rebel-official-v27-seven-distinct-layouts`.
+- All 33 theme-enabled pages receive the new script cache version. Automated validation now expects seven distinct layout profiles.
+- This refinement is on branch `v10-seven-distinct-themes-20261206`; CI, merge, Pages deployment and archive generation are pending.
