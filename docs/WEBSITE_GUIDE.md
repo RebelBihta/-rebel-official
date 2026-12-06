@@ -234,3 +234,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Adds category chips from M3U group-title metadata and All, Favourites and Recent views. Search combines with the selected view/category filters.
 - Favourites and up to 30 recently selected channels are stored locally on the current browser/device; they are not synced. Recent records selection, not successful playback.
 - Updated Live TV assets, PWA cache and automated validation. Stream rights and availability remain upstream-dependent; no scraping or access-control bypass is added.
+
+
+## REBEL LIVE channel sorting — 2026-12-06
+
+- Added a channel sort selector with Playlist order, Name A–Z, Name Z–A and Stream type options.
+- Sorting applies to the currently loaded playlist and composes with search, category, favourites and recent filters; the default preserves source playlist order.
+- Updated Live TV asset versions and PWA shell cache to `rebel-official-v52-live-channel-sorting`; extended automated validation and project documentation.
+- No streams or channel records were added; availability and access rights remain dependent on each listed source.
