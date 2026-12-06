@@ -30,7 +30,7 @@ function isYoutubeUrl(value) {
   try { const u=new URL(value); return u.protocol==='https:' && (u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be'); } catch (_) { return false; }
 }
 function parseGithubHindiM3U(text) {
-  const lines=text.replace(/^\\uFEFF/,'').split(/\\r?\\n/); const parsed=[]; let name='Live channel';
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);
   for(const raw of lines){const line=raw.trim();if(!line)continue;
     if(line.startsWith('#EXTINF')){const comma=line.lastIndexOf(',');name=comma>=0?line.slice(comma+1).replace(/Ⓨ/g,'').trim():'Live channel';}
     else if(!line.startsWith('#')){
@@ -67,7 +67,8 @@ function parseM3U(text) {
   }
   return parsed.slice(0,300);
 }
-$('load-hindi-github').addEventListener('click',loadHindiGithub);\n$('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom authorised stream'));
+$('load-hindi-github').addEventListener('click',loadHindiGithub);
+$('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom authorised stream'));
 $('stream-url').addEventListener('keydown',e=>{if(e.key==='Enter')play($('stream-url').value,'Custom authorised stream')});
 $('m3u-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const text=await f.text();channels=parseM3U(text);render();$('player-status').textContent=channels.length+' AUTHORISED ENTRIES LOADED';}catch(_){$('player-status').textContent='PLAYLIST COULD NOT BE READ';}e.target.value='';});
 $('load-demo').addEventListener('click',()=>alert('Use a playlist supplied by a broadcaster or provider that has authorised you to view it. Import an .m3u file or paste a direct HTTPS .m3u8 URL. REBEL does not provide pirate channel lists.'));
