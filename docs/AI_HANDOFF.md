@@ -338,3 +338,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Next expansion should use official rights-holder channels only: Shemaroo Movies, Shemaroo, Goldmines, Rajshri, Ultra Movie Parlour, NH Studioz, B4U Movies and Pen Movies.
 - Piracy portals, scraped streams, download mirrors, third-party players, DRM bypass and rehosting are out of scope.
 - Physical Android and desktop playback checks remain NOT RUN.
+
+
+## 2026-12-06 — REBEL CINEMA verified bulk expansion (proposed)
+- Source-attributed nine legacy entries to the verified Goldmines Telefilms channel after matching their titles and video IDs with Goldmines' official catalogue evidence.
+- Added three further full-length Goldmines uploads: Thalaivaa (2013), Dashing Detective (2017), and Theri (2016).
+- Proposed catalogue total is 31 entries; 23 entries have named source attribution; eight legacy entries still need individual source verification.
+- Goldmines JS cache target v7; PWA shell target `rebel-official-v34-cinema-verified-bulk-v11`; validator aligned.
+- Official YouTube embed and official watch-page fallback remain the only playback paths. No scraping, downloading, rehosting or restriction bypass.
+- Manual Android/desktop playback QA remains NOT RUN.
