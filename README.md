@@ -3,26 +3,38 @@
 **Project:** The Rebel Official — Gaming Creator, Music and Visuals  
 **Repository:** https://github.com/RebelBihta/-rebel-official  
 **Production branch:** `main`  
-**Live website:** https://rebelbihta.github.io/-rebel-official/
+**Website:** https://rebelbihta.github.io/-rebel-official/
 
-This repository is the canonical source of truth for the website and its companion Android app. Keep source code, release artifacts, technical documentation and project history here so a new developer or AI assistant can continue work without relying on chat history.
+This repository is the canonical source of truth for the website and its companion Android app. It is also the long-term, AI-readable project knowledge base. A new AI assistant or developer should be able to understand the project from these files without relying on private chat history.
 
-## Start here
+## Start here — required reading
 
-1. Read [AI handoff and project guide](docs/AI_HANDOFF.md) before changing anything.
-2. Read the release and backup rules in [backups/README.md](backups/README.md).
-3. Review the current code and Git history before planning changes.
-4. Update documentation and the changelog with every accepted change.
+1. [AI Handoff](docs/AI_HANDOFF.md) — project mission, history, rules and current status.
+2. [Project Inventory](docs/PROJECT_INVENTORY.md) — source tree, Android configuration and existing ZIP archives.
+3. [Architecture](docs/ARCHITECTURE.md) — how the website, Android app and backend areas fit together.
+4. [Website Guide](docs/WEBSITE_GUIDE.md) — pages, content, themes and testing.
+5. [Android App Guide](docs/ANDROID_APP_GUIDE.md) — package, version, build, themes and update flow.
+6. [Build and Release](docs/BUILD_AND_RELEASE.md) — CI, signing, APK publishing and backup process.
+7. [Deployment](docs/DEPLOYMENT.md) and [Testing](docs/TESTING.md).
+8. [Changelog](docs/CHANGELOG.md) and [Backup Policy](backups/README.md).
 
-## Core rules
+## Repository rules
 
 - Never overwrite or delete an older release backup. Use versioned, dated names.
-- Keep website source and Android app source in the repository, with clear separation if they are separate projects.
-- Store release ZIPs and APKs as versioned artifacts when repository size and GitHub limits permit; use GitHub Releases for larger binaries.
-- Never commit API keys, signing keys, passwords, tokens, private certificates or other secrets. Use documented placeholders and environment variables.
-- Mark every feature accurately as **planned**, **implemented**, **tested**, or **deployed**. Do not claim a feature works until verified.
-- Every future change must update the relevant docs, release notes and changelog.
+- Keep complete editable website and Android source in Git.
+- Store larger ZIP/APK artifacts in GitHub Releases with checksums and source commit references.
+- Never commit API keys, signing keys, passwords, tokens, private certificates or private user data.
+- Label features accurately as planned, implemented, tested and deployed. These statuses are different.
+- Every accepted change must update the relevant docs and changelog.
+- Prefer free solutions; get explicit approval before introducing paid services.
 
-## Documentation status
+## Current verified repository snapshot
 
-The AI handoff document captures the project facts currently known. Items marked **VERIFY** require inspection of the actual source/build/deployment before they can be treated as confirmed. The full source snapshot and historical ZIPs must be added from the authoritative latest project files; this documentation commit does not fabricate or replace those artifacts.
+- Static multi-page website source and supporting CSS/JS are present at repository root.
+- Android project exists under `android-app/`.
+- Android package: `com.therebelofficial.app`; source Gradle version: `3.1.0` / versionCode `7`.
+- Three historical ZIPs are already tracked at repository root. Their exact release contents and SHA-256 checksums remain to be inspected.
+- Android update manifest: `app-update.json`.
+- GitHub Actions includes website validation and Android build workflows.
+
+See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outstanding verification tasks.
