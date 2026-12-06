@@ -1,7 +1,7 @@
 # REBEL CINEMA — catalogue provenance audit
 
 Audit date: 2026-12-06
-Production baseline before this branch: V11, 28 records. This branch proposes 31 records after three official additions.
+Current catalogue baseline before this branch: V11, 31 records. This branch adds five more verified official full-movie uploads, bringing the catalogue to 36.
 
 ## Audit rules
 
@@ -52,13 +52,13 @@ The following eight entries still lack a named `source` field after this audit p
 - Fidaa
 - Sivaji: The Boss
 
-Note: the record also contains the following three additional legacy entries with no `source` field: review them using the same provenance rules; no rights-holder conclusion is made from the current metadata alone.
+
 
 ## Known data-quality warnings
 
 - Several legacy records use a year that appears to be an upload/release label rather than the film's original theatrical year (for example, `Raja The Great` is listed as 2026). Do not silently correct from memory; confirm title, original release year and exact video first.
 - Some titles are generic or alternate-language names. Confirm the actual film shown in the linked upload before revising cast or genre.
-- The proposed catalogue has 31 records. This audit has now source-attributed nine legacy Goldmines titles and added three new full-length Goldmines uploads. The audit script should flag duplicate video IDs and entries without source attribution, but those warnings are not automatic proof of an invalid listing.
+- The current catalogue has 36 records. It includes 28 source-attributed records and eight legacy entries that still require individual publisher verification. The audit script should flag duplicate video IDs and entries without source attribution, but those warnings are not automatic proof of an invalid listing.
 
 ## Legal discovery publishers to check next
 
@@ -79,3 +79,21 @@ Prioritize the rights-holder channels for each individual title: Shemaroo Movies
 - Remaining un-attributed legacy records: Sarrainodu, Magadheera, Yevadu, K.G.F: Chapter 1, DJ, Arya 2, Fidaa and Sivaji: The Boss.
 - Goldmines source discovery confirms full-length durations and official channel attribution for the added titles. YouTube embed availability remains separately controlled by YouTube.
 - Proposed total: 31 movies; 23 records carry source attribution; eight legacy records still need exact publisher verification.
+
+
+## 2026-12-06 — Goldmines channel bulk pass (36-film catalogue)
+
+Five additional full-length uploads were matched to official Goldmines-owned channels and added to the catalogue:
+
+| Film | Publisher | Video ID | Evidence |
+|---|---|---|---|
+| Speedunnodu (2016) | Goldmines | `dwcyjL0Q-P4` | https://www.youtube.com/watch?v=dwcyjL0Q-P4 |
+| Aruvi (2016) | Goldmines | `Ohk2xfdwYSw` | https://www.youtube.com/watch?v=Ohk2xfdwYSw |
+| Chandramukhi (2005) | Goldmines | `5ovwTN3jlcM` | https://www.youtube.com/watch?v=5ovwTN3jlcM |
+| Naayak (2013) | Goldmines World | `pbjOKddPUx8` | https://www.youtube.com/watch?v=pbjOKddPUx8 |
+| Main Hoon Lucky The Racer (2014) | Goldmines Cineplex | `5xsQYwZ-njs` | https://www.youtube.com/watch?v=5xsQYwZ-njs |
+
+- Catalogue total: 36 unique video IDs.
+- Source-attributed entries: 28. Legacy entries still needing individual rights-holder verification: eight.
+- This is a verified expansion pass, not a claim that all videos on every Goldmines channel are films. Clips, songs, trailers, shorts and unrelated uploads are excluded.
+- Official video embeds and official watch-page fallback remain the only playback paths.
