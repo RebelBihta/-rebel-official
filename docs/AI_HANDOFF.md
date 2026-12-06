@@ -269,3 +269,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - GitHub Pages build/deploy workflow `47654755279`: success.
 - V11 music quick search and per-track YouTube Music search now target the in-page Mini Browser. Existing in-page YouTube player remains for tracks with configured video IDs.
 - Provider-controlled iframe restrictions still apply; physical Android and desktop playback tests remain outstanding.
+
+
+## 13. V11 Goldmines catalogue UX — 2026-12-06 (development)
+
+- Branch: `v11-goldmines-catalogue-ux-20261206`; based on current V11 main.
+- Existing `goldmines.js` expected `#gm-search` but `goldmines.html` had no search input or filter controls. Added the missing search UI and genre filters, with live filtering over title, cast, year, genre and tag.
+- Rebuilt cards using DOM APIs, keyboard activation, poster fallback and movie metadata; official YouTube privacy-enhanced playback and official watch fallback are retained.
+- Goldmines assets now v3; PWA cache target `rebel-official-v29-goldmines-catalogue-v11`.
+- CI validation checks the new controls and cache alignment. The existing seeded video IDs have not been individually re-verified in this code change; YouTube availability/embedding restrictions remain in force.
