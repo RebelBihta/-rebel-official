@@ -162,3 +162,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Latest website quality run `47627336575` passed for V4 PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`. It covers JavaScript syntax, JSON and local page references after the Search, Music, Arcade and PWA updates.
 
 - REBEL Music now includes previous/next transport, shuffle, upcoming queue preview, favourites and recently-played history/filter. Recent and favourites data are local to the device. Verify player control behavior and YouTube embed playback on mobile.
+
+- Latest V4 CI evidence: Android run `47627536630` passed; artifact `15978067630` passed ZIP integrity. Extracted APK SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094` (temporary-key CI artifact only, not a public release). Website quality run `47627536631` passed after the latest Music queue, Arcade and PWA edits.
