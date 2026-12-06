@@ -136,6 +136,8 @@ class MainActivity : Activity() {
 
     private fun configureWebView() {
         webView.settings.javaScriptEnabled = true
+        CookieManager.getInstance().setAcceptCookie(true)
+        CookieManager.getInstance().setAcceptThirdPartyCookies(webView, true)
         webView.settings.domStorageEnabled = true
         webView.settings.databaseEnabled = true
         webView.settings.mediaPlaybackRequiresUserGesture = true
@@ -211,7 +213,10 @@ class MainActivity : Activity() {
                 val uri = request?.url ?: return false
                 // Embedded video providers stay inside WebView; top-level external links open externally.
                 if (request.isForMainFrame == false) return false
-                if (uri.scheme == "https" && uri.host == siteHost) return false
+                val host = uri.host?.lowercase().orEmpty()
+                val trustedMediaHost = host == "bingr.st" || host.endsWith(".bingr.st") ||
+                    host == "h5.inmoviebox.com" || host.endsWith(".inmoviebox.com")
+                if (uri.scheme == "https" && (host == siteHost || trustedMediaHost)) return false
                 if (uri.scheme == "http" || uri.scheme == "https") {
                     try {
                         startActivity(Intent(Intent.ACTION_VIEW, uri))
