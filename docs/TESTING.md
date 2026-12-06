@@ -92,3 +92,10 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Verify service-worker update on an installed PWA.
 - [ ] Test native Android install/update on a physical device.
 
+## Android / PC / Android TV device optimization — 2026-12-06
+- [ ] Android Chrome: 360px / 390px / 430px widths; touch targets, forms, horizontal shelves, playback and menus.
+- [ ] Tablet: portrait and landscape; grid breakpoints and navigation.
+- [ ] PC Chrome/Edge: 1280px and 1920px; keyboard tab order, hover, focus and large content rails.
+- [ ] Android TV / Google TV: D-pad up/down/left/right, Enter, Back/Escape, focus visibility, remote scroll, text readability and media fullscreen.
+- [ ] Test at least one actual TV model and record model, OS, browser and results. Emulator/source checks do not prove physical remote compatibility.
+- Automated workflow evidence: pending for this branch.
