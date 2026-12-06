@@ -407,3 +407,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - The AdSense snippet now uses publisher ID `ca-pub-1172629988143668` exactly as supplied by the site owner.
 - Important hosting limitation: this is a GitHub Pages project site at `/ -rebel-official/` (without the space: `/-rebel-official/`). Its `ads.txt` is published under that project path, not guaranteed at the host root `https://rebelbihta.github.io/ads.txt`. AdSense's site property and verification crawler must match the actual hosted property; if Google requires root-level `ads.txt` or a top-level domain, GitHub Pages subdomain/path hosting may not satisfy that requirement.
 - Wait for GitHub Pages deployment, then retry AdSense verification. Do not claim approval or ad serving until AdSense confirms it.
+
+## 2026-12-06 — Device optimization development
+- Branch: `feat/device-optimization-android-pc-tv`; based on current main. Main is unchanged until PR review/merge.
+- Added shared Android/PC/Android TV enhancements in `device-optimization.css` and `device-optimization.js`, dynamically loaded from `app.js`.
+- Android TV / Google TV support uses user-agent detection and D-pad focus navigation; remote-control behavior varies by TV vendor/browser and needs physical testing.
+- PWA cache target: `rebel-official-v54-device-optimization`.
+- Homepage includes the guarded `adsense.js` loader after `config.js`; the loader avoids duplicating the explicit AdSense head script.
+- CI and Pages deployment status must be checked on the PR; manual Android, PC and TV QA remains NOT RUN.
