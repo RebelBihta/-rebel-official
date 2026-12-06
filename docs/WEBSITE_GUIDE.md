@@ -242,3 +242,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Sorting applies to the currently loaded playlist and composes with search, category, favourites and recent filters; the default preserves source playlist order.
 - Updated Live TV asset versions and PWA shell cache to `rebel-official-v52-live-channel-sorting`; extended automated validation and project documentation.
 - No streams or channel records were added; availability and access rights remain dependent on each listed source.
+
+
+## REBEL LIVE EPG, language and quality filters — 2026-12-06
+
+- Added XMLTV EPG import by HTTPS URL. The browser parses programme entries and displays NOW / NEXT only when playlist `tvg-id` matches an XMLTV channel ID. No programme data is fabricated; unmatched channels show no guide listing.
+- EPG requires a user-supplied authorised XMLTV endpoint with browser CORS access. Plain `.xml` feeds are supported; compressed `.xml.gz` feeds are not decompressed in-browser. iptv-org/epg provides guide-generation tools and source configuration, not a guaranteed single hosted India XMLTV URL.
+- Added language filtering using explicit `tvg-language` metadata first, then conservative channel-name/group hints. Unknown language remains included under All languages.
+- Added HD / SD / Unspecified filtering based on explicit resolution/quality hints; unlabelled channels are never guessed as HD or SD.
+- Updated live.css v7, live.js v9, PWA cache `rebel-official-v53-live-epg-language-quality`, automated validation and project handoff notes. Source metadata and stream availability remain upstream-dependent.
