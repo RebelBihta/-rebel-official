@@ -31,6 +31,11 @@ const movies=[
 {id:'pvM9jrZFgxQ',title:'Thalaivaa',year:'2013',stars:'Vijay, Amala Paul, Sathyaraj, Abhimanyu Singh',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'CmEvS-ovCUM',title:'Dashing Detective',year:'2017',stars:'Vishal, Prasanna, Vinay Rai, Anu Emmanuel, Andrea Jeremiah',genre:'Thriller',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'vGYc_xVRLnk',title:'Theri',year:'2016',stars:'Vijay, Samantha Ruth Prabhu, Amy Jackson',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'dwcyjL0Q-P4',title:'Speedunnodu',year:'2016',stars:'Bellamkonda Sreenivas, Sonarika Bhadoria, Prakash Raj, Ali',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'Ohk2xfdwYSw',title:'Aruvi',year:'2016',stars:'Aditi Balan, Anjali Varadhan',genre:'Drama',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'5ovwTN3jlcM',title:'Chandramukhi',year:'2005',stars:'Rajinikanth, Jyothika, Nayanthara, Prabhu, Vadivelu',genre:'Horror',tag:'OFFICIAL · GOLDMINES',source:'Goldmines'},
+{id:'pbjOKddPUx8',title:'Naayak',year:'2013',stars:'Ram Charan, Kajal Aggarwal, Amala Paul, Pradeep Rawat',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines World'},
+{id:'5xsQYwZ-njs',title:'Main Hoon Lucky The Racer',year:'2014',stars:'Allu Arjun, Shruti Haasan, Shaam, Brahmanandam, Prakash Raj',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Cineplex'},
 ];
 const $=id=>document.getElementById(id),grid=$('gm-grid'),search=$('gm-search'),empty=$('gm-empty'),filters=$('gm-filters'),player=$('gm-player-shell'),now=$('gm-now-title'),close=$('gm-close-player'),officialLink=$('gm-official-link');
 let activeGenre='All';
