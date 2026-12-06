@@ -30,6 +30,9 @@ window.SITE = {
   /* Optional free global page-view counter (goatcounter.com). Leave "" to turn off. */
   goatcounterCode: "",
 
+  /* YouTube Data API v3 key (restrict by HTTP referrer to this GitHub Pages domain). Needed for in-page music search. */
+  youtubeApiKey: "",
+
   /* YouTube channel ID (auto-shows your latest Videos and Shorts on the Gaming page) */
   youtubeChannelId: "UCffDv3-yV4mv8iPmWGXq-cA",
 
