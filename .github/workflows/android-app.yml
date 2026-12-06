@@ -28,12 +28,18 @@ jobs:
           gradle-version: '8.9'
       - name: Configure permanent release signing
         id: signing
-        if: ${{ secrets.REBEL_KEYSTORE_BASE64 != '' && secrets.REBEL_KEYSTORE_PASSWORD != '' && secrets.REBEL_KEY_ALIAS != '' && secrets.REBEL_KEY_PASSWORD != '' }}
         env:
           REBEL_KEYSTORE_BASE64: ${{ secrets.REBEL_KEYSTORE_BASE64 }}
+          REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
+          REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
+          REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
         run: |
-          echo "$REBEL_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/rebel-release.jks"
-          echo "ready=true" >> "$GITHUB_OUTPUT"
+          if [ -n "$REBEL_KEYSTORE_BASE64" ] && [ -n "$REBEL_KEYSTORE_PASSWORD" ] && [ -n "$REBEL_KEY_ALIAS" ] && [ -n "$REBEL_KEY_PASSWORD" ]; then
+            echo "$REBEL_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/rebel-release.jks"
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build signed release APK
         if: steps.signing.outputs.ready == 'true'
         working-directory: android-app
