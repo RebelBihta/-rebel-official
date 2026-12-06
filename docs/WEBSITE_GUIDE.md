@@ -186,3 +186,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Direct HTTPS HLS (.m3u8) entries are handed to the existing REBEL HLS player. Official YouTube live/channel URLs open on YouTube instead of being falsely treated as native HLS streams.
 - Includes source-playlist link and explicit availability/rights notes. The upstream playlist is community-maintained, may change or contain unavailable streams, and is not a guarantee of playback or a rights endorsement by REBEL. Do not add paid channels or bypass DRM, login, geo-blocking or provider restrictions.
 - Updated Live TV assets, PWA shell cache to v46, validator, and this guide.
+
+
+## REBEL LIVE iptv-org Hindi IPTV — 2026-12-06
+
+- The Hindi channel loader now uses iptv-org's public Hindi-language playlist at `https://iptv-org.github.io/iptv/languages/hin.m3u`, rather than the previous Free-TV India list. The user-supplied all-channel master playlist is linked as the source reference at `https://iptv-org.github.io/iptv/index.m3u`.
+- Parses M3U entries, de-duplicates URLs, and sends direct HTTPS HLS streams to the existing HLS.js/native HLS player. Official YouTube live URLs open on YouTube. Non-HLS/non-YouTube entries are skipped.
+- Playlist is community-maintained; streams may be offline, geo-restricted, CORS-blocked or unavailable. Inclusion in a public playlist is not a guarantee of broadcaster authorization or uninterrupted playback. REBEL does not bypass DRM, login, geo-blocks or provider controls; use only streams the viewer is entitled to access.
+- Updated Live TV script references, PWA shell cache to v47, validator, and this guide.
