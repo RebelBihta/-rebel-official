@@ -58,7 +58,11 @@ This is a source-tree inventory, not a statement that every external feed, embed
 
 ## Unified search
 
-- `search.html`, `search.css` and `search.js` provide the internal search experience for pages, music discovery, games and published Creator Studio feed entries.
+- `search.html`, `search.css` and `search.js` provide unified search for pages, movies, anime, official live destinations, music, games and published Creator Studio feed entries.
+- Search dynamically indexes existing Movies, Anime, Arcade and Live pages via same-origin fetch + DOM parsing; it does not create duplicate catalogues or claim that a provider stream is playable.
+- Movie results use the existing provider handoff, anime results use existing official-trailer/discovery links, games launch their existing game detail pages, and live results open existing official destinations.
+- Search supports category filters, year/genre refinements only where real metadata exists, and up to eight device-local recent searches with a clear-history action. No account or cross-device sync is implied.
+- Search uses standard keyboard, touch and Android TV D-pad focus/navigation; physical TV testing remains a separate QA task.
 - Homepage navigation links to Search; the Android app's native search dialog opens this same internal page.
 - `sitemap.xml` and the PWA service-worker shell include the search page and its assets.
 
