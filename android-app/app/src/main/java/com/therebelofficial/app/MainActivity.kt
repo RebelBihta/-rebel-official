@@ -371,23 +371,24 @@ class MainActivity : Activity() {
     }
 
     private fun showMore() {
-        val options = arrayOf("REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings")
+        val options = arrayOf("REBEL LIVE · TV & CRICKET", "REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings")
         AlertDialog.Builder(this).setTitle("Explore REBEL")
             .setItems(options) { _, which ->
                 when (which) {
-                    0 -> openPage("rebel-stream.html")
-                    1 -> openPage("trailers.html")
-                    2 -> openPage("anime.html")
-                    3 -> openPage("reels.html")
-                    4 -> openPage("gaming.html")
-                    5 -> openPage("arcade.html")
-                    6 -> openPage("music.html")
-                    7 -> openPage("realms.html")
-                    8 -> openPage("photography.html")
-                    9 -> openPage("quotes.html")
-                    10 -> openPage("creator-studio.html")
-                    11 -> showFavorites()
-                    12 -> showSettings()
+                    0 -> openPage("live.html")
+                    1 -> openPage("rebel-stream.html")
+                    2 -> openPage("trailers.html")
+                    3 -> openPage("anime.html")
+                    4 -> openPage("reels.html")
+                    5 -> openPage("gaming.html")
+                    6 -> openPage("arcade.html")
+                    7 -> openPage("music.html")
+                    8 -> openPage("realms.html")
+                    9 -> openPage("photography.html")
+                    10 -> openPage("quotes.html")
+                    11 -> openPage("creator-studio.html")
+                    12 -> showFavorites()
+                    13 -> showSettings()
                 }
             }.setNegativeButton("Close", null).show()
     }
