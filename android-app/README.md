@@ -3,10 +3,12 @@
 Premium Android shell for the official REBEL website.
 
 - Package: `com.therebelofficial.app`
-- Version: 2.3.0
+- Version: 3.0.0 (versionCode 6)
 - Minimum Android: 8.0 (API 26); target SDK 34.
-- Native black/red dashboard with shortcuts for Movies, REBEL STREAM, Music, Arcade, Gaming, Realms, Photography, Quotes and Community.
-- Native bottom navigation, favourites, last-page Continue Watching shortcut and app settings.
+- Native seven-theme dashboard with shortcuts for Movies, REBEL STREAM, Music, Arcade, Gaming, Realms, Photography, Quotes and Community.
+- Native bottom navigation, favourites, recent activity, Continue Watching, app search shortcut and app settings.
+- Native downloads manager shortcut and recent page history.
+- Seven native home themes: REBEL RED, ROYAL GOLD, CYBER NEON, MIDNIGHT, PURE LIGHT, EMERALD and LIQUID GLASS.
 - WebView keeps official website pages and permitted embedded media inside the app. Top-level external links open the appropriate external app/browser; HTTPS media iframes remain embedded.
 - HTML5 audio/video playback uses the site's existing player. Fullscreen video, file picker, downloads, cached-page loading and media-position resume support are included.
 - Downloads use Android Download Manager and appear in the system Downloads/notifications UI.
