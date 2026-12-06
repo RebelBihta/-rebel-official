@@ -77,3 +77,16 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - Android updater supports install modes; public release is still fresh-install only until permanent signing is configured.
 - V4 CI evidence: website quality run `47627536631` passed; Android build run `47627536630` passed. Temporary-key APK artifact `15978067630` is not a public release.
 - V4 implementation and remaining gates: [Big Update Master Plan](BIG_UPDATE_V4_MASTER_PLAN.md).
+
+
+## V10 Theme Studio global layout v2
+
+- Seven visitor-selectable themes remain available in Theme Studio.
+- Four composition profiles: Luxury Editorial, Cinematic, Gaming HUD and Minimal.
+- Theme layout system files: `theme-studio.js`, `theme-studio.css`, `theme-layouts.css`.
+- 33 top-level theme-enabled pages have refreshed Theme Studio CSS/JS cache versions.
+- PWA shell cache: `rebel-official-v26-theme-layouts-v2`.
+- Merged PR #95, commit `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
+- Automated site checks and Pages build/deploy passed; manual visual/device checks remain pending.
+- V10 source snapshot artifact ID `15989130768`; see [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md) for checksum and provenance.
+
