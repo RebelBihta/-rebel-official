@@ -368,3 +368,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added dynamic group-title category chips and All / Favourites / Recent views; existing channel search works with the filters.
 - Added device-local favourites and up to 30 recently selected channels. Recent selection is not a guarantee of successful playback; no account sync is implied.
 - Bumped live.css to v5, live.js to v7 and PWA cache to rebel-official-v51-live-channel-hub; updated validator and website guide.
+
+
+## REBEL LIVE channel sorting — 2026-12-06
+
+- Added a channel sort selector with Playlist order, Name A–Z, Name Z–A and Stream type options.
+- Sorting applies to the currently loaded playlist and composes with search, category, favourites and recent filters; the default preserves source playlist order.
+- Updated Live TV asset versions and PWA shell cache to `rebel-official-v52-live-channel-sorting`; extended automated validation and project documentation.
+- No streams or channel records were added; availability and access rights remain dependent on each listed source.
