@@ -32,8 +32,9 @@ function show(card){
  actions.className='rm-detail-actions';
  const myList=document.createElement('button');myList.type='button';myList.className=saved?'saved':'';myList.textContent=saved?'✓ IN MY LIST':'+ MY LIST';
  myList.addEventListener('click',()=>{const current=readList(),exists=current.some(x=>x.id===id);const next=exists?current.filter(x=>x.id!==id):[...current,{id,title,year,genre,url,poster,addedAt:Date.now()}];if(!saveList(next)){myList.textContent='STORAGE UNAVAILABLE';return}myList.classList.toggle('saved',!exists);myList.textContent=exists?'+ MY LIST':'✓ IN MY LIST'});
- const open=document.createElement('button');open.type='button';open.className='primary';open.textContent='▶ OPEN PROVIDER';open.addEventListener('click',()=>{if(url&&url!=='#')window.open(url,'_blank','noopener,noreferrer')});
- actions.append(myList,open);info.append(kicker,h,meta,desc,actions);content.append(info);panel.append(content);
+ const play=document.createElement('button');play.type='button';play.className='primary';play.textContent='▶ PLAY IN REBEL PLAYER';play.addEventListener('click',()=>{if(typeof window.rebelOpenCinemaCard==='function'){window.rebelOpenCinemaCard(card)}else{const status=document.getElementById('rmSourceStatus');if(status)status.textContent='REBEL Player is still loading. Please try again.'}});
+ const open=document.createElement('button');open.type='button';open.textContent='OPEN PROVIDER ↗';open.addEventListener('click',()=>{if(url&&url!=='#')window.open(url,'_blank','noopener,noreferrer')});
+ actions.append(myList,play,open);info.append(kicker,h,meta,desc,actions);content.append(info);panel.append(content);
  const similar=all.filter(other=>other!==card&&genre&&other.dataset.genre&&other.dataset.genre.toLowerCase().split(/[·,/]/).some(part=>genre.toLowerCase().includes(part.trim())&&part.trim().length>2)).slice(0,5);
  if(similar.length){const related=document.createElement('div'),label=document.createElement('strong'),rail=document.createElement('div');related.className='rm-detail-related';label.textContent='MORE LIKE THIS';rail.className='rm-detail-related-list';similar.forEach(other=>{const b=document.createElement('button');b.type='button';b.textContent=other.dataset.title||'Explore title';b.addEventListener('click',()=>{other.click()});rail.append(b)});related.append(label,rail);panel.append(related)}
 }
