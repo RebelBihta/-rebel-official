@@ -6,7 +6,7 @@ const root=process.cwd();
 const ignored=new Set(['.git','node_modules']);
 const required=['index.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html'];
 const errors=[];
-const themePages=['index.html','gaming.html','arcade.html','realms.html','movies.html','music.html','quotes.html','creator-studio.html','reels.html','rebel-browser.html'];
+const themePages=['index.html','gaming.html','arcade.html','realms.html','movies.html','music.html','quotes.html','creator-studio.html','reels.html','rebel-browser.html','about.html','anime.html','bike.html','community.html','contact.html','live.html','photography.html','profile.html','rebel-player.html','rebel-stream.html','social.html','source-studio.html','trailers.html','travel.html','download.html','realm.html','realm-game.html','realm-ops.html','rebel-city-3d.html','game-details.html','memory.html','search.html','offline.html'];
 for(const file of ['theme-studio.js','theme-studio.css','theme-layouts.css','sw.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing theme system file: '+file);
 const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(path.join(root,'theme-studio.js'),'utf8'):'';
 const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSync(path.join(root,'theme-layouts.css'),'utf8'):'';
