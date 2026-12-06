@@ -14,6 +14,6 @@ back.addEventListener('click',()=>{if(position>0){position--;frame.src=history[p
 forward.addEventListener('click',()=>{if(position<history.length-1){position++;frame.src=history[position];setButtons()}});
 reload.addEventListener('click',()=>{frame.src=history[position]});
 home.addEventListener('click',()=>navigate(HOME));
-frame.addEventListener('load',()=>{const note=document.querySelector('.rmb-note');if(note)note.textContent='If the official site appears blank or refuses to load, YouTube may block embedded browsing. Tap OPEN ↗ to use YouTube Music directly. Sign-in, playback, ads and availability remain controlled by YouTube.'});
+frame.addEventListener('load',()=>{const note=document.querySelector('.rmb-note');if(note)note.textContent='The official YouTube Music page is shown in this in-site frame when embedding is permitted. If it stays blank or refuses to load, use OPEN ↗. Playback, sign-in, ads, subscriptions and availability remain controlled by YouTube.'});
 setButtons();
 })();
