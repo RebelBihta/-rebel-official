@@ -20,12 +20,47 @@ class RebelHomeView(
     private val onResume: () -> Unit,
     private val onFavorites: () -> Unit,
     private val onSettings: () -> Unit,
-    lastTitle: String?
+    lastTitle: String?,
+    private val theme: String
 ) : ScrollView(context) {
-    private val ink = Color.rgb(5, 6, 9)
-    private val red = Color.rgb(229, 9, 20)
-    private val muted = Color.rgb(170, 171, 180)
-    private val white = Color.WHITE
+    private val ink = when (theme) {
+        "pure-light" -> Color.rgb(244, 245, 247)
+        "royal-gold" -> Color.rgb(12, 11, 9)
+        "cyber-neon" -> Color.rgb(9, 8, 23)
+        "midnight" -> Color.rgb(16, 18, 22)
+        "emerald" -> Color.rgb(7, 18, 15)
+        "liquid-glass" -> Color.rgb(8, 11, 18)
+        else -> Color.rgb(5, 6, 9)
+    }
+    private val red = when (theme) {
+        "royal-gold" -> Color.rgb(199, 154, 59)
+        "cyber-neon" -> Color.rgb(139, 92, 246)
+        "midnight" -> Color.rgb(174, 184, 197)
+        "pure-light" -> Color.rgb(213, 31, 53)
+        "emerald" -> Color.rgb(16, 166, 106)
+        "liquid-glass" -> Color.rgb(169, 216, 255)
+        else -> Color.rgb(229, 9, 20)
+    }
+    private val muted = if (theme == "pure-light") Color.rgb(88, 93, 103) else Color.rgb(170, 171, 180)
+    private val white = if (theme == "pure-light") Color.rgb(25, 27, 32) else Color.WHITE
+    private val heroStart = when (theme) {
+        "royal-gold" -> 0xff493512.toInt()
+        "cyber-neon" -> 0xff39205f.toInt()
+        "midnight" -> 0xff35404f.toInt()
+        "pure-light" -> 0xffffe5e8.toInt()
+        "emerald" -> 0xff124b37.toInt()
+        "liquid-glass" -> 0xff16415b.toInt()
+        else -> 0xff5b101b.toInt()
+    }
+    private val heroMid = when (theme) {
+        "royal-gold" -> 0xff241b0b.toInt()
+        "cyber-neon" -> 0xff1c1735.toInt()
+        "midnight" -> 0xff202630.toInt()
+        "pure-light" -> 0xfffff4f5.toInt()
+        "emerald" -> 0xff10271f.toInt()
+        "liquid-glass" -> 0xff142331.toInt()
+        else -> 0xff24101a.toInt()
+    }
     private val motionAnimators = mutableListOf<ValueAnimator>()
 
     init {
@@ -35,6 +70,7 @@ class RebelHomeView(
 
         val page = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
+            setBackgroundColor(ink)
             setPadding(0, 0, 0, dp(28))
         }
         addView(page)
@@ -57,7 +93,7 @@ class RebelHomeView(
         val hero = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(22), dp(34), dp(22), dp(24))
-            background = gradient(intArrayOf(0xff5b101b.toInt(), 0xff24101a.toInt(), 0xff090a0d.toInt()))
+            background = gradient(intArrayOf(heroStart, heroMid, ink))
         }
         val eyebrow = label("NOW STREAMING  •  REBEL ORIGINALS", 10, 0xffffaeb5.toInt(), true)
         hero.addView(eyebrow)
@@ -180,9 +216,9 @@ class RebelHomeView(
 
     private fun animateHero(view: View, title: TextView, subtitle: TextView, eyebrow: TextView) {
         val colors = arrayOf(
-            intArrayOf(0xff5b101b.toInt(), 0xff24101a.toInt(), 0xff090a0d.toInt()),
-            intArrayOf(0xff172d43.toInt(), 0xff171a28.toInt(), 0xff090a0d.toInt()),
-            intArrayOf(0xff45260f.toInt(), 0xff21151a.toInt(), 0xff090a0d.toInt())
+            intArrayOf(heroStart, heroMid, ink),
+            intArrayOf(0xff172d43.toInt(), 0xff171a28.toInt(), ink),
+            intArrayOf(0xff45260f.toInt(), 0xff21151a.toInt(), ink)
         )
         var index = 0
         val animator = ValueAnimator.ofFloat(0f, 1f).apply {
