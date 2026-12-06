@@ -52,6 +52,18 @@
       ]
     },
     {
+      "name": "REBEL CINEMA",
+      "short_name": "Cinema",
+      "url": "./goldmines.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
       "name": "Movies & Entertainment",
       "short_name": "Movies",
       "url": "./movies.html",
