@@ -156,3 +156,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Public Creator Studio feed rendering is wired to Quotes/Shayari (quotes.html) and Music (music.html has the #music feed container). End-to-end visibility still depends on publishing content/rebel-content.json through a deployed Worker or manual repository update.
 
 - Arcade V4 adds Target Strike and Penalty Shootout through the shared canvas mini-game engine. They are included in arcade.html filters, game-details.js, search.js and PWA offline cache. Verify both games on touch and mouse before release.
+
+- The PWA update client has been added to the main visitor-facing pages, including Search, Music, Quotes, Arcade, Creator Studio, game details, media and profile pages; verify there are no duplicate pwa.js tags during final HTML audit.
