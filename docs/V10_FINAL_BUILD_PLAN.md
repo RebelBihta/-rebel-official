@@ -31,7 +31,7 @@ Production baseline: `main` at `879f98967cf046c5cce36ef28ae5c2800f26098f`
 7. Audit Android update manifest, notification flow, APK URL and signing/install mode.
 8. Run website quality checks and Android CI; record real workflow IDs and results.
 9. Update documentation, changelog, inventory, testing evidence and backup manifest.
-10. Produce a final versioned source archive only after a full source checkout/build environment is available; never overwrite existing archives.
+10. Produce a final versioned source archive from the full GitHub Actions checkout after validation; publish it as a 30-day workflow artifact with a SHA-256 sidecar; never overwrite existing archives.
 
 ## Release gates
 
