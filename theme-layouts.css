@@ -1,4 +1,4 @@
-/* REBEL FULL-WEBSITE DESIGN SYSTEM — v2
+/* REBEL FULL-WEBSITE DESIGN SYSTEM — v3
    Design profiles intentionally change composition, navigation, cards and spacing,
    while preserving each page's content and interactive feature markup. */
 :root{--rl-max:1440px;--rl-gap:clamp(14px,2vw,28px);--rl-radius:18px;--rl-nav:rgba(10,10,14,.88);--rl-card:var(--rebel-surface);--rl-shadow:0 18px 48px #0003}
@@ -96,3 +96,31 @@ html[data-rebel-layout="minimal"] h1,html[data-rebel-layout="minimal"] h2,html[d
 html[data-rebel-layout="minimal"] p,html[data-rebel-layout="minimal"] .muted,html[data-rebel-layout="minimal"] small{color:#606875}
 html[data-rebel-layout="minimal"] button,html[data-rebel-layout="minimal"] .btn{border-radius:999px}
 @media(max-width:700px){html[data-rebel-layout] main>section,html[data-rebel-layout] body>section{padding-inline:16px}html[data-rebel-layout="gaming"] article,html[data-rebel-layout="gaming"] .panel,html[data-rebel-layout="gaming"] .tile{clip-path:none}}
+
+
+/* THREE ADDITIONAL DISTINCT COMPOSITIONS — one unique layout per remaining theme. */
+/* MIDNIGHT: monochrome editorial, compact typography, sharp silver-framed panels. */
+html[data-rebel-layout="midnight"]{--rl-max:1180px;--rl-gap:14px;--rl-radius:2px;--rl-nav:rgba(9,11,14,.97);--rl-card:#15191f;--rl-shadow:0 14px 34px #0008;--rebel-font:"Arial Narrow",Arial,sans-serif}
+html[data-rebel-layout="midnight"] body{background:linear-gradient(180deg,#11151b,#080a0e 60%);color:#edf1f5}
+html[data-rebel-layout="midnight"] header,html[data-rebel-layout="midnight"] .cinema-header{border-bottom:1px solid #8b98a866;letter-spacing:.1em}
+html[data-rebel-layout="midnight"] main>section,html[data-rebel-layout="midnight"] body>section{padding-block:clamp(30px,4vw,62px);border-top:1px solid #8290a322}
+html[data-rebel-layout="midnight"] article,html[data-rebel-layout="midnight"] .panel,html[data-rebel-layout="midnight"] .tile,html[data-rebel-layout="midnight"] .game-card,html[data-rebel-layout="midnight"] .rm-card{border:1px solid #77849355;border-radius:2px;background:linear-gradient(145deg,#202630,#10141a);box-shadow:0 12px 28px #0008}
+html[data-rebel-layout="midnight"] h1,html[data-rebel-layout="midnight"] h2,html[data-rebel-layout="midnight"] h3{font-family:"Arial Narrow",Arial,sans-serif;text-transform:uppercase;letter-spacing:.045em;font-weight:800}
+html[data-rebel-layout="midnight"] .btn,html[data-rebel-layout="midnight"] button{border-radius:2px;text-transform:uppercase;letter-spacing:.12em}
+
+/* EMERALD: organic rounded cards, calm spacious sections and forest atmosphere. */
+html[data-rebel-layout="emerald"]{--rl-max:1380px;--rl-gap:28px;--rl-radius:26px;--rl-nav:rgba(5,22,16,.9);--rl-card:#10241b;--rl-shadow:0 18px 48px #00190d99;--rebel-font:Manrope,system-ui,sans-serif}
+html[data-rebel-layout="emerald"] body{background:radial-gradient(ellipse at 15% 0%,#0c75402b,transparent 38%),linear-gradient(180deg,#071710,#050b08);color:#edfff4}
+html[data-rebel-layout="emerald"] main>section,html[data-rebel-layout="emerald"] body>section{padding-block:clamp(58px,8vw,112px)}
+html[data-rebel-layout="emerald"] article,html[data-rebel-layout="emerald"] .panel,html[data-rebel-layout="emerald"] .tile,html[data-rebel-layout="emerald"] .game-card,html[data-rebel-layout="emerald"] .rm-card{border:1px solid #2a8b5c66;border-radius:26px;background:linear-gradient(145deg,#153b2b,#0b1a12);box-shadow:0 18px 46px #00190d88}
+html[data-rebel-layout="emerald"] h1,html[data-rebel-layout="emerald"] h2{letter-spacing:-.065em;font-weight:900}
+html[data-rebel-layout="emerald"] .btn,html[data-rebel-layout="emerald"] button{border-radius:999px}
+html[data-rebel-layout="emerald"] header{border-bottom:1px solid #2a8b5c66}
+
+/* LIQUID GLASS: floating translucent panels, deep layered backdrop and pill controls. */
+html[data-rebel-layout="glass"]{--rl-max:1460px;--rl-gap:22px;--rl-radius:24px;--rl-nav:rgba(12,17,29,.56);--rl-card:rgba(255,255,255,.075);--rl-shadow:0 22px 68px #0007}
+html[data-rebel-layout="glass"] body{background:radial-gradient(ellipse at 12% 4%,#4779b844,transparent 38%),radial-gradient(ellipse at 88% 22%,#b34d7840,transparent 36%),linear-gradient(135deg,#080b13,#10172a 55%,#090b12)}
+html[data-rebel-layout="glass"] header,html[data-rebel-layout="glass"] .cinema-header,html[data-rebel-layout="glass"] article,html[data-rebel-layout="glass"] .panel,html[data-rebel-layout="glass"] .tile,html[data-rebel-layout="glass"] .game-card,html[data-rebel-layout="glass"] .rm-card{background:rgba(255,255,255,.075);backdrop-filter:blur(26px) saturate(165%);-webkit-backdrop-filter:blur(26px) saturate(165%);border:1px solid rgba(255,255,255,.2);border-radius:24px;box-shadow:inset 0 1px 0 #ffffff24,0 20px 60px #0006}
+html[data-rebel-layout="glass"] main>section,html[data-rebel-layout="glass"] body>section{padding-block:clamp(46px,6vw,92px)}
+html[data-rebel-layout="glass"] .btn,html[data-rebel-layout="glass"] button{border-radius:999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-rebel-layout="glass"] .cinema-hero{border-radius:0 0 34px 34px;overflow:hidden}
