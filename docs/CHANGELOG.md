@@ -270,3 +270,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Shelf cards route through the existing movie-card handler; no new stream sources, scraping, downloads or DRM bypass added.
 - Added responsive shelf/carousel styling and included both assets in the PWA shell; cache advanced to v38.
 - Automated CI, GitHub Pages deployment and real-device visual/playback checks have not yet been verified for this commit.
+
+
+## 2026-12-06 — REBEL CINEMA premium title details
+
+- Added cinematic title-detail panel inside the existing movie/player modal with poster backdrop, title, year, genre, catalogue description and provider action.
+- Added device-local My List add/remove storage and related-title shortcuts based on available genre metadata.
+- Preserved the authorised REBEL Player source flow and existing provider links; no unverified cast, ratings or stream sources are fabricated.
+- Added responsive detail styling and PWA cache assets; cache advanced to v39.
+- CI and live browser/device rendering checks are pending for this commit.
