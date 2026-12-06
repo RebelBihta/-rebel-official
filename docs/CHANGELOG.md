@@ -261,3 +261,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added shared premium OTT visual styling to the homepage and Movies hub: cinematic dark palette, glass navigation, horizontal poster shelves, depth/hover transitions and responsive layouts.
 - Added optional 3D tilt, subtle hero parallax and scroll reveal with reduced-motion accessibility support.
 - Updated service-worker cache version and shell assets for the new CSS/JS and Explore hub.
+
+
+## 2026-12-06 — REBEL CINEMA OTT shelves and featured carousel
+
+- Upgraded the REBEL Movies spotlight into a manually navigable featured carousel using existing editorial title metadata and poster artwork; includes accessible controls and touch swipe.
+- Added Continue Watching shelf driven only by saved local playback positions, plus dynamic Action & Adventure, Sci-Fi & Fantasy, and Thriller & Horror poster rails from the existing featured catalogue.
+- Shelf cards route through the existing movie-card handler; no new stream sources, scraping, downloads or DRM bypass added.
+- Added responsive shelf/carousel styling and included both assets in the PWA shell; cache advanced to v38.
+- Automated CI, GitHub Pages deployment and real-device visual/playback checks have not yet been verified for this commit.
