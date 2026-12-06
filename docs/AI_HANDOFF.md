@@ -164,3 +164,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - REBEL Music now includes previous/next transport, shuffle, upcoming queue preview, favourites and recently-played history/filter. Recent and favourites data are local to the device. Verify player control behavior and YouTube embed playback on mobile.
 
 - Latest V4 CI evidence: Android run `47627536630` passed; artifact `15978067630` passed ZIP integrity. Extracted APK SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094` (temporary-key CI artifact only, not a public release). Website quality run `47627536631` passed after the latest Music queue, Arcade and PWA edits.
+
+## 2026-12-06 — Current in-progress feature
+
+- REBEL Cinema Goldmines Edition is implemented on branch `rebel-cinema-goldmines-edition` and awaiting PR review/QA. Files: `goldmines.html`, `goldmines.css`, `goldmines.js`, `REBEL-CINEMA-GOLDMINES.md`; existing `movies.html`, `sitemap.xml`, and README are updated on that branch.
+- The catalogue currently seeds four verified Goldmines uploads (Mersal, Sarrainodu, Magadheera, Yevadu). Movie selection loads the official YouTube privacy-enhanced iframe inside the page. YouTube owner embedding restrictions and other playback controls are not bypassed.
+- Do not mark as deployed until the PR is merged and a successful GitHub Pages deployment is verified. Test Android Chrome and desktop playback; some videos may disallow embeds.
+
