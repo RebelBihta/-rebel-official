@@ -1,11 +1,11 @@
 /* REBEL OFFICIAL V11 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v14-theme-shell';
+const CACHE='rebel-official-v15-search-shell';
 const SHELL=[
- './','./index.html','./offline.html','./about.html','./gaming.html','./movies.html','./music.html','./quotes.html',
+ './','./index.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./music.html','./quotes.html',
  './arcade.html','./realms.html','./community.html','./creator-studio.html','./rebel-stream.html','./rebel-player.html','./live.html',
  './manifest.webmanifest','./app-icon.svg','./favicon.png','./logo.png','./profile.jpg','./banner.jpg',
- './style.css?v=4','./theme-studio.css?v=6','./theme-studio.js?v=6','./extras.css?v=4','./luxury.css?v=1','./rebel-v11.css?v=11','./rebel-v11.js?v=11',
+ './style.css?v=4','./search.css?v=1','./search.js?v=1','./theme-studio.css?v=8','./theme-studio.js?v=8','./extras.css?v=4','./luxury.css?v=1','./rebel-v11.css?v=11','./rebel-v11.js?v=11',
  './config.js?v=4','./app.js?v=6','./extras.js?v=4','./pwa.js','./rebel-player.css','./rebel-player.js',
  './rebel-stream.css','./rebel-stream.js','./live.css?v=1','./live.js?v=1','./creator-studio.css?v=1','./arcade.css?v=3','./community.css?v=1','./content-feed.css?v=11','./content-feed.js?v=11','./content/rebel-content.json'
 ];
