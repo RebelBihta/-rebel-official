@@ -178,3 +178,56 @@ html[data-rebel-theme="liquid-glass"] .realm-card,html[data-rebel-theme="liquid-
 @media(max-width:700px){html[data-rebel-theme] .realm-grid{gap:12px}html[data-rebel-theme] .realm-card{min-width:0}html[data-rebel-theme] .anime-hero-inner,html[data-rebel-theme] .community-wrap,html[data-rebel-theme] .rz-wrap{padding-inline:16px}}
 
 @media(prefers-reduced-motion:reduce){html[data-rebel-theme] body{transition:none!important}html[data-rebel-theme] .card:hover,html[data-rebel-theme] .poster:hover,html[data-rebel-theme] .feature-tile:hover,html[data-rebel-theme] .discover-grid>a:hover{transform:none!important}#rebel-theme-launcher,.rebel-theme-option{transition:none!important}}
+
+
+/* REBEL CREATOR PAGES + LIVE ZONE — theme-aware surfaces */
+html[data-rebel-theme] .phead{
+  position:relative;overflow:hidden;padding:clamp(34px,6vw,68px) 0;
+  background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--rebel-accent) 18%,transparent),transparent 58%),var(--rebel-surface);
+  border-bottom:1px solid var(--rebel-border)
+}
+html[data-rebel-theme] .phead h1{color:var(--rebel-text);font-size:clamp(2rem,6vw,4.2rem);letter-spacing:-.065em;line-height:1;margin:16px 0 0}
+html[data-rebel-theme] .crumbs,html[data-rebel-theme] .crumbs a{color:var(--rebel-muted)}
+html[data-rebel-theme] .rv{padding-block:clamp(24px,4vw,52px)}
+html[data-rebel-theme] .rv>.sub{color:var(--rebel-muted);font-size:clamp(14px,2vw,17px);margin:0 0 22px}
+html[data-rebel-theme] #quotes>*,
+html[data-rebel-theme] #travel>*,
+html[data-rebel-theme] #bikes>*,
+html[data-rebel-theme] #reels>*,
+html[data-rebel-theme] .gal>*,
+html[data-rebel-theme] .socials>.social{
+  background:var(--rebel-surface);color:var(--rebel-text);
+  border:1px solid var(--rebel-border);border-radius:var(--rebel-radius);
+  box-shadow:var(--rebel-card-shadow)
+}
+html[data-rebel-theme] .socials .social{padding:clamp(18px,3vw,28px);transition:transform .22s,border-color .22s}
+html[data-rebel-theme] .socials .social:hover{transform:translateY(-3px);border-color:var(--rebel-accent)}
+html[data-rebel-theme] .socials .social h3{color:var(--rebel-accent-2)}
+html[data-rebel-theme] .gal{gap:14px}
+html[data-rebel-theme] .gal img{border-radius:calc(var(--rebel-radius) - 4px)}
+html[data-rebel-theme] .top{background:var(--rebel-glass,var(--rebel-surface));border-bottom:1px solid var(--rebel-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-rebel-theme] .hero{border:1px solid var(--rebel-border);border-radius:var(--rebel-radius);background:radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--rebel-accent) 22%,transparent),transparent 55%),var(--rebel-surface);color:var(--rebel-text)}
+html[data-rebel-theme] .hero h1,html[data-rebel-theme] .section-head h2{color:var(--rebel-text)}
+html[data-rebel-theme] .hero p,html[data-rebel-theme] .section-head p,html[data-rebel-theme] .note{color:var(--rebel-muted)}
+html[data-rebel-theme] .feature-card,html[data-rebel-theme] .channel-card,html[data-rebel-theme] .player-shell{
+  background:var(--rebel-surface);color:var(--rebel-text);border:1px solid var(--rebel-border);
+  border-radius:var(--rebel-radius);box-shadow:var(--rebel-card-shadow)
+}
+html[data-rebel-theme] .feature-card strong,html[data-rebel-theme] .channel-card strong{color:var(--rebel-accent-2)}
+html[data-rebel-theme] .player-controls input{background:var(--rebel-bg);color:var(--rebel-text);border:1px solid var(--rebel-border)}
+html[data-rebel-theme="royal-gold"] .phead h1,html[data-rebel-theme="royal-gold"] .hero h1,html[data-rebel-theme="royal-gold"] .section-head h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.045em}
+html[data-rebel-theme="royal-gold"] .feature-card,html[data-rebel-theme="royal-gold"] .channel-card{border-radius:5px;border-color:#c79a3b66}
+html[data-rebel-theme="cyber-neon"] .phead,html[data-rebel-theme="cyber-neon"] .hero{background-image:linear-gradient(#8b5cf60a 1px,transparent 1px),linear-gradient(90deg,#8b5cf60a 1px,transparent 1px),radial-gradient(ellipse at 80% 0%,#8b5cf633,transparent 55%);background-size:28px 28px,28px 28px,auto}
+html[data-rebel-theme="cyber-neon"] .feature-card,html[data-rebel-theme="cyber-neon"] .channel-card{border-radius:3px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+html[data-rebel-theme="midnight"] .phead,html[data-rebel-theme="midnight"] .hero{background:linear-gradient(145deg,#202630,#11151b);border-color:#39414d}
+html[data-rebel-theme="pure-light"] .phead,html[data-rebel-theme="pure-light"] .hero{background:linear-gradient(145deg,#fff,#e9edf2);color:#17191e}
+html[data-rebel-theme="pure-light"] .phead h1,html[data-rebel-theme="pure-light"] .hero h1,html[data-rebel-theme="pure-light"] .section-head h2{color:#17191e}
+html[data-rebel-theme="pure-light"] .feature-card,html[data-rebel-theme="pure-light"] .channel-card,html[data-rebel-theme="pure-light"] .player-shell,html[data-rebel-theme="pure-light"] #quotes>*,html[data-rebel-theme="pure-light"] #travel>*,html[data-rebel-theme="pure-light"] #bikes>*,html[data-rebel-theme="pure-light"] .gal>*,html[data-rebel-theme="pure-light"] .socials>.social{background:#fff;color:#17191e}
+html[data-rebel-theme="emerald"] .phead,html[data-rebel-theme="emerald"] .hero{background:radial-gradient(ellipse at 85% 0%,#10a66a33,transparent 58%),#10201a;border-radius:24px}
+html[data-rebel-theme="emerald"] .feature-card,html[data-rebel-theme="emerald"] .channel-card{border-radius:22px;border-color:#55e6a455}
+html[data-rebel-theme="liquid-glass"] .phead,html[data-rebel-theme="liquid-glass"] .hero,html[data-rebel-theme="liquid-glass"] .feature-card,html[data-rebel-theme="liquid-glass"] .channel-card,html[data-rebel-theme="liquid-glass"] .player-shell,html[data-rebel-theme="liquid-glass"] #quotes>*,html[data-rebel-theme="liquid-glass"] #travel>*,html[data-rebel-theme="liquid-glass"] #bikes>*,html[data-rebel-theme="liquid-glass"] .gal>*,html[data-rebel-theme="liquid-glass"] .socials>.social{
+  background:rgba(255,255,255,.075);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);
+  border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 18px 50px #0004
+}
+@media(max-width:650px){html[data-rebel-theme] .phead{padding:30px 0}html[data-rebel-theme] .socials{grid-template-columns:1fr}html[data-rebel-theme] .gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html[data-rebel-theme] .socials .social{transition:none}html[data-rebel-theme] .socials .social:hover{transform:none}}
