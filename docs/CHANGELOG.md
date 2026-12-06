@@ -1,3 +1,9 @@
+## 2026-12-06 — REBEL CINEMA source-to-player handoff
+
+- Added a dedicated Play in REBEL Player action to the movie details panel. It opens the existing native player for the selected catalogue title and resolves authorized sources by movie ID from movie-sources.json.
+- Preserved the existing MP4/HLS, subtitles, resume, fullscreen and external-provider fallback behavior. No authorized streams were bundled; the source manifest remains empty until the owner adds permitted direct media URLs.
+- Advanced the PWA shell cache to v45, updated the validator, and documented the workflow.
+
 ## 2026-12-06 — NetMirror iframe compatibility refresh
 
 - Removed extra iframe sandbox restrictions and enabled eager loading with a strict-origin referrer policy to avoid REBEL-imposed restrictions that can interfere with provider scripts.
