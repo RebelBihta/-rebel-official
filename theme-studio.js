@@ -27,5 +27,5 @@ panel.querySelector('.rebel-theme-close').addEventListener('click',close);panel.
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 window.addEventListener('storage',function(e){if(e.key===KEY){current=e.newValue||'rebel-red';apply(current,accent)}if(e.key===ACCENT){accent=e.newValue||'red';apply(current,accent)}});
-window.RebelTheme={apply:apply,choose:choose,open:open,close:close,themes:themes};
+window.RebelTheme={apply:apply,choose:choose,open:open,close:close,themes:themes,layoutFor:layoutFor};
 })();
