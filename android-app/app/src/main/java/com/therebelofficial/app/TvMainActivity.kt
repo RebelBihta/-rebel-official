@@ -1,0 +1,187 @@
+package com.therebelofficial.app
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
+import android.net.Uri
+import android.os.Bundle
+import android.view.Gravity
+import android.view.KeyEvent
+import android.view.View
+import android.view.ViewGroup
+import android.webkit.*
+import android.widget.*
+
+class TvMainActivity : Activity() {
+    private val base = "https://rebelbihta.github.io/-rebel-official/"
+    private val dark = Color.rgb(7,8,11)
+    private val red = Color.rgb(226,29,48)
+    private lateinit var root: FrameLayout
+    private lateinit var home: ScrollView
+    private lateinit var web: WebView
+    private var inWeb = false
+    private var fullView: View? = null
+    private var fullCallback: WebChromeClient.CustomViewCallback? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
+        window.statusBarColor = dark
+        window.navigationBarColor = dark
+        window.decorView.systemUiVisibility = 5894 or 1024 or 512
+        root = FrameLayout(this)
+        home = dashboard()
+        web = WebView(this)
+        configureWeb()
+        root.addView(home, FrameLayout.LayoutParams(-1,-1))
+        root.addView(web, FrameLayout.LayoutParams(-1,-1))
+        web.visibility = View.GONE
+        setContentView(root)
+        if (savedInstanceState != null && web.restoreState(savedInstanceState) != null && !web.url.isNullOrBlank()) showWeb()
+        else home.post { firstFocusable(home)?.requestFocus() }
+    }
+
+    private fun dashboard(): ScrollView {
+        val scroll = ScrollView(this).apply { isFillViewport=true; setBackgroundColor(dark); overScrollMode=View.OVER_SCROLL_NEVER }
+        val page = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(52),dp(28),dp(52),dp(40)) }
+        scroll.addView(page)
+        val header = LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL; orientation=LinearLayout.HORIZONTAL }
+        header.addView(TextView(this).apply {
+            text="R"; textSize=30f; gravity=Gravity.CENTER; setTextColor(Color.WHITE)
+            typeface=Typeface.create("sans-serif-black",Typeface.BOLD); background=shape(red)
+        }, LinearLayout.LayoutParams(dp(58),dp(58)))
+        val title = LinearLayout(this).apply {
+            orientation=LinearLayout.VERTICAL; setPadding(dp(18),0,0,0)
+            addView(label("THE REBEL OFFICIAL",22,Color.WHITE,true))
+            addView(label("YOUR WORLD. YOUR RULES.   •   ANDROID TV",11,0xffa6a9b3.toInt(),true))
+        }
+        header.addView(title,LinearLayout.LayoutParams(0,-2,1f))
+        header.addView(tvButton("⌕  SEARCH", { search() }),LinearLayout.LayoutParams(dp(160),dp(58)))
+        page.addView(header); page.addView(gap(26))
+        val hero = LinearLayout(this).apply {
+            orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(28),dp(24),dp(28),dp(24))
+            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(0xff42101b.toInt(),0xff17131a.toInt(),0xff11151d.toInt())).apply { cornerRadius=dp(22).toFloat(); setStroke(dp(1),0xff66303b.toInt()) }
+        }
+        val copy=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL
+            addView(label("THE ENTERTAINMENT UNIVERSE",12,0xffff6978.toInt(),true))
+            addView(gap(9)); addView(label("ONE APP. ENDLESS WORLDS.",30,Color.WHITE,true))
+            addView(gap(7)); addView(label("Movies  •  Music  •  Gaming  •  Anime  •  Creator experiences",15,0xffc1c3ca.toInt(),false))
+        }
+        hero.addView(copy,LinearLayout.LayoutParams(0,-2,1f))
+        hero.addView(tvButton("EXPLORE NOW   ›") { open("explore.html") },LinearLayout.LayoutParams(dp(210),dp(62)))
+        page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(28))
+        rail(page,"DISCOVER","Choose a destination", listOf(
+            Card("🎬","REBEL CINEMA","Movies & collections","movies.html"),Card("♫","MUSIC","Listen & discover","music.html"),
+            Card("🎮","GAMING","Games & worlds","gaming.html"),Card("▣","ARCADE","Play instantly","arcade.html"),
+            Card("✦","ANIME ZONE","Explore anime","anime.html")))
+        rail(page,"WATCH & EXPLORE","Entertainment on the big screen",listOf(
+            Card("▶","TRAILERS","Movie previews","trailers.html"),Card("◉","REBEL LIVE","Live destination","live.html"),
+            Card("▤","GOLDMINES","Film collection","goldmines.html"),Card("▧","REELS ZONE","Short videos","reels.html"),
+            Card("♡","MY LIST","Saved favourites","my-list.html")))
+        rail(page,"MORE FROM REBEL","Discover more experiences",listOf(
+            Card("⌘","REALMS","Gaming worlds","realms.html"),Card("▣","COMMUNITY","Connect with REBEL","community.html"),
+            Card("❝","QUOTES","Words & attitude","quotes.html"),Card("▦","PHOTOGRAPHY","Visual stories","photography.html"),
+            Card("⚙","ABOUT","Project details","about.html")))
+        page.addView(label("REMOTE:  ▲ ▼ ◀ ▶ Navigate    •    OK Select    •    BACK Return    •    MENU Shortcuts",12,0xff888d98.toInt(),false))
+        return scroll
+    }
+
+    private data class Card(val icon:String,val title:String,val sub:String,val url:String)
+    private fun rail(page:LinearLayout,title:String,sub:String,cards:List<Card>) {
+        page.addView(label(title,18,Color.WHITE,true)); page.addView(gap(4)); page.addView(label(sub,12,0xff9297a3.toInt(),false)); page.addView(gap(12))
+        val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+        cards.forEach { c ->
+            val tile=LinearLayout(this).apply {
+                orientation=LinearLayout.VERTICAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(18),dp(14),dp(14),dp(12))
+                background=focusBg(false); isFocusable=true; isFocusableInTouchMode=true
+                contentDescription=c.title+". "+c.sub
+                addView(label(c.icon,27,0xffff6575.toInt(),true)); addView(gap(8))
+                addView(label(c.title,15,Color.WHITE,true)); addView(gap(4)); addView(label(c.sub,11,0xffaeb2bc.toInt(),false))
+                setOnFocusChangeListener { v,f -> v.background=focusBg(f); v.scaleX=if(f)1.045f else 1f; v.scaleY=if(f)1.045f else 1f; v.elevation=if(f)dp(12).toFloat() else 0f }
+                setOnClickListener { open(c.url) }
+            }
+            row.addView(tile,LinearLayout.LayoutParams(dp(205),dp(126)).apply { rightMargin=dp(14) })
+        }
+        page.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled=false; overScrollMode=View.OVER_SCROLL_NEVER; addView(row) })
+        page.addView(gap(25))
+    }
+
+    private fun configureWeb() {
+        web.setBackgroundColor(dark); web.isFocusable=true; web.settings.javaScriptEnabled=true
+        web.settings.domStorageEnabled=true; web.settings.databaseEnabled=true
+        web.settings.mediaPlaybackRequiresUserGesture=true; web.settings.cacheMode=WebSettings.LOAD_DEFAULT
+        web.settings.allowFileAccess=false; web.settings.allowContentAccess=true
+        web.webChromeClient=object:WebChromeClient() {
+            override fun onShowCustomView(view:View?,callback:CustomViewCallback?) {
+                if(view==null)return
+                if(fullView!=null){onHideCustomView();return}
+                fullView=view; fullCallback=callback; root.addView(view,FrameLayout.LayoutParams(-1,-1)); web.visibility=View.GONE
+            }
+            override fun onHideCustomView() {
+                val v=fullView?:return; root.removeView(v); fullView=null; fullCallback?.onCustomViewHidden(); fullCallback=null; web.visibility=View.VISIBLE
+            }
+        }
+        web.webViewClient=object:WebViewClient() {
+            override fun shouldOverrideUrlLoading(view:WebView?,request:WebResourceRequest?):Boolean {
+                val uri=request?.url?:return false
+                if(!request.isForMainFrame)return false
+                val host=uri.host?.lowercase().orEmpty()
+                if(uri.scheme=="https" && (host=="rebelbihta.github.io" || host.endsWith(".rebelbihta.github.io")))return false
+                if(uri.scheme=="https" || uri.scheme=="http") { try{startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){}; return true }
+                return true
+            }
+            override fun onPageFinished(view:WebView?,url:String?) { inWeb=true; web.requestFocus() }
+        }
+    }
+
+    private fun open(path:String) { inWeb=true; home.visibility=View.GONE; web.visibility=View.VISIBLE; web.loadUrl(if(path.startsWith("http"))path else base+path) }
+    private fun showHome() { inWeb=false; web.visibility=View.GONE; home.visibility=View.VISIBLE; home.post { firstFocusable(home)?.requestFocus() } }
+    private fun showWeb() { inWeb=true; home.visibility=View.GONE; web.visibility=View.VISIBLE }
+    private fun firstFocusable(v:View):View? { if(v.isFocusable && v.visibility==View.VISIBLE)return v; if(v is ViewGroup)for(i in 0 until v.childCount){val f=firstFocusable(v.getChildAt(i));if(f!=null)return f};return null }
+
+    private fun search() {
+        val input=EditText(this).apply { hint="Search REBEL"; textSize=18f; setSingleLine(true) }
+        AlertDialog.Builder(this).setTitle("SEARCH THE REBEL OFFICIAL").setView(input)
+            .setNegativeButton("CANCEL",null).setPositiveButton("SEARCH"){_,_->val q=input.text.toString().trim();if(q.isNotEmpty())open("search.html?q="+Uri.encode(q))}.show()
+    }
+    private fun menu() {
+        AlertDialog.Builder(this).setTitle("REBEL TV MENU").setItems(arrayOf("Home","Search","Movies","Music","Gaming","Arcade","Anime","Exit")){_,i->
+            when(i){0->showHome();1->search();2->open("movies.html");3->open("music.html");4->open("gaming.html");5->open("arcade.html");6->open("anime.html");7->finish()}
+        }.show()
+    }
+    private fun mediaToggle() {
+        if(inWeb)web.evaluateJavascript("(function(){var m=document.querySelector('video,audio');if(!m)return false;if(m.paused){m.play();return true;}m.pause();return true;})()"){if(it=="false")Toast.makeText(this,"No active media player",Toast.LENGTH_SHORT).show()}
+    }
+    override fun onKeyDown(keyCode:Int,event:KeyEvent?):Boolean {
+        when(keyCode) {
+            KeyEvent.KEYCODE_MENU->{menu();return true}
+            KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE,KeyEvent.KEYCODE_MEDIA_PLAY,KeyEvent.KEYCODE_MEDIA_PAUSE->{mediaToggle();return true}
+            KeyEvent.KEYCODE_ESCAPE->{back();return true}
+        }
+        return super.onKeyDown(keyCode,event)
+    }
+    @Deprecated("Back key compatibility")
+    override fun onBackPressed(){back()}
+    private fun back() {
+        if(fullView!=null){val v=fullView!!;root.removeView(v);fullView=null;fullCallback?.onCustomViewHidden();fullCallback=null;web.visibility=View.VISIBLE}
+        else if(inWeb && web.canGoBack())web.goBack()
+        else if(inWeb)showHome()
+        else super.onBackPressed()
+    }
+    private fun tvButton(text:String,action:()->Unit)=Button(this).apply {
+        this.text=text; textSize=13f; isAllCaps=false; typeface=Typeface.DEFAULT_BOLD; setTextColor(Color.WHITE)
+        minHeight=dp(58); background=focusBg(false); isFocusable=true
+        setOnFocusChangeListener{v,f->v.background=focusBg(f);v.scaleX=if(f)1.04f else 1f;v.scaleY=if(f)1.04f else 1f}
+        setOnClickListener{action()}
+    }
+    private fun focusBg(f:Boolean)=GradientDrawable().apply { setColor(if(f)0xff35141c.toInt() else 0xff14161d.toInt());cornerRadius=dp(15).toFloat();setStroke(dp(if(f)3 else 1),if(f)red else 0xff343844.toInt()) }
+    private fun shape(c:Int)=GradientDrawable().apply{setColor(c);cornerRadius=dp(18).toFloat()}
+    private fun label(s:String,size:Int,color:Int,bold:Boolean)=TextView(this).apply{text=s;textSize=size.toFloat();setTextColor(color);typeface=if(bold)Typeface.DEFAULT_BOLD else Typeface.DEFAULT}
+    private fun gap(h:Int)=View(this).apply{layoutParams=LinearLayout.LayoutParams(1,dp(h))}
+    private fun dp(n:Int)=(n*resources.displayMetrics.density+.5f).toInt()
+    override fun onSaveInstanceState(outState:Bundle){web.saveState(outState);super.onSaveInstanceState(outState)}
+    override fun onDestroy(){web.stopLoading();web.destroy();super.onDestroy()}
+}
