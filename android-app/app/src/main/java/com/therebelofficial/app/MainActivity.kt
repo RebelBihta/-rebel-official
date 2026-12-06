@@ -541,11 +541,15 @@ class MainActivity : Activity() {
         val existing = prefs.getStringSet("recent_pages", emptySet())?.toMutableSet() ?: mutableSetOf()
         existing.remove(url)
         existing.add(url)
-        prefs.edit().putStringSet("recent_pages", existing).putString("recent_title:" + url, title).apply()
+        prefs.edit().putStringSet("recent_pages", existing)
+            .putString("recent_title:" + url, title)
+            .putLong("recent_at:" + url, System.currentTimeMillis())
+            .apply()
     }
 
     private fun showRecentPages() {
-        val items = prefs.getStringSet("recent_pages", emptySet())?.toList()?.sortedDescending() ?: emptyList()
+        val items = prefs.getStringSet("recent_pages", emptySet())?.toList()
+            ?.sortedByDescending { prefs.getLong("recent_at:" + it, 0L) } ?: emptyList()
         if (items.isEmpty()) {
             AlertDialog.Builder(this).setTitle("Recent activity").setMessage("Pages you visit will appear here.").setPositiveButton("OK", null).show()
             return
@@ -615,6 +619,11 @@ class MainActivity : Activity() {
                 val theme = ids[which]
                 prefs.edit().putString("rebel_theme", theme).apply()
                 applyNativeTheme(theme)
+                if (::homeView.isInitialized) {
+                    contentFrame.removeView(homeView)
+                    homeView = buildHomeView()
+                    if (webView.visibility != View.VISIBLE) showHome()
+                }
                 if (::webView.isInitialized) {
                     webView.evaluateJavascript("localStorage.setItem('rebelThemeChoiceV1','" + theme + "');document.documentElement.setAttribute('data-rebel-theme','" + theme + "');", null)
                 }
