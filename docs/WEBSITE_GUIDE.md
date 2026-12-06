@@ -178,3 +178,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The manifest remains intentionally empty until the owner adds direct HTTPS MP4/HLS URLs they own or are explicitly authorized to stream through Source Studio. A provider/watch-page URL is not accepted as a native media source.
 - If no authorized source exists, the player clearly reports that none is configured and retains the external provider option. No third-party stream extraction, proxying, DRM bypass or re-hosting is performed.
 - Updated the PWA shell and advanced its cache to v45; updated the site validator and this guide.
+
+
+## REBEL LIVE Hindi IPTV directory — 2026-12-06
+
+- Added a **Load Hindi Channels from GitHub** control to `live.html`. It fetches the public India M3U playlist from the Free-TV/IPTV GitHub repository and filters a curated allowlist of Hindi/India channels.
+- Direct HTTPS HLS (.m3u8) entries are handed to the existing REBEL HLS player. Official YouTube live/channel URLs open on YouTube instead of being falsely treated as native HLS streams.
+- Includes source-playlist link and explicit availability/rights notes. The upstream playlist is community-maintained, may change or contain unavailable streams, and is not a guarantee of playback or a rights endorsement by REBEL. Do not add paid channels or bypass DRM, login, geo-blocking or provider restrictions.
+- Updated Live TV assets, PWA shell cache to v46, validator, and this guide.
