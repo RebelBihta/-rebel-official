@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "3.1.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk",
-  "releaseNotes": "In-app update notification; direct official APK download; install-mode-aware guidance. This release requires a fresh install because its signing key is rotated.",
+  "versionCode": 8,
+  "versionName": "3.2.0",
+  "apkUrl": "https://raw.githubusercontent.com/RebelBihta/-rebel-official/main/downloads/REBEL-OFFICIAL-v3.2.0.apk",
+  "releaseNotes": "Professional native home dashboard, redesigned navigation, polished theme-aware cards and discovery sections. Fresh install required for this one-time signing-key rotation.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/actions/runs/47661487627"
 }
