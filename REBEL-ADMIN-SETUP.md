@@ -1,6 +1,6 @@
 # REBEL Admin Backend (Cloudflare Worker)
 
-This backend lets the private Admin Console publish `movie-sources.json` to the GitHub Pages repository. GitHub credentials stay in Cloudflare Worker secrets, never in browser JavaScript.
+This backend lets the private Admin Console publish `movie-sources.json` and lets Creator Studio publish `content/rebel-content.json` to the GitHub Pages repository. GitHub credentials stay in Cloudflare Worker secrets, never in browser JavaScript.
 
 ## 1. Create the Worker
 
@@ -31,10 +31,16 @@ Enter your Worker URL (for example `https://rebel-admin.YOUR-SUBDOMAIN.workers.d
 
 The Worker checks the request origin, validates direct HTTPS MP4/HLS URLs and VTT subtitles, reads the current manifest, creates a timestamped backup under `.rebel-backups/`, then commits the new `movie-sources.json`. GitHub Pages deployment can take a few minutes.
 
+## 4. Publish Creator Studio content
+
+Open `https://rebelbihta.github.io/-rebel-official/creator-studio.html`. In **Secure Live Publish**, enter the same Worker base URL and the private `ADMIN_PASSWORD`, then choose **PUBLISH APPROVED CONTENT**. The page sends only items marked `published` to `POST /api/content/publish`. The Worker validates the `rebel-content-v1` schema, creates a timestamped backup under `.rebel-backups/`, and updates `content/rebel-content.json`. The password is not saved by Creator Studio. The public feed is read from GitHub Pages; deployment may take a few minutes.
+
+If the Worker has not been deployed or its secrets/variables are missing, secure publishing will fail safely; local drafts, JSON export and backup remain available.
+
 ## Security notes
 
 - Never put the GitHub token in HTML, JavaScript, a public repository file, or a phone app.
-- The password is sent only to your HTTPS Worker and is not persisted by the Admin Console.
+- The password is sent only to your HTTPS Worker and is not persisted by the Admin Console or Creator Studio.
 - Restrict the GitHub token to this repository and Contents read/write.
 - This is a single-admin password gate, not multi-user account management. Rotate the Worker password/token if exposed.
 - Configure Cloudflare rate limiting/WAF for the Worker if the endpoint becomes publicly used.
