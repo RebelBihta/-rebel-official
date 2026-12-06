@@ -200,6 +200,6 @@ function animate(now){
  }
  speedEl.textContent=String(Math.round(speed)).padStart(3,'0');renderer.render(scene,camera)
 }
-applyTime();applyQuality();window.__rebelApplyQuality=(q)=>{window.__rebelAttachRenderer?.(renderer);const caps={performance:[.85,1],balanced:[1.1,1.5],ultra:[1.35,2]};const cap=caps[q]||caps.balanced;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?cap[0]:cap[1]));renderer.setSize(innerWidth,innerHeight)};window.__rebelApplyQuality(localStorage.getItem('rebel-gfx')||'balanced');requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);applyQuality()});
+applyTime();applyQuality();window.__rebelApplyQuality=(q)=>{qualityIndex=q==='performance'?0:q==='ultra'?2:1;applyQuality();window.__rebelAttachRenderer?.(renderer)};window.__rebelApplyQuality(localStorage.getItem('rebel-gfx')||'balanced');requestAnimationFrame(animate);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);applyQuality()});
 </script>
 <script src="./settings.js"></script></body></html>
