@@ -394,3 +394,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added language filtering using explicit `tvg-language` metadata first, then conservative channel-name/group hints. Unknown language remains included under All languages.
 - Added HD / SD / Unspecified filtering based on explicit resolution/quality hints; unlabelled channels are never guessed as HD or SD.
 - Updated live.css v7, live.js v9, PWA cache `rebel-official-v53-live-epg-language-quality`, automated validation and project handoff notes. Source metadata and stream availability remain upstream-dependent.
+
+
+## 2026-12-06 — AdSense publisher ID configured
+
+- Added the owner-supplied public publisher ID `ca-pub-1172629988143668` to `config.js`; the existing guarded loader is now enabled on pages that include `adsense.js`.
+- Added `ads.txt` with `google.com, pub-1172629988143668, DIRECT, f08c47fec0942fa0`.
+- No ad slot IDs were supplied, so manual ad units were not invented. Site/account verification, Auto ads setup, ads.txt crawl and approval remain pending.
