@@ -53,3 +53,5 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Hardened Android release workflow on the V4 branch: added pull-request build trigger and blocked public `app-latest` publishing when permanent signing secrets are absent. Temporary-key builds remain CI artifacts only, preventing accidental replacement of the public APK with an incompatible signature.
 
 - Added installed-PWA update prompts: standalone users see Update Now / Later when a replacement service worker is waiting; Update Now activates the new worker and reloads the app. First install remains automatic, and `app-update.json` bypasses the service-worker cache.
+
+- Expanded REBEL Music's in-page player with seven additional official YouTube video embeds for tracks that were previously marked unavailable; other tracks retain official provider links. Updated Music page messaging and PWA cache entries for the hub/library assets.
