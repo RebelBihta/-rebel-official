@@ -2,8 +2,8 @@
 const $ = id => document.getElementById(id);
 const video = $('live-video');
 let hls = null, channels = [];
-const GITHUB_PLAYLIST = 'https://raw.githubusercontent.com/Free-TV/IPTV/master/playlists/playlist_india.m3u8';
-const HINDI_CHANNELS = new Set(['ndtv india','abp news','dd national','dd news','dd india','dd bharati','dd kisan','dd urdu','india today','aaj tak','india tv','tv9 bharatvarsh','republic bharat','news18 india','news18 up uttarakhand','zee news','news24','good news today','abp ganga']);
+const GITHUB_PLAYLIST = 'https://iptv-org.github.io/iptv/languages/hin.m3u';
+const MASTER_PLAYLIST = 'https://iptv-org.github.io/iptv/index.m3u';
 const validStream = value => {
   try {
     const u = new URL(value.trim());
@@ -30,29 +30,34 @@ function isYoutubeUrl(value) {
   try { const u=new URL(value); return u.protocol==='https:' && (u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be'); } catch (_) { return false; }
 }
 function parseGithubHindiM3U(text) {
-  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/); const parsed=[]; let name='Live channel';
+  const lines=text.replace(/^\\uFEFF/,'').split(/\\r?\\n/); const parsed=[]; let meta=null;
   for(const raw of lines){const line=raw.trim();if(!line)continue;
-    if(line.startsWith('#EXTINF')){const comma=line.lastIndexOf(',');name=comma>=0?line.slice(comma+1).replace(/Ⓨ/g,'').trim():'Live channel';}
-    else if(!line.startsWith('#')){
-      const key=name.toLowerCase();
-      if(HINDI_CHANNELS.has(key)&&(validStream(line)||isYoutubeUrl(line))) parsed.push({name,url:line,type:validStream(line)?'hls':'youtube'});
-      name='Live channel';
+    if(line.startsWith('#EXTINF')){
+      const comma=line.lastIndexOf(',');
+      const name=comma>=0?line.slice(comma+1).replace(/Ⓨ/g,'').trim():'Live channel';
+      const logo=(line.match(/tvg-logo="([^"]+)"/i)||[])[1]||'';
+      const group=(line.match(/group-title="([^"]+)"/i)||[])[1]||'Hindi';
+      meta={name,logo,group};
+    } else if(!line.startsWith('#')&&meta){
+      const type=validStream(line)?'hls':isYoutubeUrl(line)?'youtube':'';
+      if(type&&!parsed.some(ch=>ch.url===line))parsed.push({...meta,url:line,type});
+      meta=null;
     }
   }
   return parsed;
 }
 async function loadHindiGithub(){
-  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING GITHUB PLAYLIST…';$('player-status').textContent='FETCHING PUBLIC HINDI CHANNEL LIST';
+  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING GITHUB PLAYLIST…';$('player-status').textContent='FETCHING IPTV-ORG HINDI PLAYLIST';
   try{
     const response=await fetch(GITHUB_PLAYLIST,{cache:'no-store'});
     if(!response.ok)throw new Error('Playlist request failed');
     const text=await response.text();const imported=parseGithubHindiM3U(text);
     if(!imported.length)throw new Error('No matching channels found');
-    channels=imported;render();$('player-status').textContent=channels.length+' HINDI CHANNELS LOADED FROM GITHUB';
+    channels=imported;render();$('player-status').textContent=channels.length+' HINDI CHANNELS LOADED · IPTV-ORG';
   }catch(error){
-    $('player-status').textContent='GITHUB LIST UNAVAILABLE · OPEN SOURCE PLAYLIST';
-    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='GitHub playlist could not be fetched in this browser. Use SOURCE PLAYLIST to view the public M3U, or try again later.';status.append(p);
-  }finally{button.disabled=false;button.textContent='LOAD HINDI CHANNELS FROM GITHUB';}
+    $('player-status').textContent='IPTV-ORG LIST UNAVAILABLE · OPEN MASTER M3U';
+    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='iptv-org Hindi playlist could not be fetched in this browser. Open the MASTER M3U link or retry later.';status.append(p);
+  }finally{button.disabled=false;button.textContent='LOAD HINDI CHANNELS FROM IPTV-ORG';}
 }
 function render() {
   const root = $('channel-list'); root.replaceChildren();
