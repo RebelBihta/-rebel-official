@@ -94,6 +94,9 @@ class MainActivity : Activity() {
         val back = smallButton("‹")
         back.setOnClickListener { handleBack() }
         toolbar.addView(back)
+        val search = smallButton("⌕")
+        search.setOnClickListener { showSearchDialog() }
+        toolbar.addView(search)
         favoriteButton = smallButton("☆")
         favoriteButton.setOnClickListener { toggleFavorite() }
         toolbar.addView(favoriteButton)
@@ -256,9 +259,11 @@ class MainActivity : Activity() {
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 if (url != null && Uri.parse(url).host == siteHost) {
+                    val pageTitle = view?.title?.takeIf { it.isNotBlank() } ?: "Continue your last page"
                     prefs.edit().putString("last_url", url)
-                        .putString("last_title", view?.title?.takeIf { it.isNotBlank() } ?: "Continue your last page")
+                        .putString("last_title", pageTitle)
                         .apply()
+                    saveRecentPage(url, pageTitle)
                     injectThemePreference()
                     injectPlaybackResume()
                     updateFavoriteIcon()
@@ -313,6 +318,10 @@ class MainActivity : Activity() {
                     useCaches = false
                     setRequestProperty("Cache-Control", "no-cache")
                 }
+                if (connection.responseCode != HttpURLConnection.HTTP_OK) {
+                    connection.disconnect()
+                    return@Thread
+                }
                 val metadata = connection.inputStream.bufferedReader().use { JSONObject(it.readText()) }
                 connection.disconnect()
                 val latestCode = metadata.optInt("versionCode", 0)
@@ -321,7 +330,7 @@ class MainActivity : Activity() {
                 val notes = metadata.optString("releaseNotes", "Performance improvements and fixes.")
                 if (latestCode > BuildConfig.VERSION_CODE &&
                     latestName.isNotBlank() &&
-                    apkUrl.startsWith("https://github.com/") &&
+                    apkUrl.startsWith("https://github.com/RebelBihta/-rebel-official/releases/download/") &&
                     apkUrl.endsWith(".apk")
                 ) {
                     runOnUiThread {
@@ -422,7 +431,8 @@ class MainActivity : Activity() {
         },
         onFavorites = { showFavorites() },
         onSettings = { showSettings() },
-        lastTitle = prefs.getString("last_title", null)
+        lastTitle = prefs.getString("last_title", null),
+        theme = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
     )
 
     private fun showHome() {
@@ -499,6 +509,65 @@ class MainActivity : Activity() {
         favoriteButton.text = if (items.contains(url)) "★" else "☆"
     }
 
+    private fun showSearchDialog() {
+        val field = android.widget.EditText(this).apply {
+            hint = "Search REBEL pages, music, games..."
+            singleLine = true
+            setTextColor(Color.WHITE)
+            setHintTextColor(Color.LTGRAY)
+        }
+        val wrap = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(8), dp(22), 0)
+            addView(field, LinearLayout.LayoutParams(-1, dp(52)))
+        }
+        AlertDialog.Builder(this)
+            .setTitle("SEARCH THE REBEL UNIVERSE")
+            .setView(wrap)
+            .setPositiveButton("SEARCH") { _, _ ->
+                val query = field.text.toString().trim()
+                if (query.isNotEmpty()) {
+                    val url = "https://www.google.com/search?q=" + Uri.encode("site:rebelbihta.github.io/-rebel-official/ $query")
+                    try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } catch (_: Exception) {
+                        Toast.makeText(this, "Search is unavailable", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+            .setNegativeButton("CANCEL", null)
+            .show()
+    }
+
+    private fun saveRecentPage(url: String, title: String) {
+        val existing = prefs.getStringSet("recent_pages", emptySet())?.toMutableSet() ?: mutableSetOf()
+        existing.remove(url)
+        existing.add(url)
+        prefs.edit().putStringSet("recent_pages", existing).putString("recent_title:" + url, title).apply()
+    }
+
+    private fun showRecentPages() {
+        val items = prefs.getStringSet("recent_pages", emptySet())?.toList()?.sortedDescending() ?: emptyList()
+        if (items.isEmpty()) {
+            AlertDialog.Builder(this).setTitle("Recent activity").setMessage("Pages you visit will appear here.").setPositiveButton("OK", null).show()
+            return
+        }
+        val recent = items.take(20)
+        val labels = recent.map { url ->
+            prefs.getString("recent_title:" + url, Uri.parse(url).lastPathSegment ?: "REBEL page") ?: "REBEL page"
+        }
+        AlertDialog.Builder(this).setTitle("RECENT ACTIVITY")
+            .setItems(labels.toTypedArray()) { _, which -> loadUrl(recent[which]) }
+            .setNegativeButton("CLOSE", null).show()
+    }
+
+    private fun openDownloads() {
+        try {
+            startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+        } catch (_: Exception) {
+            try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("content://downloads/all_downloads"))) }
+            catch (_: Exception) { Toast.makeText(this, "Open your device Downloads app", Toast.LENGTH_SHORT).show() }
+        }
+    }
+
     private fun showFavorites() {
         val items = prefs.getStringSet("favorites", emptySet())?.toList()?.sorted() ?: emptyList()
         if (items.isEmpty()) {
@@ -514,19 +583,21 @@ class MainActivity : Activity() {
     }
 
     private fun showSettings() {
-        val options = arrayOf("Choose app theme", "My Favourites", "Reload current page", "Clear cached website files", "Check for app updates", "About REBEL OFFICIAL")
+        val options = arrayOf("Choose app theme", "My Favourites", "Recent activity", "Manage downloads", "Reload current page", "Clear cached website files", "Check for app updates", "About REBEL OFFICIAL")
         AlertDialog.Builder(this).setTitle("App Settings")
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> showThemeChooser()
                     1 -> showFavorites()
-                    2 -> if (webView.visibility == View.VISIBLE) webView.reload() else showHome()
-                    3 -> {
+                    2 -> showRecentPages()
+                    3 -> openDownloads()
+                    4 -> if (webView.visibility == View.VISIBLE) webView.reload() else showHome()
+                    5 -> {
                         webView.clearCache(true)
                         Toast.makeText(this, "Website cache cleared", Toast.LENGTH_SHORT).show()
                     }
-                    4 -> checkForAppUpdate(true)
-                    5 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
+                    6 -> checkForAppUpdate(true)
+                    7 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
                         .setMessage("Premium entertainment app\nVersion ${BuildConfig.VERSION_NAME}\nMovies • Music • Gaming • Creator Universe")
                         .setPositiveButton("OK", null).show()
                 }
