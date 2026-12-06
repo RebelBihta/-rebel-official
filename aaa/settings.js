@@ -110,7 +110,6 @@
   function resumeGame() {
     if (!pausedBySettings) return;
     pausedBySettings = false;
-    try { w.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true })); } catch (e) {}
     try { w.dispatchEvent(new CustomEvent('rebel:settings-close')); } catch (e) {}
     try { if (onCloseCallback) onCloseCallback(); } catch (e) {}
   }
