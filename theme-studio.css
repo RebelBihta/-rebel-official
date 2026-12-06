@@ -130,3 +130,27 @@ html[data-rebel-theme="emerald"] .library-hero{background:radial-gradient(ellips
 html[data-rebel-theme="liquid-glass"] .arcade-top,html[data-rebel-theme="liquid-glass"] .featured-game,html[data-rebel-theme="liquid-glass"] .platform-card,html[data-rebel-theme="liquid-glass"] .library-game-card,html[data-rebel-theme="liquid-glass"] .aaa-game-card{background-color:#ffffff0d;border:1px solid #ffffff30;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:inset 0 1px #ffffff20,0 18px 50px #0005}
 html[data-rebel-theme="liquid-glass"] .library-hero{background:radial-gradient(ellipse at 20% 0%,#5aa9ff30,transparent 48%),radial-gradient(ellipse at 90% 20%,#e34b6630,transparent 42%),#080b12}
 @media(max-width:700px){html[data-rebel-theme] .arcade-nav{gap:8px}html[data-rebel-theme] .arcade-navlinks{gap:10px;overflow-x:auto}html[data-rebel-theme] .library-hero{padding-top:38px}}
+
+/* HOMEPAGE COMPOSITION VARIANTS */
+html[data-rebel-theme="rebel-red"] .cinema-home .cinema-hero-content{max-width:1320px}
+html[data-rebel-theme="rebel-red"] .cinema-home .hero-actions .watch-btn{box-shadow:0 10px 35px #e11d2a35}
+html[data-rebel-theme="royal-gold"] .cinema-home .cinema-hero{background-color:#0c0b09}
+html[data-rebel-theme="royal-gold"] .cinema-home .cinema-hero-content{max-width:1180px;text-align:center;margin-inline:auto}
+html[data-rebel-theme="royal-gold"] .cinema-home .hero-actions{justify-content:center}
+html[data-rebel-theme="royal-gold"] .cinema-home .hero-bottom-note{justify-content:center}
+html[data-rebel-theme="cyber-neon"] .cinema-home .cinema-hero{background-image:linear-gradient(90deg,#090817ee,#09081766),radial-gradient(ellipse at 80% 20%,#8b5cf644,transparent 48%)}
+html[data-rebel-theme="cyber-neon"] .cinema-home .poster-rail{gap:14px}
+html[data-rebel-theme="cyber-neon"] .cinema-home .poster{border-radius:2px}
+html[data-rebel-theme="midnight"] .cinema-home .cinema-hero{min-height:68svh}
+html[data-rebel-theme="midnight"] .cinema-home .hero-kicker{letter-spacing:.24em}
+html[data-rebel-theme="midnight"] .cinema-home .poster-rail{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));overflow:visible}
+html[data-rebel-theme="midnight"] .cinema-home .poster{min-height:270px}
+html[data-rebel-theme="pure-light"] .cinema-home .cinema-hero{background-color:#e8ebf0}
+html[data-rebel-theme="pure-light"] .cinema-home .quick-strip{background:#fff}
+html[data-rebel-theme="pure-light"] .cinema-home .rebel-app-band,html[data-rebel-theme="pure-light"] .cinema-home .rebel-social-band{background:#fff;color:#17191e}
+html[data-rebel-theme="emerald"] .cinema-home .cinema-hero{background-image:radial-gradient(ellipse at 80% 20%,#10a66a44,transparent 48%)}
+html[data-rebel-theme="emerald"] .cinema-home .poster-rail{gap:20px}
+html[data-rebel-theme="liquid-glass"] .cinema-home .cinema-hero{border-radius:0 0 42px 42px}
+html[data-rebel-theme="liquid-glass"] .cinema-home .rebel-app-band,html[data-rebel-theme="liquid-glass"] .cinema-home .rebel-social-band{background:#ffffff0b;border-block:1px solid #ffffff20;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+html[data-rebel-theme="liquid-glass"] .cinema-home .poster{background-color:#ffffff0b;border:1px solid #ffffff28;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media(max-width:700px){html[data-rebel-theme="midnight"] .cinema-home .poster-rail{display:flex;overflow-x:auto}html[data-rebel-theme="royal-gold"] .cinema-home .cinema-hero-content{text-align:left}html[data-rebel-theme="royal-gold"] .cinema-home .hero-actions{justify-content:flex-start}}
