@@ -1,0 +1,22 @@
+/* REBEL CINEMA — OTT shelves and featured carousel */
+.rm-cinema-shelf{margin:38px 0 0;position:relative}
+.rm-cinema-shelf-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.rm-cinema-shelf-head h2{margin:0;font:clamp(20px,2.6vw,28px) 'Archivo Black',sans-serif;letter-spacing:-.025em}
+.rm-cinema-shelf-head p{margin:5px 0 0;color:#8fa5bd;font-size:11px}
+.rm-cinema-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,190px);gap:13px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:thin;scrollbar-color:#315578 transparent}
+.rm-cinema-rail .rm-card{scroll-snap-align:start;min-width:0}
+.rm-cinema-rail .rm-card:hover{transform:translateY(-7px) scale(1.025);z-index:2}
+.rm-cinema-rail .rm-poster{aspect-ratio:2/3}
+.rm-cinema-rail .rm-card h3{min-height:2.8em}
+.rm-cinema-empty{padding:16px;border:1px dashed #29415c;border-radius:8px;color:#91a5bc;font-size:11px}
+.rm-hero{transition:box-shadow .35s}
+.rm-hero.rm-hero-changing .rm-hero-bg{animation:rmHeroFade .45s ease}
+@keyframes rmHeroFade{from{opacity:.35;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+.rm-hero-carousel-controls{position:absolute;right:22px;bottom:22px;z-index:3;display:flex;align-items:center;gap:8px}
+.rm-hero-carousel-controls button{width:38px;height:38px;border:1px solid #ffffff45;border-radius:50%;background:#071321c9;color:#fff;font-size:17px;cursor:pointer;backdrop-filter:blur(12px)}
+.rm-hero-carousel-controls button:hover{background:#0878dc;border-color:#65baff}
+.rm-hero-dots{display:flex;gap:5px;margin-right:4px}
+.rm-hero-dots button{width:7px;height:7px;padding:0;border:0;background:#ffffff66}
+.rm-hero-dots button[aria-current=true]{width:21px;border-radius:8px;background:#65baff}
+@media(max-width:650px){.rm-cinema-shelf{margin-top:28px}.rm-cinema-rail{grid-auto-columns:145px;gap:10px}.rm-hero-carousel-controls{right:14px;bottom:14px}.rm-hero-carousel-controls button{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.rm-hero.rm-hero-changing .rm-hero-bg{animation:none}}
