@@ -45,17 +45,44 @@ body{background:var(--p-bg);color:#f5f5f5}.personal-wrap{width:min(1120px,92%);m
 <a class="active" href="#reels">▶ Reels</a><a href="#stories">◉ Stories</a><a href="#photos">▦ Photos</a>
 </nav>
 <section class="personal-section" id="reels"><div class="personal-section-head"><div><h2>Reels</h2><p>Vertical videos and short edits</p></div></div>
-<div id="reels-content" class="personal-empty"><div class="symbol">▶</div><h3>Reels collection is ready</h3><p>52 Reel videos have been recovered from the uploaded archive parts. The original video files are preserved in the recovery package; website playback will be enabled after the media assets are hosted.</p></div></section>
+<div id="reels-content" class="personal-grid" aria-live="polite"><div class="personal-empty">Loading recovered Reels…</div></div></section>
 <section class="personal-section" id="stories"><div class="personal-section-head"><div><h2>Stories</h2><p>Story moments and highlights</p></div></div>
-<div id="stories-content" class="personal-empty"><div class="symbol">◉</div><h3>Stories collection is ready</h3><p>54 Story videos have been recovered and identified. They are kept separate from Reels; story photos and remaining media may be in the missing archive parts.</p></div></section>
+<div id="stories-content" class="personal-grid" aria-live="polite"><div class="personal-empty">Loading recovered Stories…</div></div></section>
 <section class="personal-section" id="photos"><div class="personal-section-head"><div><h2>Photos</h2><p>Personal pictures and photography</p></div></div>
-<div id="photos-content" class="personal-empty"><div class="symbol">▦</div><h3>Photo gallery is ready</h3><p>The photo files were not present in the recovered portions. The Photos gallery is ready and will populate when the remaining archive parts are available.</p></div></section>
+<div id="photos-content" class="personal-empty"><div class="symbol">▦</div><h3>Photos collection</h3><p>No still-photo files were found in the three recovered archive parts. Your photo gallery will populate when the remaining ZIP parts are available.</p></div></section>
 <p class="personal-note">Recovery audit: 162 files (about 381 MB) verified from parts 1, 2 and 10 — 119 videos (52 Reels, 54 Stories, 11 post videos, 1 IGTV and 1 archived-post video), 32 subtitle files and 11 metadata files. ZIP integrity test passed. Media binaries are recovered locally but not yet hosted in this website. Photos were not recovered from these parts. See personal-media-status.json for the audit.</p>
 </div>
 </main>
 <footer><div class="wrap"><span>© <span class="yr"></span> The Rebel Official.</span><span><a href="index.html">Home</a> · <a href="https://www.instagram.com/the_rebel__official" target="_blank" rel="noopener">Instagram</a></span></div></footer>
 <script src="app.js?v=6"></script>
+<dialog id="personal-player" style="background:#080808;color:white;border:1px solid #633;border-radius:16px;max-width:min(92vw,560px);width:100%;padding:12px"><form method="dialog" style="text-align:right"><button aria-label="Close" style="background:#311;color:white;border:1px solid #733;border-radius:8px;padding:8px 12px">CLOSE ✕</button></form><video id="personal-player-video" controls playsinline style="width:100%;max-height:75vh;background:#000;border-radius:10px"></video></dialog>
 <script>
 document.querySelectorAll('.personal-tabs a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.personal-tabs a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+(async function(){
+ const sections={reels:document.getElementById('reels-content'),stories:document.getElementById('stories-content')};
+ try{
+  const response=await fetch('personal-media.json',{cache:'no-store'});
+  if(!response.ok) throw new Error('Media catalog not uploaded yet');
+  const catalog=await response.json();
+  const items=Array.isArray(catalog.items)?catalog.items:[];
+  const player=document.getElementById('personal-player'),video=document.getElementById('personal-player-video');
+  for(const key of Object.keys(sections)){
+   const list=items.filter(item=>item.category===key);
+   const host=sections[key];host.className='personal-grid';host.innerHTML='';
+   if(!list.length){host.className='personal-empty';host.textContent='No '+key+' videos found in the uploaded media catalog.';continue;}
+   list.forEach((item,index)=>{
+    const tile=document.createElement('button');tile.type='button';tile.className='personal-tile';tile.style.padding='0';tile.style.cursor='pointer';tile.setAttribute('aria-label','Play '+key+' '+(index+1));
+    const thumb=document.createElement('video');thumb.src=item.src;thumb.preload='metadata';thumb.muted=true;thumb.playsInline=true;thumb.tabIndex=-1;
+    const label=document.createElement('span');label.textContent='▶ '+(index+1);label.style.cssText='position:absolute;bottom:8px;left:8px;background:#000b;color:#fff;padding:5px 9px;border-radius:20px;font-size:12px';
+    tile.style.position='relative';tile.append(thumb,label);
+    tile.addEventListener('click',()=>{video.src=item.src;player.showModal();video.play().catch(()=>{});});
+    host.append(tile);
+   });
+  }
+ }catch(error){
+  for(const [key,host] of Object.entries(sections)){host.className='personal-empty';host.innerHTML='<div class="symbol">↥</div><h3>Media package pending</h3><p>The video player is ready. Upload the contents of the recovered media deployment ZIP to the repository root to activate '+key+'.</p>';}
+ }
+})();
+document.getElementById('personal-player').addEventListener('close',()=>{const v=document.getElementById('personal-player-video');v.pause();v.removeAttribute('src');v.load()});
 </script>
 </body></html>
