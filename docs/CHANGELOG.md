@@ -361,3 +361,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added a helpful empty result state; existing playlist loading, imports and stream playback behavior remain intact.
 - Bumped live.css to v4, live.js to v6 and PWA cache to rebel-official-v50-live-channel-search; updated automated site validation and website guide.
 - Search operates on channels already loaded/imported; it does not scrape or discover new streams.
+
+
+## 2026-12-06 — REBEL LIVE premium channel hub
+- Added M3U channel logos with HTTPS-only lazy loading and initials fallback.
+- Added dynamic group-title category chips and All / Favourites / Recent views; existing channel search works with the filters.
+- Added device-local favourites and up to 30 recently selected channels. Recent selection is not a guarantee of successful playback; no account sync is implied.
+- Bumped live.css to v5, live.js to v7 and PWA cache to rebel-official-v51-live-channel-hub; updated validator and website guide.
