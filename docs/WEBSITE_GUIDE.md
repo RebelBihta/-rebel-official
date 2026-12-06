@@ -129,3 +129,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Added responsive horizontal shelves for Continue Watching (only when this browser has saved playback progress), Action & Adventure, Sci-Fi & Fantasy, and Thriller & Horror.
 - Shelf cards delegate to the existing movie-card click handler, preserving the existing REBEL Player/provider flow. Resume progress is read from the existing `rebel-watch-*` localStorage keys; no progress is fabricated or synced across devices.
 - Added CSS/JS to the PWA shell. Existing external catalogue embeds and provider playback remain unchanged.
+
+
+## Premium title details — 2026-12-06
+
+- Added a cinematic detail panel to the existing REBEL Player modal, using the selected catalogue card's poster, title, year, genre and description. It does not invent cast/crew or ratings.
+- Added a device-local My List using `rebel-my-list-v1` in localStorage, with add/remove toggle and storage-failure feedback.
+- Added related-title shortcuts based on matching genre metadata. Existing player source selection and provider controls remain in place.
+- Added responsive styling and PWA shell precache entries. My List is local to the current browser/device; no account sync is implied.
