@@ -135,8 +135,7 @@ This is an implementation sequence, not separate user-facing mini releases:
 - [x] Add Creator Studio secure-publish UI; Worker URL preference only is saved, admin password is request-only.
 - [ ] Deploy/configure Cloudflare Worker and test authenticated publishing end to end.
 - [x] Latest Android CI build passed (run `47627536630`); branch APK artifact `15978067630` ZIP integrity checked (temporary-key artifact only).
-- [x] Latest website quality workflow passed (run `47627536631`).
-- [x] Site-quality workflow passed for PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155` (run `47627336575`); validates JavaScript syntax, JSON and local page references across the latest Search, Music, Arcade and PWA updates.
+- [x] Site-quality workflow passed for PR head `5b9102f1d7405e8a978985e6a258c7a0f4c8f030` (run `47627536631`); validates JavaScript syntax, JSON and local page references across the latest Search, Music queue, Arcade and PWA updates.
 - [ ] Physical Android device install/update test.
 - [ ] Full website theme and responsive regression pass.
 - [ ] Continue with Creator Studio backend, Music and Arcade integration.
