@@ -171,6 +171,16 @@ body{background:radial-gradient(ellipse at 80% -12%,#123a65 0,transparent 38%),l
 .rm-moviebox-frame{display:block;width:100%;height:100%;min-height:0!important;border:0;background:#05070b}
 @supports not (aspect-ratio:4/3){.rm-moviebox-frame-wrap{height:0!important;padding-top:75%}}
 @media(max-width:650px){.rm-moviebox-frame-wrap{aspect-ratio:4/3;min-height:430px!important}.rm-moviebox-frame{min-height:430px!important}}
+
+/* Provider embeds: consistent 4:3 catalogue view and native player fullscreen permissions */
+.rm-provider-live{margin-top:26px!important}
+.rm-provider-frame-wrap{width:100%;aspect-ratio:4/3;height:auto!important;min-height:0!important;max-height:none!important;overflow:hidden!important;background:#05070b}
+.rm-provider-frame{display:block;width:100%;height:100%;min-height:0!important;border:0;background:#05070b}
+.rm-provider-frame-wrap:fullscreen{width:100vw;height:100dvh;aspect-ratio:auto;background:#000}
+.rm-provider-frame-wrap:fullscreen .rm-provider-frame{width:100%;height:100%;min-height:0!important}
+.rm-moviebox-frame-wrap:fullscreen{width:100vw;height:100dvh;aspect-ratio:auto}
+.rm-fullscreen-hint{margin:8px 2px 0;color:#91a4bb;font-size:10px;line-height:1.6}
+@media(max-width:650px){.rm-provider-frame-wrap{aspect-ratio:4/3;min-height:0!important}.rm-provider-frame{min-height:0!important}}
 </style>
   <link rel="stylesheet" href="rebel-cinema-v15.css?v=15">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
@@ -238,14 +248,40 @@ body{background:radial-gradient(ellipse at 80% -12%,#123a65 0,transparent 38%),l
 <div class="rm-note">REBEL MOVIES is a discovery interface. The live catalogue, current posters, title details and playback availability are provided by Bingr and may change. Featured REBEL picks are editorial shortcuts; open Bingr Live for the current catalogue. This page does not remove third-party advertising.</div>
 <section class="rm-bingr-live rm-moviebox-live" id="rmMovieBoxLive" aria-label="MovieBox full website preview">
  <div class="rm-bingr-live-head"><div><p class="rm-eyebrow"><span class="rm-live-dot"></span> EXTERNAL SITE PREVIEW · MOVIEBOX</p><h2>OPEN <span>MOVIEBOX</span></h2><p>Full MovieBox website preview in a large 4:3 viewing window. Scroll inside the frame to browse the site.</p></div><a class="rm-btn hot" href="https://h5.inmoviebox.com/" target="_blank" rel="noopener noreferrer">OPEN MOVIEBOX ↗</a></div>
- <div class="rm-bingr-frame-wrap rm-moviebox-frame-wrap"><iframe class="rm-bingr-frame rm-moviebox-frame" src="https://h5.inmoviebox.com/" title="MovieBox full website preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture"></iframe></div>
+ <div class="rm-bingr-frame-wrap rm-moviebox-frame-wrap"><iframe class="rm-bingr-frame rm-moviebox-frame" id="rmMovieBoxFrame" src="https://h5.inmoviebox.com/" title="MovieBox full website preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; orientation-lock" allowfullscreen></iframe></div>
  <div class="rm-bingr-fallback"><span>If MovieBox blocks embedded viewing in your browser, open its full website directly using the button.</span><a href="https://h5.inmoviebox.com/" target="_blank" rel="noopener noreferrer">OPEN FULL SITE ↗</a></div>
  <p class="rm-bingr-caption">MovieBox is an external third-party website. Its content, availability, advertising and embedding permissions are controlled by its operator.</p>
+</section>
+<section class="rm-bingr-live rm-provider-live" id="rmBingrLive" aria-label="Bingr full website preview">
+ <div class="rm-bingr-live-head"><div><p class="rm-eyebrow"><span class="rm-live-dot"></span> EXTERNAL SITE PREVIEW · BINGR</p><h2>OPEN <span>BINGR</span></h2><p>Full Bingr entertainment catalogue in its own large 4:3 viewing window. Scroll inside to browse movies, shows, anime and more.</p></div><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN BINGR ↗</a></div>
+ <div class="rm-bingr-frame-wrap rm-provider-frame-wrap" id="rmBingrFrameWrap"><iframe class="rm-bingr-frame rm-provider-frame" id="rmBingrFrame" src="https://bingr.st/home" title="Bingr full entertainment catalogue" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; orientation-lock; clipboard-write; web-share" allowfullscreen></iframe></div>
+ <div class="rm-bingr-fallback"><span>If Bingr blocks embedded viewing, use the direct-open button. Fullscreen and playback controls inside Bingr remain controlled by its player.</span><a href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN FULL SITE ↗</a></div>
+ <p class="rm-bingr-caption">Bingr is an external third-party website. Its catalogue, playback, account requirements, ads and embedding permissions are controlled by Bingr.</p>
 </section>
 <footer class="rm-footer"><span>© <span class="yr"></span> THE REBEL OFFICIAL · REBELBIHTA</span><span><a href="index.html">HOME</a> · <a href="https://bingr.st/home" target="_blank" rel="noopener">BINGR CATALOGUE ↗</a></span></footer>
 </main>
 <div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><img class="rm-modal-img" id="rmModalImg" alt=""><div class="rm-modal-body"><h2 id="rmModalTitle"></h2><div class="rm-meta" id="rmModalMeta"></div><p id="rmModalDesc"></p><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener">▶ OPEN TITLE ON BINGR</a></div></div></div>
-<script src="config.js?v=4"></script><script src="app.js?v=4"></script><script src="extras.js?v=4"></script><script src="rebel-v11.js?v=11" defer></script>
+
+<script>
+(function(){
+ 'use strict';
+ const frames=[document.getElementById('rmMovieBoxFrame'),document.getElementById('rmBingrFrame')].filter(Boolean);
+ // The provider's own video fullscreen button is allowed through allowfullscreen.
+ // If the whole embedded player is expanded, request landscape where the browser permits it.
+ function onFullscreen(){
+   const active=document.fullscreenElement;
+   if(active && frames.includes(active)){
+     try{if(screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(()=>{});}catch(_){}
+   }else{
+     try{if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock();}catch(_){}
+   }
+ }
+ document.addEventListener('fullscreenchange',onFullscreen);
+ document.addEventListener('webkitfullscreenchange',onFullscreen);
+ // Do not attempt cross-origin DOM access: the embedded provider owns its video controls.
+})();
+</script>
+\n<script src="config.js?v=4"></script><script src="app.js?v=4"></script><script src="extras.js?v=4"></script><script src="rebel-v11.js?v=11" defer></script>
 <script>
 (function(){
 const grid=document.getElementById('rmGrid'),cards=[...grid.querySelectorAll('.rm-card')],query=document.getElementById('rmQuery'),empty=document.getElementById('rmEmpty');
