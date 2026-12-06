@@ -1,3 +1,9 @@
+## 2026-12-06 — REBEL LIVE iptv-org Hindi IPTV
+
+- Switched Hindi channel loading to iptv-org's Hindi-language playlist. Added a link to the user's supplied master M3U index.
+- Parses/deduplicates HLS and YouTube entries; HLS uses the existing REBEL player, YouTube opens on its official site. Non-supported links are skipped.
+- Updated Live TV asset version, PWA cache v47, validator, and project guide. Documented that public playlist presence does not guarantee stream availability or rights.
+
 ## 2026-12-06 — REBEL LIVE Hindi IPTV directory
 
 - Added a GitHub playlist importer to Live TV that fetches Free-TV/IPTV's India M3U and filters a curated Hindi channel allowlist.
