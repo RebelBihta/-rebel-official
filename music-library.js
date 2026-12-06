@@ -23,7 +23,7 @@ function step(d){if(!results.length)return;let n;if(shuffleOn&&d>0&&results.leng
 prev&&prev.addEventListener('click',()=>step(-1));next&&next.addEventListener('click',()=>step(1));shuffle&&shuffle.addEventListener('click',()=>{shuffleOn=!shuffleOn;renderTransport()});
 async function searchYouTube(q){if(!apiKey){say('SETUP REQUIRED · Add YouTube Data API key in config.js');return}if(!q){search.focus();return}loading=true;go.disabled=true;go.textContent='SEARCHING…';say('SEARCHING YOUTUBE MUSIC…');list.replaceChildren();
 try{
- const u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=20&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(apiKey);
+ const u='https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=20&q='+encodeURIComponent(q)+'&key='+encodeURIComponent(apiKey);
  const sr=await fetch(u);const sd=await sr.json();if(!sr.ok)throw new Error(sd.error&&sd.error.message||'YouTube search failed');
  const ids=(sd.items||[]).map(x=>x.id&&x.id.videoId).filter(Boolean);if(!ids.length){results=[];render();say('NO RESULTS FOUND');return}
  const vr=await fetch('https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id='+ids.join(',')+'&key='+encodeURIComponent(apiKey));const vd=await vr.json();if(!vr.ok)throw new Error(vd.error&&vd.error.message||'Could not verify playable videos');
