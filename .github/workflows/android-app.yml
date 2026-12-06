@@ -55,12 +55,11 @@ jobs:
       - name: Generate one-release signing key for fresh-install distribution
         if: steps.signing.outputs.ready != 'true'
         run: |
-          STORE_PASS=$(openssl rand -hex 24)
-          KEY_PASS=$(openssl rand -hex 24)
+          KEY_PASS=$(openssl rand -hex 32)
           KEYSTORE="$RUNNER_TEMP/rebel-fresh-install.jks"
-          keytool -genkeypair -v -keystore "$KEYSTORE" -storepass "$STORE_PASS" -alias rebel-release -keypass "$KEY_PASS" -dname "CN=THE REBEL OFFICIAL, OU=Android, O=REBEL, L=Patna, ST=Bihar, C=IN" -keyalg RSA -keysize 2048 -validity 10000
+          keytool -genkeypair -v -keystore "$KEYSTORE" -storepass "$KEY_PASS" -alias rebel-release -keypass "$KEY_PASS" -dname "CN=THE REBEL OFFICIAL, OU=Android, O=REBEL, L=Patna, ST=Bihar, C=IN" -keyalg RSA -keysize 2048 -validity 10000
           echo "REBEL_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "REBEL_KEYSTORE_PASSWORD=$STORE_PASS" >> "$GITHUB_ENV"
+          echo "REBEL_KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
           echo "REBEL_KEY_ALIAS=rebel-release" >> "$GITHUB_ENV"
           echo "REBEL_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
       - name: Build fresh-install release APK
