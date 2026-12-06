@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081321"><title>REBEL Source Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#081321;--panel:#102138;--line:#294866;--blue:#1687ff;--muted:#9bb0c7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#12385d 0,transparent 42%),var(--bg);color:#edf5ff;font:14px system-ui, sans-serif}
+main{width:min(980px,calc(100% - 28px));margin:auto;padding:24px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+h1{font-size:clamp(24px,5vw,38px);margin:0;letter-spacing:-1px}h1 span{color:#67b7ff}
+p{color:var(--muted);line-height:1.6}.panel{background:#0d1c2e;border:1px solid var(--line);border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 12px 34px #0003}
+h2{font-size:17px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;color:#a9c9e9;font-size:11px;font-weight:800;letter-spacing:.08em;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #345574;border-radius:7px;background:#091728;color:white;padding:12px;font:inherit;min-width:0}
+textarea{min-height:90px;resize:vertical}.full{grid-column:1/-1}
+button,.button{border:1px solid #3b6590;background:#153a5e;color:white;padding:11px 15px;border-radius:7px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button.primary{background:linear-gradient(120deg,#1687ff,#0753a2);border-color:#399bff}
+button.danger{background:#431b27;border-color:#753346}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.item{border:1px solid #294866;border-radius:9px;padding:13px;margin:10px 0;background:#0a1929}
+.item-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.item strong{font-size:14px}.small{font-size:11px;color:#91a9c2;overflow-wrap:anywhere}
+#notice{padding:11px 13px;border-radius:7px;background:#122b45;color:#b9ddff;display:none;margin-top:12px}
+.warning{border-left:3px solid #e6b85e;padding:8px 12px;background:#281f13;color:#e7d2a7;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.panel{padding:14px}}
+</style></head>
+<body><main>
+<header><div><h1>REBEL <span>SOURCE STUDIO</span></h1><p>Manage authorized MP4 / HLS playback sources from your phone.</p></div><a class="button" href="movies.html">← Movies</a></header>
+<div class="panel"><div class="warning"><b>Private workflow:</b> This tool only edits a local draft and exports a JSON file. It does not publish to GitHub or store access tokens. Add only media URLs you own or are licensed/authorized to stream. Never paste a catalogue/watch-page URL here.</div></div>
+<section class="panel"><h2>1 · Load source manifest</h2><div class="grid"><div><label>IMPORT EXISTING JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><div><label>OR LOAD LIVE MANIFEST</label><button id="loadLive" type="button">LOAD LIVE SOURCE FILE</button></div></div><div id="notice"></div></section>
+<section class="panel"><h2>2 · Add / update a movie source</h2><div class="grid">
+<div><label>MOVIE TITLE (FOR YOUR REFERENCE)</label><input id="title" placeholder="e.g. Iron Man"></div>
+<div><label>TMDB MOVIE ID</label><input id="movieId" inputmode="numeric" placeholder="e.g. 1726"></div>
+<div><label>SOURCE LABEL</label><input id="label" placeholder="Official HD"></div>
+<div><label>FORMAT</label><select id="type"><option value="mp4">MP4</option><option value="hls">HLS (.m3u8)</option></select></div>
+<div class="full"><label>DIRECT MEDIA URL</label><input id="url" type="url" placeholder="https://your-authorized-host.example/video.mp4"></div>
+<div><label>SUBTITLE LABEL (OPTIONAL)</label><input id="subLabel" placeholder="English"></div>
+<div><label>SUBTITLE LANGUAGE CODE</label><input id="subLang" placeholder="en"></div>
+<div class="full"><label>SUBTITLE WEBVTT URL (OPTIONAL)</label><input id="subUrl" type="url" placeholder="https://your-host.example/subtitles/en.vtt"></div>
+</div><div class="actions"><button class="primary" id="add" type="button">＋ ADD SOURCE</button><button id="clearForm" type="button">CLEAR FORM</button></div></section>
+<section class="panel"><h2>3 · Current source list</h2><div id="list"><p>No source entries loaded yet.</p></div><div class="actions"><button class="primary" id="export" type="button">↓ DOWNLOAD movie-sources.json</button><button id="copy" type="button">COPY JSON</button><button class="danger" id="reset" type="button">RESET DRAFT</button></div></section>
+<section class="panel"><h2>4 · Publish to your website</h2><ol style="color:#b8cce0;line-height:1.9;padding-left:20px"><li>Download <b>movie-sources.json</b> above.</li><li>Open your GitHub repository <b>RebelBihta/-rebel-official</b>.</li><li>Open the existing <b>movie-sources.json</b> file and choose Edit.</li><li>Replace its contents with your downloaded JSON and commit the change.</li><li>Wait for GitHub Pages to deploy, then test a title in REBEL Movies.</li></ol><p class="small">For now this is the safe phone-friendly export workflow. A future private backend with authenticated admin access is needed for one-tap publishing.</p></section>
+</main>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),notice=$('notice');
+let data={version:1,note:'Add only direct MP4 or HLS (.m3u8) URLs that you own or are explicitly authorized to stream. Do not add third-party catalogue pages.',movies:{}};
+const say=(msg)=>{notice.textContent=msg;notice.style.display='block'};
+function validMedia(u){try{const x=new URL(u);return x.protocol==='https:'&&(/\.mp4(?:$|\?)/i.test(x.pathname+x.search)||/\.m3u8(?:$|\?)/i.test(x.pathname+x.search))}catch(_){return false}}
+function render(){const root=$('list');root.innerHTML='';const ids=Object.keys(data.movies||{});if(!ids.length){root.innerHTML='<p>No source entries loaded yet. Add a source above.</p>';return}
+ids.forEach(id=>{const group=document.createElement('div');group.className='item';const heading=document.createElement('div');heading.className='item-top';const title=document.createElement('strong');title.textContent=(data.movies[id][0]?.title||'Movie')+' · ID '+id;heading.append(title);group.append(heading);
+(data.movies[id]||[]).forEach((s,i)=>{const row=document.createElement('div');row.style.marginTop='10px';const info=document.createElement('div');info.className='small';info.textContent=(s.label||'Source '+(i+1))+' · '+(s.type||'mp4')+' · '+s.url;row.append(info);const del=document.createElement('button');del.className='danger';del.type='button';del.textContent='Remove source';del.style.marginTop='7px';del.onclick=()=>{data.movies[id].splice(i,1);if(!data.movies[id].length)delete data.movies[id];render()};row.append(del);group.append(row)});root.append(group)})}
+$('add').onclick=()=>{const id=$('movieId').value.trim(),url=$('url').value.trim(),type=$('type').value;if(!/^\d+$/.test(id)){say('Enter the numeric TMDB movie ID.');return}if(!validMedia(url)){say('Enter a direct HTTPS .mp4 or .m3u8 media URL. A watch-page link is not supported.');return}if((type==='mp4'&&!/\.mp4(?:$|\?)/i.test(url))||(type==='hls'&&!/\.m3u8(?:$|\?)/i.test(url))){say('The selected format does not match the media URL extension.');return}
+const source={title:$('title').value.trim(),label:$('label').value.trim()||type.toUpperCase()+' Source',type,url,subtitles:[]};const su=$('subUrl').value.trim();if(su){try{if(new URL(su).protocol!=='https:'||!/\.vtt(?:$|\?)/i.test(su))throw 0;source.subtitles.push({label:$('subLabel').value.trim()||'Subtitle',lang:$('subLang').value.trim()||'en',url:su})}catch(_){say('Subtitle must be an HTTPS .vtt URL.');return}}
+if(!data.movies[id])data.movies[id]=[];data.movies[id].push(source);render();say('Source added to this browser draft. Download JSON to publish it.');$('url').value='';$('subUrl').value=''};
+$('clearForm').onclick=()=>['title','movieId','label','url','subLabel','subLang','subUrl'].forEach(k=>$(k).value='');
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(!parsed||typeof parsed.movies!=='object'||Array.isArray(parsed.movies))throw 0;data=parsed;render();say('Manifest imported successfully.')}catch(_){say('Invalid source manifest JSON.')}};
+$('loadLive').onclick=async()=>{try{const r=await fetch('movie-sources.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;data=await r.json();render();say('Live manifest loaded. Changes remain a local draft until you export and publish.')}catch(_){say('Could not load live manifest. Try importing the JSON file manually.')}};
+function json(){return JSON.stringify(data,null,2)+'\n'}
+$('export').onclick=()=>{const blob=new Blob([json()],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='movie-sources.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say('JSON downloaded. Upload it to the repository to publish.')}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(json());say('JSON copied to clipboard.')}catch(_){say('Clipboard unavailable. Use Download JSON instead.')}};
+$('reset').onclick=()=>{if(confirm('Clear this local draft?')){data={version:1,note:'Add only direct MP4 or HLS (.m3u8) URLs that you own or are explicitly authorized to stream. Do not add third-party catalogue pages.',movies:{}};render();say('Draft reset.')}};
+render();
+})();
+</script></body></html>
