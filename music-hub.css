@@ -41,3 +41,6 @@
 .mh-ytmusic-frame iframe{display:block;width:100%;height:min(68vh,640px);min-height:440px;border:0;background:#111}
 .mh-ytmusic-note{margin:9px 0 0;color:rgba(255,255,255,.58);font-size:12px}
 @media(max-width:520px){.mh-ytmusic-mini{padding:11px}.mh-ytmusic-frame iframe{height:68vh;min-height:420px}}
+
+.mh-ytmusic-fallback{margin:6px 0 0;color:rgba(255,255,255,.68);font-size:12px}
+.mh-ytmusic-fallback a{color:#ff5362;text-decoration:underline;text-underline-offset:3px;font-weight:700}
