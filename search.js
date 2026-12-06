@@ -58,22 +58,40 @@ const base=[
 {kind:'page',title:'Community',description:'Join the REBEL community.',url:'community.html',keywords:'community connect'},
 {kind:'page',title:'Contact & Collaboration',description:'Contact REBEL for collaboration and enquiries.',url:'contact.html',keywords:'business email collaboration'}
 ];
-let entries=base.slice(),active='all';
+let entries=base.slice(),active='all',yearFilter='',genreFilter='';
+const HISTORY_KEY='rebel-search-history-v2';
+const yearSelect=$('search-year-filter'),genreSelect=$('search-genre-filter'),recentRoot=$('search-recent-list');
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+function addEntry(item){if(!item||!item.title||!item.url)return;const url=new URL(item.url,location.href).href;const key=(item.kind+'|'+item.title+'|'+url).toLowerCase();if(entries.some(x=>(x.kind+'|'+x.title+'|'+new URL(x.url,location.href).href).toLowerCase()===key))return;entries.push({...item,url})}
+function readHistory(){try{const x=JSON.parse(localStorage.getItem(HISTORY_KEY)||'[]');return Array.isArray(x)?x.filter(v=>typeof v==='string').slice(0,8):[]}catch(_){return[]}}
+function saveHistory(term){if(!term)return;const next=[term,...readHistory().filter(x=>x.toLowerCase()!==term.toLowerCase())].slice(0,8);try{localStorage.setItem(HISTORY_KEY,JSON.stringify(next))}catch(_){}renderHistory()}
+function renderHistory(){recentRoot.replaceChildren();const items=readHistory();if(!items.length){recentRoot.append(node('p','search-recent-empty','Search history stays on this device only.'));return}items.forEach(term=>{const b=node('button','search-recent-chip',term);b.type='button';b.addEventListener('click',()=>{input.value=term;render();input.focus()});recentRoot.append(b)})}
+function populateRefinements(){const years=[...new Set(entries.map(x=>String(x.year||'')).filter(x=>/^(19|20)\d{2}$/.test(x)))].sort((a,b)=>b-a);const genres=[...new Set(entries.flatMap(x=>(x.genre||'').split(/[·,/|]/).map(v=>v.trim()).filter(Boolean)))].sort((a,b)=>a.localeCompare(b));yearSelect.replaceChildren(new Option('ANY YEAR',''));years.forEach(y=>yearSelect.add(new Option(y,y)));yearSelect.disabled=!years.length;genreSelect.replaceChildren(new Option('ANY GENRE',''));genres.forEach(g=>genreSelect.add(new Option(g,g)));genreSelect.disabled=!genres.length}
+function collectCards(doc,selector,kind,mapper){doc.querySelectorAll(selector).forEach(el=>{try{const item=mapper(el);if(item)addEntry({...item,kind})}catch(_){}})}
+async function loadCatalogue(path,parser){try{const response=await fetch(path,{credentials:'same-origin',cache:'no-cache'});if(!response.ok)throw new Error('catalogue unavailable');const doc=new DOMParser().parseFromString(await response.text(),'text/html');parser(doc)}catch(_){/* Existing local search entries remain available offline. */}}
+async function discoverCatalogues(){
+ await Promise.all([
+ loadCatalogue('movies.html',doc=>collectCards(doc,'.rm-card','movie',el=>{const a=el.querySelector('.rm-card-link');return{title:el.dataset.title||el.querySelector('h3')?.textContent,description:el.dataset.description||el.querySelector('.rm-card-body small')?.textContent||'Movie catalogue entry',url:a?.getAttribute('href')||'movies.html',year:el.dataset.year||'',genre:el.dataset.genre||'',keywords:[el.dataset.title,el.dataset.description,el.dataset.genre,el.dataset.year].join(' ')}})),
+ loadCatalogue('anime.html',doc=>collectCards(doc,'.anime-card','anime',el=>{const a=el.querySelector('.anime-art');return{title:el.querySelector('h3')?.textContent||el.dataset.title,description:el.querySelector('.anime-card-info p')?.textContent||'Anime catalogue entry',url:a?.getAttribute('href')||'anime.html',year:el.querySelector('.anime-card-info>span')?.textContent||'',genre:(el.dataset.tags||'').replace(/\s+/g,' · '),keywords:el.dataset.tags||''}})),
+ loadCatalogue('arcade.html',doc=>collectCards(doc,'.library-game-card','game',el=>({title:el.querySelector('.game-card-meta b')?.textContent||el.dataset.name,description:el.querySelector('.game-card-meta small')?.textContent||'Playable REBEL arcade game',url:el.getAttribute('href')||'arcade.html',genre:el.dataset.category||'',keywords:el.dataset.name||''}))),
+ loadCatalogue('live.html',doc=>{collectCards(doc,'.feature-card, .channel-card','live',el=>({title:el.querySelector('strong')?.textContent||el.querySelector('div')?.textContent?.trim().slice(0,70)||'Live destination',description:el.querySelector('span')?.textContent||el.querySelector('p')?.textContent||'Official live destination',url:el.getAttribute('href')||'live.html',keywords:el.textContent}));})
+ ]);
+ populateRefinements();render();
+}
 function render(){
  const term=input.value.trim().toLowerCase();
- const found=entries.filter(x=>(active==='all'||x.kind===active)&&(!term||(x.title+' '+x.description+' '+(x.keywords||'')).toLowerCase().includes(term)));
+ let found=entries.filter(x=>(active==='all'||x.kind===active)&&(!term||(x.title+' '+x.description+' '+(x.keywords||'')+' '+(x.genre||'')+' '+(x.year||'')).toLowerCase().includes(term))&&(!yearFilter||String(x.year||'')===yearFilter)&&(!genreFilter||(x.genre||'').toLowerCase().split(/[·,/|]/).some(v=>v.trim()===genreFilter.toLowerCase())));
+ found.sort((a,b)=>{const at=a.title.toLowerCase(),bt=b.title.toLowerCase();return (term?(bt.startsWith(term)?1:0)-(at.startsWith(term)?1:0):0)||at.localeCompare(bt)});
  results.replaceChildren();count.textContent=found.length+' RESULTS';heading.textContent=term?'Search results':'Explore REBEL';
- if(!found.length){results.append(node('p','search-empty',term?'No matches found. Try another keyword or category.':'No content to show yet.'));return}
- found.slice(0,100).forEach(item=>{const card=node('article','search-result-card'),meta=node('span','search-result-kind',item.kind.toUpperCase()),title=node('h3','',item.title),desc=node('p','',item.description),link=node('a','search-result-link','OPEN ↗');link.href=item.url;card.append(meta,title,desc,link);results.append(card)});
+ if(!found.length){results.append(node('p','search-empty',term||yearFilter||genreFilter?'No matches found. Try another keyword or clear a filter.':'No content to show yet.'));return}
+ found.slice(0,120).forEach(item=>{const card=node('article','search-result-card'),meta=node('span','search-result-kind',item.kind.toUpperCase()),title=node('h3','',item.title),desc=node('p','',item.description),detail=[item.year,item.genre].filter(Boolean).join(' · '),link=node('a','search-result-link',item.kind==='game'?'PLAY NOW ↗':item.kind==='movie'?'OPEN PROVIDER ↗':item.kind==='anime'?'EXPLORE ↗':'OPEN ↗');if(detail)card.append(node('small','search-result-meta',detail));link.href=item.url;if(/^https?:/i.test(item.url)&&new URL(item.url,location.href).origin!==location.origin){link.target='_blank';link.rel='noopener noreferrer'}card.append(meta,title,desc,link);results.append(card)});
 }
-async function loadCreatorFeed(){
- try{const r=await fetch('content/rebel-content.json',{cache:'no-store'});if(!r.ok)return;const data=await r.json(),items=Array.isArray(data)?data:data.items;if(!Array.isArray(items))return;
- items.filter(x=>x&&x.status==='published'&&typeof x.title==='string'&&typeof x.body==='string').slice(0,500).forEach(x=>entries.push({kind:'creator',title:x.title,description:x.body.slice(0,180),url:x.type==='music'?'music.html':'quotes.html',keywords:[x.type,x.language,(x.tags||[]).join(' '),x.artist||''].join(' ')}));
- render();
- }catch(_){}
-}
-form.addEventListener('submit',e=>{e.preventDefault();render()});input.addEventListener('input',render);
+form.addEventListener('submit',e=>{e.preventDefault();saveHistory(input.value.trim());render()});
+input.addEventListener('input',render);
 chips.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{active=b.dataset.kind;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
-const initial=new URLSearchParams(location.search).get('q')||'';input.value=initial;$('search-year').textContent=new Date().getFullYear();render();loadCreatorFeed();if(initial)input.focus();
+yearSelect.addEventListener('change',()=>{yearFilter=yearSelect.value;render()});
+genreSelect.addEventListener('change',()=>{genreFilter=genreSelect.value;render()});
+$('search-clear-filters').addEventListener('click',()=>{yearFilter='';genreFilter='';yearSelect.value='';genreSelect.value='';render()});
+$('search-clear-history').addEventListener('click',()=>{try{localStorage.removeItem(HISTORY_KEY)}catch(_){}renderHistory()});
+const initial=new URLSearchParams(location.search).get('q')||'';input.value=initial;$('search-year').textContent=new Date().getFullYear();render();renderHistory();discoverCatalogues();loadCreatorFeed();if(initial)input.focus();
 })();
