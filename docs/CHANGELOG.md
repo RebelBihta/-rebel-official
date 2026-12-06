@@ -1,3 +1,9 @@
+## 2026-12-06 — Compact YouTube Music in-page section
+
+- Added a small expandable/collapsible YouTube Music iframe panel inside the REBEL Music player area.
+- The iframe loads only when the visitor taps Open Music, keeping the page light until requested.
+- The experience remains embedded in the REBEL page where YouTube permits framing; YouTube Music may enforce sign-in, browser, region, or playback limitations and may refuse embedding in some environments. No attempt is made to bypass those restrictions.
+
 ## 2026-12-06 — REBEL MUSIC in-page search and playback
 
 - Replaced the static mixed-provider song list with YouTube Data API search and the official privacy-enhanced YouTube embedded player.
