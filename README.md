@@ -16,7 +16,8 @@ This repository is the canonical source of truth for the website and its compani
 5. [Android App Guide](docs/ANDROID_APP_GUIDE.md) — package, version, build, themes and update flow.
 6. [Build and Release](docs/BUILD_AND_RELEASE.md) — CI, signing, APK publishing and backup process.
 7. [Deployment](docs/DEPLOYMENT.md) and [Testing](docs/TESTING.md).
-8. [Changelog](docs/CHANGELOG.md) and [Backup Policy](backups/README.md).
+8. [Backup Manifest](docs/BACKUP_MANIFEST_2026-12-06.md) — verified ZIP checksums and snapshot evidence.
+9. [Changelog](docs/CHANGELOG.md) and [Backup Policy](backups/README.md).
 
 ## Repository rules
 
@@ -33,8 +34,9 @@ This repository is the canonical source of truth for the website and its compani
 - Static multi-page website source and supporting CSS/JS are present at repository root.
 - Android project exists under `android-app/`.
 - Android package: `com.therebelofficial.app`; source Gradle version: `3.1.0` / versionCode `7`.
-- Three historical ZIPs are already tracked at repository root. Their exact release contents and SHA-256 checksums remain to be inspected.
+- Three historical ZIPs are tracked at repository root, inspected and SHA-256 checksummed.
 - Android update manifest: `app-update.json`.
 - GitHub Actions includes website validation and Android build workflows.
+- A fresh 2026-12-06 deployment/source snapshot was created and verified locally; see the backup manifest for scope and checksum. The ZIP itself is not yet stored as a GitHub Release asset.
 
 See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outstanding verification tasks.
