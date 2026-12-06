@@ -12,6 +12,7 @@ android {
         versionCode 5
         versionName '2.3.0'
     }
+    buildFeatures { buildConfig true }
     buildTypes {
         release {
             minifyEnabled false
