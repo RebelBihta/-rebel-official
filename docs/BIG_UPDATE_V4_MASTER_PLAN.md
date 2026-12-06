@@ -129,6 +129,7 @@ This is an implementation sequence, not separate user-facing mini releases:
 - [x] Add this master plan and update the AI handoff, README, Android guide and changelog.
 - [x] Implement install-mode-aware Android updater handling; current manifest remains `fresh-install`.
 - [x] Add shared Theme Studio keyboard-focus and reduced-motion accessibility CSS.
+- [x] Add unified REBEL search for pages, music discovery, games and published creator feed; link it from homepage and Android app; update sitemap and PWA cache.
 - [x] Add validated Cloudflare Worker content-publish endpoint with timestamped backup.
 - [x] Add Creator Studio secure-publish UI; Worker URL preference only is saved, admin password is request-only.
 - [ ] Deploy/configure Cloudflare Worker and test authenticated publishing end to end.
