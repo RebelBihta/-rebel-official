@@ -172,3 +172,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Music Zone quick search and per-song YouTube Music actions now route into the in-page REBEL Mini Browser; existing official YouTube embedded playback remains available for configured video IDs.
 - Site quality workflow `47654756030` passed. GitHub Pages build and deployment workflow `47654755279` passed.
 - YouTube Music may restrict iframe embedding; the official OPEN ↗ fallback remains necessary. Real-device playback checks are still pending.
+
+
+## 2026-12-06 — V11 Goldmines Cinema catalogue UX (development)
+
+- Added a working movie/actor/year/genre search field and dynamic genre filters to the existing Goldmines Cinema page; the prior page's catalogue script expected a search input that was not present in its HTML.
+- Rebuilt movie cards with accessible keyboard activation, poster fallback, movie metadata and the existing official YouTube privacy-enhanced in-page player.
+- Updated Goldmines CSS/JS versions and PWA cache to `rebel-official-v29-goldmines-catalogue-v11`.
+- Added CI checks for Goldmines controls, event wiring and PWA asset versions.
+- **Status:** development branch; CI, review, merge and deployment pending. Existing video IDs remain subject to YouTube availability/embedding restrictions; this change does not independently re-verify film completeness or ownership for each catalogue item.
