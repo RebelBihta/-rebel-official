@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const songs=[
-{title:'Tum Hi Ho',artist:'Arijit Singh',film:'Aashiqui 2',genre:'ROMANTIC'},
-{title:'Channa Mereya',artist:'Arijit Singh',film:'Ae Dil Hai Mushkil',genre:'ROMANTIC'},
+{title:'Tum Hi Ho',artist:'Arijit Singh',film:'Aashiqui 2',genre:'ROMANTIC',video:'WWZxDA81JFk'},
+{title:'Channa Mereya',artist:'Arijit Singh',film:'Ae Dil Hai Mushkil',genre:'ROMANTIC',video:'jglVv0JfZUc'},
 {title:'Kesariya',artist:'Arijit Singh',film:'Brahmastra',genre:'ROMANTIC',video:'P7yRYiBiV3g'},
 {title:'Lollipop Lagelu',artist:'Pawan Singh',film:'Bhojpuri Hit',genre:'BHOJPURI'},
 {title:'Raja Ji',artist:'Pawan Singh',film:'Bhojpuri Hit',genre:'BHOJPURI'},
@@ -9,11 +9,11 @@ const songs=[
 {title:'Cheques',artist:'Shubh',film:'Single',genre:'PUNJABI',video:'4tywp83zkmk'},
 {title:'295',artist:'Sidhu Moose Wala',film:'Moosetape',genre:'PUNJABI',video:'n_FCrCQ6-bA'},
 {title:'So High',artist:'Sidhu Moose Wala',film:'PBX 1',genre:'PUNJABI',video:'GgmFC8y8q3k'},
-{title:'Zara Sa',artist:'Emraan Hashmi · KK',film:'Jannat',genre:'BOLLYWOOD'},
-{title:'Hale Dil',artist:'Emraan Hashmi · Harshit Saxena',film:'Murder 2',genre:'BOLLYWOOD'},
-{title:'Tu Hi Haqeeqat',artist:'Emraan Hashmi · Javed Ali',film:'Tum Mile',genre:'BOLLYWOOD'},
-{title:'Aashiq Banaya Aapne',artist:'Himesh Reshammiya',film:'Aashiq Banaya Aapne',genre:'MELODY'},
-{title:'Jhalak Dikhla Ja',artist:'Himesh Reshammiya',film:'Aksar',genre:'MELODY'},
+{title:'Zara Sa',artist:'Emraan Hashmi · KK',film:'Jannat',genre:'BOLLYWOOD',video:'ZsAOnmByy38'},
+{title:'Hale Dil',artist:'Emraan Hashmi · Harshit Saxena',film:'Murder 2',genre:'BOLLYWOOD',video:'uSibwB2TQC4'},
+{title:'Tu Hi Haqeeqat',artist:'Emraan Hashmi · Javed Ali',film:'Tum Mile',genre:'BOLLYWOOD',video:'7RZJCLb4g9A'},
+{title:'Aashiq Banaya Aapne',artist:'Himesh Reshammiya',film:'Aashiq Banaya Aapne',genre:'MELODY',video:'0bAVd9jJE2Q'},
+{title:'Jhalak Dikhla Ja',artist:'Himesh Reshammiya',film:'Aksar',genre:'MELODY',video:'JMbZ-B8HnOU'},
 {title:'Tera Suroor',artist:'Himesh Reshammiya',film:'Aap Kaa Surroor',genre:'MELODY'}
 ];
 const root=document.getElementById('mh-song-library');if(!root)return;
