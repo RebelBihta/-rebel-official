@@ -44,3 +44,22 @@ Do not mark a test as passed based only on source code or a successful CI config
 - Validator checks current theme stylesheet/script cache versions on the 33 theme-enabled pages.
 - Validator checks PWA cache name and precached `theme-layouts.css?v=2`.
 - Manual verification still required: choose each theme, navigate between pages, refresh, test storage persistence, and inspect at phone/desktop widths. The automated checks do not prove visual correctness or successful third-party playback.
+
+
+## V10 Theme Studio v2 — automated evidence
+
+- [x] Seven theme IDs and four layout profiles validated by `scripts/validate-site.mjs`.
+- [x] Theme CSS/JS cache URLs validated on 33 theme-enabled pages.
+- [x] PWA cache name and layout stylesheet version validated.
+- [x] GitHub site quality workflow 47652663067 passed.
+- [x] GitHub Pages build and deployment workflow 47652662045 passed for main commit 8a4d87110905fc9a7d0a264d4f906251299d00cf.
+
+## Remaining manual checks — NOT RUN
+
+- [ ] Test all seven themes on Android phone at narrow viewport.
+- [ ] Test all seven themes on desktop viewport.
+- [ ] Confirm theme persistence after navigation and refresh.
+- [ ] Inspect page-specific CSS conflicts on all 33 theme-enabled pages.
+- [ ] Verify service-worker update on an installed PWA.
+- [ ] Test native Android app install/update on a physical device.
+
