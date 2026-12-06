@@ -311,3 +311,13 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The page routes to existing media destinations; it does not claim to host content, invent catalogue entries, or guarantee provider playback.
 - PWA cache key advanced to `rebel-official-v55-entertainment-home`; sitemap includes the new page.
 - Automated checks and deployment are pending. Physical Android / PC / Android TV testing has not been performed.
+
+
+## REBEL Series Zone
+
+- `series.html` is the dedicated Web Series discovery hub linked from Entertainment Home and the main homepage.
+- The initial catalogue indexes free/advertising-supported official releases from MX Player by Prime Video and TVF's verified YouTube channel.
+- It includes verified official playlist collections (for example Case Toh Banta Hai, Crimes Aaj Kal, Love Adhura, Playground S4, Battleground S1, Hip Hop India S2 and Rise and Fall S1) plus complete TVF Season 1 episode guides for Aspirants and Kota Factory.
+- Episode actions open publisher-channel search pages rather than hosting, scraping or re-uploading media. The catalogue must not imply that a search result is a direct episode URL or that every season is free.
+- Free availability, regional access, account requirements and playlist contents can change. Verify official provider pages before expanding or refreshing counts. Never link pirated copies or bypass paid access.
+- The initial data is static and does not require an API key, paid service or backend. Automated live catalogue synchronization is not implemented.
