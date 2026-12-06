@@ -105,3 +105,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Keyboard controls while the player modal is open: Space toggles play/pause, Left/Right seeks 10 seconds, M toggles mute. Inputs/selects/buttons retain normal keyboard behavior.
 - Buffering, playing and media error states update the player status text. Only configured authorised HTTPS MP4/HLS sources are used; no source scraping or provider bypass is added.
 - The PWA home-screen manifest includes a Music Zone shortcut. Service-worker cache version must be bumped when local shell assets change.
+
+
+## REBEL MUSIC search and playback
+
+- The Music page searches using the official YouTube Data API v3 and plays selected public, embeddable videos inside the page using YouTube's privacy-enhanced embed player.
+- Configure `window.SITE.youtubeApiKey` in `config.js` with a Google Cloud API key that has YouTube Data API v3 enabled. Restrict the key to HTTP referrers for `https://rebelbihta.github.io/*` and restrict its API access to YouTube Data API v3. Never commit a private server credential.
+- Without a configured key, the page displays a setup message and search is unavailable. API quota, video owner embed settings, region restrictions, account requirements and ads remain controlled by YouTube.
+- Videos that the API identifies as private or non-embeddable are filtered out. Some playback restrictions may only become visible after the official iframe loads.
+- Test with a restricted key on Android Chrome and desktop before merging/deploying. The static catalogue is intentionally removed so unverified tracks are not advertised as playable.
