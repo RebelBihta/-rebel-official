@@ -39,16 +39,27 @@ These are Git blob identifiers, **not SHA-256 checksums**. Archive contents, bui
 - CI uses JDK 17 and Gradle 8.9
 - Source files include `MainActivity.kt` and `RebelHomeView.kt`.
 
-## Release binaries
+## Current Android GitHub Release inspected
 
-No `.apk` or `.aab` file was found in the recursive Git tree at the time of inspection. The Android workflow is configured to upload a 30-day Actions artifact and publish a GitHub Release asset named `REBEL-OFFICIAL.apk`; the latest release itself was not independently inspected in this inventory.
+- Release tag: `app-latest`
+- Release page: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
+- Release date: 2026-12-06
+- Asset referenced by `app-update.json`: `REBEL-OFFICIAL.apk`
+- Asset size: 720,805 bytes
+- GitHub asset digest: `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`
+- Direct asset URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
+- Release body explicitly says this is a fresh-install release and old app must be uninstalled first because the signing key is rotated.
+- The same release also contains `app-debug.apk` (925,696 bytes); the website update manifest does not point to that debug asset.
+- `app-update.json` currently declares versionCode 7 / versionName 3.1.0 and points to `REBEL-OFFICIAL.apk`.
+
+The digest above is the GitHub Release asset SHA-256 reported by GitHub. The APK has not been installed/tested on a physical device in this audit.
 
 ## Follow-up audit
 
 - [ ] Download and inspect each ZIP; record internal file list and SHA-256.
 - [ ] Determine which archive is the authoritative website snapshot and whether any Android source/app package is included.
 - [ ] Inspect all nested directories and assets to document exact page/module ownership.
-- [ ] Inspect latest GitHub Actions runs and releases.
+- [ ] Inspect latest GitHub Actions runs.
 - [ ] Verify GitHub Pages and Cloudflare deployment configuration.
 - [ ] Run site validator and Android build.
 - [ ] Test website and APK on real devices.
