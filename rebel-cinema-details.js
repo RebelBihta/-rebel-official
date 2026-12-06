@@ -18,6 +18,7 @@ function show(card){
  const poster=card.querySelector('.rm-poster img')?.getAttribute('src')||'';
  const url=card.querySelector('.rm-card-link')?.href||'#';
  const id=(url.match(/\/movie\/(\d+)/)||[])[1]||title;
+ const recentKey='rebel-movie-recent-v1';try{const recent=JSON.parse(localStorage.getItem(recentKey)||'[]');localStorage.setItem(recentKey,JSON.stringify([{id,title,year,genre,url,poster,addedAt:Date.now()},...recent.filter(x=>String(x.id)!==String(id))].slice(0,30)))}catch(_){}
  const list=readList(),saved=list.some(x=>x.id===id);
  panel.innerHTML='';
  if(poster){const bg=document.createElement('img');bg.className='rm-detail-backdrop';bg.src=poster;bg.alt='';bg.loading='lazy';panel.append(bg)}
