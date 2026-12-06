@@ -67,3 +67,6 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Final V4 website quality run `47627336575` passed for PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`, including the new Arcade games, Search index and PWA visitor-page integrations.
 
 - Upgraded REBEL Music player with previous/next playback, shuffle, upcoming queue preview, favourites and recently-played filtering/history.
+
+- Latest V4 Android CI run `47627536630` passed; temporary-key APK artifact `15978067630` passed ZIP integrity. Extracted APK: 721,185 bytes, SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094`. It is a feature-branch CI artifact, not a public release APK.
+- Latest website quality run `47627536631` passed for the Search, Music queue, Arcade and PWA updates.
