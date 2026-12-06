@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const video = $('live-video');
 let hls = null, channels = [];
 const STORE_FAV='rebel-live-favourites-v1', STORE_RECENT='rebel-live-recent-v1';
-let activeView='all', activeCategory='all';
+let activeView='all', activeCategory='all', activeSort='default';
 const readStore=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||'null')??fallback;}catch(_){return fallback;}};
 let favourites=readStore(STORE_FAV,[]), recent=readStore(STORE_RECENT,[]);
 if(!Array.isArray(favourites))favourites=[];if(!Array.isArray(recent))recent=[];
@@ -123,6 +123,9 @@ function render(){
  if(activeCategory!=='all')filtered=filtered.filter(ch=>(ch.group||'India')===activeCategory);
  if(activeView==='favourites')filtered=filtered.filter(ch=>favourites.includes(channelKey(ch)));
  if(activeView==='recent'){const order=new Map(recent.map((item,index)=>[item.key,index]));filtered=filtered.filter(ch=>order.has(channelKey(ch))).sort((a,b)=>order.get(channelKey(a))-order.get(channelKey(b)));}
+ if(activeSort==='az')filtered.sort((a,b)=>(a.name||'').localeCompare(b.name||'',undefined,{sensitivity:'base'}));
+ if(activeSort==='za')filtered.sort((a,b)=>(b.name||'').localeCompare(a.name||'',undefined,{sensitivity:'base'}));
+ if(activeSort==='type')filtered.sort((a,b)=>(a.type||'').localeCompare(b.type||'')||(a.name||'').localeCompare(b.name||'',undefined,{sensitivity:'base'}));
  const count=$('channel-count');if(count)count.textContent=channels.length?(filtered.length+' SHOWN · '+channels.length+' CHANNELS'):'No channels loaded';
  if(!channels.length||!filtered.length){
   const p=document.createElement('p');p.className='empty';
@@ -146,6 +149,7 @@ function render(){
 }
 $('load-hindi-github').addEventListener('click',loadIndia);
 $('channel-search').addEventListener('input',render);
+$('channel-sort').addEventListener('change',event=>{activeSort=event.target.value;render();});
 $('channel-tabs').addEventListener('click',event=>{const button=event.target.closest('[data-view]');if(!button)return;activeView=button.dataset.view;$('channel-tabs').querySelectorAll('[data-view]').forEach(tab=>tab.classList.toggle('active',tab===button));render();});
 $('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom stream'));
 $('stream-url').addEventListener('keydown',e=>{if(e.key==='Enter')play($('stream-url').value,'Custom stream');});
