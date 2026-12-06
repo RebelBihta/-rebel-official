@@ -31,6 +31,7 @@ Key entry points:
 ## REBEL Music playback
 
 - `music-library.js` provides the searchable song list, favourites and in-page playback for entries with verified official YouTube video IDs using the YouTube privacy-enhanced embed host.
+- The in-page player has previous/next transport, a shuffle toggle, an upcoming queue preview, favourites and a recently-played filter; recent history is stored locally on the device.
 - Published Creator Studio quotes/Shayari render in quotes.html; published music entries render in the dedicated #music feed region on music.html.
 - Tracks without an approved in-page video ID continue to offer official provider search links; never scrape/download protected tracks or claim every catalogue entry is hosted by REBEL.
 - Service-worker shell caching includes the Music hub and library assets, but audio/video streams are not cached.
