@@ -366,21 +366,23 @@ class MainActivity : Activity() {
     }
 
     private fun showMore() {
-        val options = arrayOf("REBEL STREAM", "Trailers", "Anime", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "My Favourites", "Settings")
+        val options = arrayOf("REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings")
         AlertDialog.Builder(this).setTitle("Explore REBEL")
             .setItems(options) { _, which ->
                 when (which) {
                     0 -> openPage("rebel-stream.html")
                     1 -> openPage("trailers.html")
                     2 -> openPage("anime.html")
-                    3 -> openPage("gaming.html")
-                    4 -> openPage("arcade.html")
-                    5 -> openPage("music.html")
-                    6 -> openPage("realms.html")
-                    7 -> openPage("photography.html")
-                    8 -> openPage("quotes.html")
-                    9 -> showFavorites()
-                    10 -> showSettings()
+                    3 -> openPage("reels.html")
+                    4 -> openPage("gaming.html")
+                    5 -> openPage("arcade.html")
+                    6 -> openPage("music.html")
+                    7 -> openPage("realms.html")
+                    8 -> openPage("photography.html")
+                    9 -> openPage("quotes.html")
+                    10 -> openPage("creator-studio.html")
+                    11 -> showFavorites()
+                    12 -> showSettings()
                 }
             }.setNegativeButton("Close", null).show()
     }
