@@ -1,3 +1,17 @@
+## V10 Theme Studio v2 — merged release snapshot
+
+- Pull request: [#95 — V10 batch: Theme Studio global layout v2 and QA gates](https://github.com/RebelBihta/-rebel-official/pull/95) — merged.
+- Main commit: `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
+- Site quality workflow run: `47652663067` — PASSED.
+- GitHub Pages build/deploy workflow run: `47652662045` — build PASSED; deploy PASSED.
+- CI source snapshot artifact: `THE-REBEL-OFFICIAL-V10-source-2026-12-06`.
+- Artifact ID: `15989130768`; workflow run: `47652625787`; source branch head: `24a20c69222e7cd9183d547116222e97440b5238`.
+- Artifact size: 1,827,686 bytes; GitHub artifact SHA-256: `06a5c40a28f70371cebde6d4cf87f3ac318d8e0be9fc390850430895f1350b26`.
+- Inner source ZIP: `THE-REBEL-OFFICIAL-V10-source-2026-12-06.zip`; SHA-256 from workflow output: `9e7a2b188d2b65f41f693b7b7f4bbea0c699c0d48e7caa6685252693de801e69`.
+- Artifact expiry: 2027-01-05T13:02:35Z. Download from the [GitHub Actions run](https://github.com/RebelBihta/-rebel-official/actions/runs/47652625787) while it is retained.
+- The archive was generated from GitHub Actions checkout and includes the repository source snapshot; it is an artifact, not a Git clone with commit history.
+- Previous ZIP archives remain unchanged.
+
 # Backup Manifest — 2026-12-06
 
 ## Fresh source/deployment snapshot
