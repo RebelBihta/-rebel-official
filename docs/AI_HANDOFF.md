@@ -189,3 +189,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Manifest home-screen shortcuts include Music Zone; Creator Studio offline assets were already present in the main service-worker shell.
 - Native Android `MainActivity.kt` already checks `app-update.json`, compares version codes, downloads the official APK and guides the user through installation. Current release manifest uses `fresh-install` because release signing key continuity is not established. Never claim seamless/in-place APK updates until the same permanent signing key is configured and verified.
 - Build/deployment status must be read from the exact commit's workflow runs. A green site-quality check is not proof of Cloudflare build success, Pages deployment, APK install, or device playback.
+
+
+## REBEL MUSIC in-page search implementation — 2026-12-06
+
+- Development branch: `feature/rebel-music-in-page-search`.
+- Music search is being changed from hard-coded IDs and external Spotify/JioSaavn/Gaana links to YouTube Data API v3 search, followed by a `videos.list` check for public/embeddable status and playback through the privacy-enhanced YouTube iframe inside `music.html`.
+- `SITE.youtubeApiKey` in `config.js` is intentionally blank in source. Configure a Google Cloud YouTube Data API v3 key with HTTP referrer restrictions for this GitHub Pages origin and API restrictions before testing. Do not commit server-side secrets.
+- Favourites/recent, shuffle, previous/next are retained in the new search-based player. The page excludes API-reported non-embeddable/private videos; YouTube may still apply region/account/owner restrictions at playback time.
+- Not merged/deployed; live API test and Android/desktop playback QA pending until the API key is configured.
