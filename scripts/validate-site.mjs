@@ -73,8 +73,8 @@ for(const file of pages){
 
 const livePage=fs.existsSync(path.join(root,'live.html'))?fs.readFileSync(path.join(root,'live.html'),'utf8'):'';
 const liveJs=fs.existsSync(path.join(root,'live.js'))?fs.readFileSync(path.join(root,'live.js'),'utf8'):'';
-if(!livePage.includes('live.css?v=2')||!livePage.includes('live.js?v=4')||!livePage.includes('load-hindi-github'))errors.push('Live TV Hindi playlist controls or assets are missing');
-if(!liveJs.includes('https://iptv-org.github.io/iptv/countries/in.m3u')||!liveJs.includes('https://iptv-org.github.io/iptv/languages/hin.m3u')||!liveJs.includes('parseGithubIndiaM3U')||!liveJs.includes('mode:\'cors\'')||!liveJs.includes("split(/\\r?\\n/)"))errors.push('IPTV-ORG India/Hindi fallback loader or M3U parser is missing');
+if(!livePage.includes('live.css?v=3')||!livePage.includes('live.js?v=5')||!livePage.includes('load-hindi-github'))errors.push('Live TV Hindi playlist controls or assets are missing');
+if(!liveJs.includes('https://iptv-org.github.io/iptv/countries/in.m3u')||!liveJs.includes('raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/in.m3u')||!liveJs.includes('parseM3U')||!liveJs.includes('mode:\'cors\'')||!liveJs.includes("split(/\\r?\\n/)")||!liveJs.includes("video.canPlayType('application/vnd.apple.mpegurl')"))errors.push('IPTV-ORG India/Hindi fallback loader or M3U parser is missing');
 
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
