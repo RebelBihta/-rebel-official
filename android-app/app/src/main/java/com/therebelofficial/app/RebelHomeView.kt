@@ -73,7 +73,7 @@ class RebelHomeView(
         val actions = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         actions.addView(actionButton("▶  EXPLORE NOW", true) { onNavigate("movies.html") })
         actions.addView(spaceWidth(10))
-        actions.addView(actionButton("TRAILERS  ↗", false) { onNavigate("rebel-stream.html") })
+        actions.addView(actionButton("TRAILERS  ↗", false) { onNavigate("trailers.html") })
         hero.addView(actions)
         hero.addView(space(20))
         val dots = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
