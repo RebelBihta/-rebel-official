@@ -3,3 +3,6 @@
 /* GitHub Hindi channel import */
 #load-hindi-github{min-height:38px}.playlist-controls a.file-button{text-decoration:none;min-height:38px;align-items:center}#load-hindi-github:disabled{opacity:.6;cursor:wait}.channel-item:hover{border-color:#e43b4d;background:#1a1114}
 
+
+/* REBEL LIVE channel search */
+.channel-search-wrap{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin-top:16px;padding:13px;border:1px solid #392a2e;border-radius:6px;background:linear-gradient(110deg,#171114,#0d0d0e)}.channel-search-wrap label{font-size:9px;font-weight:1000;letter-spacing:.16em;color:#ff6873}.channel-search-wrap input{grid-column:1/-1;width:100%;min-width:0;padding:13px 14px;border:1px solid #514044;border-radius:4px;background:#080808;color:#fff;font-size:13px;outline:none}.channel-search-wrap input:focus{border-color:#f04455;box-shadow:0 0 0 2px #e5092028}.channel-search-wrap input::placeholder{color:#777}.channel-search-wrap #channel-count{grid-column:2;grid-row:1;font-size:9px;color:#aaa;text-align:right;letter-spacing:.08em}.channel-item strong{display:block;font-size:11px;font-weight:800}
