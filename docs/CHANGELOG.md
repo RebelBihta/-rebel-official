@@ -201,3 +201,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Files changed: `goldmines.js`, `goldmines.css`, `goldmines.html`, `sw.js`, `scripts/validate-site.mjs`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`.
 - YouTube can block embedding or restrict availability by region/account; the existing official YouTube fallback remains. No video files are downloaded or rehosted.
 - Status: development branch only; CI, merge, deployment and manual Android/desktop playback checks pending.
+
+
+## 2026-12-06 — V11 REBEL CINEMA verified studio-partner expansion
+- Added five additional full-length films from verified official channels: Musafir (Gulu Gulu), Oh My Love Guru (Oh My Kadavule), and Aranmanai 3 from Goldmines Telefilms; Raja Hindustani and Singham Returns from Shemaroo Movies.
+- Added explicit source-studio attribution to every new card; kept the existing catalogue and in-page official YouTube playback flow.
+- Bumped `goldmines.js` to v5 and PWA shell to `rebel-official-v32-cinema-partner-catalogue-v11`; updated automated validator expectations.
+- No video files are downloaded or rehosted. YouTube controls playback, ads, embed eligibility, account gates and regional availability.
+- Status: branch implementation; CI, merge, Pages deployment and manual Android/desktop checks pending.
