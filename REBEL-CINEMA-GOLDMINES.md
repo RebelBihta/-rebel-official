@@ -62,3 +62,15 @@ Each new catalogue entry displays its source studio. Continue to verify the chan
 - Deewane Huye Paagal (2005) — Shemaroo — `VYNLlBqMOgo`.
 
 These are full-movie uploads found on verified Shemaroo rights-holder channels. The source is shown on each card. The official YouTube player and watch link remain the only playback path; embedding may be restricted by YouTube.
+
+
+## Verified Goldmines additions — 6 December 2026 (bulk poster catalogue)
+The following six complete movies were confirmed on the verified Goldmines YouTube channel and added to `goldmines.js`. Each card uses the official YouTube video thumbnail as its poster, displays the movie title, year/genre and source, and opens the official privacy-enhanced YouTube embed:
+- Oxygen (2017) — `fmkS85mNZWA` — 2:06:44.
+- Ranga Ranga (2022) — `GYJeCObuuB0` — 2:04:45.
+- Lift (2021) — `KhVD9KqxM0U` — 1:58:42.
+- Vivegam (2017) — `eHkke8hsy1I` — 2:10:28.
+- Puli (2015) — `v9QpKYed3f4` — 2:11:32.
+- The Return of Abhimanyu (2018) — `REdVA3_ORk0` — 2:23:11.
+
+The catalogue UI displays runtime where supplied. Runtime is the publisher's listed video duration and can include studio intros/outros. Poster images are loaded from YouTube's public thumbnail endpoint; image availability is controlled by YouTube. These six are additional to the existing catalogue and do not replace earlier entries.
