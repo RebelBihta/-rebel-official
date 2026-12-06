@@ -31,7 +31,7 @@ Maintain a premium creator website and companion Android app covering creator id
 - Supabase-related files: SQL files and `supabase/functions/leaderboard/index.ts`.
 - CI workflows: `.github/workflows/site-quality.yml` and `.github/workflows/android-app.yml`.
 - Android source is present under `android-app/`.
-- Three historical ZIP archives are already tracked at repository root: `the_rebel_official_vip5.zip`, `the_rebel_official_vv6.zip`, `the_rebel_official_vvs.zip`. They are preserved, but their internal contents and SHA-256 checksums have not yet been verified.
+- Three historical ZIP archives are tracked at repository root. All three were inspected, passed ZIP integrity tests, and have SHA-256 checksums recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
 - No APK/AAB file is tracked in the recursive Git tree, but the `app-latest` GitHub Release was inspected: it contains `REBEL-OFFICIAL.apk` (720,805 bytes; GitHub SHA-256 `5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`) and an `app-debug.apk` asset. The website manifest points to `REBEL-OFFICIAL.apk`; the release is explicitly fresh-install only because the signing key is rotated.
 
 See `docs/PROJECT_INVENTORY.md` for file names, sizes, IDs and open audit tasks.
@@ -94,7 +94,16 @@ For every new release:
 5. Record included/excluded files, build/test status and rollback instructions.
 6. Never commit secrets, keystores, tokens or private user data.
 
-## 7. Required change record
+## 7. Backup audit completed on 2026-12-06
+
+- Downloaded latest GitHub Pages artifact ID `15977202339` (run `47624877596`, source commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`).
+- Extracted 221 artifact files; ran `node scripts/validate-site.mjs`: PASSED (51 JS, 5 JSON, local references in 68 HTML pages).
+- All three historical ZIPs passed `unzip -t`; their SHA-256 checksums and contents are documented in `docs/BACKUP_MANIFEST_2026-12-06.md`.
+- Created local archive `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06.zip`, 3,582,886 bytes, SHA-256 `df94645024e592691eb526745b9e260942916b9b974987961c31c53f416743ec`. It is a Pages/deployment source snapshot, not a full Git clone: `.git` and `.github/workflows/` are excluded.
+- Downloaded Android Actions artifact ID `15976802337` (feature branch `fix/native-apk-update-popup`); APK and archive checksums are in the backup manifest. Do not treat this as the public release APK.
+- Binary upload of the new ZIP to a permanent GitHub Release is still pending; the available GitHub integration does not expose release asset upload. GitHub main remains the canonical full source.
+
+## 8. Required change record
 
 Every accepted change must record:
 - What and why changed.
@@ -107,7 +116,7 @@ Every accepted change must record:
 
 Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 
-## 8. Known historical notes from project context
+## 9. Known historical notes from project context
 
 - PR #71 (Movies) and PR #72 (Arcade/Racing) were previously reported merged; verify current PR status if relying on that.
 - Earlier PRs #67, #68 and #13 were reported closed/replaced.
@@ -115,9 +124,9 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Android release notes are in `android-app/RELEASE_NOTES_V3.md`.
 - Historical notes are owner/project records, not proof of current test status.
 
-## 9. Outstanding verification
+## 10. Outstanding verification
 
-- [ ] Download and inspect the three existing ZIPs; calculate SHA-256 and identify exact version/source contents.
+- [x] Download and inspect the three existing ZIPs; calculate SHA-256 and record contents.
 - [ ] Identify authoritative latest website source snapshot (owner previously referenced V5.3/V10; verify against archive contents and current tree).
 - [ ] Inspect all website assets and nested directories, including images and content.
 - [ ] Inspect latest GitHub Actions runs and confirm the release artifact against a physical-device install.
@@ -127,9 +136,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - [ ] Run Android CI build and record result.
 - [ ] Test website and Android APK on real devices.
 - [ ] Verify update popup/download/install path and signing continuity.
-- [ ] Add checksummed release archive manifests and preserve known-good APK.
+- [x] Add checksummed release archive manifest and preserve historical ZIPs.
+- [ ] Upload the new dated source ZIP to a permanent GitHub Release asset.
 
-## 10. Instructions to every future AI/developer
+## 11. Instructions to every future AI/developer
 
 1. Read this handoff and linked guides first.
 2. Inspect current source and Git history before planning.
