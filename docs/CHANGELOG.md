@@ -1,3 +1,8 @@
+## 2026-12-06 — YouTube Music embed fallback
+
+- Added a clear fallback link to open YouTube Music separately if the browser or YouTube blocks the embedded site frame. The REBEL page remains open.
+- Cross-origin frame restrictions prevent reliable detection of all provider-side frame failures, so the fallback is always visible rather than claiming automatic detection.
+
 ## 2026-12-06 — Compact YouTube Music in-page section
 
 - Added a small expandable/collapsible YouTube Music iframe panel inside the REBEL Music player area.
