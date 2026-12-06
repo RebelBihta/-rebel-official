@@ -22,7 +22,7 @@ Maintain a premium creator website and companion Android app covering creator id
 ## 3. Current repository facts inspected on 2026-12-06
 
 - Git tree contains 219 entries (recursive tree response was not truncated).
-- Website is a static multi-page HTML/CSS/JavaScript project, with 49 HTML pages including the `aaa/` subfolder pages.
+- Website is a static multi-page HTML/CSS/JavaScript project. Latest validated Pages artifact contains 69 HTML pages.
 - Main website areas: creator/profile, movies/trailers/anime/live/reels, music/player/stream, gaming/arcade/realms/AAA, quotes/photography/bike/travel, community and creator/admin tools.
 - Shared site configuration is in `config.js`; do not copy its private settings into documentation, issues or public examples.
 - Theme implementation files include `theme-studio.css` and `theme-studio.js`.
@@ -31,10 +31,8 @@ Maintain a premium creator website and companion Android app covering creator id
 - Supabase-related files: SQL files and `supabase/functions/leaderboard/index.ts`.
 - CI workflows: `.github/workflows/site-quality.yml` and `.github/workflows/android-app.yml`.
 - Android source is present under `android-app/`.
-- Three historical ZIP archives are tracked at repository root. All three were inspected, passed ZIP integrity tests, and have SHA-256 checksums recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
-- No APK/AAB file is tracked in the recursive Git tree, but the `app-latest` GitHub Release was inspected: it contains `REBEL-OFFICIAL.apk` (720,805 bytes; GitHub SHA-256 `5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`) and an `app-debug.apk` asset. The website manifest points to `REBEL-OFFICIAL.apk`; the release is explicitly fresh-install only because the signing key is rotated.
-
-See `docs/PROJECT_INVENTORY.md` for file names, sizes, IDs and open audit tasks.
+- Three historical ZIP archives are tracked at repository root. All passed ZIP integrity tests; SHA-256 checksums are recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
+- Public Android release `app-latest` contains `REBEL-OFFICIAL.apk`; its GitHub SHA-256 is recorded in the backup manifest. The release requires fresh installation due to signing-key rotation.
 
 ## 4. Website and feature requirements
 
@@ -56,7 +54,7 @@ See `docs/PROJECT_INVENTORY.md` for file names, sizes, IDs and open audit tasks.
 - Owner requested multiple selectable premium themes for website and Android app, with Liquid Glass as a design direction.
 - Theme changes should affect the full UI consistently, not only one accent color.
 - Android app README lists seven native theme names: REBEL RED, ROYAL GOLD, CYBER NEON, MIDNIGHT, PURE LIGHT, EMERALD, LIQUID GLASS.
-- Verify actual website theme names, parity, persistence and page coverage in source.
+- Verify actual website theme names, persistence and page coverage in source.
 
 ## 5. Android app — inspected configuration
 
@@ -71,39 +69,28 @@ See `docs/PROJECT_INVENTORY.md` for file names, sizes, IDs and open audit tasks.
 
 ### Update system
 - Website manifest: `app-update.json`; currently declares versionCode 7 / versionName 3.1.0.
-- APK URL in manifest: GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
-- App README describes checking manifest on open/resume at most every six hours, showing a popup and downloading through Android Download Manager.
+- APK URL in manifest points to the GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
+- App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - Android requires user confirmation to install; do not promise silent installation.
-- CI supports permanent signing only when secrets `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, `REBEL_KEY_PASSWORD` are configured. Without them, CI creates an ephemeral key and the APK is fresh-install only; user must uninstall old app before installing it.
+- CI supports permanent signing only when all four production signing secrets are configured. The latest inspected Android workflow run skipped the permanent-signed release build, generated a one-run fresh-install signing key, and uploaded an APK artifact. This is confirmed by the job steps; do not assume in-place update compatibility.
 - Do not commit keystore/signing secrets. In-place updates require the same package and signing certificate as the installed app.
 
-## 6. Backup and release facts
+## 6. Backup audit completed on 2026-12-06
 
-Historical ZIPs already present:
-- `the_rebel_official_vip5.zip` — 335,920 bytes
-- `the_rebel_official_vv6.zip` — 131,125 bytes
-- `the_rebel_official_vvs.zip` — 541,399 bytes
+See `docs/BACKUP_MANIFEST_2026-12-06.md` for checksums and artifact identifiers.
 
-Git blob SHAs are recorded in `docs/PROJECT_INVENTORY.md`; they are not SHA-256 checksums. Do not rename, overwrite or delete these archives. Download and inspect them, then calculate real SHA-256 values before assigning exact release identities.
+- Downloaded GitHub Pages artifact ID `15977202339` from successful Pages run `47624877596`, source commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`.
+- The Pages build, artifact upload and deploy jobs in run `47624877596` all completed successfully.
+- Ran `node scripts/validate-site.mjs` on the extracted snapshot: PASSED (51 JavaScript files, 5 JSON files, local references in 68 HTML pages).
+- All three historical ZIPs passed `unzip -t`; SHA-256 checksums are committed in the backup manifest.
+- Created local source snapshot v1 and then refreshed v2: `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06-v2.zip`, 1,845,993 bytes, SHA-256 `3b5ff7f9c56bdb0f33a82e1049484aa582b3a019669149db62fc130157c7353f`. It contains 223 entries and passed ZIP integrity testing.
+- V2 uses Pages artifact ID `15976474073`, run `47625075486`, commit `cb590bc116f806ae0e0db36dcd1bbb4131512884`. That Pages run was cancelled after artifact creation; therefore v2 is a locally validated source/build snapshot, not proof that that exact commit was deployed.
+- V2 validation passed (51 JavaScript files, 5 JSON files and local references in 69 HTML pages).
+- The ZIP excludes `.git` and `.github/workflows/`; GitHub main remains the canonical full source.
+- Binary upload to a permanent GitHub Release is not exposed by the available GitHub integration. The archive is available in the current ChatGPT conversation; its checksum and provenance are committed in Git.
+- Android workflow run `47623814759` completed successfully, but generated a fresh-install APK using a one-run key. Physical device installation remains untested.
 
-For every new release:
-1. Preserve previous source snapshot.
-2. Use immutable, unique version/date filenames.
-3. Keep complete editable source in Git.
-4. Store large binaries in GitHub Releases with checksums and source commit.
-5. Record included/excluded files, build/test status and rollback instructions.
-6. Never commit secrets, keystores, tokens or private user data.
-
-## 7. Backup audit completed on 2026-12-06
-
-- Downloaded latest GitHub Pages artifact ID `15977202339` (run `47624877596`, source commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`).
-- Extracted 221 artifact files; ran `node scripts/validate-site.mjs`: PASSED (51 JS, 5 JSON, local references in 68 HTML pages).
-- All three historical ZIPs passed `unzip -t`; their SHA-256 checksums and contents are documented in `docs/BACKUP_MANIFEST_2026-12-06.md`.
-- Created local archive `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06.zip`, 3,582,886 bytes, SHA-256 `df94645024e592691eb526745b9e260942916b9b974987961c31c53f416743ec`. It is a Pages/deployment source snapshot, not a full Git clone: `.git` and `.github/workflows/` are excluded.
-- Downloaded Android Actions artifact ID `15976802337` (feature branch `fix/native-apk-update-popup`); APK and archive checksums are in the backup manifest. Do not treat this as the public release APK.
-- Binary upload of the new ZIP to a permanent GitHub Release is still pending; the available GitHub integration does not expose release asset upload. GitHub main remains the canonical full source.
-
-## 8. Required change record
+## 7. Required change record
 
 Every accepted change must record:
 - What and why changed.
@@ -116,30 +103,26 @@ Every accepted change must record:
 
 Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 
-## 9. Known historical notes from project context
+## 8. Known historical notes from project context
 
 - PR #71 (Movies) and PR #72 (Arcade/Racing) were previously reported merged; verify current PR status if relying on that.
 - Earlier PRs #67, #68 and #13 were reported closed/replaced.
-- Prior website version notes exist in `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt`.
+- Prior website version notes exist in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt`.
 - Android release notes are in `android-app/RELEASE_NOTES_V3.md`.
 - Historical notes are owner/project records, not proof of current test status.
 
-## 10. Outstanding verification
+## 9. Outstanding verification
 
-- [x] Download and inspect the three existing ZIPs; calculate SHA-256 and record contents.
-- [ ] Identify authoritative latest website source snapshot (owner previously referenced V5.3/V10; verify against archive contents and current tree).
-- [ ] Inspect all website assets and nested directories, including images and content.
-- [ ] Inspect latest GitHub Actions runs and confirm the release artifact against a physical-device install.
-- [ ] Verify GitHub Pages configuration and current live deployment.
-- [ ] Verify Cloudflare/Supabase deployments and required environment variable names without exposing secret values.
-- [ ] Run `node scripts/validate-site.mjs`.
-- [ ] Run Android CI build and record result.
-- [ ] Test website and Android APK on real devices.
-- [ ] Verify update popup/download/install path and signing continuity.
-- [x] Add checksummed release archive manifest and preserve historical ZIPs.
 - [ ] Upload the new dated source ZIP to a permanent GitHub Release asset.
+- [ ] Inspect the latest workflow status after the documentation commits; a later Pages run was cancelled after artifact creation.
+- [ ] Verify GitHub Pages currently serves the latest main commit.
+- [ ] Verify Cloudflare/Supabase deployments and required environment variable names without exposing secret values.
+- [ ] Build Android from the canonical main source tree.
+- [ ] Test website and APK on real devices.
+- [ ] Verify update popup/download/install path and signing continuity.
+- [ ] Create a separate Android source-only archive if required.
 
-## 11. Instructions to every future AI/developer
+## 10. Instructions to every future AI/developer
 
 1. Read this handoff and linked guides first.
 2. Inspect current source and Git history before planning.
