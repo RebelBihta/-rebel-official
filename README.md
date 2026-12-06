@@ -18,6 +18,7 @@ This repository is the canonical source of truth for the website and its compani
 7. [Deployment](docs/DEPLOYMENT.md) and [Testing](docs/TESTING.md).
 8. [Backup Manifest](docs/BACKUP_MANIFEST_2026-12-06.md) — verified ZIP checksums and snapshot evidence.
 9. [Changelog](docs/CHANGELOG.md) and [Backup Policy](backups/README.md).
+10. [V4 Big Update Master Plan](docs/BIG_UPDATE_V4_MASTER_PLAN.md) — website, Android, music, arcade, Creator Studio, shared backend and release gates.
 
 ## Repository rules
 
