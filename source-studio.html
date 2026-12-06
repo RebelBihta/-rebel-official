@@ -22,7 +22,7 @@ button.danger{background:#431b27;border-color:#753346}.actions{display:flex;gap:
 #notice{padding:11px 13px;border-radius:7px;background:#122b45;color:#b9ddff;display:none;margin-top:12px}
 .warning{border-left:3px solid #e6b85e;padding:8px 12px;background:#281f13;color:#e7d2a7;font-size:12px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.panel{padding:14px}}
-</style><link rel="stylesheet" href="theme-studio.css?v=8">
+</style><link rel="stylesheet" href="theme-studio.css?v=9">
 </head>
 <body><main>
 <header><div><h1>REBEL <span>SOURCE STUDIO</span></h1><p>Manage authorized MP4 / HLS playback sources from your phone.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="button" href="admin.html">ADMIN CONSOLE ↗</a><a class="button" href="movies.html">← Movies</a></div></header>
@@ -63,5 +63,5 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(json());say(
 $('reset').onclick=()=>{if(confirm('Clear this local draft?')){data={version:1,note:'Add only direct MP4 or HLS (.m3u8) URLs that you own or are explicitly authorized to stream. Do not add third-party catalogue pages.',movies:{}};render();say('Draft reset.')}};
 render();
 })();
-</script><script src="theme-studio.js?v=7" defer></script>
+</script><script src="theme-studio.js?v=9" defer></script>
 </body></html>

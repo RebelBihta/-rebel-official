@@ -13,7 +13,7 @@ var themes=[
 ];
 function safeGet(k,f){try{return localStorage.getItem(k)||f}catch(e){return f}}
 function layoutFor(theme){return ({'royal-gold':'luxury','cyber-neon':'gaming','pure-light':'minimal','rebel-red':'cinematic','midnight':'cinematic','emerald':'cinematic','liquid-glass':'cinematic'})[theme]||'cinematic'}
-function loadDesignSystem(){if(document.getElementById('rebel-theme-layouts-css'))return;var link=document.createElement('link');link.id='rebel-theme-layouts-css';link.rel='stylesheet';link.href='theme-layouts.css?v=1';document.head.appendChild(link)}
+function loadDesignSystem(){if(document.getElementById('rebel-theme-layouts-css'))return;var link=document.createElement('link');link.id='rebel-theme-layouts-css';link.rel='stylesheet';link.href='theme-layouts.css?v=2';link.onload=function(){document.documentElement.setAttribute('data-rebel-layout-ready','true')};link.onerror=function(){document.documentElement.setAttribute('data-rebel-layout-error','true')};document.head.appendChild(link)}
 function apply(theme,accent){if(!themes.some(function(t){return t.id===theme}))theme='rebel-red';document.documentElement.setAttribute('data-rebel-theme',theme);document.documentElement.setAttribute('data-rebel-layout',layoutFor(theme));document.documentElement.setAttribute('data-glass-accent',accent||'red');var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='pure-light'?'#f4f5f7':theme==='liquid-glass'?'#080b12':theme==='royal-gold'?'#0c0b09':theme==='emerald'?'#07120f':'#09090d';}
 var current=safeGet(KEY,'rebel-red'),accent=safeGet(ACCENT,'red');loadDesignSystem();apply(current,accent);
 function open(){var panel=document.getElementById('rebel-theme-panel');if(panel){panel.setAttribute('aria-hidden','false');var b=panel.querySelector('[data-theme="'+current+'"]');if(b)b.focus();}}
@@ -27,5 +27,5 @@ panel.querySelector('.rebel-theme-close').addEventListener('click',close);panel.
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 window.addEventListener('storage',function(e){if(e.key===KEY){current=e.newValue||'rebel-red';apply(current,accent)}if(e.key===ACCENT){accent=e.newValue||'red';apply(current,accent)}});
-window.RebelTheme={apply:apply,choose:choose,open:open,close:close,themes:themes};
+window.RebelTheme={apply:apply,choose:choose,open:open,close:close,themes:themes,layoutFor:layoutFor};
 })();

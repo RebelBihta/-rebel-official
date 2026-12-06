@@ -36,3 +36,11 @@ Last repository inspection: 2026-12-06.
 ## Evidence policy
 
 Do not mark a test as passed based only on source code or a successful CI configuration. Record the actual workflow run URL, device/browser, OS version, test date and outcome. Mark unexecuted checks as **NOT RUN**.
+
+
+## Theme Studio v2 checks (automated)
+
+- Validator checks seven theme IDs and four mapped layout profiles.
+- Validator checks current theme stylesheet/script cache versions on the 33 theme-enabled pages.
+- Validator checks PWA cache name and precached `theme-layouts.css?v=2`.
+- Manual verification still required: choose each theme, navigate between pages, refresh, test storage persistence, and inspect at phone/desktop widths. The automated checks do not prove visual correctness or successful third-party playback.

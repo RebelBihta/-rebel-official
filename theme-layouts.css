@@ -1,4 +1,4 @@
-/* REBEL FULL-WEBSITE DESIGN SYSTEM — v1
+/* REBEL FULL-WEBSITE DESIGN SYSTEM — v2
    Design profiles intentionally change composition, navigation, cards and spacing,
    while preserving each page's content and interactive feature markup. */
 :root{--rl-max:1440px;--rl-gap:clamp(14px,2vw,28px);--rl-radius:18px;--rl-nav:rgba(10,10,14,.88);--rl-card:var(--rebel-surface);--rl-shadow:0 18px 48px #0003}
@@ -67,3 +67,32 @@ html[data-rebel-layout="minimal"] footer{background:#fff;color:#66707d;border-co
  html[data-rebel-layout="minimal"] .cinema-hero{min-height:56svh}
 }
 @media(prefers-reduced-motion:reduce){html[data-rebel-layout] *,html[data-rebel-layout] *:before,html[data-rebel-layout] *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* V2 GLOBAL PAGE COMPOSITION — deliberately covers non-cinema pages too. */
+html[data-rebel-layout] body{background-color:var(--rebel-bg);color:var(--rebel-text)}
+html[data-rebel-layout] main,html[data-rebel-layout] .wrap,html[data-rebel-layout] .page-wrap,html[data-rebel-layout] .container,html[data-rebel-layout] .arcade-wrap{transition:max-width .25s ease,padding .25s ease}
+html[data-rebel-layout] main>section,html[data-rebel-layout] body>section{border-color:var(--rebel-border)}
+html[data-rebel-layout] .card,html[data-rebel-layout] article,html[data-rebel-layout] .tile,html[data-rebel-layout] .panel,html[data-rebel-layout] .feature-card,html[data-rebel-layout] .game-card,html[data-rebel-layout] .rm-card,html[data-rebel-layout] .rm-category,html[data-rebel-layout] .category-card{transition:border-radius .25s ease,box-shadow .25s ease,transform .25s ease}
+html[data-rebel-layout] .section-title,html[data-rebel-layout] .page-title,html[data-rebel-layout] .hero-title{letter-spacing:-.035em}
+html[data-rebel-layout] .btn,html[data-rebel-layout] button,html[data-rebel-layout] .watch-btn,html[data-rebel-layout] .arc-btn{border-radius:var(--rl-radius)}
+html[data-rebel-layout="luxury"] body{background-image:radial-gradient(ellipse at 12% 0%,#8f6b2418,transparent 38%)}
+html[data-rebel-layout="luxury"] section{padding-block:clamp(54px,7vw,104px)}
+html[data-rebel-layout="luxury"] article,html[data-rebel-layout="luxury"] .panel,html[data-rebel-layout="luxury"] .tile,html[data-rebel-layout="luxury"] .game-card,html[data-rebel-layout="luxury"] .rm-card{border-radius:5px;box-shadow:0 18px 48px #0005}
+html[data-rebel-layout="luxury"] h1,html[data-rebel-layout="luxury"] h2,html[data-rebel-layout="luxury"] h3{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.025em}
+html[data-rebel-layout="cinematic"] body{background-image:radial-gradient(ellipse at 75% 0%,#a51e3022,transparent 42%)}
+html[data-rebel-layout="cinematic"] main>section,html[data-rebel-layout="cinematic"] body>section{padding-inline:clamp(18px,4vw,64px)}
+html[data-rebel-layout="cinematic"] article,html[data-rebel-layout="cinematic"] .panel,html[data-rebel-layout="cinematic"] .tile,html[data-rebel-layout="cinematic"] .game-card,html[data-rebel-layout="cinematic"] .rm-card{border-radius:16px;box-shadow:0 24px 70px #0007}
+html[data-rebel-layout="cinematic"] h1{font-size:clamp(2.8rem,7vw,6.8rem);letter-spacing:-.075em}
+html[data-rebel-layout="gaming"] body{background-image:linear-gradient(#8b5cf60a 1px,transparent 1px),linear-gradient(90deg,#8b5cf60a 1px,transparent 1px);background-size:30px 30px}
+html[data-rebel-layout="gaming"] main>section,html[data-rebel-layout="gaming"] body>section{padding-block:clamp(28px,4vw,64px)}
+html[data-rebel-layout="gaming"] article,html[data-rebel-layout="gaming"] .panel,html[data-rebel-layout="gaming"] .tile,html[data-rebel-layout="gaming"] .game-card,html[data-rebel-layout="gaming"] .rm-card{border-radius:3px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+html[data-rebel-layout="gaming"] h1,html[data-rebel-layout="gaming"] h2,html[data-rebel-layout="gaming"] h3{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.045em}
+html[data-rebel-layout="minimal"] body{background:#f4f6f8;color:#171b22}
+html[data-rebel-layout="minimal"] header,html[data-rebel-layout="minimal"] nav,html[data-rebel-layout="minimal"] footer{color:#202631}
+html[data-rebel-layout="minimal"] section{border-color:#dfe3e8;padding-block:clamp(42px,6vw,82px)}
+html[data-rebel-layout="minimal"] article,html[data-rebel-layout="minimal"] .panel,html[data-rebel-layout="minimal"] .tile,html[data-rebel-layout="minimal"] .game-card,html[data-rebel-layout="minimal"] .rm-card{background:#fff;color:#171b22;border:1px solid #e1e5eb;box-shadow:0 12px 34px #1b263512}
+html[data-rebel-layout="minimal"] h1,html[data-rebel-layout="minimal"] h2,html[data-rebel-layout="minimal"] h3{font-family:Manrope,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+html[data-rebel-layout="minimal"] p,html[data-rebel-layout="minimal"] .muted,html[data-rebel-layout="minimal"] small{color:#606875}
+html[data-rebel-layout="minimal"] button,html[data-rebel-layout="minimal"] .btn{border-radius:999px}
+@media(max-width:700px){html[data-rebel-layout] main>section,html[data-rebel-layout] body>section{padding-inline:16px}html[data-rebel-layout="gaming"] article,html[data-rebel-layout="gaming"] .panel,html[data-rebel-layout="gaming"] .tile{clip-path:none}}

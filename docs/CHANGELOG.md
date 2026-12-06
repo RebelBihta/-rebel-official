@@ -1,3 +1,12 @@
+## 2026-12-06 — Theme Studio global layout v2 (V10 development)
+
+- Fixed the Theme Studio layout stylesheet loader to request `theme-layouts.css?v=2` and expose explicit ready/error markers for diagnosis.
+- Expanded the four design profiles so they affect shared page structure, generic content cards, section rhythm, headings, buttons and responsive behavior beyond the cinema-specific components.
+- Refreshed the Theme Studio asset query versions on Homepage, Gaming, Arcade, Realms, Movies, Music, Quotes, Creator Studio, Reels and REBEL Browser.
+- Bumped the PWA cache to `rebel-official-v26-theme-layouts-v2` and precached the matching stylesheet/script versions.
+- Added theme-system checks to `scripts/validate-site.mjs` for seven theme IDs, four layout profiles, key page asset versions and PWA cache alignment.
+- **Status:** Development branch only. Automated CI and real-device visual checks are pending; do not call this production-deployed until those gates pass.
+
 ## 2026-12-06 — Batch integration: REBEL MOVIES UX and PWA shortcuts
 
 - Added the REBEL MOVIES player UX module with persistent speed and volume preferences, keyboard controls, and buffering/error status feedback.
