@@ -190,3 +190,14 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Native Android `MainActivity.kt` already checks `app-update.json`, compares version codes, downloads the official APK and guides the user through installation. Current release manifest uses `fresh-install` because release signing key continuity is not established. Never claim seamless/in-place APK updates until the same permanent signing key is configured and verified.
 - Build/deployment status must be read from the exact commit's workflow runs. A green site-quality check is not proof of Cloudflare build success, Pages deployment, APK install, or device playback.
 \n\n- 2026-12-06: REBEL MINI BROWSER added on `feature/rebel-mini-browser-main`, branched from current `main`. It targets `https://music.youtube.com/` in an iframe and provides back/forward, reload, home, search, and official-site external fallback. Files: `music.html`, `rebel-mini-browser.css`, `rebel-mini-browser.js`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`. YouTube can block full-site iframe embedding; this provider restriction is not bypassed. Validate on target Android browser/PWA before release.\n
+
+## 2026-12-06 — Full website theme layout profiles (development branch)
+
+- Branch: `feature/full-website-theme-designs`, based on current main commit `7acf11b8cab891066f5152873ecc99bc2ab86a01`.
+- Added four layout profiles in `theme-layouts.css`: Luxury Editorial, Cinematic, Gaming HUD and Minimal. These adjust page composition, hero sizing/alignment, navigation treatment, card geometry, content rails/grids, spacing and mobile behavior while leaving existing page markup/features in place.
+- Updated `theme-studio.js` to map existing theme IDs to a layout profile using `data-rebel-layout` and dynamically load the new stylesheet.
+- Updated `sw.js` cache to `rebel-official-v25-full-theme-layouts` and precache `theme-layouts.css?v=1`.
+- Mapping: Royal Gold → Luxury; Cyber Neon → Gaming; Pure Light → Minimal; REBEL Red, Midnight, Emerald and Liquid Glass → Cinematic. Existing accent/theme color variables remain active.
+- Do not claim all pages are visually correct until CI and a page-by-page mobile/desktop visual review are completed. Watch for page-specific inline styles or high-specificity CSS that may override the profile rules.
+- Existing Creator Studio was not edited. Do not add Creator Studio 2.0 as part of this work unless the owner reopens that scope.
+- Next: run site quality checks, inspect the CSS cascade on homepage, Movies, Music, Gaming, Arcade, Quotes and secondary pages, correct any regressions, then open a PR. Merge/deploy only after CI passes.
