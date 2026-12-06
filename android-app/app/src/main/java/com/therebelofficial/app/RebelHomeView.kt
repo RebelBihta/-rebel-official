@@ -140,10 +140,10 @@ class RebelHomeView(
 
         page.addView(sectionHeading("YOUR ENTERTAINMENT", "Explore every corner of the streaming universe"))
         page.addView(contentRail(listOf(
-            listOf("05", "REBEL STREAM", "Your media hub", "rebel-stream.html"),
-            listOf("06", "REELS ZONE", "Vertical video discovery", "reels.html"),
-            listOf("07", "MUSIC", "Listen & discover", "music.html"),
-            listOf("08", "CREATOR", "Stories and visuals", "photography.html")
+            listOf("05", "REBEL LIVE", "Cricket scores & live TV", "live.html"),\n            listOf("06", "REBEL STREAM", "Your media hub", "rebel-stream.html"),
+            listOf("07", "REELS ZONE", "Vertical video discovery", "reels.html"),
+            listOf("08", "MUSIC", "Listen & discover", "music.html"),
+            listOf("09", "CREATOR", "Stories and visuals", "photography.html")
         )))
         page.addView(space(22))
 
