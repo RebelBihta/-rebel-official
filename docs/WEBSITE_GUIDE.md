@@ -105,3 +105,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Keyboard controls while the player modal is open: Space toggles play/pause, Left/Right seeks 10 seconds, M toggles mute. Inputs/selects/buttons retain normal keyboard behavior.
 - Buffering, playing and media error states update the player status text. Only configured authorised HTTPS MP4/HLS sources are used; no source scraping or provider bypass is added.
 - The PWA home-screen manifest includes a Music Zone shortcut. Service-worker cache version must be bumped when local shell assets change.
+
+
+## Category architecture — 2026-12-06
+
+- `explore.html` is the visitor-facing category directory and the single index for the main site areas.
+- The four top-level categories are Entertainment (watch), Gaming (play), Music & Creator (listen/create), and REBEL & Community (connect).
+- The homepage primary navigation is intentionally reduced to Home, Explore, Search, Movies, Gaming, Music, REALMS and Download App. Secondary destinations remain accessible from Explore.
+- Keep feature pages in their existing paths; this is an information-architecture change, not a file migration. Do not rename pages or break deep links.
