@@ -1,4 +1,4 @@
-## 2026-12-06 — Repair stale PWA validation expectations
+## 2026-12-06 — NetMirror portal shortcut and embed compatibility test\n\n- Added `netmirror.html` with a normal sandboxed iframe attempt for `https://netmirror.gold/`, reload control and direct-site fallback.\n- Added shortcuts in REBEL MOVIES and Explore > Entertainment, registered the page in the sitemap and PWA shell, and advanced cache to v42.\n- Embedded video works only if the third-party provider permits framing and playback; no scraping, stream extraction, DRM bypass or re-hosting was added.\n- Updated the AI-readable website guide.\n\n## 2026-12-06 — Repair stale PWA validation expectations
 
 - Updated the site validator to check the active V41 service-worker cache and current theme-layout v3 assets instead of an obsolete V36 cache identifier.
 - Kept the Goldmines asset checks focused on the current `goldmines.css?v=4` and `goldmines.js?v=9` entries already present in the PWA shell.
