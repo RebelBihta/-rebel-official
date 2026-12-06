@@ -1,7 +1,7 @@
 # REBEL CINEMA — catalogue provenance audit
 
 Audit date: 2026-12-06
-Current catalogue baseline before this branch: V11, 31 records. This branch adds five more verified official full-movie uploads, bringing the catalogue to 36.
+Current catalogue baseline before this branch: V11, 36 records. This branch adds five additional full-length Goldmines uploads and source-verifies three legacy entries, bringing the catalogue to 41.
 
 ## Audit rules
 
@@ -18,6 +18,18 @@ Current catalogue baseline before this branch: V11, 31 records. This branch adds
 | Bhuj: The Pride of India | Shemaroo Movies | `iy5YmXmhkWY` |
 | The Vaccine War | Shemaroo Movies | `oWsbhJ9rYzI` |
 | Nadiya Ke Paar | Rajshri | `D4dsSqRuQsg` |
+| Sembi | Goldmines Telefilms | `2iyH4GMTO98` |
+| My Dear Bhootham | Goldmines Telefilms | `WAzAx_iQQt8` |
+| Raja The Great | Goldmines Telefilms | `zsLMsPSbHNY` |
+| RDX Love | Goldmines Telefilms | `7_1ZGFxX3pI` |
+| Uppena | Goldmines Telefilms | `Xojf144alBo` |
+| Do Khiladi | Goldmines Telefilms | `uc9wd88XRF8` |
+| U Turn 2 | Goldmines Telefilms | `Bon7e5C7KNU` |
+| Sarrainodu | Goldmines Telefilms | `B6h-kQLQqec` |
+| Magadheera | Goldmines Telefilms | `js4HJnv4Zu4` |
+| Yevadu | Goldmines Telefilms | `AgwszFUm_yQ` |
+| Dear Comrade | Goldmines Telefilms | `zzhfvt5vZHI` |
+| Bheeshma | Goldmines Telefilms | `tAD0VYWEWZk` |
 | Musafir (Gulu Gulu) | Goldmines Telefilms | `nWxgK_r4UJY` |
 | Oh My Love Guru (Oh My Kadavule) | Goldmines Telefilms | `ZhYM-Dk-lNM` |
 | Aranmanai 3 | Goldmines Telefilms | `Y45W4L79YSY` |
@@ -26,39 +38,35 @@ Current catalogue baseline before this branch: V11, 31 records. This branch adds
 | Khiladi 786 | Shemaroo Movies | `JUeVsALVgU4` |
 | Dhol | Shemaroo Movies | `j-MxmDFVuA4` |
 | Deewane Huye Paagal | Shemaroo | `VYNLlBqMOgo` |
-| Sembi | Goldmines Telefilms | `2iyH4GMTO98` |
-| My Dear Bhootham | Goldmines Telefilms | `WAzAx_iQQt8` |
-| Raja The Great | Goldmines Telefilms | `zsLMsPSbHNY` |
-| RDX Love | Goldmines Telefilms | `7_1ZGFxX3pI` |
-| Uppena | Goldmines Telefilms | `Xojf144alBo` |
-| Do Khiladi | Goldmines Telefilms | `uc9wd88XRF8` |
-| U Turn 2 | Goldmines Telefilms | `Bon7e5C7KNU` |
-| Bheeshma | Goldmines Telefilms | `tAD0VYWEWZk` |
-| Dear Comrade | Goldmines Telefilms | `zzhfvt5vZHI` |
 | Thalaivaa | Goldmines Telefilms | `pvM9jrZFgxQ` |
 | Dashing Detective | Goldmines Telefilms | `CmEvS-ovCUM` |
 | Theri | Goldmines Telefilms | `vGYc_xVRLnk` |
+| Speedunnodu | Goldmines Telefilms | `dwcyjL0Q-P4` |
+| Aruvi | Goldmines Telefilms | `Ohk2xfdwYSw` |
+| Chandramukhi | Goldmines | `5ovwTN3jlcM` |
+| Naayak | Goldmines World | `pbjOKddPUx8` |
+| Main Hoon Lucky The Racer | Goldmines Cineplex | `5xsQYwZ-njs` |
+| Shikaar (K13) | Goldmines Telefilms | `mJ8cGXi3NoY` |
+| RCB: Rowdy Chakravarthy Bhai | Goldmines Telefilms | `01WLDYqDSc8` |
+| Krishna The Warrior (Krishnashtami) | Goldmines Telefilms | `Cbjc7m8C_S4` |
+| Rowdy Gentlemen (Darvinte Parinamam) | Goldmines Telefilms | `nBxIBjbA2oo` |
+| Ek Jwalamukhi (Desamuduru) | Goldmines Telefilms | `Lai07seFk4U` |
 
 ## Legacy records requiring individual re-verification
 
-The following eight entries still lack a named `source` field after this audit pass: Keep them visible, but do not describe them as newly verified until each video is checked against its rights-holder channel:
+The following five entries still lack a named `source` field after this audit pass. Keep them visible, but do not describe them as newly verified until each video is checked against its rights-holder channel:
 
-- Sarrainodu
-- Magadheera
-- Yevadu
 - K.G.F: Chapter 1
 - DJ
 - Arya 2
 - Fidaa
 - Sivaji: The Boss
 
-
-
 ## Known data-quality warnings
 
 - Several legacy records use a year that appears to be an upload/release label rather than the film's original theatrical year (for example, `Raja The Great` is listed as 2026). Do not silently correct from memory; confirm title, original release year and exact video first.
 - Some titles are generic or alternate-language names. Confirm the actual film shown in the linked upload before revising cast or genre.
-- The current catalogue has 36 records. It includes 28 source-attributed records and eight legacy entries that still require individual publisher verification. The audit script should flag duplicate video IDs and entries without source attribution, but those warnings are not automatic proof of an invalid listing.
+- The current catalogue has 41 records. It includes 36 source-attributed records and five legacy entries that still require individual publisher verification. The audit script should flag duplicate video IDs and entries without source attribution, but those warnings are not automatic proof of an invalid listing.
 
 ## Legal discovery publishers to check next
 
@@ -97,3 +105,18 @@ Five additional full-length uploads were matched to official Goldmines-owned cha
 - Source-attributed entries: 28. Legacy entries still needing individual rights-holder verification: eight.
 - This is a verified expansion pass, not a claim that all videos on every Goldmines channel are films. Clips, songs, trailers, shorts and unrelated uploads are excluded.
 - Official video embeds and official watch-page fallback remain the only playback paths.
+
+
+## 2026-12-06 — Goldmines channel bulk pass 2 (41-film catalogue)
+
+Added five additional full-length Hindi-dubbed films from the verified Goldmines channel. The entries use the original theatrical year, not the recent YouTube upload year:
+
+| Film | Original year | Runtime listed by channel/source | Video ID |
+|---|---:|---:|---|
+| Shikaar (K13) | 2019 | 1:32:44 | `mJ8cGXi3NoY` |
+| RCB: Rowdy Chakravarthy Bhai | 2017 | 2:04:04 | `01WLDYqDSc8` |
+| Krishna The Warrior (Krishnashtami) | 2016 | 1:44:51 | `Cbjc7m8C_S4` |
+| Rowdy Gentlemen (Darvinte Parinamam) | 2016 | 2:06:00 | `nBxIBjbA2oo` |
+| Ek Jwalamukhi (Desamuduru) | 2007 | 1:52:37 | `Lai07seFk4U` |
+
+Also corrected original theatrical years and added Goldmines publisher attribution for Sarrainodu (2016), Magadheera (2009) and Yevadu (2014). The catalogue now contains 41 unique IDs; 36 records have named source attribution and five legacy records remain flagged.
