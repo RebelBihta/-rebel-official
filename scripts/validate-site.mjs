@@ -15,7 +15,7 @@ for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
 if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v3');
-if(!sw.includes('theme-layouts.css?v=3')||!sw.includes("const CACHE='rebel-official-v47-iptv-org-hindi'"))errors.push('PWA shell cache is not updated for theme layouts v3 and current V44 shell');
+if(!sw.includes('theme-layouts.css?v=3')||!sw.includes("const CACHE='rebel-official-v48-iptv-org-india'"))errors.push('PWA shell cache is not updated for theme layouts v3 and current V44 shell');
 for(const file of themePages){const full=path.join(root,file);if(!fs.existsSync(full)){errors.push('Missing theme-enabled page: '+file);continue;}const html=fs.readFileSync(full,'utf8');if(!html.includes('theme-studio.css?v=9'))errors.push('Theme CSS cache version not refreshed in '+file);if(!html.includes('theme-studio.js?v=10'))errors.push('Theme JS cache version not refreshed in '+file);}
 
 const musicPage=fs.existsSync(path.join(root,'music.html'))?fs.readFileSync(path.join(root,'music.html'),'utf8'):'';
@@ -73,8 +73,8 @@ for(const file of pages){
 
 const livePage=fs.existsSync(path.join(root,'live.html'))?fs.readFileSync(path.join(root,'live.html'),'utf8'):'';
 const liveJs=fs.existsSync(path.join(root,'live.js'))?fs.readFileSync(path.join(root,'live.js'),'utf8'):'';
-if(!livePage.includes('live.css?v=2')||!livePage.includes('live.js?v=3')||!livePage.includes('load-hindi-github'))errors.push('Live TV Hindi playlist controls or assets are missing');
-if(!liveJs.includes('https://iptv-org.github.io/iptv/languages/hin.m3u')||!liveJs.includes('https://iptv-org.github.io/iptv/index.m3u')||!liveJs.includes('parseGithubHindiM3U'))errors.push('IPTV-ORG Hindi playlist loader is missing');
+if(!livePage.includes('live.css?v=2')||!livePage.includes('live.js?v=4')||!livePage.includes('load-hindi-github'))errors.push('Live TV Hindi playlist controls or assets are missing');
+if(!liveJs.includes('https://iptv-org.github.io/iptv/countries/in.m3u')||!liveJs.includes('parseGithubIndiaM3U')||!liveJs.includes("split(/\\r?\\n/)"))errors.push('IPTV-ORG Hindi playlist loader is missing');
 
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
