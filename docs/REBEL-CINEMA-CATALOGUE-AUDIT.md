@@ -164,3 +164,13 @@ Verification basis: Amazon's own Hindi K-drama guide lists ten Hindi-dubbed show
 - The 27 new entries are **discovery links**, not a claim that every season/episode remains available in every region today. Episode counts are deliberately left unasserted until individually verified. Each card explains this and opens the official MX Player catalogue.
 - Existing season/episode finder entries remain intact. The language filter separates `Hindi`, `Hindi Dubbed`, and `All languages`.
 - Free-only / official-source-only policy retained; no piracy sites, mirrors, scraped links or paid-content bypasses.
+
+
+## 2026-12-07 — Hindi-dubbed series bulk expansion batch 2 (10 entries)
+
+Added six Thai drama series and four anime series to REBEL SERIES ZONE, with the Hindi Dubbed filter retained:
+
+- Thai dramas: **Good Doctor**, **Dear My Secretary**, **23:23**, **Start-Up**, **Happiness**, **Thank You Teacher**. CJ ENM's 2026 India announcement says all episodes are available on Amazon MX Player free AVOD with Hindi dubbing. Reference: https://newsroom.cj.net/?p=9979; independent coverage: https://www.koreajoongangdaily.com/entertainment/kcontent-triangle-six-thai-remakes-of-korean-dramas-set-for-india-debut/12750359.
+- Anime: **Spy × Family**, **Demon Slayer**, **One Punch Man**, **JoJo's Bizarre Adventure**. These are named in Amazon MX Player's official announcement of its free Hindi-dubbed anime category. Reference: https://www.aboutamazon.in/news/entertainment/amazon-mx-player-waves-2025-announcement.
+
+All 10 are marked as official-catalogue discovery entries; episode counts are not asserted and users are directed to the official MX Player / Prime Video free catalogue to confirm current availability and language track. No third-party mirror, unauthorised stream, or paid-content bypass is included. The series catalogue now contains 54 entries (including prior entries).
