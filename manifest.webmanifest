@@ -74,6 +74,30 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "REBEL Creator Studio",
+      "short_name": "Creator",
+      "url": "./creator-studio.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "REBEL Music Zone",
+      "short_name": "Music",
+      "url": "./music.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
