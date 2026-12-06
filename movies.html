@@ -197,6 +197,22 @@ html,body{overscroll-behavior-y:auto}
 
 /* REBEL one-tap movie player */
 .rm-watch-card{width:min(1100px,100%);background:#07111f;border-color:#31577b}.rm-watch-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rm-watch-actions button{cursor:pointer;color:#dcecff;background:#10243a;border:1px solid #31577b}.rm-watch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#dcecff;font-weight:900;letter-spacing:.08em;font-size:12px}.rm-watch-frame{width:100%;aspect-ratio:16/9;background:#000}.rm-watch-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}.rm-watch-note{margin:0;padding:10px 15px 14px;color:#9db2ca;font-size:10px;line-height:1.6}.rm-watch-card .rm-close{top:10px;right:10px;background:#07111f;border-color:#6d8eae}
+
+/* REBEL SMART PLAYER */
+.rm-watch-card{width:min(980px,100%);background:#071321;border-color:#284a6d}
+.rm-watch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#dcecff;font-size:11px;font-weight:900;letter-spacing:.14em}
+.rm-watch-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rm-smart-player{background:#000}
+.rm-smart-player video{display:block;width:100%;max-height:72vh;aspect-ratio:16/9;background:#000;object-fit:contain}
+.rm-player-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;background:#0c1a2b;border-top:1px solid #1e3855}
+.rm-player-tools label{display:flex;align-items:center;gap:7px;color:#8fb9e5;font-size:9px;font-weight:900;letter-spacing:.1em}
+.rm-player-tools select{max-width:220px;padding:8px 10px;border:1px solid #2a496a;border-radius:5px;background:#10243a;color:#fff;font:600 11px Manrope}
+.rm-source-status{margin:0;padding:0 14px 12px;background:#0c1a2b;color:#9db2c9;font-size:10px;line-height:1.6}
+.rm-watch-note{margin:0;padding:12px 16px 16px;color:#8fa3ba;font-size:10px;line-height:1.6}
+.rm-smart-player:fullscreen{width:100vw;height:100vh;display:flex;flex-direction:column;justify-content:center;background:#000}
+.rm-smart-player:fullscreen video{max-height:calc(100vh - 100px);width:100%}
+@media(max-width:600px){.rm-watch-top{align-items:flex-start;flex-direction:column}.rm-smart-player video{max-height:60vh}.rm-player-tools{align-items:flex-start;flex-direction:column}}
+
 </style>
   <link rel="stylesheet" href="rebel-cinema-v15.css?v=15">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
@@ -279,7 +295,11 @@ html,body{overscroll-behavior-y:auto}
 </section>
 <footer class="rm-footer"><span>© <span class="yr"></span> THE REBEL OFFICIAL · REBELBIHTA</span><span><a href="index.html">HOME</a> · <a href="https://bingr.st/home" target="_blank" rel="noopener">BINGR CATALOGUE ↗</a></span></footer>
 </main>
-<div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card rm-watch-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><div class="rm-watch-top"><span id="rmWatchTitle">NOW PLAYING</span><div class="rm-watch-actions"><button class="rm-btn" type="button" id="rmWatchFullscreen">⛶ FULLSCREEN</button><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener noreferrer">OPEN PROVIDER ↗</a></div></div><div class="rm-watch-frame"><iframe id="rmWatchFrame" title="Movie playback" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="rm-watch-note">Playback and autoplay depend on the provider and its embed permissions. If the player does not load here, use OPEN PROVIDER.</p></div></div>
+<div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card rm-watch-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><div class="rm-watch-top"><span id="rmWatchTitle">NOW PLAYING</span><div class="rm-watch-actions"><button class="rm-btn" type="button" id="rmWatchFullscreen">⛶ FULLSCREEN</button><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener noreferrer">OPEN PROVIDER ↗</a></div></div><div class="rm-smart-player">
+ <video id="rmNativeVideo" controls playsinline preload="metadata" poster="" crossorigin="anonymous"></video>
+ <div class="rm-player-tools"><label>SOURCE <select id="rmSourceSelect" aria-label="Playback source"><option value="">No playable source configured</option></select></label><label>SUBTITLES <select id="rmSubtitleSelect" aria-label="Subtitles"><option value="">Off</option></select></label><button class="rm-btn" id="rmResumeBtn" type="button" hidden>RESUME</button></div>
+ <p class="rm-source-status" id="rmSourceStatus">Checking REBEL's authorized playback sources…</p>
+ </div><p class="rm-watch-note">REBEL Player supports authorized MP4 and HLS sources. If no source is configured for this title, open its provider page.</p></div></div>
 
 <script>
 (function(){
@@ -308,14 +328,22 @@ function showPosterFallback(card){const poster=card.querySelector('.rm-poster');
 function filter(){const q=query.value.trim().toLowerCase();let shown=0;cards.forEach(c=>{const match=c.dataset.title.toLowerCase().includes(q)||c.dataset.genre.toLowerCase().includes(q)||c.dataset.year.includes(q);c.style.display=match?'':'none';if(match)shown++});empty.style.display=shown?'none':'block'}
 document.getElementById('rmSearch').addEventListener('submit',e=>{e.preventDefault();filter();if(!cards.some(c=>c.style.display!=='none'))window.open('https://bingr.st/explore','_blank','noopener')});
 query.addEventListener('input',filter);
-const modal=document.getElementById('rmModal'),close=()=>{modal.classList.remove('open');document.getElementById('rmWatchFrame').src='about:blank'};
-document.getElementById('rmWatchFullscreen').addEventListener('click',async()=>{const frame=document.querySelector('.rm-watch-frame');try{if(!document.fullscreenElement){await frame.requestFullscreen();try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}}else{await document.exitFullscreen();try{screen.orientation&&screen.orientation.unlock()}catch(_){}}}catch(_){document.getElementById('rmWatchTitle').textContent+=' · USE PLAYER FULLSCREEN CONTROL'}});
-function openMovie(card){const url=card.querySelector('.rm-card-link').href;document.getElementById('rmWatchTitle').textContent=card.dataset.title+' · REBEL PLAYER';document.getElementById('rmModalWatch').href=url;modal.classList.add('open');document.getElementById('rmWatchFrame').src=url}
+const modal=document.getElementById('rmModal'),video=document.getElementById('rmNativeVideo'),sourceSelect=document.getElementById('rmSourceSelect'),subtitleSelect=document.getElementById('rmSubtitleSelect'),status=document.getElementById('rmSourceStatus'),resumeBtn=document.getElementById('rmResumeBtn');let activeHls=null,currentKey='';
+const progressKey=id=>'rebel-watch-'+id;
+function clearPlayer(){if(activeHls){activeHls.destroy();activeHls=null}video.pause();video.removeAttribute('src');video.querySelectorAll('source,track').forEach(n=>n.remove());video.load();sourceSelect.innerHTML='';subtitleSelect.innerHTML='<option value="">Off</option>';resumeBtn.hidden=true;currentKey=''}
+function setupSource(source){if(activeHls){activeHls.destroy();activeHls=null}video.pause();video.removeAttribute('src');video.querySelectorAll('source').forEach(n=>n.remove());const url=source.url||'';if(!url)return;const isHls=/\.m3u8(?:$|\?)/i.test(url);if(isHls&&window.Hls&&window.Hls.isSupported()){activeHls=new Hls({enableWorker:true});activeHls.loadSource(url);activeHls.attachMedia(video);activeHls.on(Hls.Events.MANIFEST_PARSED,()=>video.play().catch(()=>{}))}else if(isHls&&video.canPlayType('application/vnd.apple.mpegurl')){video.src=url;video.play().catch(()=>{})}else{video.src=url;video.play().catch(()=>{})}
+video.querySelectorAll('track').forEach(n=>n.remove());(source.subtitles||[]).forEach((track,i)=>{const el=document.createElement('track');el.kind='subtitles';el.label=track.label||'Subtitle '+(i+1);el.srclang=track.lang||'en';el.src=track.url;video.append(el);const option=document.createElement('option');option.value=String(i);option.textContent=el.label;subtitleSelect.append(option)});subtitleSelect.onchange=()=>{[...video.textTracks].forEach((t,i)=>t.mode=subtitleSelect.value!==''&&i===Number(subtitleSelect.value)?'showing':'disabled')};const saved=Number(localStorage.getItem(progressKey(currentKey))||0);if(saved>15){resumeBtn.hidden=false;resumeBtn.onclick=()=>{video.currentTime=saved;video.play().catch(()=>{});resumeBtn.hidden=true}}status.textContent='SOURCE READY · '+(source.label||source.type||'REBEL SOURCE')}
+async function openMovie(card){const url=card.querySelector('.rm-card-link').href,id=(url.match(/\/movie\/(\d+)/)||[])[1]||card.dataset.title;currentKey=id;clearPlayer();document.getElementById('rmWatchTitle').textContent=card.dataset.title+' · REBEL PLAYER';document.getElementById('rmModalWatch').href=url;modal.classList.add('open');status.textContent='Loading authorized source list…';try{const response=await fetch('movie-sources.json?v=1',{cache:'no-store'});if(!response.ok)throw new Error('Source list unavailable');const config=await response.json();const sources=(config.movies&&config.movies[id])||[];if(!sources.length){sourceSelect.innerHTML='<option value="">No playable source configured</option>';status.textContent='NO DIRECT SOURCE YET · Use OPEN PROVIDER. Add an authorized MP4/HLS URL to movie-sources.json to enable in-page playback.';return}sourceSelect.innerHTML='';sources.forEach((s,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=s.label||('Source '+(i+1));sourceSelect.append(opt)});sourceSelect.onchange=()=>setupSource(sources[Number(sourceSelect.value)]);setupSource(sources[0])}catch(err){status.textContent='Could not load source list. Use OPEN PROVIDER.'}}
+video.addEventListener('timeupdate',()=>{if(currentKey&&video.duration&&Number.isFinite(video.currentTime))localStorage.setItem(progressKey(currentKey),String(video.currentTime))});
+document.getElementById('rmWatchFullscreen').addEventListener('click',async()=>{const frame=document.querySelector('.rm-smart-player');try{if(!document.fullscreenElement){await frame.requestFullscreen();try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}}else{await document.exitFullscreen();try{screen.orientation&&screen.orientation.unlock()}catch(_){}}}catch(_){status.textContent='Use the video player fullscreen control.'}});
+function close(){modal.classList.remove('open');clearPlayer()}
 cards.forEach(card=>{card.addEventListener('click',e=>{e.preventDefault();openMovie(card)})});
 document.getElementById('rmClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 })();
 </script>
-  <script src="rebel-cinema-v15.js?v=15" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js" defer></script>
+<script src="rebel-smart-player.js?v=1" defer></script>
+<script src="rebel-cinema-v15.js?v=15" defer></script>
 <script src="rebel-v17.js?v=17" defer></script>
 </body>
 </html>
