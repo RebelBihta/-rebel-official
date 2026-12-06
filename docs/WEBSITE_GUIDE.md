@@ -218,3 +218,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The channel loader now tries the official GitHub Pages playlist, GitHub raw mirror, jsDelivr mirror, and Hindi playlist mirrors in sequence to reduce dependence on a single cross-origin host.
 - M3U parsing now retains supported HTTPS HLS, DASH, and common file streams, as well as official YouTube URLs. HLS uses HLS.js/native HLS; DASH uses dash.js; common file formats use the browser video element. Unsupported MPEG-TS entries are identified rather than misrepresented as playable.
 - Updated Live TV assets and PWA cache to v49. Actual channel availability, stream CORS, DRM, geo/login restrictions and device codecs remain upstream-dependent and are not bypassed.
+
+
+## REBEL LIVE channel search — 2026-12-06
+
+- Added instant search above the loaded channel list. It filters current India/Hindi/imported M3U entries by channel name and M3U group/category as the user types.
+- Added live match/total counts and a clear no-match message; channel selection and existing stream handling remain unchanged.
+- Search is local to the playlist already loaded in the browser; it does not fetch a new catalogue or alter stream URLs.
+- Updated Live TV asset versions, PWA shell cache and automated validation checks.
