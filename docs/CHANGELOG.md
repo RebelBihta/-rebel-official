@@ -97,3 +97,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Kept one-tap poster/title playback in the embedded YouTube player.
 - Updated `REBEL-CINEMA-GOLDMINES.md` with sources and verification rules.
 \n\n## 2026-12-06 — REBEL MUSIC Mini Browser\n\n- Added an in-page REBEL MINI BROWSER panel targeting the official YouTube Music website, with back/forward history, reload, home, search and an official-site fallback link.\n- Navigation is restricted to HTTPS YouTube/YouTube Music hosts. Added responsive browser styling and PWA shell assets; third-party content is not cached.\n- **Compatibility note:** YouTube may block its full website from being embedded through browser security headers or app policies. The OPEN link is provided as a compliant fallback; no restriction is bypassed.\n- **Status:** Source committed to a clean branch from current main. CI, Android iframe compatibility testing and deployment remain pending.\n
+
+## 2026-12-06 — Full website theme layout profiles (development branch)
+
+- Added `theme-layouts.css` with four distinct composition profiles: Luxury Editorial, Cinematic, Gaming HUD and Minimal.
+- Connected existing Theme Studio choices to layout profiles through `data-rebel-layout`; Royal Gold maps to Luxury, Cyber Neon to Gaming, Pure Light to Minimal, and the remaining dark/immersive themes to Cinematic.
+- Theme Studio now loads the layout stylesheet dynamically so pages that already load the theme script can receive the full layout system without duplicating stylesheet tags.
+- Updated the PWA shell cache name to v25 and added the new stylesheet to the shell cache.
+- Existing page content, media/player code and Creator Studio were not intentionally changed.
+- **Status:** Development branch only. CI, cross-page visual regression, mobile testing, merge and Pages deployment remain pending. This does not yet establish that every page has been visually verified.
