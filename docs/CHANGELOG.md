@@ -28,3 +28,11 @@ This log records repository/documentation changes. Feature completion and deploy
 ## Earlier releases
 
 Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt` and in `android-app/RELEASE_NOTES_V3.md`. Read the original notes for their claims; do not treat them as independent test evidence.
+
+## 2026-12-06 — V4 Big Update foundation (development branch)
+
+- Created development branch `release/big-update-v4`; production `main` remains unchanged.
+- Added `docs/BIG_UPDATE_V4_MASTER_PLAN.md` as the single source of truth for the Website + Android V4 scope, acceptance criteria, delivery sequence and release gates.
+- Improved Android updater to read a validated `installMode` from `app-update.json`: `fresh-install` keeps the uninstall warning; `in-place` opens Android's package installer and handles the per-source install permission flow.
+- Added `installMode: fresh-install` and official release page metadata to the current update manifest. This preserves the current release's verified signing-key limitation; it does not claim seamless updating.
+- **Verification status:** source edits committed to the development branch; Android CI build and physical-device installation/update testing are still pending. Not deployed.
