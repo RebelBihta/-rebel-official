@@ -57,3 +57,5 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Expanded REBEL Music's in-page player with seven additional official YouTube video embeds for tracks that were previously marked unavailable; other tracks retain official provider links. Updated Music page messaging and PWA cache entries for the hub/library assets.
 
 - Added PWA home-screen shortcuts for Search and Creator Studio, and expanded the internal search index with the remaining artist names and current featured song titles.
+
+- Connected published Creator Studio feed items to the public Quotes/Shayari and REBEL Music pages so authenticated publishing has visible website destinations.
