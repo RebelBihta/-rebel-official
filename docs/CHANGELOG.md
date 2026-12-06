@@ -81,8 +81,8 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 
 
 ## 2026-12-06 — REBEL CINEMA catalogue expansion
-- Expanded Goldmines poster-first catalogue to 14 full-movie entries.
-- Added K.G.F: Chapter 1, Dear Comrade, DJ and Bheeshma using official Goldmines uploads.
+- Expanded Goldmines poster-first catalogue to 17 full-movie entries.
+- Added K.G.F: Chapter 1, Dear Comrade, DJ, Bheeshma, Arya 2, Fidaa and Sivaji: The Boss using official Goldmines uploads.
 - Removed Mersal promo ID from the movie catalogue because it resolves to a short promotional clip, not the complete film.
 - Kept one-tap poster/title playback in the embedded YouTube player.
 - Updated `REBEL-CINEMA-GOLDMINES.md` with sources and verification rules.
