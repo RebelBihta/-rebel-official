@@ -15,7 +15,7 @@
   var state = load(), callbacks = [], audio = null, masterGain = null;
   var autoLevel = detectStart(), fps = 0, frames = 0, last = performance.now();
   var lowSeconds = 0, highSeconds = 0, fpsEl = null, panel = null, gameName = '';
-  var rendererRef = null, renderWrapped = false, pausedBySettings = false;
+  var rendererRef = null, renderWrapped = false, pausedBySettings = false, onOpenCallback = null, onCloseCallback = null;
 
   function load() {
     try {
@@ -98,13 +98,13 @@
     if (pausedBySettings) return;
     pausedBySettings = true;
     try { w.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true })); } catch (e) {}
-    try { w.dispatchEvent(new CustomEvent('rebel:settings-open')); } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('rebel:settings-open')); } catch (e) {}\n    try { if (onOpenCallback) onOpenCallback(); } catch (e) {}
   }
   function resumeGame() {
     if (!pausedBySettings) return;
     pausedBySettings = false;
     try { w.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true })); } catch (e) {}
-    try { w.dispatchEvent(new CustomEvent('rebel:settings-close')); } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('rebel:settings-close')); } catch (e) {}\n    try { if (onCloseCallback) onCloseCallback(); } catch (e) {}
   }
 
   function build() {
