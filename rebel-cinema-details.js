@@ -31,7 +31,7 @@ function show(card){
  desc.className='rm-detail-description';desc.textContent=description;
  actions.className='rm-detail-actions';
  const myList=document.createElement('button');myList.type='button';myList.className=saved?'saved':'';myList.textContent=saved?'✓ IN MY LIST':'+ MY LIST';
- myList.addEventListener('click',()=>{const current=readList(),exists=current.some(x=>x.id===id);const next=exists?current.filter(x=>x.id!==id):[...current,{id,title,year,genre,url,addedAt:Date.now()}];if(!saveList(next)){myList.textContent='STORAGE UNAVAILABLE';return}myList.classList.toggle('saved',!exists);myList.textContent=exists?'+ MY LIST':'✓ IN MY LIST'});
+ myList.addEventListener('click',()=>{const current=readList(),exists=current.some(x=>x.id===id);const next=exists?current.filter(x=>x.id!==id):[...current,{id,title,year,genre,url,poster,addedAt:Date.now()}];if(!saveList(next)){myList.textContent='STORAGE UNAVAILABLE';return}myList.classList.toggle('saved',!exists);myList.textContent=exists?'+ MY LIST':'✓ IN MY LIST'});
  const open=document.createElement('button');open.type='button';open.className='primary';open.textContent='▶ OPEN PROVIDER';open.addEventListener('click',()=>{if(url&&url!=='#')window.open(url,'_blank','noopener,noreferrer')});
  actions.append(myList,open);info.append(kicker,h,meta,desc,actions);content.append(info);panel.append(content);
  const similar=all.filter(other=>other!==card&&genre&&other.dataset.genre&&other.dataset.genre.toLowerCase().split(/[·,/]/).some(part=>genre.toLowerCase().includes(part.trim())&&part.trim().length>2)).slice(0,5);
