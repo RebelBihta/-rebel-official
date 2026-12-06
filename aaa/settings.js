@@ -47,7 +47,6 @@
   function legacyQuality() { return level() === 'low' ? 'performance' : level() === 'high' ? 'ultra' : 'balanced'; }
   function syncMusic() {
     var volume = state.muted ? 0 : state.master * state.music;
-    musicNodes = musicNodes.filter(function (node) { return node && !node.paused || node && node.isConnected !== false; });
     musicNodes.forEach(function (node) { try { node.volume = volume; } catch (e) {} });
     try { w.dispatchEvent(new CustomEvent('rebel:musicvolumechange', { detail: { volume: volume, muted: state.muted } })); } catch (e) {}
   }
