@@ -1,3 +1,12 @@
+## 2026-12-06 — AdSense preparation and REBEL original editorial hub
+
+- Added `rebel-journal.html` with three original practical guides on gaming setup planning, mobile cinematic reels and motorcycle pre-ride checks.
+- Added visitor-facing `privacy.html` and `terms.html` pages and linked the editorial hub from the homepage.
+- Added a guarded `adsense.js` loader and a blank `SITE.adsenseClientId` setting. It makes no ad request until the owner supplies a valid publisher ID.
+- Added the new pages to `sitemap.xml`. No fake publisher ID or placeholder ads.txt seller line was added.
+- **Pending owner action:** add the site in AdSense, provide the public publisher ID (ca-pub-...), then connect the account's exact snippet/configuration and create the exact ads.txt line. Google review and approval are not guaranteed.
+- Automated CI and live Pages deployment status pending; no browser/device QA claimed.
+
 ## 2026-12-06 — REBEL LIVE iptv-org Hindi IPTV
 
 - Switched Hindi channel loading to iptv-org's Hindi-language playlist. Added a link to the user's supplied master M3U index.
