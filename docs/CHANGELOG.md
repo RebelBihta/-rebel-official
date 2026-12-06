@@ -231,3 +231,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Catalogue grows from 28 to 31 entries; eight legacy entries remain un-attributed and are not labelled verified.
 - Bumped Goldmines JS to v7 and PWA cache to v34; aligned the validator.
 - Manual Android/desktop playback remains pending.
+
+
+## 2026-12-06 — Goldmines channel bulk expansion
+- Added Speedunnodu, Aruvi and Chandramukhi from verified Goldmines uploads, Naayak from Goldmines World, and Main Hoon Lucky The Racer from Goldmines Cineplex.
+- Catalogue now contains 36 unique video IDs; 28 entries have publisher attribution and eight legacy entries remain flagged for individual verification.
+- Excluded clips, songs, trailers and shorts; playback continues through official YouTube embeds and watch-page fallback.
+- Bumped Goldmines JS to v8 and PWA cache to v35; aligned validator and catalogue audit.
+- Physical Android/desktop playback remains pending.
