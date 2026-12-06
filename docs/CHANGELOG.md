@@ -1,3 +1,11 @@
+## 2026-12-06 — Seven unique Theme Studio compositions (V10 refinement)
+
+- Changed the seven Theme Studio choices to map one-to-one to seven page-composition profiles.
+- Added dedicated Midnight Monochrome, Emerald Organic and Liquid Glass compositions instead of mapping those themes back to Cinematic.
+- Updated layout stylesheet to v3, Theme Studio script query to v10, and PWA cache to `rebel-official-v27-seven-distinct-layouts`.
+- Updated all 33 theme-enabled pages and expanded validator to require all seven unique profiles.
+- **Status:** Development branch; CI and deployment pending.
+
 ## 2026-12-06 — V10 Theme Studio global layout v2 merged and deployed
 
 - Merged PR #95 to `main` at commit `8a4d87110905fc9a7d0a264d4f906251299d00cf`.
