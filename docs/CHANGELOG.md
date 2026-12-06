@@ -59,3 +59,5 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added PWA home-screen shortcuts for Search and Creator Studio, and expanded the internal search index with the remaining artist names and current featured song titles.
 
 - Connected published Creator Studio feed items to the public Quotes/Shayari and REBEL Music pages so authenticated publishing has visible website destinations.
+
+- Expanded REBEL ARCADE from 19 to 21 browser games with playable Target Strike (Shooting) and Penalty Shootout (Sports), added game detail profiles and search entries, and added their pages/assets to the PWA shell.
