@@ -4,6 +4,14 @@ import android.app.Activity
 import android.app.AlertDialog
 import android.app.DownloadManager
 import android.content.Intent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.IntentFilter
+import android.os.Build
+import android.provider.Settings
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -47,6 +55,15 @@ class MainActivity : Activity() {
     private val chooserRequest = 4102
     private val prefs by lazy { getSharedPreferences("rebel_app_v2", MODE_PRIVATE) }
     private val red = Color.rgb(225, 29, 42)
+    private var updateReceiverRegistered = false
+    private var updateDownloadId = -1L
+    private val updateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action != DownloadManager.ACTION_DOWNLOAD_COMPLETE) return
+            val completedId = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1L)
+            if (completedId == updateDownloadId && completedId != -1L) installDownloadedUpdate(completedId)
+        }
+    }
     private val dark = Color.rgb(9, 9, 11)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -128,6 +145,8 @@ class MainActivity : Activity() {
         root.addView(bottom)
         bottomBarView = bottom
         setContentView(root)
+        registerUpdateDownloadReceiver()
+        updateDownloadId = prefs.getLong("rebel_update_download_id", -1L)
         applyNativeTheme(prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red")
 
         homeView = buildHomeView()
@@ -137,6 +156,7 @@ class MainActivity : Activity() {
         } else {
             showHome()
         }
+        checkForAppUpdate()
     }
 
     private fun configureWebView() {
@@ -265,6 +285,134 @@ class MainActivity : Activity() {
         })
     }
 
+
+    private fun registerUpdateDownloadReceiver() {
+        val filter = IntentFilter(DownloadManager.ACTION_DOWNLOAD_COMPLETE)
+        if (Build.VERSION.SDK_INT >= 33) {
+            registerReceiver(updateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            registerReceiver(updateReceiver, filter)
+        }
+        updateReceiverRegistered = true
+    }
+
+    private fun checkForAppUpdate() {
+        if (!isOnline()) return
+        val lastCheck = prefs.getLong("rebel_update_last_check", 0L)
+        if (System.currentTimeMillis() - lastCheck < 6L * 60L * 60L * 1000L) return
+        prefs.edit().putLong("rebel_update_last_check", System.currentTimeMillis()).apply()
+
+        Thread {
+            try {
+                val endpoint = URL(baseUrl + "app-update.json?ts=" + System.currentTimeMillis())
+                val connection = (endpoint.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 7000
+                    readTimeout = 7000
+                    useCaches = false
+                    setRequestProperty("Cache-Control", "no-cache")
+                }
+                val metadata = connection.inputStream.bufferedReader().use { JSONObject(it.readText()) }
+                connection.disconnect()
+                val latestCode = metadata.optInt("versionCode", 0)
+                val latestName = metadata.optString("versionName", "")
+                val apkUrl = metadata.optString("apkUrl", "")
+                val notes = metadata.optString("releaseNotes", "Performance improvements and fixes.")
+                if (latestCode > BuildConfig.VERSION_CODE &&
+                    latestName.isNotBlank() &&
+                    apkUrl.startsWith("https://github.com/") &&
+                    apkUrl.endsWith(".apk")
+                ) {
+                    runOnUiThread {
+                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl)
+                    }
+                }
+            } catch (_: Exception) {
+                // Update checks are best-effort and must never block app startup.
+            }
+        }.start()
+    }
+
+    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String) {
+        AlertDialog.Builder(this)
+            .setTitle("A NEW REBEL UPDATE IS HERE")
+            .setMessage("Latest version  $versionName\n\n$notes\n\nDownload the official APK directly from the REBEL website and install it on this device.")
+            .setPositiveButton("DOWNLOAD & UPDATE") { _, _ -> downloadAppUpdate(apkUrl, versionName) }
+            .setNegativeButton("LATER", null)
+            .setCancelable(true)
+            .show()
+    }
+
+    private fun downloadAppUpdate(apkUrl: String, versionName: String) {
+        try {
+            val fileName = "REBEL-OFFICIAL-$versionName.apk".replace(Regex("[^A-Za-z0-9._-]"), "_")
+            val request = DownloadManager.Request(Uri.parse(apkUrl)).apply {
+                setMimeType("application/vnd.android.package-archive")
+                setTitle("THE REBEL OFFICIAL $versionName")
+                setDescription("Downloading the latest official REBEL app update")
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                setAllowedOverMetered(true)
+                setAllowedOverRoaming(false)
+            }
+            val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
+            updateDownloadId = manager.enqueue(request)
+            prefs.edit().putLong("rebel_update_download_id", updateDownloadId).apply()
+            Toast.makeText(this, "Update downloading. You can keep using REBEL.", Toast.LENGTH_LONG).show()
+        } catch (_: Exception) {
+            Toast.makeText(this, "Could not start the update download. Please try again.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun installDownloadedUpdate(downloadId: Long) {
+        val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
+        val apkUri = manager.getUriForDownloadedFile(downloadId)
+        if (apkUri == null) {
+            Toast.makeText(this, "Update download failed. Please try again.", Toast.LENGTH_LONG).show()
+            return
+        }
+        if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+            prefs.edit().putLong("rebel_pending_update_install", downloadId).apply()
+            AlertDialog.Builder(this)
+                .setTitle("ALLOW REBEL APP INSTALL")
+                .setMessage("Android needs your permission to install updates downloaded from the REBEL website. Allow installs for THE REBEL OFFICIAL, then the installer will open.")
+                .setPositiveButton("ALLOW & CONTINUE") { _, _ ->
+                    try {
+                        startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                    } catch (_: Exception) {
+                        Toast.makeText(this, "Open Android Settings and allow installs for THE REBEL OFFICIAL.", Toast.LENGTH_LONG).show()
+                    }
+                }
+                .setNegativeButton("LATER", null)
+                .show()
+            return
+        }
+        openApkInstaller(apkUri)
+    }
+
+    private fun openApkInstaller(apkUri: Uri) {
+        try {
+            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(apkUri, "application/vnd.android.package-archive")
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(installIntent)
+        } catch (_: Exception) {
+            Toast.makeText(this, "Open Downloads and tap the REBEL APK to install it.", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun installPendingUpdateIfAllowed() {
+        val pendingId = prefs.getLong("rebel_pending_update_install", -1L)
+        if (pendingId == -1L) return
+        if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) return
+        prefs.edit().remove("rebel_pending_update_install").apply()
+        val uri = (getSystemService(DOWNLOAD_SERVICE) as DownloadManager).getUriForDownloadedFile(pendingId)
+        if (uri != null) openApkInstaller(uri)
+    }
+
     private fun buildHomeView(): RebelHomeView = RebelHomeView(
         this,
         onNavigate = { openPage(it) },
@@ -378,7 +526,7 @@ class MainActivity : Activity() {
                         Toast.makeText(this, "Website cache cleared", Toast.LENGTH_SHORT).show()
                     }
                     4 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
-                        .setMessage("Premium entertainment app\nVersion 2.2.0\nMovies • Music • Gaming • Creator Universe")
+                        .setMessage("Premium entertainment app\nVersion ${BuildConfig.VERSION_NAME}\nMovies • Music • Gaming • Creator Universe")
                         .setPositiveButton("OK", null).show()
                 }
             }.setNegativeButton("Close", null).show()
@@ -497,12 +645,21 @@ class MainActivity : Activity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        installPendingUpdateIfAllowed()
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         if (::webView.isInitialized) webView.saveState(outState)
         super.onSaveInstanceState(outState)
     }
 
     override fun onDestroy() {
+        if (updateReceiverRegistered) {
+            try { unregisterReceiver(updateReceiver) } catch (_: Exception) {}
+            updateReceiverRegistered = false
+        }
         uploadCallback?.onReceiveValue(null)
         if (::webView.isInitialized) {
             webView.stopLoading()
