@@ -26,6 +26,7 @@ class RebelHomeView(
     private val red = Color.rgb(229, 9, 20)
     private val muted = Color.rgb(170, 171, 180)
     private val white = Color.WHITE
+    private val motionAnimators = mutableListOf<ValueAnimator>()
 
     init {
         setBackgroundColor(ink)
@@ -195,8 +196,8 @@ class RebelHomeView(
             addListener(object : android.animation.AnimatorListenerAdapter() {
                 override fun onAnimationRepeat(animation: android.animation.Animator) { index = (index + 1) % colors.size }
             })
-            start()
         }
+        motionAnimators.add(animator)
         val features = listOf(
             Triple("THE REBEL\nUNIVERSE", "Movies. Series. Anime. Trailers. All in one cinematic destination.", "NOW STREAMING  •  REBEL ORIGINALS"),
             Triple("YOUR NEXT\nOBSESSION", "Discover stories, worlds and entertainment picked for your mood.", "DISCOVER SOMETHING NEW"),
@@ -215,8 +216,8 @@ class RebelHomeView(
                     title.animate().alpha(1f).setDuration(320).start()
                 }.start()
             } }
-            start()
         }
+        motionAnimators.add(ticker)
         view.tag = listOf(animator, ticker)
     }
 
@@ -228,8 +229,8 @@ class RebelHomeView(
             interpolator = DecelerateInterpolator()
             addUpdateListener { view.layoutParams = view.layoutParams.apply { height = it.animatedValue as Int }; view.requestLayout() }
             startDelay = seed * 45L
-            start()
         }
+        motionAnimators.add(animator)
         view.tag = animator
     }
 
@@ -329,5 +330,15 @@ class RebelHomeView(
     private fun space(height: Int) = View(context).apply { layoutParams = LinearLayout.LayoutParams(1, dp(height)) }
     private fun spaceWidth(width: Int) = View(context).apply { layoutParams = LinearLayout.LayoutParams(dp(width), 1) }
     private fun sideMargins() = LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(16), 0, dp(16), 0) }
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        motionAnimators.forEach { if (!it.isStarted) it.start() }
+    }
+
+    override fun onDetachedFromWindow() {
+        motionAnimators.forEach { it.cancel() }
+        super.onDetachedFromWindow()
+    }
+
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
