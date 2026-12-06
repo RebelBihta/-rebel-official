@@ -328,13 +328,15 @@ class MainActivity : Activity() {
                 val latestName = metadata.optString("versionName", "")
                 val apkUrl = metadata.optString("apkUrl", "")
                 val notes = metadata.optString("releaseNotes", "Performance improvements and fixes.")
+                val installMode = metadata.optString("installMode", "fresh-install")
+                    .takeIf { it == "in-place" || it == "fresh-install" } ?: "fresh-install"
                 if (latestCode > BuildConfig.VERSION_CODE &&
                     latestName.isNotBlank() &&
                     apkUrl.startsWith("https://github.com/RebelBihta/-rebel-official/releases/download/") &&
                     apkUrl.endsWith(".apk")
                 ) {
                     runOnUiThread {
-                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl)
+                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl, installMode)
                     }
                 }
             } catch (_: Exception) {
@@ -343,23 +345,22 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String) {
+    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String, installMode: String) {
+        val installNotice = if (installMode == "in-place") {
+            "After download, REBEL will open Android's installer. Confirm the update to keep your app data. Android may ask you to allow installs from this app."
+        } else {
+            "This release requires a fresh install because it uses a different signing key. Back up anything important, uninstall the current REBEL app, then install the downloaded APK from Downloads."
+        }
         AlertDialog.Builder(this)
             .setTitle("NEW REBEL VERSION  $versionName")
-            .setMessage(
-                """A new REBEL app update is available!
-
-$notes
-
-Tap DOWNLOAD APK. After it downloads, uninstall your current REBEL app, then open Downloads and install the new APK. This release uses a fresh signing key, so Android requires a fresh install. Your locally saved favourites and app settings may be lost."""
-            )
-            .setPositiveButton("DOWNLOAD APK") { _, _ -> queueUpdateApk(apkUrl, versionName) }
+            .setMessage("A new REBEL app update is available!\n\n$notes\n\n$installNotice")
+            .setPositiveButton("DOWNLOAD APK") { _, _ -> queueUpdateApk(apkUrl, versionName, installMode) }
             .setNegativeButton("LATER", null)
             .setCancelable(true)
             .show()
     }
 
-    private fun queueUpdateApk(apkUrl: String, versionName: String) {
+    private fun queueUpdateApk(apkUrl: String, versionName: String, installMode: String) {
         try {
             val request = DownloadManager.Request(Uri.parse(apkUrl)).apply {
                 setTitle("THE REBEL OFFICIAL V$versionName")
@@ -373,7 +374,10 @@ Tap DOWNLOAD APK. After it downloads, uninstall your current REBEL app, then ope
             }
             val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
             updateDownloadId = manager.enqueue(request)
-            prefs.edit().putLong("rebel_update_download_id", updateDownloadId).apply()
+            prefs.edit()
+                .putLong("rebel_update_download_id", updateDownloadId)
+                .putString("rebel_update_install_mode", installMode)
+                .apply()
             Toast.makeText(this, "Update downloading — check notifications", Toast.LENGTH_LONG).show()
         } catch (_: Exception) {
             Toast.makeText(this, "Could not start the update download. Please try again.", Toast.LENGTH_LONG).show()
@@ -382,21 +386,38 @@ Tap DOWNLOAD APK. After it downloads, uninstall your current REBEL app, then ope
 
     private fun installDownloadedUpdate(downloadId: Long) {
         val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
-        if (manager.getUriForDownloadedFile(downloadId) == null) {
+        val apkUri = manager.getUriForDownloadedFile(downloadId)
+        if (apkUri == null) {
             Toast.makeText(this, "Update download failed. Please try again.", Toast.LENGTH_LONG).show()
+            return
+        }
+        val installMode = prefs.getString("rebel_update_install_mode", "fresh-install") ?: "fresh-install"
+        if (installMode == "in-place") {
+            if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                prefs.edit().putLong("rebel_pending_update_install", downloadId).apply()
+                AlertDialog.Builder(this)
+                    .setTitle("ALLOW REBEL UPDATE INSTALL")
+                    .setMessage("Android needs permission to open the downloaded update installer. Enable Allow from this source, then return to REBEL.")
+                    .setPositiveButton("OPEN SETTINGS") { _, _ ->
+                        try {
+                            startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                        } catch (_: Exception) {
+                            Toast.makeText(this, "Open Android Settings and allow installs from REBEL.", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                    .setNegativeButton("LATER", null)
+                    .show()
+                return
+            }
+            openApkInstaller(apkUri)
             return
         }
         AlertDialog.Builder(this)
             .setTitle("REBEL APK DOWNLOADED")
-            .setMessage(
-                "The latest APK is saved in your Downloads folder. Because this release has a new signing key, uninstall your current REBEL app first. Then open Downloads and tap REBEL-OFFICIAL to install the new version."
-            )
+            .setMessage("This APK uses a different signing key. Back up anything important, uninstall the current REBEL app, then open Downloads and install the new APK.")
             .setPositiveButton("OPEN DOWNLOADS") { _, _ ->
-                try {
-                    startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
-                } catch (_: Exception) {
-                    Toast.makeText(this, "Open your Downloads app to install REBEL-OFFICIAL.", Toast.LENGTH_LONG).show()
-                }
+                try { startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)) }
+                catch (_: Exception) { Toast.makeText(this, "Open your Downloads app to install REBEL-OFFICIAL.", Toast.LENGTH_LONG).show() }
             }
             .setNegativeButton("LATER", null)
             .show()
