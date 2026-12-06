@@ -2,24 +2,31 @@
 
 This folder is reserved for immutable, versioned project source snapshots and backup manifests.
 
-## Rules
+## Existing historical ZIPs (preserve unchanged)
+
+The repository root currently contains these legacy ZIP files:
+- `the_rebel_official_vip5.zip` — 335,920 bytes
+- `the_rebel_official_vv6.zip` — 131,125 bytes
+- `the_rebel_official_vvs.zip` — 541,399 bytes
+
+Their Git blob IDs are recorded in `docs/PROJECT_INVENTORY.md`. Git blob IDs are not SHA-256 checksums. The archives have not yet been downloaded, unpacked, checked for completeness or mapped to exact release versions. Do not rename, overwrite or delete them during this audit.
+
+## Rules for new archives
 
 - Never overwrite or delete an older backup.
-- Use unique names with project, version and date, for example:
-  - `the-rebel-official-website-vX.Y-YYYY-MM-DD.zip`
-  - `the-rebel-official-android-vX.Y-YYYY-MM-DD.zip`
-- Include a manifest for every archive containing:
-  - archive filename and size
-  - SHA-256 checksum
-  - source branch and commit SHA
-  - release/version and date
-  - what is included/excluded
-  - build/test status
-- Prefer GitHub Releases for large ZIP/APK binaries to avoid repository bloat. Keep release metadata and checksums in this repository.
+- Use unique names with project, version and date, e.g. `the-rebel-official-website-vX.Y-YYYY-MM-DD.zip` and `the-rebel-official-android-vX.Y-YYYY-MM-DD.zip`.
+- Include a manifest with archive filename, byte size, SHA-256 checksum, source branch and commit SHA, release/version/date, included/excluded contents and build/test status.
+- Prefer GitHub Releases for larger ZIP/APK binaries to avoid repository bloat. Keep manifests, checksums, release notes and source references in Git.
 - Keep editable source code in Git even when a ZIP backup exists.
 - Never include secrets, API keys, signing keystores/passwords, tokens or private user data.
-- Verify every uploaded archive and checksum before marking it backed up.
+- Verify every uploaded archive by retrieving it and checking its checksum before marking it backed up.
 
-## Current status — 2026-12-06
+## Current archive status — 2026-12-06
 
-No complete authoritative current website/Android source archive was attached to the repository by this documentation-only setup. The latest V5.3/V10 ZIP/source must be obtained and audited before it can be archived. Do not treat this README as evidence that source ZIP/APK backups already exist.
+- [x] Three legacy ZIP files are present in the Git tree.
+- [ ] Download and inspect their contents.
+- [ ] Calculate SHA-256 checksums.
+- [ ] Identify the latest authoritative complete website source ZIP.
+- [ ] Create a fresh dated backup from the verified source tree.
+- [ ] Confirm Android APK release asset and preserve a known-good APK in GitHub Releases.
+- [ ] Add a release manifest linking archive, checksum, commit and test evidence.
