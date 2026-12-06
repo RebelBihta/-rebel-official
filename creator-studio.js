@@ -27,5 +27,24 @@ $('export-json').addEventListener('click',()=>{exportFile('rebel-content-backup.
 $('export-published').addEventListener('click',()=>{const published=entries.filter(e=>e.status==='published');exportFile('rebel-content.json',payload(published));$('export-feedback').textContent=published.length+' published items exported. Upload as content/rebel-content.json.'});
 $('download-backup').addEventListener('click',()=>{exportFile('rebel-content-backup.json',payload());$('export-feedback').textContent='Backup downloaded.'});
 $('import-json').addEventListener('change',async ev=>{const file=ev.target.files&&ev.target.files[0];if(!file)return;try{const d=JSON.parse(await file.text()),incoming=Array.isArray(d)?d:d.items;if(!Array.isArray(incoming)||incoming.length>500||!incoming.every(valid))throw new Error('Invalid content format (max 500 supported items)');if(!confirm('Import '+incoming.length+' items? This replaces the current local workspace.'))return;entries=incoming.map(x=>({...x,id:x.id||uid(),status:x.status==='published'?'published':'draft'}));if(!persist())return;render();stats();reset();$('export-feedback').textContent='Import successful. Export a backup before editing further.'}catch(e){$('export-feedback').textContent='Import failed: '+e.message}finally{ev.target.value=''}});
+const workerUrlInput=$('publish-api-url'),workerPasswordInput=$('publish-admin-password'),publishButton=$('publish-live-content'),publishFeedback=$('publish-feedback');
+try{workerUrlInput.value=localStorage.getItem('rebel_creator_worker_url_v1')||''}catch(_){}
+workerUrlInput.addEventListener('change',()=>{try{const u=new URL(workerUrlInput.value.trim());if(u.protocol!=='https:'||u.pathname!=='/'||u.search||u.hash)throw new Error('Enter only the HTTPS Worker base URL.');localStorage.setItem('rebel_creator_worker_url_v1',u.origin);workerUrlInput.value=u.origin;publishFeedback.textContent='Worker URL saved on this device.'}catch(e){publishFeedback.textContent=e.message||'Invalid Worker URL.'}});
+publishButton.addEventListener('click',async()=>{
+  const endpoint=workerUrlInput.value.trim(),password=workerPasswordInput.value;
+  if(!endpoint||!password){publishFeedback.textContent='Enter your Worker URL and private admin password.';return}
+  let base;try{base=new URL(endpoint);if(base.protocol!=='https:'||base.pathname!=='/'||base.search||base.hash)throw new Error()}catch(_){publishFeedback.textContent='Use a valid HTTPS Worker base URL only.';return}
+  const published=entries.filter(e=>e.status==='published');
+  if(!published.length){publishFeedback.textContent='There are no published items to send. Mark content as Ready to publish first.';return}
+  if(!confirm('Publish '+published.length+' approved item(s) to the live website? A backup will be created first.'))return;
+  publishButton.disabled=true;publishFeedback.textContent='Publishing securely…';
+  try{
+    const response=await fetch(base.origin+'/api/content/publish',{method:'POST',headers:{'content-type':'application/json','x-rebel-admin-password':password},body:JSON.stringify(payload(published))});
+    const result=await response.json().catch(()=>({error:'The Worker returned an unreadable response.'}));
+    if(!response.ok||!result.ok)throw new Error(result.error||'Publishing failed ('+response.status+').');
+    publishFeedback.textContent='Published '+result.published+' item(s). Backup: '+result.backup+'. Website deployment may take a few minutes.';
+  }catch(e){publishFeedback.textContent='Publish failed: '+e.message+' Check the Worker URL, secret and SITE_ORIGIN.'}
+  finally{workerPasswordInput.value='';publishButton.disabled=false}
+});
 $('studio-year').textContent=new Date().getFullYear();music.hidden=type.value!=='music';render();stats();
 })();
