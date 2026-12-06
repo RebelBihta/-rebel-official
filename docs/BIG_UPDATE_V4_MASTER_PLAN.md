@@ -123,6 +123,18 @@ This is an implementation sequence, not separate user-facing mini releases:
 - Android update manifest is `app-update.json`. The currently published APK is recorded as fresh-install only due to signing-key rotation.
 - A development branch `release/big-update-v4` is used for V4 work. Production `main` remains unchanged until reviewed and merged.
 
+## Initial V4 implementation status (2026-12-06)
+
+- [x] Create isolated `release/big-update-v4` branch and keep `main` unchanged.
+- [x] Add this master plan and update the AI handoff, README, Android guide and changelog.
+- [x] Implement install-mode-aware Android updater handling; current manifest remains `fresh-install`.
+- [x] Add shared Theme Studio keyboard-focus and reduced-motion accessibility CSS.
+- [x] Android CI build passed (run `47625851713`); branch APK artifact `15977881174` integrity checked.
+- [ ] Run the site-quality workflow for the PR and record its result.
+- [ ] Physical Android device install/update test.
+- [ ] Full website theme and responsive regression pass.
+- [ ] Continue with Creator Studio backend, Music and Arcade integration.
+
 ## V4 change log policy
 
 Every implementation commit must update `docs/CHANGELOG.md` and the relevant guide. Record test evidence, workflow run, source commit, APK checksum and deployment status. Never label a feature deployed until the live URL/release asset is checked.
