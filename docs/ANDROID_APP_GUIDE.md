@@ -29,13 +29,16 @@ Seven native theme labels listed by the app README:
 6. EMERALD
 7. LIQUID GLASS
 
-## Update flow
+## Update flow and current published release
 
 - Website manifest: root `app-update.json`
 - Manifest currently declares versionCode 7 / versionName 3.1.0.
-- APK URL currently points to the GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
-- App README describes checking the update manifest on open/resume (no more than once per six hours), showing an in-app update popup, and downloading through Android Download Manager.
-- Android still requires user approval for installation; a normal sideloaded app cannot silently install itself.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
+- GitHub reports APK size 720,805 bytes and digest `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`.
+- Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
+- App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
+- Android requires user confirmation to install; do not promise silent installation.
 
 ### Signing continuity is critical
 
@@ -68,4 +71,4 @@ Expected debug output:
 
 ## Known caution
 
-The repository's current update workflow has a conditional signing path. Do not promise seamless in-place update until permanent signing continuity is verified against the currently installed public APK.
+The current published APK is a fresh-install release, not a verified seamless in-place update. Before a future release, configure and verify permanent signing continuity against the currently installed production APK. Never assume a new APK can update an older install unless Android accepts the matching signing certificate.
