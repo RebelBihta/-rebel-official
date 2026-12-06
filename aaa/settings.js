@@ -21,6 +21,6 @@ let quality=localStorage.getItem('rebel-gfx')||'balanced';if(!['performance','ba
 function apply(q){quality=q;localStorage.setItem('rebel-gfx',q);wrap.querySelectorAll('[data-quality]').forEach(b=>b.classList.toggle('selected',b.dataset.quality===q));window.dispatchEvent(new CustomEvent('rebel:qualitychange',{detail:{quality:q}}));if(typeof window.__rebelApplyQuality==='function')window.__rebelApplyQuality(q)}
 wrap.querySelectorAll('[data-quality]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.quality)));
 const fpsBtn=wrap.querySelector('#rebelFpsToggle');let showFps=localStorage.getItem('rebel-fps')==='1';function fpsMode(){fps.style.display=showFps?'block':'none';fpsBtn.textContent='FPS: '+(showFps?'ON':'OFF')}fpsBtn.addEventListener('click',()=>{showFps=!showFps;localStorage.setItem('rebel-fps',showFps?'1':'0');fpsMode()});fpsMode();
-let frames=0,last=performance.now();function tick(now){frames++;if(now-last>=1000){fps.textContent='FPS '+Math.round(frames*1000/(now-last));frames=0;last=now}requestAnimationFrame(tick)}requestAnimationFrame(tick);
+let renderedFrames=0,last=performance.now();window.__rebelAttachRenderer=(r)=>{if(r.__rebelFpsTracked)return;r.__rebelFpsTracked=true;const original=r.render.bind(r);r.render=(...args)=>{renderedFrames++;return original(...args)}};function tick(now){if(now-last>=1000){fps.textContent='FPS '+renderedFrames;renderedFrames=0;last=now}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 apply(quality);
 })();
