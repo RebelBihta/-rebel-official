@@ -415,3 +415,15 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - PWA cache target: `rebel-official-v54-device-optimization`.
 - Homepage includes the guarded `adsense.js` loader after `config.js`; the loader avoids duplicating the explicit AdSense head script.
 - CI and Pages deployment status must be checked on the PR; manual Android, PC and TV QA remains NOT RUN.
+
+
+## 7. REBEL Series Zone — 2026-12-07
+
+- User requested a dedicated web-series catalogue with all episodes available free online.
+- Implemented initial `series.html` on branch `feature/rebel-series-zone-v1`.
+- Scope is strictly legal/authorized free availability: official broadcaster/studio uploads, verified creator channels and ad-supported provider catalogues. No pirated mirrors, scraping, DRM bypass or hosted copies.
+- Initial curated set includes TVF Aspirants S1 and Kota Factory S1 (5 episodes each) and official MX Player by Prime Video playlists for Case Toh Banta Hai (13), Crimes Aaj Kal (34), Love Adhura (11), Badi Heroine Banti Hai (23), Highway Love (4), Hack Crimes Online (8), Sisterhood (4), Playground S4 (39), Battleground S1 (35), Hip Hop India S2 (18), Rise and Fall S1 (57), and Hustlers (2).
+- Counts are publisher playlist video counts observed during research, not guarantees that every item is a full episode or remains available. For MX collections spanning seasons, episode counts are not season counts.
+- Episode buttons perform a search within the official publisher's YouTube channel; they are not hardcoded direct video links. The page explicitly discloses this limitation and provider-controlled availability.
+- Official provider links include Prime Video Free with Ads, MX Player by Prime Video, TVF, TVF Play and Prasar Bharati WAVES.
+- Page must be validated, reviewed, and merged before being called live. Physical Android/PC/TV playback QA remains pending.

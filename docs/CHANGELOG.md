@@ -1,3 +1,12 @@
+## 2026-12-07 — REBEL Series Zone v1 (development branch)
+
+- Added a dedicated free/legal web-series discovery page with search, platform and genre filters.
+- Added official channel episode-finder links and curated TVF Season 1 episode guides plus official MX Player by Prime Video full-episode playlist collections.
+- Added Series navigation to Entertainment Home and homepage, sitemap entry and PWA shell cache.
+- Documented provider availability, regional/account restrictions, playlist count caveats and legal-source-only policy.
+- No paid API, backend, media hosting, scraping, DRM bypass or third-party media rehosting.
+- Branch: `feature/rebel-series-zone-v1`. Validation, PR review, merge, deployment and physical-device testing pending.
+
 ## 2026-12-06 — Unified My Entertainment Library v1 (development branch)
 
 - Rebuilt the existing My List page into a unified local-first library with All Saved, Movies, Anime, Music, Live TV and Recent views, search, sorting, counts and per-view clear controls.

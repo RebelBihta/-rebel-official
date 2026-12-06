@@ -2,7 +2,7 @@
 'use strict';
 const CACHE='rebel-official-v57-unified-library';
 const SHELL=[
- './','./index.html','./entertainment.html','./entertainment-home.css?v=1','./entertainment-home.js?v=1','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./source-studio.html','./music.html','./quotes.html',
+ './','./index.html','./entertainment.html','./series.html','./entertainment-home.css?v=1','./entertainment-home.js?v=1','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./source-studio.html','./music.html','./quotes.html',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./rebel-stream.html','./rebel-player.html','./live.html',
  './manifest.webmanifest','./app-icon.svg','./favicon.png','./logo.png','./profile.jpg','./banner.jpg',
  './style.css?v=4','./my-list.css?v=2','./my-list.js?v=2','./device-optimization.css?v=1','./device-optimization.js?v=1','./premium-ott.css?v=1','./ott-motion.js?v=1','./rebel-cinema-home.css?v=1','./rebel-cinema-home.js?v=1','./rebel-cinema-filters.css?v=1','./rebel-cinema-filters.js?v=1','./rebel-cinema-details.css?v=1','./rebel-cinema-details.js?v=3','./search.css?v=2','./search.js?v=2','./theme-studio.css?v=9','./theme-layouts.css?v=3','./rebel-v17.css?v=17','./realms-v18.css?v=18','./realms-v19.css?v=19','./rebel-aaa-showcase.css?v=1','./arcade-cinema.css?v=1','./arcade-nextgen.css?v=1','./theme-studio.js?v=10','./extras.css?v=4','./luxury.css?v=1','./rebel-v11.css?v=11','./rebel-v11.js?v=11',
