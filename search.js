@@ -48,6 +48,8 @@ const base=[
 {kind:'game',title:'Neon Drift',description:'Arcade racing game.',url:'neon-drift.html',keywords:'racing driving'},
 {kind:'game',title:'2048',description:'Number puzzle game.',url:'2048.html',keywords:'puzzle brain'},
 {kind:'game',title:'Flappy',description:'Classic arcade flying challenge.',url:'flappy.html',keywords:'arcade skill'},
+{kind:'game',title:'Target Strike',description:'Playable target-shooting reflex challenge.',url:'game-details.html?game=target-strike',keywords:'shooting aim targets'},
+{kind:'game',title:'Penalty Shootout',description:'Five-shot football penalty challenge.',url:'game-details.html?game=penalty-shootout',keywords:'sports football soccer'},
 {kind:'creator',title:'Quotes & Shayari',description:'Attitude, motivation and creator quotes.',url:'quotes.html',keywords:'shayari attitude status captions'},
 {kind:'creator',title:'Creator Studio',description:'Create drafts and publish approved REBEL content.',url:'creator-studio.html',keywords:'upload content posts drafts'},
 {kind:'creator',title:'Photography',description:'Visual stories and photography.',url:'photography.html',keywords:'photos camera images'},
