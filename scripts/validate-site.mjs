@@ -110,7 +110,8 @@ const cinemaDetails=fs.existsSync(path.join(root,'rebel-cinema-details.js'))?fs.
 if(!libraryPage.includes('my-list.css?v=2')||!libraryPage.includes('my-list.js?v=2')||!libraryPage.includes('data-tab="recent"'))errors.push('Unified My Library page or category controls are missing');
 for(const key of ['rebel-my-list-v1','rebel-anime-favourites-v1','rebelMusicFavouritesV1','rebel-live-favourites-v1','rebel-movie-recent-v1','rebel-anime-recent-v1','rebelMusicRecentV1','rebel-live-recent-v1','rebel-search-history-v2','rebel-entertainment-recent-v1'])if(!libraryJs.includes(key))errors.push('Unified My Library is missing existing local data source: '+key);
 if(!animeZone.includes('rebel-anime-favourites-v1')||!animeZone.includes('rebel-anime-recent-v1')||!animeZone.includes('anime-library-save'))errors.push('Anime save and recent-history integration is missing');
-if(!cinemaDetails.includes('rebel-movie-recent-v1'))errors.push('Cinema recently opened history is missing');
+if(!cinemaDetails.includes('rebel-movie-recent-v1')||!cinemaDetails.includes('resumeId'))errors.push('Cinema recent history or library resume handoff is missing');
+if(!libraryJs.includes('rebel-watch-')||!libraryPage.includes('data-tab="continue"'))errors.push('Continue Watching does not use actual saved cinema progress');
 if(!sw.includes('rebel-official-v57-unified-library')||!sw.includes('my-list.css?v=2')||!sw.includes('my-list.js?v=2'))errors.push('PWA shell is missing Unified My Library assets');
 if(!libraryCss.includes('prefers-reduced-motion')||!libraryCss.includes('focus-visible'))errors.push('Unified My Library accessibility styles are missing');
 
