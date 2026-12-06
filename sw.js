@@ -1,6 +1,6 @@
 /* REBEL OFFICIAL V11 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v43-cinema-filters';
+const CACHE='rebel-official-v44-netmirror-iframe-compat';
 const SHELL=[
  './','./index.html','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./source-studio.html','./music.html','./quotes.html',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./rebel-stream.html','./rebel-player.html','./live.html',
