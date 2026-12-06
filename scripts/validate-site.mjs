@@ -4,8 +4,18 @@ import { spawnSync } from 'node:child_process';
 
 const root=process.cwd();
 const ignored=new Set(['.git','node_modules']);
-const required=['index.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html'];
+const required=['index.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html'];
 const errors=[];
+
+const adsenseLoader=fs.existsSync(path.join(root,'adsense.js'))?fs.readFileSync(path.join(root,'adsense.js'),'utf8'):'';
+const siteConfig=fs.existsSync(path.join(root,'config.js'))?fs.readFileSync(path.join(root,'config.js'),'utf8'):'';
+if(!adsenseLoader.includes('adsbygoogle.js')||!adsenseLoader.includes('adsenseClientId'))errors.push('Guarded AdSense loader is missing or incomplete');
+if(!siteConfig.includes('adsenseClientId'))errors.push('AdSense publisher ID setting is missing from config.js');
+for(const page of ['index.html','rebel-journal.html']){const html=fs.existsSync(path.join(root,page))?fs.readFileSync(path.join(root,page),'utf8'):'';if(!html.includes('adsense.js'))errors.push('AdSense connection loader is not included in '+page);}
+for(const page of ['rebel-journal.html','privacy.html','terms.html'])if(!fs.existsSync(path.join(root,page)))errors.push('Missing AdSense readiness page: '+page);
+const journal=fs.existsSync(path.join(root,'rebel-journal.html'))?fs.readFileSync(path.join(root,'rebel-journal.html'),'utf8'):'';
+for(const topic of ['gaming-setup','mobile-reels','bike-checklist'])if(!journal.includes('id="'+topic+'"'))errors.push('REBEL Journal article missing: '+topic);
+
 const themePages=['index.html','gaming.html','arcade.html','realms.html','movies.html','music.html','quotes.html','creator-studio.html','reels.html','rebel-browser.html','about.html','anime.html','bike.html','community.html','contact.html','live.html','photography.html','profile.html','rebel-player.html','rebel-stream.html','social.html','source-studio.html','trailers.html','travel.html','download.html','realm.html','realm-game.html','realm-ops.html','rebel-city-3d.html','game-details.html','memory.html','search.html','offline.html'];
 for(const file of ['theme-studio.js','theme-studio.css','theme-layouts.css','sw.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing theme system file: '+file);
 const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(path.join(root,'theme-studio.js'),'utf8'):'';
