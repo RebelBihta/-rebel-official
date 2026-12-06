@@ -205,3 +205,12 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Kept the existing language and genre filters, official embed validation, and publisher-controlled playback model. No unofficial mirrors, invented episode IDs or unauthorised embeds were added.
 - Source: official MX Player by Prime Video channel video “Best Vdesi Drama's To Watch on Amazon MX Player | Golden Boy, Hear Me, Chrysalis, Lost In Love” (29 Nov 2025): https://www.youtube.com/watch?v=rIQkwaxKP7Q.
 - Current catalogue count: 59 entries (54 existing + 5 new).
+
+
+## 2026-12-07 — In-page official video playback
+
+- Added an in-page responsive YouTube privacy-enhanced player and episode selector to **Battleground Season 2**.
+- Five full episodes currently have individually verified official MX Player by Prime Video uploads and can be played without leaving REBEL SERIES ZONE: Episode 1 (YF1sodshzpk), Episode 2 (Oki_-U1Ucv4), Episode 9 (V3EPRxljdx0), Episode 10 (OYzakWDTOM4), Episode 11 (8Wub9Sg4h6E).
+- The episode selector changes the embedded player source and keeps an official watch-page fallback. Playback is still subject to YouTube's embed setting, ads and regional availability.
+- Other catalogue records remain official-source discovery links until their exact full-episode uploads and embed availability can be verified. No arbitrary stream extraction, mirrors or embed restriction bypass.
+- Source channel: MX Player by Prime Video, https://www.youtube.com/@MXbyPrimeVideo. Video references: https://www.youtube.com/watch?v=YF1sodshzpk ; https://www.youtube.com/watch?v=Oki_-U1Ucv4 ; https://www.youtube.com/watch?v=V3EPRxljdx0 ; https://www.youtube.com/watch?v=OYzakWDTOM4 ; https://www.youtube.com/watch?v=8Wub9Sg4h6E.
