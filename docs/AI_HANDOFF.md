@@ -288,3 +288,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - PWA cache target: `rebel-official-v30-goldmines-front-shortcut-v11`.
 - Files: `movies.html`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`.
 - CI, merge, Pages deployment and Android/desktop visual verification must be recorded separately; do not claim them passed until verified.
+
+- CI follow-up: the first PR validation run found two stale hard-coded V29 expectations in `scripts/validate-site.mjs`; updated both to the V30 cache name. Re-run the site-quality workflow against the corrected branch head before merge.
