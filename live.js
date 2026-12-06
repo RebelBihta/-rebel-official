@@ -30,7 +30,7 @@ function isYoutubeUrl(value) {
   try { const u=new URL(value); return u.protocol==='https:' && (u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be'); } catch (_) { return false; }
 }
 function parseGithubHindiM3U(text) {
-  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);
+  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/); const parsed=[]; let name='Live channel';
   for(const raw of lines){const line=raw.trim();if(!line)continue;
     if(line.startsWith('#EXTINF')){const comma=line.lastIndexOf(',');name=comma>=0?line.slice(comma+1).replace(/Ⓨ/g,'').trim():'Live channel';}
     else if(!line.startsWith('#')){
