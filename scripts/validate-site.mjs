@@ -28,6 +28,12 @@ if(!musicHub.includes("rebel:music-search"))errors.push('Music quick search is n
 if(!musicLibrary.includes("rebel:music-search"))errors.push('Song rows are missing in-page YouTube Music search actions');
 if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is missing its music-search event handler');
 if(!sw.includes('rebel-mini-browser.js?v=2')||!sw.includes('music-library.js?v=6'))errors.push('PWA shell is missing current V11 music assets');
+const goldminesPage=fs.existsSync(path.join(root,'goldmines.html'))?fs.readFileSync(path.join(root,'goldmines.html'),'utf8'):'';
+const goldminesJs=fs.existsSync(path.join(root,'goldmines.js'))?fs.readFileSync(path.join(root,'goldmines.js'),'utf8'):'';
+if(!goldminesPage.includes('goldmines.css?v=3')||!goldminesPage.includes('goldmines.js?v=3'))errors.push('Goldmines page asset versions are not current');
+if(!goldminesPage.includes('id="gm-search"')||!goldminesPage.includes('id="gm-filters"'))errors.push('Goldmines catalogue search/filter controls are missing');
+if(!goldminesJs.includes("search.addEventListener('input',render)")||!goldminesJs.includes('buildFilters()'))errors.push('Goldmines catalogue search or genre filtering is not wired');
+if(!sw.includes('rebel-official-v29-goldmines-catalogue-v11')||!sw.includes('goldmines.js?v=3'))errors.push('PWA shell is missing current Goldmines assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
 function walk(dir){
   const out=[];
