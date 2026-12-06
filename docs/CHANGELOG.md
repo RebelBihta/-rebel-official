@@ -51,3 +51,5 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Search implementation is on the V4 branch; PR CI and device/browser regression checks remain required. Not deployed.
 
 - Hardened Android release workflow on the V4 branch: added pull-request build trigger and blocked public `app-latest` publishing when permanent signing secrets are absent. Temporary-key builds remain CI artifacts only, preventing accidental replacement of the public APK with an incompatible signature.
+
+- Added installed-PWA update prompts: standalone users see Update Now / Later when a replacement service worker is waiting; Update Now activates the new worker and reloads the app. First install remains automatic, and `app-update.json` bypasses the service-worker cache.
