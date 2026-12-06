@@ -317,3 +317,15 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Bumped Goldmines JS asset to v5 and PWA shell to `rebel-official-v32-cinema-partner-catalogue-v11`; validator aligned.
 - The new IDs were matched to official verified channel video pages and full-movie listings. YouTube embedding, ads, sign-in and regional availability remain provider-controlled.
 - Manual Android/desktop playback and visual checks remain pending. Do not claim all embeds work until tested.
+
+
+## 2026-12-06 — V11 REBEL CINEMA expansion 2
+- Branch: `v11-cinema-expansion-2-20261206`, based on main `808055ec2b6321bd690d104855b3a7782b9aec9a`.
+- Added three more complete films published by verified Shemaroo rights-holder channels:
+  - Khiladi 786 (2012) — Shemaroo Movies — `JUeVsALVgU4`.
+  - Dhol (2007) — Shemaroo Movies — `j-MxmDFVuA4`.
+  - Deewane Huye Paagal (2005) — Shemaroo — `VYNLlBqMOgo`.
+- Added explicit studio attribution, corrected release years and cast metadata; existing 25 entries are retained.
+- Bumped `goldmines.js` to v6 and PWA shell to `rebel-official-v33-cinema-expansion-v11`; validator aligned.
+- All playback remains through official YouTube embed and external watch fallback. YouTube controls embed eligibility, ads, sign-in and region availability.
+- Automated CI, merge and Pages deployment pending; manual Android/desktop playback remains untested.
