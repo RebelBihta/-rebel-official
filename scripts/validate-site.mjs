@@ -33,7 +33,7 @@ const goldminesJs=fs.existsSync(path.join(root,'goldmines.js'))?fs.readFileSync(
 if(!goldminesPage.includes('goldmines.css?v=4')||!goldminesPage.includes('goldmines.js?v=6'))errors.push('Goldmines page asset versions are not current');
 if(!goldminesPage.includes('id="gm-search"')||!goldminesPage.includes('id="gm-filters"'))errors.push('Goldmines catalogue search/filter controls are missing');
 if(!goldminesJs.includes("search.addEventListener('input',render)")||!goldminesJs.includes('buildFilters()'))errors.push('Goldmines catalogue search or genre filtering is not wired');
-if(!sw.includes('rebel-official-v32-cinema-partner-catalogue-v11')||!sw.includes('goldmines.js?v=5')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
+if(!sw.includes('rebel-official-v33-cinema-expansion-v11')||!sw.includes('goldmines.js?v=6')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
 function walk(dir){
   const out=[];
