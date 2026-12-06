@@ -63,3 +63,5 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Expanded REBEL ARCADE from 19 to 21 browser games with playable Target Strike (Shooting) and Penalty Shootout (Sports), added game detail profiles and search entries, and added their pages/assets to the PWA shell.
 
 - Added the PWA registration/update client to the main visitor-facing pages so installed users continue to receive update prompts while navigating Music, Quotes, Arcade, Creator Studio, Search and media pages.
+
+- Final V4 website quality run `47627336575` passed for PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`, including the new Arcade games, Search index and PWA visitor-page integrations.
