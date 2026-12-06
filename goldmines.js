@@ -1,6 +1,5 @@
 (()=>{'use strict';
 const movies=[
-{id:'0DLIN6uYdLA',title:'Mersal',year:'2026',stars:'Thalapathy Vijay, Kajal Aggarwal, Samantha Ruth Prabhu',genre:'Action',tag:'NEW RELEASE'},
 {id:'2iyH4GMTO98',title:'Sembi',year:'2026',stars:'Kovai Sarala, Ashwin Kumar Lakshmikanthan',genre:'Drama',tag:'NEW RELEASE'},
 {id:'WAzAx_iQQt8',title:'My Dear Bhootham',year:'2026',stars:'Prabhu Deva, Ashwanth Ashokkumar, Remya Nambeesan',genre:'Comedy',tag:'FAMILY FANTASY'},
 {id:'zsLMsPSbHNY',title:'Raja The Great',year:'2026',stars:'Ravi Teja, Mehreen Pirzada, Prakash Raj',genre:'Action',tag:'BLOCKBUSTER'},
