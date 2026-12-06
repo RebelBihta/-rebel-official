@@ -371,7 +371,7 @@ class MainActivity : Activity() {
     }
 
     private fun showMore() {
-        val options = arrayOf("REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings")
+        val options = arrayOf("REBEL LIVE · TV & CRICKET", "REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings")
         AlertDialog.Builder(this).setTitle("Explore REBEL")
             .setItems(options) { _, which ->
                 when (which) {
