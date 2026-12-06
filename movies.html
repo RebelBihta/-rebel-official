@@ -231,6 +231,7 @@ html,body{overscroll-behavior-y:auto}
 <link rel="stylesheet" href="premium-ott.css?v=1">
 <link rel="stylesheet" href="rebel-cinema-home.css?v=1">
 <link rel="stylesheet" href="rebel-cinema-details.css?v=1">
+<link rel="stylesheet" href="rebel-cinema-filters.css?v=1">
 </head>
 <body>
 <header><div class="wrap"><nav aria-label="Main">
@@ -243,7 +244,8 @@ html,body{overscroll-behavior-y:auto}
 <main class="rm-page">
 <section class="rv17-bingr-hub" aria-labelledby="rv17-bingr-title"><span class="rv17-bingr-kicker">THE REBEL OFFICIAL × BINGR</span><h2 id="rv17-bingr-title">YOUR LIVE ENTERTAINMENT UNIVERSE.</h2><p>Browse Bingr’s live catalogue for current posters, search, title details and availability. REBEL’s featured picks below are a curated shortcut; the live catalogue opens directly on Bingr.</p><div class="rv17-bingr-links"><a class="primary" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN BINGR LIVE ↗</a><a href="https://bingr.st/explore" target="_blank" rel="noopener noreferrer">DISCOVER</a><a href="https://bingr.st/movies" target="_blank" rel="noopener noreferrer">MOVIES</a><a href="https://bingr.st/tv" target="_blank" rel="noopener noreferrer">TV SHOWS</a><a href="https://bingr.st/anime" target="_blank" rel="noopener noreferrer">ANIME</a><a href="https://bingr.st/sports" target="_blank" rel="noopener noreferrer">LIVE SPORTS</a></div></section>
 <div class="rm-head"><div class="rm-wordmark">REBEL <b>MOVIES</b></div><div class="rm-head-actions"><a class="rm-btn" href="index.html">← HOME</a><a class="rm-btn" href="source-studio.html">SOURCE STUDIO ⚙</a><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">FULL BINGR CATALOGUE ↗</a></div></div>
-<a class="rm-goldmines-shortcut" href="netmirror.html" aria-label="Open NetMirror portal inside REBEL Cinema"><span class="rm-gm-shortcut-icon" aria-hidden="true">▶</span><span class="rm-gm-shortcut-copy"><strong>OPEN NETMIRROR PORTAL</strong><small>Third-party catalogue · In-page embed compatibility test</small></span><span class="rm-gm-shortcut-arrow" aria-hidden="true">↗</span></a>\n<a class="rm-goldmines-shortcut" href="goldmines.html" aria-label="Watch Goldmines movies in REBEL Cinema"><span class="rm-gm-shortcut-icon" aria-hidden="true">▶</span><span class="rm-gm-shortcut-copy"><strong>WATCH GOLDMINES MOVIES</strong><small>Hindi-dubbed blockbusters · Official Goldmines collection</small></span><span class="rm-gm-shortcut-arrow" aria-hidden="true">↗</span></a>
+<a class="rm-goldmines-shortcut" href="netmirror.html" aria-label="Open NetMirror portal inside REBEL Cinema"><span class="rm-gm-shortcut-icon" aria-hidden="true">▶</span><span class="rm-gm-shortcut-copy"><strong>OPEN NETMIRROR PORTAL</strong><small>Third-party catalogue · In-page embed compatibility test</small></span><span class="rm-gm-shortcut-arrow" aria-hidden="true">↗</span></a>
+<a class="rm-goldmines-shortcut" href="goldmines.html" aria-label="Watch Goldmines movies in REBEL Cinema"><span class="rm-gm-shortcut-icon" aria-hidden="true">▶</span><span class="rm-gm-shortcut-copy"><strong>WATCH GOLDMINES MOVIES</strong><small>Hindi-dubbed blockbusters · Official Goldmines collection</small></span><span class="rm-gm-shortcut-arrow" aria-hidden="true">↗</span></a>
 
 <nav class="rm-nav" aria-label="Entertainment categories">
 <a class="active" href="#discover">DISCOVER</a><a href="my-list.html">MY LIST ♡</a><a href="trailers.html">TRAILERS</a><a href="reels.html">REELS</a><a href="anime.html">REBEL ANIME</a><a href="https://bingr.st/movies" target="_blank" rel="noopener">MOVIES ↗</a><a href="https://bingr.st/tv" target="_blank" rel="noopener">TV SHOWS ↗</a><a href="https://bingr.st/anime" target="_blank" rel="noopener">ANIME ↗</a><a href="https://bingr.st/sports" target="_blank" rel="noopener">LIVE SPORTS ↗</a><a href="https://bingr.st/explore" target="_blank" rel="noopener">EXPLORE ↗</a>
@@ -262,6 +264,12 @@ html,body{overscroll-behavior-y:auto}
 <section class="rm-section">
 <div class="rm-section-head"><div><h2>FIND YOUR NEXT WATCH</h2><p>Search the REBEL featured picks or open Bingr's full search.</p></div></div>
 <form class="rm-searchbar" id="rmSearch"><input id="rmQuery" type="search" placeholder="Search movies in this collection…" aria-label="Search movies"><button type="submit">SEARCH</button></form>
+<div class="rm-filter-panel" id="rmFilterPanel" aria-label="Filter featured movies">
+<div class="rm-filter-field"><label for="rmGenreFilter">GENRE</label><select id="rmGenreFilter"><option value="">All genres</option></select></div>
+<div class="rm-filter-field"><label for="rmYearFilter">RELEASE YEAR</label><select id="rmYearFilter"><option value="">All years</option></select></div>
+<div class="rm-filter-field"><label for="rmLanguageFilter">LANGUAGE</label><select id="rmLanguageFilter"><option value="">All languages</option></select></div>
+<div class="rm-filter-field"><label for="rmSortFilter">SORT BY</label><select id="rmSortFilter"><option value="featured">Featured order</option><option value="title">Title A–Z</option><option value="year-desc">Newest year</option><option value="year-asc">Oldest year</option></select></div>
+</div><div class="rm-filter-summary"><span id="rmFilterCount" aria-live="polite">Loading titles…</span><button type="button" id="rmFilterReset">CLEAR FILTERS ↺</button></div>
 </section>
 <section class="rm-section" id="trending">
 <div class="rm-section-head"><div><h2>REBEL FEATURED PICKS</h2><p>REBEL editorial picks. Open Bingr Live for current listings and posters.</p></div><a class="rm-see" href="https://bingr.st/movies" target="_blank" rel="noopener">VIEW ALL MOVIES ↗</a></div>
@@ -369,6 +377,7 @@ document.getElementById('rmClose').addEventListener('click',close);modal.addEven
 <script src="theme-studio.js?v=10" defer></script>
 <script src="pwa.js" defer></script>
 <script src="rebel-cinema-home.js?v=1" defer></script>
+<script src="rebel-cinema-filters.js?v=1" defer></script>
 <script src="rebel-cinema-details.js?v=1" defer></script>
 </body>
 </html>
