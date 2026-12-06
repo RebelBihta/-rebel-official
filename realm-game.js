@@ -10,7 +10,7 @@ const G={
 'dragon-duel':['Dragon Duel','DRAGON EMPIRE','Read the dragon stance and block or counter at the right time.','LEFT = BLOCK. RIGHT / ACTION = STRIKE.','duel'],
 'gravity-drift':['Gravity Drift','GALAXY X','Pilot through an asteroid field without collision.','Drag to steer, or use A-D / arrow keys.','drift'],
 'meteor-shield':['Meteor Shield','GALAXY X','Destroy meteors before they hit the orbital shield.','Tap/click falling meteors before they reach the bottom.','meteor'],
-'starget-strike':['Target Strike','COMBAT ARENA','Track moving targets and hit as many as possible before time runs out.','Tap or click the glowing targets. Misses cost a life.','shoot'],
+'target-strike':['Target Strike','COMBAT ARENA','Track moving targets and hit as many as possible before time runs out.','Tap or click the glowing targets. Misses cost a life.','shoot'],
 'penalty-shootout':['Penalty Shootout','SPORTS ARENA','Take five penalty shots and beat the moving goalkeeper.','Tap a spot inside the goal. Avoid the keeper.','penalty']
 };
 const key=new URLSearchParams(location.search).get('g')||'axe-throw',g=G[key]||G['axe-throw'],mode=g[4],$=id=>document.getElementById(id),cv=$('rg-canvas'),c=cv.getContext('2d'),W=900,H=500,store='rebel_realm_best_'+key;
