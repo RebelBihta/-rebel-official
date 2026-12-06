@@ -231,3 +231,20 @@ html[data-rebel-theme="liquid-glass"] .phead,html[data-rebel-theme="liquid-glass
 }
 @media(max-width:650px){html[data-rebel-theme] .phead{padding:30px 0}html[data-rebel-theme] .socials{grid-template-columns:1fr}html[data-rebel-theme] .gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html[data-rebel-theme] .socials .social{transition:none}html[data-rebel-theme] .socials .social:hover{transform:none}}
+
+
+/* V4 accessibility foundation: visible keyboard focus and reduced-motion support. */
+html[data-rebel-theme] :is(a,button,input,select,textarea,[tabindex]):focus-visible{
+  outline:3px solid var(--rebel-accent-2);
+  outline-offset:3px;
+  scroll-margin-block:6rem;
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-rebel-theme],html[data-rebel-theme] *,html[data-rebel-theme] *::before,html[data-rebel-theme] *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    transition-delay:0ms!important;
+  }
+}

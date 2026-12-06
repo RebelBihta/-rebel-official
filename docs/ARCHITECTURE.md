@@ -50,3 +50,15 @@ Do not assume that a configured integration is deployed, provisioned or working.
 4. Make focused changes and run the checks documented in `TESTING.md`.
 5. Update docs and `CHANGELOG.md` in the same change.
 6. Mark implementation, testing, merge and deployment as separate states.
+
+## V4 architecture additions (development branch)
+
+- **Search:** `search.html` + `search.js` use a curated static index for visitor pages, artists, songs and games, then merge published entries from `content/rebel-content.json`. The Android native search dialog opens this page inside the WebView.
+- **Creator publishing:** Creator Studio keeps local drafts and JSON backup/import/export. Optional live publishing sends only published entries to Cloudflare Worker `POST /api/content/publish`; the Worker validates the feed, creates a timestamped backup in `.rebel-backups/`, then commits `content/rebel-content.json` using a server-side GitHub token. Worker deployment and secrets are still required.
+- **Public content:** `content-feed.js` renders quote/Shayari entries on Quotes and music entries on Music. Search reads the same public JSON feed.
+- **Music:** `music-library.js` uses official YouTube privacy-enhanced embeds only for entries with approved video IDs; other tracks use official provider links. Queue transport, shuffle, favourites and recent history are client-side.
+- **Arcade:** `realm-game.js` now includes Target Strike and Penalty Shootout in addition to the existing mini-games. `game-details.js` supplies device/controls profiles.
+- **PWA updates:** `pwa.js` detects waiting service workers in installed standalone apps and asks before activation; `sw.js` waits for SKIP_WAITING and fetches `app-update.json` network-only. The shell cache includes Search, Music, Creator Studio and Arcade assets.
+- **Native APK updates:** `app-update.json` includes `installMode`. `fresh-install` is the safe current mode; `in-place` is permitted only after permanent signing continuity is verified. Android CI blocks public release when permanent signing secrets are absent.
+
+These V4 additions are on `release/big-update-v4` / PR #86 and are not yet deployed to production.

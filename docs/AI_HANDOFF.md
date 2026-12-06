@@ -132,3 +132,35 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 6. Prefer free/open solutions and explain costs before adding them.
 7. Make reviewable changes; do not force-push or delete history.
 8. Keep this handoff, inventory, guides and changelog updated continuously.
+
+## 8. Active V4 development — 2026-12-06
+
+- Development branch: `release/big-update-v4`; keep production `main` unchanged until review and verification.
+- Master scope and acceptance criteria: `docs/BIG_UPDATE_V4_MASTER_PLAN.md`.
+- Implemented on the V4 branch: Android updater now understands `installMode=fresh-install|in-place`; current `app-update.json` explicitly remains `fresh-install` because the published APK signing key was rotated. The in-place path requests Android's install-from-this-source permission and launches the package installer after download.
+- Android CI run `47625851713` completed successfully for updater commit `e42ed34236d3996c351018ab6510d72a06217262`; artifact `15977881174` passed ZIP integrity. Extracted APK SHA-256: `96a5d9c9276828cfa2889c2d9a76ff68aa2555ec283c4fdae8ffee2cf0424527`. CI used the fresh-install signing path; this is not a public release. Physical-device testing remains pending. Do not set manifest mode to `in-place` until permanent signing key continuity is verified against the installed production APK.
+- Creator Studio retains device-local drafts, JSON import/export and public-feed reading, and now has an optional authenticated publish client. `cloudflare-worker/rebel-admin.js` adds `POST /api/content/publish`, which validates the content schema, backs up `content/rebel-content.json`, then commits the new feed. The Worker must be deployed with its existing `ADMIN_PASSWORD`, `GITHUB_TOKEN`, `SITE_ORIGIN`, `GITHUB_OWNER`, `GITHUB_REPO` and `GITHUB_BRANCH` configuration before this can work live. No Worker deployment or secret configuration has been performed from this chat. The password is request-only and is not stored by Creator Studio. Do not expose GitHub tokens or admin credentials in client-side code.
+- Music has artist/provider discovery and a local media player foundation. Only user-owned/licensed/public-domain tracks may be hosted and played directly; third-party catalogue tracks must use authorized provider links/embeds.
+- Continue by reviewing the V4 master plan, running site quality and Android CI, then implementing and testing each connected feature without claiming completion prematurely.
+
+- Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; JavaScript syntax, JSON and local references passed. Android CI run `47625851713` also passed. The Creator Studio Worker source/UI are still not deployed or tested against live Cloudflare secrets.
+
+- V4 now includes `search.html` / `search.js` / `search.css`: local search covers key pages, artist/song discovery, arcade/gaming and the public Creator Studio content feed. Homepage navigation and the Android app search dialog route to it. `sitemap.xml` and `sw.js` include the new search experience. Verify CI and test search on mobile before release.
+
+- PWA update lifecycle is now implemented in V4: installed standalone PWA users receive Update Now / Later when a new service worker waits; user confirmation sends `SKIP_WAITING`, and the app reloads on controller change. The worker bypasses cache for `app-update.json`. Browser visitors are not shown the update dialog. Physical PWA install/update testing remains pending.
+
+- V4 Music implementation now adds official YouTube in-page embeds for additional library entries and caches Music hub/library assets in the PWA shell. The player uses the privacy-enhanced YouTube embed host; tracks without an approved embed still use official provider links. Test actual embed availability and mobile playback before release; no music files are copied into the repository.
+
+- The PWA manifest now adds direct Search and Creator Studio shortcuts. Internal search includes the current artist roster and featured song list; the PWA service-worker cache includes Search, Creator Studio and Music assets.
+
+- Public Creator Studio feed rendering is wired to Quotes/Shayari (quotes.html) and Music (music.html has the #music feed container). End-to-end visibility still depends on publishing content/rebel-content.json through a deployed Worker or manual repository update.
+
+- Arcade V4 adds Target Strike and Penalty Shootout through the shared canvas mini-game engine. They are included in arcade.html filters, game-details.js, search.js and PWA offline cache. Verify both games on touch and mouse before release.
+
+- The PWA update client has been added to the main visitor-facing pages, including Search, Music, Quotes, Arcade, Creator Studio, game details, media and profile pages; verify there are no duplicate pwa.js tags during final HTML audit.
+
+- Latest website quality run `47627336575` passed for V4 PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`. It covers JavaScript syntax, JSON and local page references after the Search, Music, Arcade and PWA updates.
+
+- REBEL Music now includes previous/next transport, shuffle, upcoming queue preview, favourites and recently-played history/filter. Recent and favourites data are local to the device. Verify player control behavior and YouTube embed playback on mobile.
+
+- Latest V4 CI evidence: Android run `47627536630` passed; artifact `15978067630` passed ZIP integrity. Extracted APK SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094` (temporary-key CI artifact only, not a public release). Website quality run `47627536631` passed after the latest Music queue, Arcade and PWA edits.

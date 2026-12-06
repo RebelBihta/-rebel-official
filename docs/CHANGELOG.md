@@ -28,3 +28,45 @@ This log records repository/documentation changes. Feature completion and deploy
 ## Earlier releases
 
 Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTES.txt`, `V5_3_NOTES.txt`, `V5_4_NOTES.txt`, `V5_5_NOTES.txt` and in `android-app/RELEASE_NOTES_V3.md`. Read the original notes for their claims; do not treat them as independent test evidence.
+
+## 2026-12-06 — V4 Big Update foundation (development branch)
+
+- Created development branch `release/big-update-v4`; production `main` remains unchanged.
+- Added `docs/BIG_UPDATE_V4_MASTER_PLAN.md` as the single source of truth for the Website + Android V4 scope, acceptance criteria, delivery sequence and release gates.
+- Improved Android updater to read a validated `installMode` from `app-update.json`: `fresh-install` keeps the uninstall warning; `in-place` opens Android's package installer and handles the per-source install permission flow.
+- Added `installMode: fresh-install` and official release page metadata to the current update manifest. This preserves the current release's verified signing-key limitation; it does not claim seamless updating.
+- Added visible keyboard-focus styling and reduced-motion support to the shared Theme Studio stylesheet used by the main visitor-facing page set.
+- Android CI run `47625851713` completed successfully for commit `e42ed34236d3996c351018ab6510d72a06217262`; APK artifact `15977881174` was downloaded and ZIP integrity checked. Extracted APK size: 721,241 bytes; SHA-256: `96a5d9c9276828cfa2889c2d9a76ff68aa2555ec283c4fdae8ffee2cf0424527`.
+- CI used the fresh-install signing path on the feature branch; the permanent-signed release step was skipped. This is a CI build artifact, not a public release.
+- **Verification status:** Android CI build PASSED; physical-device install/update and accessibility checks remain pending. Website changes are not deployed.
+
+- Added a validated `POST /api/content/publish` route to the existing Cloudflare Worker; it validates published quotes/Shayari/music entries, backs up the prior feed, and updates `content/rebel-content.json` through the server-side GitHub token.
+- Added secure-publish controls to Creator Studio. The Worker URL may be saved locally; the admin password is sent only over HTTPS for the request and is not persisted. Manual JSON backup/export remains available.
+- **Deployment status:** Worker source and UI are committed on the V4 branch only. Cloudflare Worker deployment and secret configuration have not been performed; cross-device publishing is not yet live.
+
+- Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; repository JavaScript syntax, JSON and local page references validated successfully, including the new Creator Studio client and Worker code.
+
+- Added internal REBEL Search across key website destinations, music discovery, gaming and the published Creator Studio feed; added homepage navigation, sitemap entry and PWA shell caching.
+- Routed the Android app's search dialog to the same internal REBEL Search page instead of sending users to an external Google results page.
+- Search implementation is on the V4 branch; PR CI and device/browser regression checks remain required. Not deployed.
+
+- Hardened Android release workflow on the V4 branch: added pull-request build trigger and blocked public `app-latest` publishing when permanent signing secrets are absent. Temporary-key builds remain CI artifacts only, preventing accidental replacement of the public APK with an incompatible signature.
+
+- Added installed-PWA update prompts: standalone users see Update Now / Later when a replacement service worker is waiting; Update Now activates the new worker and reloads the app. First install remains automatic, and `app-update.json` bypasses the service-worker cache.
+
+- Expanded REBEL Music's in-page player with seven additional official YouTube video embeds for tracks that were previously marked unavailable; other tracks retain official provider links. Updated Music page messaging and PWA cache entries for the hub/library assets.
+
+- Added PWA home-screen shortcuts for Search and Creator Studio, and expanded the internal search index with the remaining artist names and current featured song titles.
+
+- Connected published Creator Studio feed items to the public Quotes/Shayari and REBEL Music pages so authenticated publishing has visible website destinations.
+
+- Expanded REBEL ARCADE from 19 to 21 browser games with playable Target Strike (Shooting) and Penalty Shootout (Sports), added game detail profiles and search entries, and added their pages/assets to the PWA shell.
+
+- Added the PWA registration/update client to the main visitor-facing pages so installed users continue to receive update prompts while navigating Music, Quotes, Arcade, Creator Studio, Search and media pages.
+
+- Final V4 website quality run `47627336575` passed for PR head `968a9076cdacb0cbf1d44f4f2fbbde9fc5fc5155`, including the new Arcade games, Search index and PWA visitor-page integrations.
+
+- Upgraded REBEL Music player with previous/next playback, shuffle, upcoming queue preview, favourites and recently-played filtering/history.
+
+- Latest V4 Android CI run `47627536630` passed; temporary-key APK artifact `15978067630` passed ZIP integrity. Extracted APK: 721,185 bytes, SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094`. It is a feature-branch CI artifact, not a public release APK.
+- Latest website quality run `47627536631` passed for the Search, Music queue, Arcade and PWA updates.

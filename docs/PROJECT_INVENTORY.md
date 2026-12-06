@@ -1,7 +1,7 @@
 # Project Inventory
 
 Repository: https://github.com/RebelBihta/-rebel-official
-Branch inspected: `main`
+Baseline inspected: `main` (2026-12-06); active development branch: `release/big-update-v4`
 Inspection date: 2026-12-06
 Git tree entries: 219 (recursive tree response, not truncated).
 
@@ -66,3 +66,14 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - [ ] Run Android build from the canonical source tree.
 - [ ] Test website and APK on real devices.
 - [ ] Verify permanent Android signing-key continuity before future in-place update releases.
+
+## V4 branch additions
+
+- New global discovery page: `search.html`, `search.js`, `search.css`; homepage and Android native search route into it.
+- New playable Arcade entries: Target Strike (Shooting) and Penalty Shootout (Sports); library count is now 21.
+- Music player now includes queue transport, shuffle, favourites and recently-played history; several official in-page video embeds were added.
+- Creator Studio has optional authenticated Worker publishing; deployment still requires Cloudflare secrets and is not live yet.
+- PWA update prompt, Search/Music/Arcade cache assets and Search/Creator Studio home-screen shortcuts added.
+- Android updater supports install modes; public release is still fresh-install only until permanent signing is configured.
+- V4 CI evidence: website quality run `47627536631` passed; Android build run `47627536630` passed. Temporary-key APK artifact `15978067630` is not a public release.
+- V4 implementation and remaining gates: [Big Update Master Plan](BIG_UPDATE_V4_MASTER_PLAN.md).

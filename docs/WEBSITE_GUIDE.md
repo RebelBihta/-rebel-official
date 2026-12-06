@@ -22,6 +22,20 @@ Key entry points:
 - `manifest.webmanifest`, `sw.js`, `pwa.js`, `offline.html` — PWA/offline support
 - `sitemap.xml`, `robots.txt` — search crawler configuration
 
+## REBEL Arcade additions
+
+- The 21-card browser game library includes the Shooting and Sports filters with playable Target Strike and Penalty Shootout mini-games.
+- Both games use the shared canvas engine, support touch/mouse input, keep local personal bests and are linked through game detail pages.
+- PWA shell includes Arcade, game-detail and realm-game pages plus their required local assets for offline opening after caching.
+
+## REBEL Music playback
+
+- `music-library.js` provides the searchable song list, favourites and in-page playback for entries with verified official YouTube video IDs using the YouTube privacy-enhanced embed host.
+- The in-page player has previous/next transport, a shuffle toggle, an upcoming queue preview, favourites and a recently-played filter; recent history is stored locally on the device.
+- Published Creator Studio quotes/Shayari render in quotes.html; published music entries render in the dedicated #music feed region on music.html.
+- Tracks without an approved in-page video ID continue to offer official provider search links; never scrape/download protected tracks or claim every catalogue entry is hosted by REBEL.
+- Service-worker shell caching includes the Music hub and library assets, but audio/video streams are not cached.
+
 ## Main content areas observed in repository
 
 Creator/profile: About, Profile, Contact, Social, Photography, Bike, Travel and Quotes.
@@ -33,6 +47,20 @@ Gaming: Gaming, Arcade, Game Details, Realms, AAA showcase and individual games 
 Creator/admin: Creator Studio, Source Studio, Admin, Memory and Community.
 
 This is a source-tree inventory, not a statement that every external feed, embedded title or backend feature is fully operational.
+
+## Installed PWA updates
+
+- `pwa.js` detects a waiting service worker in an installed standalone PWA and presents an Update Now / Later prompt.
+- The PWA registration/update client is included on the main visitor pages (including Search, Music, Quotes, Arcade, Creator Studio, game details and media pages) so navigation does not drop the update prompt lifecycle.
+- `sw.js` waits for the user's Update Now action before activating an existing app's replacement worker, then the PWA reloads under the new controller.
+- The APK release manifest is fetched network-only by the service worker so update metadata is not stuck in an old cache.
+- First install remains automatic; browser visitors are not shown the installed-app update dialog.
+
+## Unified search
+
+- `search.html`, `search.css` and `search.js` provide the internal search experience for pages, music discovery, games and published Creator Studio feed entries.
+- Homepage navigation links to Search; the Android app's native search dialog opens this same internal page.
+- `sitemap.xml` and the PWA service-worker shell include the search page and its assets.
 
 ## Theme system
 
