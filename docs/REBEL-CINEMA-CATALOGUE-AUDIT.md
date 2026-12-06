@@ -130,3 +130,12 @@ Also corrected original theatrical years and added Goldmines publisher attributi
 - **Fidaa**: historical reporting identifies an Aditya Movies official upload; current video ID and present availability were not independently verified in this pass. Keep flagged.
 - **Sivaji: The Boss**: no sufficiently reliable exact rights-holder upload was verified in this pass. Keep flagged.
 - Do not describe these five titles as all newly verified. Two entries are now source-attributed/currently linked; three remain unresolved. Official-channel upload does not guarantee ongoing availability in every region.
+
+
+## 2026-12-07 — REBEL SERIES ZONE expansion
+
+- Added **Battleground — Season 2** to `series.html` using the official MX Player by Prime Video channel's full-episode uploads.
+- Twelve full episodes were individually surfaced in the current official-channel search result; the catalogue labels this as `12 episodes identified`, not as a guarantee that the season is complete.
+- Episode actions route to the official publisher channel search, and the provider controls availability, region access and ordering.
+- Discovery source: https://www.youtube.com/@MXbyPrimeVideo
+- Free-only policy retained: no paid-only exclusives, piracy portals, mirrors or rehosted streams are added.
