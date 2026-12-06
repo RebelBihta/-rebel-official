@@ -13,7 +13,7 @@ Premium Android shell for the official REBEL website.
 - Website content and third-party playback still require internet and provider embedding permission. This app does not bypass provider restrictions or DRM.
 
 ## In-app updates
-The app checks `app-update.json` on the REBEL website every six hours while online. When a newer `versionCode` is published, it offers an in-app update dialog, downloads the official APK through Android Download Manager, and opens Android's package installer after the user grants the standard unknown-app install permission. The user always confirms the Android installation.
+The app checks `app-update.json` on the REBEL website every six hours while online. When a newer `versionCode` is published, it offers an in-app update dialog, downloads the official APK through Android Download Manager, and opens Android's package installer after the user grants the standard unknown-app install permission. The user always confirms the Android installation. A persistent signing key is required for seamless in-place updates; the current GitHub Actions debug build uses a temporary debug certificate, so install-over-existing-app compatibility must be confirmed before treating this as a production updater.
 
 ## Build and test
 GitHub Actions workflow: **Build REBEL Android App**. A push affecting `android-app/**` runs a Java 17 / Gradle 8.9 debug build. Download artifact **REBEL-OFFICIAL-Android-APK** after the workflow succeeds.

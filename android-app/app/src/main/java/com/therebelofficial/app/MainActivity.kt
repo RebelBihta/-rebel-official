@@ -297,10 +297,10 @@ class MainActivity : Activity() {
         updateReceiverRegistered = true
     }
 
-    private fun checkForAppUpdate() {
+    private fun checkForAppUpdate(force: Boolean = false) {
         if (!isOnline()) return
         val lastCheck = prefs.getLong("rebel_update_last_check", 0L)
-        if (System.currentTimeMillis() - lastCheck < 6L * 60L * 60L * 1000L) return
+        if (!force && System.currentTimeMillis() - lastCheck < 6L * 60L * 60L * 1000L) return
         prefs.edit().putLong("rebel_update_last_check", System.currentTimeMillis()).apply()
 
         Thread {
@@ -514,7 +514,7 @@ class MainActivity : Activity() {
     }
 
     private fun showSettings() {
-        val options = arrayOf("Choose app theme", "My Favourites", "Reload current page", "Clear cached website files", "About REBEL OFFICIAL")
+        val options = arrayOf("Choose app theme", "My Favourites", "Reload current page", "Clear cached website files", "Check for app updates", "About REBEL OFFICIAL")
         AlertDialog.Builder(this).setTitle("App Settings")
             .setItems(options) { _, which ->
                 when (which) {
@@ -525,7 +525,8 @@ class MainActivity : Activity() {
                         webView.clearCache(true)
                         Toast.makeText(this, "Website cache cleared", Toast.LENGTH_SHORT).show()
                     }
-                    4 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
+                    4 -> checkForAppUpdate(true)
+                    5 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
                         .setMessage("Premium entertainment app\nVersion ${BuildConfig.VERSION_NAME}\nMovies • Music • Gaming • Creator Universe")
                         .setPositiveButton("OK", null).show()
                 }
@@ -648,6 +649,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         installPendingUpdateIfAllowed()
+        checkForAppUpdate()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
