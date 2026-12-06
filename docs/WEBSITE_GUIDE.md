@@ -169,3 +169,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Genre and year options are generated from the existing card metadata. Language filtering is automatically enabled when `data-language` tags exist; current featured cards do not provide language tags, so the language control clearly reports that metadata is unavailable rather than guessing.
 - Added a live result count, clear-filters control and a no-results state. The filters operate on the local featured collection; the full Bingr catalogue remains an external destination.
 - Added `rebel-cinema-filters.css` and `rebel-cinema-filters.js`; advanced the service-worker shell to cache v43 and included both assets.
+
+
+## REBEL CINEMA authorized source-to-player handoff — 2026-12-06
+
+- The title details panel now has a dedicated **Play in REBEL Player** action. It opens the existing native player modal for that exact catalogue card and loads the matching movie ID from `movie-sources.json`.
+- Source selection, MP4/HLS playback, subtitle tracks, resume position, fullscreen and provider fallback continue to use the existing player implementation; no second player or duplicate source store was introduced.
+- The manifest remains intentionally empty until the owner adds direct HTTPS MP4/HLS URLs they own or are explicitly authorized to stream through Source Studio. A provider/watch-page URL is not accepted as a native media source.
+- If no authorized source exists, the player clearly reports that none is configured and retains the external provider option. No third-party stream extraction, proxying, DRM bypass or re-hosting is performed.
+- Updated the PWA shell and advanced its cache to v45; updated the site validator and this guide.
