@@ -18,17 +18,11 @@ Git tree entries: 219 (recursive tree response, not truncated).
 
 ## Website pages found
 
-`2048.html`, `aaa/apocalypse.html`, `aaa/battle-royale.html`, `aaa/index.html`, `aaa/legends.html`, `aaa/motorsport.html`, `aaa/strike.html`, `aaa/universe.html`, `about.html`, `admin.html`, `anime.html`, `arcade.html`, `bike.html`, `community.html`, `contact.html`, `creator-studio.html`, `download.html`, `flappy.html`, `game-details.html`, `gaming.html`, `index.html`, `live.html`, `memory.html`, `movies.html`, `music.html`, `neon-drift.html`, `offline.html`, `photography.html`, `police-escape.html`, `profile.html`, `quotes.html`, `reaction.html`, `realm-game.html`, `realm-ops.html`, `realm.html`, `realms.html`, `rebel-browser.html`, `rebel-city-3d.html`, `rebel-player.html`, `rebel-stream.html`, `reels.html`, `snake.html`, `social.html`, `source-studio.html`, `street-racer.html`, `tic-tac-toe.html`, `traffic-dodge.html`, `trailers.html`, `travel.html`.
+The current Pages snapshot includes 68 HTML pages, including nested AAA, game, app and documentation pages. See the repository tree for the full list. The main top-level pages include `index.html`, `about.html`, `admin.html`, `anime.html`, `arcade.html`, `bike.html`, `community.html`, `contact.html`, `creator-studio.html`, `gaming.html`, `live.html`, `memory.html`, `movies.html`, `music.html`, `photography.html`, `profile.html`, `quotes.html`, `realms.html`, `rebel-player.html`, `rebel-stream.html`, `reels.html`, `social.html`, `source-studio.html`, `trailers.html`, and `travel.html`.
 
-## Historical ZIP archives found at repository root
+## Historical ZIP archives
 
-| Filename | GitHub-reported size (bytes) | Git blob SHA |
-|---|---:|---|
-| `the_rebel_official_vip5.zip` | 335,920 | `000d4f4a299acb3045e0c341abcd92a632c963f5` |
-| `the_rebel_official_vv6.zip` | 131,125 | `87f8c9094e67002ea66f2ebecaf788bc4bed5961` |
-| `the_rebel_official_vvs.zip` | 541,399 | `9ac9a42bdf130608d4b82afb1661fde083c50ad9` |
-
-These are Git blob identifiers, **not SHA-256 checksums**. Archive contents, buildability and relationship to V5.3/V10 must be inspected before assigning release labels. Preserve all three files unchanged.
+The three root archives were inspected and passed ZIP integrity checks. Exact SHA-256 values, entry counts and uncompressed sizes are in [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md). The files are older website snapshots; their filenames do not prove exact release dates. Preserve them unchanged.
 
 ## Android configuration found
 
@@ -44,22 +38,31 @@ These are Git blob identifiers, **not SHA-256 checksums**. Archive contents, bui
 - Release tag: `app-latest`
 - Release page: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
 - Release date: 2026-12-06
-- Asset referenced by `app-update.json`: `REBEL-OFFICIAL.apk`
-- Asset size: 720,805 bytes
+- Asset: `REBEL-OFFICIAL.apk`, 720,805 bytes
 - GitHub asset digest: `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`
 - Direct asset URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
-- Release body explicitly says this is a fresh-install release and old app must be uninstalled first because the signing key is rotated.
-- The same release also contains `app-debug.apk` (925,696 bytes); the website update manifest does not point to that debug asset.
-- `app-update.json` currently declares versionCode 7 / versionName 3.1.0 and points to `REBEL-OFFICIAL.apk`.
+- Release body says fresh-install only because signing key is rotated.
+- `app-update.json` declares versionCode 7 / versionName 3.1.0 and points to this asset.
 
-The digest above is the GitHub Release asset SHA-256 reported by GitHub. The APK has not been installed/tested on a physical device in this audit.
+The APK has not been installed/tested on a physical device in this audit.
+
+## Verified workflow artifacts and fresh snapshot
+
+See [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md) for the full evidence, checksums and artifact IDs.
+
+- Latest website Pages artifact ID `15977202339`, source commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`.
+- Android APK workflow artifact ID `15976802337`, from feature branch `fix/native-apk-update-popup`; do not confuse it with the public release APK.
+- Fresh ZIP `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06.zip` created locally, 3,582,886 bytes, SHA-256 `df94645024e592691eb526745b9e260942916b9b974987961c31c53f416743ec`.
+- The snapshot passed ZIP integrity testing.
+- `node scripts/validate-site.mjs` passed: 51 JS files, 5 JSON files, local references in 68 HTML pages.
+
+Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; it omits `.git` and `.github/workflows/`. The complete editable repository remains GitHub main. The binary ZIP is not yet uploaded to a permanent GitHub Release.
 
 ## Follow-up audit
 
-- [ ] Download and inspect each ZIP; record internal file list and SHA-256.
-- [ ] Determine which archive is the authoritative website snapshot and whether any Android source/app package is included.
-- [ ] Inspect all nested directories and assets to document exact page/module ownership.
-- [ ] Inspect latest GitHub Actions runs.
+- [ ] Inspect latest GitHub Actions workflow run results.
 - [ ] Verify GitHub Pages and Cloudflare deployment configuration.
-- [ ] Run site validator and Android build.
+- [ ] Verify external Supabase/Cloudflare deployments.
+- [ ] Run Android build from the canonical source tree.
 - [ ] Test website and APK on real devices.
+- [ ] Verify permanent Android signing-key continuity before future in-place update releases.
