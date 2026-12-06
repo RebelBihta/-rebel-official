@@ -24,7 +24,10 @@ const movies=[
 {id:'ZhYM-Dk-lNM',title:'Oh My Love Guru (Oh My Kadavule)',year:'2020',stars:'Ashok Selvan, Ritika Singh, Vijay Sethupathi',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'Y45W4L79YSY',title:'Aranmanai 3',year:'2021',stars:'Arya, Sundar C, Raashii Khanna, Andrea Jeremiah',genre:'Horror',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'jA3nu18WxLo',title:'Raja Hindustani',year:'1996',stars:'Aamir Khan, Karisma Kapoor',genre:'Romance',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
-{id:'JtRBRHIiDdg',title:'Singham Returns',year:'2014',stars:'Ajay Devgn, Kareena Kapoor Khan',genre:'Action',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'}
+{id:'JtRBRHIiDdg',title:'Singham Returns',year:'2014',stars:'Ajay Devgn, Kareena Kapoor Khan',genre:'Action',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
+{id:'JUeVsALVgU4',title:'Khiladi 786',year:'2012',stars:'Akshay Kumar, Asin, Mithun Chakraborty',genre:'Action',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
+{id:'j-MxmDFVuA4',title:'Dhol',year:'2007',stars:'Sharman Joshi, Tusshar Kapoor, Kunal Khemu, Rajpal Yadav',genre:'Comedy',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
+{id:'VYNLlBqMOgo',title:'Deewane Huye Paagal',year:'2005',stars:'Akshay Kumar, Shahid Kapoor, Suniel Shetty, Rimi Sen',genre:'Comedy',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo'}
 ];
 const $=id=>document.getElementById(id),grid=$('gm-grid'),search=$('gm-search'),empty=$('gm-empty'),filters=$('gm-filters'),player=$('gm-player-shell'),now=$('gm-now-title'),close=$('gm-close-player'),officialLink=$('gm-official-link');
 let activeGenre='All';

@@ -209,3 +209,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Bumped `goldmines.js` to v5 and PWA shell to `rebel-official-v32-cinema-partner-catalogue-v11`; updated automated validator expectations.
 - No video files are downloaded or rehosted. YouTube controls playback, ads, embed eligibility, account gates and regional availability.
 - Status: branch implementation; CI, merge, Pages deployment and manual Android/desktop checks pending.
+
+
+## 2026-12-06 — V11 REBEL CINEMA expansion 2
+- Added three additional verified full-movie uploads from Shemaroo rights-holder channels: Khiladi 786 (2012), Dhol (2007), and Deewane Huye Paagal (2005).
+- Recorded correct release years, principal cast and source-studio attribution for each new card; preserved all existing catalogue entries.
+- Refreshed Goldmines JS to v6 and PWA shell to v33; aligned the automated validator.
+- No film files are downloaded or rehosted; playback remains through official YouTube embeds and official-watch fallback.
+- Status: implementation branch; CI, merge, Pages deployment and manual device checks pending.
