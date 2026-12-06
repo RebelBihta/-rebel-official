@@ -6,7 +6,7 @@ on:
       - 'android-app/**'
       - '.github/workflows/android-app.yml'
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,3 +36,15 @@ jobs:
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+      - name: Publish latest APK download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-latest
+          name: REBEL OFFICIAL Android - Latest
+          target_commitish: main
+          body: |
+            Latest installable Android build of The REBEL Official app.
+            Download REBEL-OFFICIAL.apk and install it on your Android device.
+          files: android-app/app/build/outputs/apk/debug/app-debug.apk
+          overwrite_files: true
+          make_latest: true
