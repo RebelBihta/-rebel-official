@@ -213,6 +213,16 @@ html,body{overscroll-behavior-y:auto}
 .rm-smart-player:fullscreen video{max-height:calc(100vh - 100px);width:100%}
 @media(max-width:600px){.rm-watch-top{align-items:flex-start;flex-direction:column}.rm-smart-player video{max-height:60vh}.rm-player-tools{align-items:flex-start;flex-direction:column}}
 
+
+/* Compact Goldmines shortcut at the top of REBEL MOVIES */
+.rm-goldmines-shortcut{display:flex;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0 0 14px;padding:10px 14px;border:1px solid #315274;border-radius:8px;background:linear-gradient(100deg,#142b43,#0d1b2b);color:#f5f8ff;text-decoration:none;box-shadow:0 8px 24px #0004;transition:transform .2s,border-color .2s}
+.rm-goldmines-shortcut:hover{transform:translateY(-2px);border-color:#d7bd83}
+.rm-gm-shortcut-icon{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#d8a84e,#8b5422);color:#111;font-size:12px}
+.rm-gm-shortcut-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rm-gm-shortcut-copy strong{font-size:10px;letter-spacing:.12em;font-weight:900}
+.rm-gm-shortcut-copy small{color:#a9bbce;font-size:9px;line-height:1.4}
+.rm-gm-shortcut-arrow{margin-left:8px;color:#e4c47e;font-size:16px}
+@media(max-width:480px){.rm-goldmines-shortcut{width:100%;padding:9px 11px}.rm-gm-shortcut-copy strong{font-size:9px}.rm-gm-shortcut-copy small{font-size:8px}}
 </style>
   <link rel="stylesheet" href="rebel-cinema-v15.css?v=15">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
@@ -230,6 +240,7 @@ html,body{overscroll-behavior-y:auto}
 <main class="rm-page">
 <section class="rv17-bingr-hub" aria-labelledby="rv17-bingr-title"><span class="rv17-bingr-kicker">THE REBEL OFFICIAL × BINGR</span><h2 id="rv17-bingr-title">YOUR LIVE ENTERTAINMENT UNIVERSE.</h2><p>Browse Bingr’s live catalogue for current posters, search, title details and availability. REBEL’s featured picks below are a curated shortcut; the live catalogue opens directly on Bingr.</p><div class="rv17-bingr-links"><a class="primary" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN BINGR LIVE ↗</a><a href="https://bingr.st/explore" target="_blank" rel="noopener noreferrer">DISCOVER</a><a href="https://bingr.st/movies" target="_blank" rel="noopener noreferrer">MOVIES</a><a href="https://bingr.st/tv" target="_blank" rel="noopener noreferrer">TV SHOWS</a><a href="https://bingr.st/anime" target="_blank" rel="noopener noreferrer">ANIME</a><a href="https://bingr.st/sports" target="_blank" rel="noopener noreferrer">LIVE SPORTS</a></div></section>
 <div class="rm-head"><div class="rm-wordmark">REBEL <b>MOVIES</b></div><div class="rm-head-actions"><a class="rm-btn" href="index.html">← HOME</a><a class="rm-btn" href="source-studio.html">SOURCE STUDIO ⚙</a><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">FULL BINGR CATALOGUE ↗</a></div></div>
+<a class="rm-goldmines-shortcut" href="goldmines.html" aria-label="Watch Goldmines movies in REBEL Cinema"><span class="rm-gm-shortcut-icon" aria-hidden="true">▶</span><span class="rm-gm-shortcut-copy"><strong>WATCH GOLDMINES MOVIES</strong><small>Hindi-dubbed blockbusters · Official Goldmines collection</small></span><span class="rm-gm-shortcut-arrow" aria-hidden="true">↗</span></a>
 
 <nav class="rm-nav" aria-label="Entertainment categories">
 <a class="active" href="#discover">DISCOVER</a><a href="trailers.html">TRAILERS</a><a href="reels.html">REELS</a><a href="anime.html">REBEL ANIME</a><a href="https://bingr.st/movies" target="_blank" rel="noopener">MOVIES ↗</a><a href="https://bingr.st/tv" target="_blank" rel="noopener">TV SHOWS ↗</a><a href="https://bingr.st/anime" target="_blank" rel="noopener">ANIME ↗</a><a href="https://bingr.st/sports" target="_blank" rel="noopener">LIVE SPORTS ↗</a><a href="https://bingr.st/explore" target="_blank" rel="noopener">EXPLORE ↗</a>
