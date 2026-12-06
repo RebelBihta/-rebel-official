@@ -154,3 +154,13 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Updated the PWA shell cache name to v25 and added the new stylesheet to the shell cache.
 - Existing page content, media/player code and Creator Studio were not intentionally changed.
 - **Status:** Development branch only. CI, cross-page visual regression, mobile testing, merge and Pages deployment remain pending. This does not yet establish that every page has been visually verified.
+
+
+## 2026-12-06 — V11 REBEL MUSIC mini-browser integration (development)
+
+- Connected the Music Zone quick search to the existing in-page REBEL Mini Browser using an internal event, so a search is sent to the official YouTube Music page inside the embedded frame when the provider permits embedding.
+- Added a per-song **YT MUSIC** action that searches the selected track in the in-page mini browser; tracks with configured official YouTube video IDs retain the existing privacy-enhanced embedded player and Play Here controls.
+- Kept Spotify, JioSaavn and Gaana as clearly identified external provider links. No third-party stream extraction, downloads, DRM bypass or unauthorized audio hosting was added.
+- Fixed literal escaped newline characters in `music.html`, refreshed music/browser asset versions and advanced the PWA shell cache to `rebel-official-v28-music-mini-browser-v11`.
+- Added automated validation for the music-search event wiring and current PWA asset versions.
+- **Status:** implementation on `v11-music-mini-browser-upgrade-20261206`; CI, review, merge, Pages deployment and real-device/browser playback checks pending. YouTube may refuse iframe embedding; official OPEN links remain the fallback.
