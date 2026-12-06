@@ -45,3 +45,7 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - **Deployment status:** Worker source and UI are committed on the V4 branch only. Cloudflare Worker deployment and secret configuration have not been performed; cross-device publishing is not yet live.
 
 - Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; repository JavaScript syntax, JSON and local page references validated successfully, including the new Creator Studio client and Worker code.
+
+- Added internal REBEL Search across key website destinations, music discovery, gaming and the published Creator Studio feed; added homepage navigation, sitemap entry and PWA shell caching.
+- Routed the Android app's search dialog to the same internal REBEL Search page instead of sending users to an external Google results page.
+- Search implementation is on the V4 branch; PR CI and device/browser regression checks remain required. Not deployed.
