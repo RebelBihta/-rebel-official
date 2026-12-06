@@ -34,6 +34,13 @@ Creator/admin: Creator Studio, Source Studio, Admin, Memory and Community.
 
 This is a source-tree inventory, not a statement that every external feed, embedded title or backend feature is fully operational.
 
+## Installed PWA updates
+
+- `pwa.js` detects a waiting service worker in an installed standalone PWA and presents an Update Now / Later prompt.
+- `sw.js` waits for the user's Update Now action before activating an existing app's replacement worker, then the PWA reloads under the new controller.
+- The APK release manifest is fetched network-only by the service worker so update metadata is not stuck in an old cache.
+- First install remains automatic; browser visitors are not shown the installed-app update dialog.
+
 ## Unified search
 
 - `search.html`, `search.css` and `search.js` provide the internal search experience for pages, music discovery, games and published Creator Studio feed entries.
