@@ -39,3 +39,7 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Android CI run `47625851713` completed successfully for commit `e42ed34236d3996c351018ab6510d72a06217262`; APK artifact `15977881174` was downloaded and ZIP integrity checked. Extracted APK size: 721,241 bytes; SHA-256: `96a5d9c9276828cfa2889c2d9a76ff68aa2555ec283c4fdae8ffee2cf0424527`.
 - CI used the fresh-install signing path on the feature branch; the permanent-signed release step was skipped. This is a CI build artifact, not a public release.
 - **Verification status:** Android CI build PASSED; physical-device install/update and accessibility checks remain pending. Website changes are not deployed.
+
+- Added a validated `POST /api/content/publish` route to the existing Cloudflare Worker; it validates published quotes/Shayari/music entries, backs up the prior feed, and updates `content/rebel-content.json` through the server-side GitHub token.
+- Added secure-publish controls to Creator Studio. The Worker URL may be saved locally; the admin password is sent only over HTTPS for the request and is not persisted. Manual JSON backup/export remains available.
+- **Deployment status:** Worker source and UI are committed on the V4 branch only. Cloudflare Worker deployment and secret configuration have not been performed; cross-device publishing is not yet live.
