@@ -1,3 +1,9 @@
+## 2026-12-06 — REBEL CINEMA discovery filters
+
+- Added responsive genre, release-year, language-metadata and sorting controls to the featured movie collection.
+- Search, filters, live result count, clear action and no-results state work together; language filtering activates only when real `data-language` metadata is present.
+- Added filter CSS/JS to the PWA shell and advanced cache to v43; updated the AI-readable guide.
+
 ## 2026-12-06 — NetMirror portal shortcut and embed compatibility test\n\n- Added `netmirror.html` with a normal sandboxed iframe attempt for `https://netmirror.gold/`, reload control and direct-site fallback.\n- Added shortcuts in REBEL MOVIES and Explore > Entertainment, registered the page in the sitemap and PWA shell, and advanced cache to v42.\n- Embedded video works only if the third-party provider permits framing and playback; no scraping, stream extraction, DRM bypass or re-hosting was added.\n- Updated the AI-readable website guide.\n\n## 2026-12-06 — Repair stale PWA validation expectations
 
 - Updated the site validator to check the active V41 service-worker cache and current theme-layout v3 assets instead of an obsolete V36 cache identifier.
