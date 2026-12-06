@@ -1,3 +1,11 @@
+## 2026-12-06 — REBEL CINEMA in-page player source workflow
+
+- Clarified the built-in native video player requirements: direct HTTPS MP4/HLS streams that REBEL is authorized to play, with optional WebVTT subtitles.
+- Added an in-player shortcut to Source Studio and clearer messaging when a title has no configured authorized stream.
+- Added Source Studio and the smart-player helper to the PWA shell; advanced cache to `rebel-official-v41-rebel-player-source-ux`.
+- The checked-in `movie-sources.json` remains empty, so no movie stream is claimed to be available. Bingr/other provider embeds remain subject to their own iframe, login, ads and DRM policies.
+- Updated the AI-readable website guide. No third-party catalogue streams were copied or scraped.
+
 ## 2026-12-06 — REBEL CINEMA My List page
 
 - Added `my-list.html`, a responsive saved-title library with poster tiles, metadata, open-provider links, per-title removal, clear-list action and newest/oldest sorting.
