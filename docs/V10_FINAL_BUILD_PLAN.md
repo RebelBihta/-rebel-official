@@ -17,7 +17,7 @@ Production baseline: `main` at `879f98967cf046c5cce36ef28ae5c2800f26098f`
 - Four composition profiles are mapped to those themes: Luxury Editorial, Gaming HUD, Minimal and Cinematic.
 - The layout stylesheet is dynamically loaded with cache version 2 and reports ready/error state on the document root.
 - The shared layout CSS covers common site structures and cards in addition to existing cinema/arcade components.
-- Core page asset versions refreshed: Home, Gaming, Arcade, Realms, Movies, Music, Quotes, Creator Studio, Reels and REBEL Browser.
+- Theme Studio cache-busting URLs refreshed across 33 theme-enabled site pages, including creator, entertainment, gaming, realms, search, player and offline pages. Standalone mini-games and Goldmines are intentionally not force-wrapped in the shared theme shell.
 - PWA cache bumped to `rebel-official-v26-theme-layouts-v2`.
 
 ## Full release scope
