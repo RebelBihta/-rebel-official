@@ -380,3 +380,15 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Added language filtering using explicit `tvg-language` metadata first, then conservative channel-name/group hints. Unknown language remains included under All languages.
 - Added HD / SD / Unspecified filtering based on explicit resolution/quality hints; unlabelled channels are never guessed as HD or SD.
 - Updated live.css v7, live.js v9, PWA cache `rebel-official-v53-live-epg-language-quality`, automated validation and project handoff notes. Source metadata and stream availability remain upstream-dependent.
+
+
+## 10. AdSense and editorial readiness — 2026-12-06
+
+- Owner reports an existing AdSense account but has not yet added the website.
+- New pages: `rebel-journal.html` (three original guides), `privacy.html`, and `terms.html`.
+- New guarded loader: `adsense.js`; public configuration key: `SITE.adsenseClientId` in `config.js`, currently blank.
+- Homepage and Journal include the guarded loader. No live ad request is made until a valid owner-supplied publisher ID is configured.
+- `ads.txt` is intentionally not created until the exact account-specific seller line is available.
+- Sitemap includes the new pages. Before requesting AdSense review, audit all media/third-party pages and ensure all content and embeds comply with Google Publisher Policies and applicable rights.
+- Next owner input required: public AdSense publisher ID in the format `ca-pub-XXXXXXXXXXXXXXXX` (never request passwords, login codes, bank details or secret keys).
+- Site review, payment verification, ads.txt authorization and live ad serving are pending. Do not claim approval or earnings.
