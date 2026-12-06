@@ -1,1 +1,8 @@
 .rebel-app-band{padding:52px 0;background:radial-gradient(ellipse at 85% 40%,#4b101b 0,transparent 48%),linear-gradient(110deg,#12090d,#09090b 65%);border-top:1px solid #401a23;border-bottom:1px solid #401a23}.rebel-app-band>.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}.rebel-app-band h2{font-size:clamp(28px,5vw,48px);line-height:1.02;margin:8px 0}.rebel-app-band h2 span{color:#ff4557}.rebel-app-band p:not(.section-kicker){max-width:580px;color:#bcb6bd;line-height:1.7;font-size:14px}.app-download-nav{color:#ff6574!important;font-weight:900}@media(max-width:700px){.rebel-app-band>.wrap{align-items:flex-start;flex-direction:column}.rebel-app-band .watch-btn{min-height:46px;display:inline-flex;align-items:center;padding:0 18px}}
+
+/* Download app menu with platform choices */
+.app-download-menu{position:relative;display:inline-flex;align-items:center}
+.app-download-submenu{display:none;position:absolute;z-index:1000;top:100%;right:0;min-width:220px;padding:8px;background:#111219;border:1px solid #4a2530;border-radius:12px;box-shadow:0 18px 40px #000b}
+.app-download-menu:hover .app-download-submenu,.app-download-menu:focus-within .app-download-submenu{display:grid}
+.app-download-submenu a{display:block;padding:12px 14px;color:#eee;text-decoration:none;border-radius:8px;white-space:nowrap}
+.app-download-submenu a:hover,.app-download-submenu a:focus-visible{background:#35141c;color:#ff7180;outline:2px solid #e21d30}
