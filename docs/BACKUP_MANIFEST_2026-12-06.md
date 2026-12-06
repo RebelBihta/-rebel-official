@@ -1,3 +1,16 @@
+## V10 seven-unique-theme source snapshot — 2026-12-06
+
+- Pull request: [#96 — V10 refinement: seven themes, seven distinct website layouts](https://github.com/RebelBihta/-rebel-official/pull/96) — merged.
+- Main commit: `f9cd0b8412be09093914623d1453bafb74e3084d`.
+- Site quality workflow run: `47653221360` — PASSED.
+- GitHub Pages build/deploy workflow run: `47653220283` — build PASSED; deploy PASSED.
+- Source artifact: `THE-REBEL-OFFICIAL-V10-source-2026-12-06`, artifact ID `15989416186`, workflow run `47653221360`.
+- Artifact size: 1,831,124 bytes; GitHub artifact SHA-256: `f5a971a1f9809e9bd724d363455e5696c6e71a375f38fbbbd205342bd472285d`.
+- Inner source ZIP: `THE-REBEL-OFFICIAL-V10-source-2026-12-06.zip`; SHA-256: `338d16b85142160cda5dc4d0b4cbba13c6114ab93e818a7745f19077bc84b762`.
+- Artifact expiry: 2027-01-05T13:08:42Z. Download from the [GitHub Actions run](https://github.com/RebelBihta/-rebel-official/actions/runs/47653221360) while retained.
+- Archive was generated from the merged main checkout; it contains the project source snapshot, not Git history.
+- All historical ZIP archives remain unchanged.
+
 ## V10 Theme Studio v2 — merged release snapshot
 
 - Pull request: [#95 — V10 batch: Theme Studio global layout v2 and QA gates](https://github.com/RebelBihta/-rebel-official/pull/95) — merged.

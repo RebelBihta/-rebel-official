@@ -54,3 +54,13 @@ Theme Studio v2 implementation is on the development branch. CI, production merg
 - Theme stylesheet URL: `theme-layouts.css?v=3`; Theme Studio script cache version: `v=10`; PWA cache: `rebel-official-v27-seven-distinct-layouts`.
 - All 33 theme-enabled pages receive the new script cache version. Automated validation now expects seven distinct layout profiles.
 - This refinement is on branch `v10-seven-distinct-themes-20261206`; CI, merge, Pages deployment and archive generation are pending.
+
+
+## Final status — seven unique layouts
+
+- PR #96 merged to main at `f9cd0b8412be09093914623d1453bafb74e3084d`.
+- All seven Theme Studio choices now map to seven unique composition profiles.
+- Site quality checks and GitHub Pages build/deployment passed (runs `47653221360` and `47653220283`).
+- Final V10 source snapshot artifact ID `15989416186`; SHA-256 of inner ZIP: `338d16b85142160cda5dc4d0b4cbba13c6114ab93e818a7745f19077bc84b762`.
+- Real-device and manual page-by-page visual review remain outstanding and must not be marked passed.
+

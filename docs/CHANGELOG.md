@@ -1,3 +1,22 @@
+## 2026-12-06 — V10 seven distinct Theme Studio layouts merged and deployed
+
+- Merged PR #96 to `main` at commit `f9cd0b8412be09093914623d1453bafb74e3084d`.
+- Each of the seven Theme Studio choices now maps to its own page-composition profile:
+  - REBEL RED → Cinematic
+  - ROYAL GOLD → Luxury Editorial
+  - CYBER NEON → Gaming HUD
+  - MIDNIGHT → Monochrome Editorial
+  - PURE LIGHT → Minimal
+  - EMERALD → Organic Forest
+  - LIQUID GLASS → Translucent Glass
+- Added dedicated Midnight, Emerald and Glass layout CSS profiles.
+- Updated layout CSS to v3, Theme Studio JS to v10, and PWA cache to `rebel-official-v27-seven-distinct-layouts`.
+- Refreshed Theme Studio JS cache versions on all 33 theme-enabled pages.
+- Expanded automated validation to require seven IDs, seven one-to-one mappings, seven layout selectors, page asset versions and PWA cache alignment.
+- Site quality workflow `47653221360` passed; GitHub Pages build/deploy workflow `47653220283` passed.
+- Generated final V10 source snapshot artifact `15989416186`; inner ZIP SHA-256: `338d16b85142160cda5dc4d0b4cbba13c6114ab93e818a7745f19077bc84b762`.
+- Manual phone/desktop visual review and Android physical-device tests remain NOT RUN.
+
 ## 2026-12-06 — Seven unique Theme Studio compositions (V10 refinement)
 
 - Changed the seven Theme Studio choices to map one-to-one to seven page-composition profiles.

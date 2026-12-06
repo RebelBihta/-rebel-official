@@ -236,3 +236,17 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Theme CSS `theme-layouts.css?v=3`; Theme Studio script `theme-studio.js?v=10`; PWA cache `rebel-official-v27-seven-distinct-layouts`.
 - All 33 theme-enabled pages have the script cache version refreshed. Validator expects seven profiles.
 - Await CI, PR merge, Pages deployment and final artifact. Do not state the refinement is live until those succeed.
+
+
+## 2026-12-06 — V10 seven unique theme layouts merged and deployed
+
+- PR #96 merged: https://github.com/RebelBihta/-rebel-official/pull/96.
+- Main commit: `f9cd0b8412be09093914623d1453bafb74e3084d`.
+- Seven themes map one-to-one to seven page compositions: REBEL RED → Cinematic; ROYAL GOLD → Luxury Editorial; CYBER NEON → Gaming HUD; MIDNIGHT → Monochrome Editorial; PURE LIGHT → Minimal; EMERALD → Organic Forest; LIQUID GLASS → Translucent Glass.
+- Theme CSS is `theme-layouts.css?v=3`; Theme Studio script is `theme-studio.js?v=10`; PWA cache is `rebel-official-v27-seven-distinct-layouts`.
+- All 33 theme-enabled pages have refreshed script cache URLs.
+- Site quality workflow `47653221360` passed; GitHub Pages build/deploy workflow `47653220283` passed.
+- Final V10 source artifact ID `15989416186`, run `47653221360`; inner ZIP SHA-256 `338d16b85142160cda5dc4d0b4cbba13c6114ab93e818a7745f19077bc84b762`.
+- Manual visual regression across all pages/themes and Android physical-device checks remain NOT RUN. Do not claim those passed.
+- Preserve previous ZIPs and update this handoff, changelog, testing evidence and backup manifest for every future change.
+

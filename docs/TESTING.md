@@ -71,3 +71,24 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Validator confirms `theme-layouts.css?v=3`, `theme-studio.js?v=10` and PWA cache `rebel-official-v27-seven-distinct-layouts`.
 - [ ] Confirm all 33 theme-enabled pages use the current Theme Studio script cache version.
 - [ ] Manual review still required for every theme on phone and desktop; automated checks do not prove visual quality.
+
+
+## V10 seven-unique-layout automated evidence
+
+- [x] Seven Theme Studio IDs validated.
+- [x] One-to-one theme-to-layout mapping validated.
+- [x] Seven CSS layout selectors validated.
+- [x] Theme CSS/JS cache versions validated across 33 pages.
+- [x] PWA cache name and theme stylesheet version validated.
+- [x] Site quality workflow 47653221360 passed.
+- [x] GitHub Pages build and deployment workflow 47653220283 passed for main commit f9cd0b8412be09093914623d1453bafb74e3084d.
+
+## Remaining manual checks — NOT RUN
+
+- [ ] Test all seven themes on Android at narrow viewport.
+- [ ] Test all seven themes on desktop.
+- [ ] Confirm theme persistence after navigation and refresh.
+- [ ] Review all 33 theme-enabled pages for visual conflicts.
+- [ ] Verify service-worker update on an installed PWA.
+- [ ] Test native Android install/update on a physical device.
+

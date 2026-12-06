@@ -90,3 +90,16 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - Automated site checks and Pages build/deploy passed; manual visual/device checks remain pending.
 - V10 source snapshot artifact ID `15989130768`; see [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md) for checksum and provenance.
 
+
+
+## V10 seven unique Theme Studio layouts
+
+- Theme Studio has seven choices, each mapped to a unique layout: Cinematic, Luxury Editorial, Gaming HUD, Monochrome Editorial, Minimal, Organic Forest and Translucent Glass.
+- Shared implementation: `theme-studio.js`, `theme-studio.css`, `theme-layouts.css`.
+- Layout stylesheet version: v3; Theme Studio script cache version: v10.
+- PWA cache: `rebel-official-v27-seven-distinct-layouts`.
+- Thirty-three theme-enabled pages use refreshed Theme Studio script references.
+- PR #96 merged at main commit `f9cd0b8412be09093914623d1453bafb74e3084d`.
+- Site quality checks and GitHub Pages deployment passed. Manual phone/desktop review remains pending.
+- Final V10 source artifact ID `15989416186`; see [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md).
+
