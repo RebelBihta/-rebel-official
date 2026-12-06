@@ -196,7 +196,7 @@ html,body{overscroll-behavior-y:auto}
 
 
 /* REBEL one-tap movie player */
-.rm-watch-card{width:min(1100px,100%);background:#07111f;border-color:#31577b}.rm-watch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#dcecff;font-weight:900;letter-spacing:.08em;font-size:12px}.rm-watch-frame{width:100%;aspect-ratio:16/9;background:#000}.rm-watch-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}.rm-watch-note{margin:0;padding:10px 15px 14px;color:#9db2ca;font-size:10px;line-height:1.6}.rm-watch-card .rm-close{top:10px;right:10px;background:#07111f;border-color:#6d8eae}
+.rm-watch-card{width:min(1100px,100%);background:#07111f;border-color:#31577b}.rm-watch-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rm-watch-actions button{cursor:pointer;color:#dcecff;background:#10243a;border:1px solid #31577b}.rm-watch-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:#dcecff;font-weight:900;letter-spacing:.08em;font-size:12px}.rm-watch-frame{width:100%;aspect-ratio:16/9;background:#000}.rm-watch-frame iframe{display:block;width:100%;height:100%;border:0;background:#000}.rm-watch-note{margin:0;padding:10px 15px 14px;color:#9db2ca;font-size:10px;line-height:1.6}.rm-watch-card .rm-close{top:10px;right:10px;background:#07111f;border-color:#6d8eae}
 </style>
   <link rel="stylesheet" href="rebel-cinema-v15.css?v=15">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
@@ -279,7 +279,7 @@ html,body{overscroll-behavior-y:auto}
 </section>
 <footer class="rm-footer"><span>© <span class="yr"></span> THE REBEL OFFICIAL · REBELBIHTA</span><span><a href="index.html">HOME</a> · <a href="https://bingr.st/home" target="_blank" rel="noopener">BINGR CATALOGUE ↗</a></span></footer>
 </main>
-<div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card rm-watch-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><div class="rm-watch-top"><span id="rmWatchTitle">NOW PLAYING</span><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener noreferrer">OPEN PROVIDER ↗</a></div><div class="rm-watch-frame"><iframe id="rmWatchFrame" title="Movie playback" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="rm-watch-note">Playback and autoplay depend on the provider and its embed permissions. If the player does not load here, use OPEN PROVIDER.</p></div></div>
+<div class="rm-modal" id="rmModal" role="dialog" aria-modal="true" aria-labelledby="rmModalTitle"><div class="rm-modal-card rm-watch-card"><button class="rm-close" id="rmClose" aria-label="Close">×</button><div class="rm-watch-top"><span id="rmWatchTitle">NOW PLAYING</span><div class="rm-watch-actions"><button class="rm-btn" type="button" id="rmWatchFullscreen">⛶ FULLSCREEN</button><a class="rm-btn hot" id="rmModalWatch" target="_blank" rel="noopener noreferrer">OPEN PROVIDER ↗</a></div></div><div class="rm-watch-frame"><iframe id="rmWatchFrame" title="Movie playback" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="rm-watch-note">Playback and autoplay depend on the provider and its embed permissions. If the player does not load here, use OPEN PROVIDER.</p></div></div>
 
 <script>
 (function(){
@@ -309,6 +309,7 @@ function filter(){const q=query.value.trim().toLowerCase();let shown=0;cards.for
 document.getElementById('rmSearch').addEventListener('submit',e=>{e.preventDefault();filter();if(!cards.some(c=>c.style.display!=='none'))window.open('https://bingr.st/explore','_blank','noopener')});
 query.addEventListener('input',filter);
 const modal=document.getElementById('rmModal'),close=()=>{modal.classList.remove('open');document.getElementById('rmWatchFrame').src='about:blank'};
+document.getElementById('rmWatchFullscreen').addEventListener('click',async()=>{const frame=document.querySelector('.rm-watch-frame');try{if(!document.fullscreenElement){await frame.requestFullscreen();try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(_){}}else{await document.exitFullscreen();try{screen.orientation&&screen.orientation.unlock()}catch(_){}}}catch(_){document.getElementById('rmWatchTitle').textContent+=' · USE PLAYER FULLSCREEN CONTROL'}});
 function openMovie(card){const url=card.querySelector('.rm-card-link').href;document.getElementById('rmWatchTitle').textContent=card.dataset.title+' · REBEL PLAYER';document.getElementById('rmModalWatch').href=url;modal.classList.add('open');document.getElementById('rmWatchFrame').src=url}
 cards.forEach(card=>{card.addEventListener('click',e=>{e.preventDefault();openMovie(card)})});
 document.getElementById('rmClose').addEventListener('click',close);modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
