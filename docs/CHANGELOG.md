@@ -1,3 +1,11 @@
+## 2026-12-06 — REBEL CINEMA My List page
+
+- Added `my-list.html`, a responsive saved-title library with poster tiles, metadata, open-provider links, per-title removal, clear-list action and newest/oldest sorting.
+- Reused the existing `rebel-my-list-v1` localStorage format; older records without poster URLs show a title fallback rather than breaking.
+- Movie details now include the poster URL in newly saved records.
+- Added My List shortcuts to Movies navigation and Explore Entertainment; added the page to the PWA shell and advanced cache to `rebel-official-v40-my-list-v1`.
+- Updated the AI-readable website guide. Data remains local to the browser/device; no account sync is implied.
+
 ## 2026-12-06 — V10 seven distinct Theme Studio layouts merged and deployed
 
 - Merged PR #96 to `main` at commit `f9cd0b8412be09093914623d1453bafb74e3084d`.
