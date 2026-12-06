@@ -105,7 +105,6 @@
   function pauseGame() {
     if (pausedBySettings) return;
     pausedBySettings = true;
-    try { w.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true })); } catch (e) {}
     try { w.dispatchEvent(new CustomEvent('rebel:settings-open')); } catch (e) {}
     try { if (onOpenCallback) onOpenCallback(); } catch (e) {}
   }
@@ -200,8 +199,9 @@
 
   var api = {
     __v1: true,
-    init: function (opts) { opts = opts || {}; gameName = opts.game || gameName; if (opts.onOpen) callbacks.push(opts.onOpen); if (opts.onClose) callbacks.push(opts.onClose); build(); apply(); return api; },
-    apply: apply, tick: function () { tick(performance.now()); }, sfx: sfx,
+    init: function (opts) { opts = opts || {}; gameName = opts.game || gameName; onOpenCallback = opts.onOpen || onOpenCallback; onCloseCallback = opts.onClose || onCloseCallback; build(); apply(); return api; },
+    apply: apply, tick: function () {}, sfx: sfx,
+    bindMusic: function (media) { if (!media || typeof media.volume !== 'number') return function () {}; if (musicNodes.indexOf(media) < 0) musicNodes.push(media); try { media.volume = state.muted ? 0 : state.master * state.music; } catch (e) {} return function () { musicNodes = musicNodes.filter(function (node) { return node !== media; }); }; },
     onChange: function (fn) { if (typeof fn === 'function') callbacks.push(fn); },
     get state() { return state; }, get q() { return quality(); }, get fps() { return fps; },
     get level() { return level(); }, get musicVolume() { return state.muted ? 0 : state.master * state.music; }
