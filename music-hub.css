@@ -16,3 +16,13 @@
 .ml-actions a{font-size:10px;padding:7px 9px;border-radius:8px;text-decoration:none;border:1px solid #56333d;color:#fff;background:#24141b}
 .ml-heart{padding:7px 10px;font-size:18px;color:#ff6472}
 @media(max-width:620px){.ml-song{align-items:flex-start;flex-wrap:wrap}.ml-info{padding-top:4px}.ml-actions{width:100%;padding-left:56px;justify-content:flex-start}.ml-actions a{font-size:10px}}
+
+/* REBEL embedded player */
+.ml-player-wrap{margin:0 0 18px;padding:16px;border:1px solid #63303b;border-radius:16px;background:linear-gradient(130deg,#21131b,#0e0c11)}
+.ml-player-heading{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.ml-player-heading strong{font-size:16px;color:#fff}
+.ml-player-screen{width:100%;aspect-ratio:16/9;max-height:480px;border-radius:12px;overflow:hidden;background:#08080b;display:grid;place-items:center}
+.ml-player-screen iframe{width:100%;height:100%;border:0}
+.ml-player-placeholder{display:flex;flex-direction:column;align-items:center;gap:8px;color:#ff5968;font-size:42px}
+.ml-player-placeholder small{font-size:10px;letter-spacing:3px;color:#b8aab2}
+.ml-play{border:1px solid #e34b5b;border-radius:8px;background:#a51d2b;color:white;padding:8px 10px;font-size:10px;font-weight:900;cursor:pointer}
