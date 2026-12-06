@@ -155,3 +155,8 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - `source-studio.html` is the phone-friendly local editor/exporter for this manifest. It accepts direct HTTPS MP4/HLS URLs and optional WebVTT subtitles, then exports JSON for a repository commit. A catalogue/watch-page URL is not a video source.
 - Bingr's in-page iframe is a separate provider-owned embed attempt. Playback can be blocked by provider frame policy, login, ads or DRM; REBEL cannot bypass those controls. Do not copy streams from NetMirror or other unauthorized catalogues.
 - Service worker cache v41 includes Source Studio and the REBEL smart-player helper; streamed media and third-party pages remain uncached.
+
+
+## Quality-check maintenance — 2026-12-06
+
+- `scripts/validate-site.mjs` checks the current service-worker cache identifier and current theme-layout and Goldmines asset versions. Do not pin the validator to an obsolete historical cache name; when `sw.js` advances, update the expected current cache identifier in the validator in the same change.
