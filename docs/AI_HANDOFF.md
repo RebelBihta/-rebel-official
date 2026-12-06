@@ -144,3 +144,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Continue by reviewing the V4 master plan, running site quality and Android CI, then implementing and testing each connected feature without claiming completion prematurely.
 
 - Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; JavaScript syntax, JSON and local references passed. Android CI run `47625851713` also passed. The Creator Studio Worker source/UI are still not deployed or tested against live Cloudflare secrets.
+
+- V4 now includes `search.html` / `search.js` / `search.css`: local search covers key pages, artist/song discovery, arcade/gaming and the public Creator Studio content feed. Homepage navigation and the Android app search dialog route to it. `sitemap.xml` and `sw.js` include the new search experience. Verify CI and test search on mobile before release.
