@@ -120,3 +120,13 @@ Added five additional full-length Hindi-dubbed films from the verified Goldmines
 | Ek Jwalamukhi (Desamuduru) | 2007 | 1:52:37 | `Lai07seFk4U` |
 
 Also corrected original theatrical years and added Goldmines publisher attribution for Sarrainodu (2016), Magadheera (2009) and Yevadu (2014). The catalogue now contains 41 unique IDs; 36 records have named source attribution and five legacy records remain flagged.
+
+
+## 2026-12-07 — targeted source re-verification
+
+- **K.G.F: Chapter 1**: confirmed full-length Hindi movie upload on the verified Goldmines YouTube channel. Catalogue entry retains video ID `ULEQb_l-N08` and now records the official publisher. Evidence: https://www.youtube.com/watch?v=ULEQb_l-N08
+- **Arya 2**: replaced the legacy unverified video ID with the current full-length upload on verified Goldmines Comedy (video ID `1PlZGvWN6Pw`). Evidence: https://www.youtube.com/watch?v=1PlZGvWN6Pw
+- **DJ (Duvvada Jagannadham)**: historical reporting confirms an official Goldmines Telefilms Hindi upload, but this pass did not identify a stable current official video ID. Keep the existing entry flagged pending exact link verification.
+- **Fidaa**: historical reporting identifies an Aditya Movies official upload; current video ID and present availability were not independently verified in this pass. Keep flagged.
+- **Sivaji: The Boss**: no sufficiently reliable exact rights-holder upload was verified in this pass. Keep flagged.
+- Do not describe these five titles as all newly verified. Two entries are now source-attributed/currently linked; three remain unresolved. Official-channel upload does not guarantee ongoing availability in every region.
