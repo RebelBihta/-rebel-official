@@ -18,7 +18,7 @@ const movies=[
 {id:'BzTFg0m1l_8',title:'DJ',year:'2017',stars:'Allu Arjun, Pooja Hegde',genre:'Action',tag:'FULL MOVIE'},
 {id:'tAD0VYWEWZk',title:'Bheeshma',year:'2020',stars:'Nithin, Rashmika Mandanna',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'1PlZGvWN6Pw',title:'Arya 2',year:'2009',stars:'Allu Arjun, Kajal Aggarwal',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Comedy (verified official channel)'},
-{id:'I3o-UeFZFKo',title:'Fidaa',year:'2017',stars:'Varun Tej, Sai Pallavi',genre:'Romance',tag:'FULL MOVIE'},
+{id:'yiiGeMjCY7c',title:'Fidaa',year:'2017',stars:'Varun Tej, Sai Pallavi',genre:'Romance',tag:'OFFICIAL · ADITYA CINEMALU',source:'Aditya Cinemalu (verified official channel)'},
 {id:'NenlQz-FkLY',title:'Sivaji: The Boss',year:'2007',stars:'Rajinikanth, Shriya Saran',genre:'Action',tag:'FULL MOVIE'},
 {id:'nWxgK_r4UJY',title:'Musafir (Gulu Gulu)',year:'2022',stars:'Santhanam, Namita Krishnamurthy, Pradeep Singh Rawat',genre:'Comedy',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'ZhYM-Dk-lNM',title:'Oh My Love Guru (Oh My Kadavule)',year:'2020',stars:'Ashok Selvan, Ritika Singh, Vijay Sethupathi',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
