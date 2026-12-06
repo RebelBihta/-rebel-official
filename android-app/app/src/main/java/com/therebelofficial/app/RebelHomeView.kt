@@ -152,6 +152,7 @@ class RebelHomeView(
         val more = listOf(
             listOf("GAMING", "AAA gaming and immersive worlds", "gaming.html"),
             listOf("ARCADE", "Play and compete", "arcade.html"),
+            listOf("LIVE TV & CRICKET", "Official scores and authorised streams", "live.html"),
             listOf("REALMS", "Explore REBEL worlds", "realms.html"),
             listOf("COMMUNITY", "Connect with the community", "community.html"),
             listOf("QUOTES", "Attitude, words and inspiration", "quotes.html")
