@@ -74,6 +74,30 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "Search REBEL",
+      "short_name": "Search",
+      "url": "./search.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Creator Studio",
+      "short_name": "Creator",
+      "url": "./creator-studio.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
