@@ -401,3 +401,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added the owner-supplied public publisher ID `ca-pub-1172629988143668` to `config.js`; the existing guarded loader is now enabled on pages that include `adsense.js`.
 - Added `ads.txt` with `google.com, pub-1172629988143668, DIRECT, f08c47fec0942fa0`.
 - No ad slot IDs were supplied, so manual ad units were not invented. Site/account verification, Auto ads setup, ads.txt crawl and approval remain pending.
+
+
+### AdSense verification follow-up — 2026-12-06
+
+- Fixed script execution order on the homepage: the supplied AdSense verification snippet is now directly in the document `<head>`. Previously `adsense.js` ran before `config.js` defined `window.SITE`, so its guarded loader exited without loading the AdSense script.
+- The AdSense snippet now uses publisher ID `ca-pub-1172629988143668` exactly as supplied by the site owner.
+- Important hosting limitation: this is a GitHub Pages project site at `/ -rebel-official/` (without the space: `/-rebel-official/`). Its `ads.txt` is published under that project path, not guaranteed at the host root `https://rebelbihta.github.io/ads.txt`. AdSense's site property and verification crawler must match the actual hosted property; if Google requires root-level `ads.txt` or a top-level domain, GitHub Pages subdomain/path hosting may not satisfy that requirement.
+- Wait for GitHub Pages deployment, then retry AdSense verification. Do not claim approval or ad serving until AdSense confirms it.
