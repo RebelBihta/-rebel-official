@@ -38,7 +38,7 @@ function validContent(feed) {
     if (item.status !== "published") return "Only published items may be sent to the live feed.";
     if (item.image !== undefined && item.image !== "") {
       const image = String(item.image);
-      const dataImage = /^data:image\\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(image) && image.length <= 260000;
+      const dataImage = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(image) && image.length <= 260000;
       let imageUrl = false;
       try { imageUrl = new URL(image).protocol === "https:"; } catch {}
       if (!dataImage && !imageUrl) return "Images must be HTTPS URLs or small supported image data URLs.";
@@ -128,7 +128,7 @@ export default {
         if (!backup.ok) return json({ error: "Content backup failed; publish stopped (" + backup.status + ")." }, 502, corsOrigin);
         const updated = await github(CONTENT_PATH, env, { method: "PUT", body: JSON.stringify({
           message: "creator studio: publish content feed",
-          content: encode(JSON.stringify(feed, null, 2) + "\\n"),
+          content: encode(JSON.stringify(feed, null, 2) + "\n"),
           sha: current.sha,
           branch: env.GITHUB_BRANCH || "main"
         }), headers: { "content-type": "application/json" } });
