@@ -190,3 +190,14 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Updated the PWA service-worker cache to `rebel-official-v30-goldmines-front-shortcut-v11` so installed visitors can receive the revised Movies page.
 - Files changed: `movies.html`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`.
 - **Status:** implementation on `v11-goldmines-front-shortcut-20261206`; CI, PR review/merge and Pages deployment pending. Manual Android/desktop visual checks remain outstanding.
+
+
+## 2026-12-06 — V11 verified free-movie expansion (development)
+
+- Added three additional full-length movie entries from verified rights-holder channels: **Bhuj: The Pride of India** and **The Vaccine War** from verified Shemaroo Movies, and **Nadiya Ke Paar** from verified Rajshri. Each card displays its source studio; YouTube remains the streaming host.
+- Confirmed source ownership and full-movie listing from the studio/rights-holder channel results before adding. Titles and video IDs are recorded in `goldmines.js`.
+- Kept the existing 17 entries unchanged; they were not re-verified during this expansion and must not be described as newly verified.
+- Updated player iframe title to generic official studio movie, added partner source attribution, bumped `goldmines.css/js` to v4, PWA shell to `rebel-official-v31-verified-free-movie-expansion-v11`, and aligned CI expectations.
+- Files changed: `goldmines.js`, `goldmines.css`, `goldmines.html`, `sw.js`, `scripts/validate-site.mjs`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`.
+- YouTube can block embedding or restrict availability by region/account; the existing official YouTube fallback remains. No video files are downloaded or rehosted.
+- Status: development branch only; CI, merge, deployment and manual Android/desktop playback checks pending.
