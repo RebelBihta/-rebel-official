@@ -63,3 +63,11 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Verify service-worker update on an installed PWA.
 - [ ] Test native Android app install/update on a physical device.
 
+
+
+## Seven unique theme layouts — automated checks to verify
+
+- [ ] Validator confirms all seven Theme Studio IDs and seven unique layout profiles.
+- [ ] Validator confirms `theme-layouts.css?v=3`, `theme-studio.js?v=10` and PWA cache `rebel-official-v27-seven-distinct-layouts`.
+- [ ] Confirm all 33 theme-enabled pages use the current Theme Studio script cache version.
+- [ ] Manual review still required for every theme on phone and desktop; automated checks do not prove visual quality.
