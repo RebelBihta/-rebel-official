@@ -1,17 +1,18 @@
 package com.therebelofficial.app
 
+import android.animation.ArgbEvaluator
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
-import android.view.MotionEvent
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-import kotlin.math.abs
 
 class RebelHomeView(
     context: Context,
@@ -21,244 +22,312 @@ class RebelHomeView(
     private val onSettings: () -> Unit,
     lastTitle: String?
 ) : ScrollView(context) {
-    private val ink = Color.rgb(7, 8, 12)
-    private val red = Color.rgb(235, 39, 55)
-    private val gold = Color.rgb(222, 190, 126)
-    private val muted = Color.rgb(166, 166, 180)
+    private val ink = Color.rgb(5, 6, 9)
+    private val red = Color.rgb(229, 9, 20)
+    private val muted = Color.rgb(170, 171, 180)
+    private val white = Color.WHITE
 
     init {
         setBackgroundColor(ink)
         isFillViewport = true
         clipToPadding = false
+
         val page = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(18), dp(18), dp(30))
+            setPadding(0, 0, 0, dp(28))
         }
         addView(page)
 
-        page.addView(row {
-            addView(label("THE REBEL OFFICIAL", 11, gold, true), LinearLayout.LayoutParams(0, dp(34), 1f))
-            addView(pill("V16  •  CINEMATIC", red))
-        })
-        page.addView(label("ENTER YOUR", 13, muted, true).apply { setPadding(0, dp(16), 0, 0) })
-        page.addView(label("REBEL\nUNIVERSE.", 39, Color.WHITE, true).apply {
-            letterSpacing = -0.045f
-            setShadowLayer(dp(18).toFloat(), 0f, dp(5).toFloat(), 0x88e51e36.toInt())
-            setPadding(0, dp(2), 0, dp(5))
-        })
-        page.addView(label("AAA gaming, movies and your creator universe — one destination.", 13, muted, false))
-        page.addView(space(20))
+        // Streaming-style top bar
+        val top = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(14), dp(18), dp(12))
+            setBackgroundColor(0xff090a0d.toInt())
+        }
+        top.addView(label("REBEL", 24, red, true).apply { letterSpacing = .04f })
+        top.addView(label(" STREAM", 18, white, true))
+        val spacer = View(context)
+        top.addView(spacer, LinearLayout.LayoutParams(0, 1, 1f))
+        top.addView(pill("PREMIUM EXPERIENCE", 0xff292026.toInt(), 0xffffc5ca.toInt()))
+        page.addView(top)
 
-        val hero = premiumPanel(
-            intArrayOf(Color.rgb(67, 13, 27), Color.rgb(28, 13, 22), Color.rgb(12, 13, 19)),
-            gold
-        )
-        hero.addView(label("✦  THE EXPERIENCE", 10, gold, true))
-        hero.addView(label("NOT JUST AN APP.\nA WHOLE UNIVERSE.", 24, Color.WHITE, true).apply {
-            setPadding(0, dp(10), 0, dp(7))
-            setShadowLayer(dp(12).toFloat(), 0f, dp(3).toFloat(), 0x99ed233b.toInt())
+        // Cinematic hero with continuously animated color sweep and rotating featured title.
+        val hero = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(34), dp(22), dp(24))
+            background = gradient(intArrayOf(0xff5b101b.toInt(), 0xff24101a.toInt(), 0xff090a0d.toInt()))
+        }
+        val eyebrow = label("NOW STREAMING  •  REBEL ORIGINALS", 10, 0xffffaeb5.toInt(), true)
+        hero.addView(eyebrow)
+        hero.addView(space(18))
+        val title = label("THE REBEL\nUNIVERSE", 39, white, true).apply {
+            letterSpacing = -.035f
+            setShadowLayer(dp(16).toFloat(), 0f, dp(4).toFloat(), 0x99e50914.toInt())
+        }
+        hero.addView(title)
+        hero.addView(space(8))
+        val subtitle = label("Movies. Series. Anime. Trailers. All in one cinematic destination.", 13, 0xffe2d9dc.toInt(), false)
+        hero.addView(subtitle)
+        hero.addView(space(18))
+        val actions = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        actions.addView(actionButton("▶  EXPLORE NOW", true) { onNavigate("movies.html") })
+        actions.addView(spaceWidth(10))
+        actions.addView(actionButton("TRAILERS  ↗", false) { onNavigate("rebel-stream.html") })
+        hero.addView(actions)
+        hero.addView(space(20))
+        val dots = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        repeat(5) { i ->
+            val dot = View(context).apply {
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(if (i == 0) red else 0xff65565a.toInt())
+                }
+            }
+            dots.addView(dot, LinearLayout.LayoutParams(dp(if (i == 0) 20 else 6), dp(6)).apply { rightMargin = dp(5) })
+        }
+        hero.addView(dots)
+        page.addView(hero)
+        animateHero(hero, title, subtitle, eyebrow)
+
+        // Live cinematic ticker / trailer-style animated preview strip.
+        val preview = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(13), dp(16), dp(13))
+            background = GradientDrawable().apply {
+                setColor(0xff141116.toInt())
+                cornerRadius = dp(13).toFloat()
+                setStroke(dp(1), 0xff45232a.toInt())
+            }
+        }
+        val live = label("● LIVE PREVIEWS", 10, 0xffff5663.toInt(), true)
+        preview.addView(live)
+        preview.addView(spaceWidth(12))
+        val bars = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        repeat(12) { i ->
+            val bar = View(context).apply { setBackgroundColor(if (i % 3 == 0) red else 0xffa63a45.toInt()) }
+            bars.addView(bar, LinearLayout.LayoutParams(dp(3), dp(5 + (i % 4) * 3)).apply { rightMargin = dp(3) })
+            pulseBar(bar, i)
+        }
+        preview.addView(bars)
+        preview.addView(spaceWidth(10))
+        preview.addView(label("CINEMATIC MOTION • TAP TO WATCH", 9, muted, true))
+        preview.setOnClickListener { onNavigate("rebel-stream.html") }
+        page.addView(preview, LinearLayout.LayoutParams(-1, dp(54)).apply {
+            setMargins(dp(16), dp(14), dp(16), dp(20))
         })
-        hero.addView(label("Movies • Gaming • Music • Creator life", 12, 0xffd7cbd0.toInt(), false))
-        hero.addView(space(15))
-        hero.addView(primaryButton("EXPLORE REBEL CINEMA  ▶") { onNavigate("movies.html") }, matchWrap())
-        hero.addView(space(9))
-        hero.addView(primaryButton("ENTER AAA GAMING  ✦") { onNavigate("gaming.html") }, matchWrap())
-        page.addView(tilt(hero))
-        page.addView(space(15))
 
         if (!lastTitle.isNullOrBlank()) {
-            val resume = premiumPanel(intArrayOf(0xff20202a.toInt(), 0xff111116.toInt()), red)
-            resume.addView(label("CONTINUE YOUR JOURNEY", 10, gold, true))
-            resume.addView(label(lastTitle, 16, Color.WHITE, true).apply { setPadding(0, dp(7), 0, dp(10)) })
-            resume.addView(primaryButton("RESUME  ▶") { onResume() }, matchWrap())
-            page.addView(tilt(resume))
+            page.addView(sectionHeading("CONTINUE WATCHING", "Pick up where you left off"))
+            val resume = panel()
+            resume.addView(label("▶  CONTINUE YOUR JOURNEY", 10, 0xffff6872.toInt(), true))
+            resume.addView(label(lastTitle, 16, white, true).apply { setPadding(0, dp(8), 0, dp(12)) })
+            resume.addView(actionButton("RESUME PLAYBACK", true) { onResume() })
+            page.addView(resume, sideMargins())
             page.addView(space(20))
         }
 
-        page.addView(sectionTitle("YOUR WORLDS", "Choose a destination"))
-        val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-        val hubs = listOf(
-            listOf("01", "CINEMA", "Movies • Shows • Anime", "movies.html"),
-            listOf("02", "AAA GAMING", "Trailers • Games • Worlds", "gaming.html"),
-            listOf("03", "ARCADE", "Play • Compete • Explore", "arcade.html"),
-            listOf("04", "REALMS", "Enter immersive worlds", "realms.html")
-        )
-        hubs.forEachIndexed { index, item ->
-            val colors = when (index) {
-                0 -> intArrayOf(0xff571321.toInt(), 0xff1a1018.toInt())
-                1 -> intArrayOf(0xff17374a.toInt(), 0xff10151d.toInt())
-                2 -> intArrayOf(0xff49321a.toInt(), 0xff17130f.toInt())
-                else -> intArrayOf(0xff30204f.toInt(), 0xff11101b.toInt())
-            }
-            val card = premiumPanel(colors, if (index == 2) gold else red)
-            card.minimumWidth = dp(224)
-            card.addView(label(item[0], 10, gold, true))
-            card.addView(label(item[1], 22, Color.WHITE, true).apply { setPadding(0, dp(13), 0, dp(5)) })
-            card.addView(label(item[2], 11, muted, false))
-            card.addView(space(14))
-            card.addView(label("OPEN WORLD  ↗", 10, Color.WHITE, true))
-            card.setOnClickListener { onNavigate(item[3]) }
-            rail.addView(tilt(card), LinearLayout.LayoutParams(dp(238), dp(164)).apply {
-                rightMargin = dp(11)
-            })
-        }
-        val horizontal = HorizontalScrollView(context).apply {
-            isHorizontalScrollBarEnabled = false
-            clipToPadding = false
-            addView(rail)
-        }
-        page.addView(horizontal)
+        page.addView(sectionHeading("TRENDING NOW", "Discover what is moving across REBEL"))
+        page.addView(contentRail(listOf(
+            Triple("01", "MOVIES", "Blockbusters & cinema", "movies.html"),
+            Triple("02", "WEB SERIES", "Binge-worthy stories", "movies.html"),
+            Triple("03", "ANIME", "Explore anime worlds", "anime.html"),
+            Triple("04", "TRAILERS", "Watch previews", "rebel-stream.html")
+        )))
         page.addView(space(22))
 
-        page.addView(sectionTitle("MORE FROM REBEL", "Your creator and community space"))
-        val secondary = listOf(
-            Triple("GAMING", "Gaming hub and immersive realms", "gaming.html"),
-            Triple("PHOTOGRAPHY", "Photos, bikes and visual stories", "photography.html"),
-            Triple("QUOTES", "Words, attitude and inspiration", "quotes.html"),
-            Triple("MUSIC", "Listen • Discover • Repeat", "music.html"),
-            Triple("COMMUNITY", "Connect with the REBEL universe", "community.html")
+        page.addView(sectionHeading("YOUR ENTERTAINMENT", "Explore every corner of the streaming universe"))
+        page.addView(contentRail(listOf(
+            Triple("05", "REBEL STREAM", "Your media hub", "rebel-stream.html"),
+            Triple("06", "REELS ZONE", "Vertical video discovery", "reels.html"),
+            Triple("07", "MUSIC", "Listen & discover", "music.html"),
+            Triple("08", "CREATOR", "Stories and visuals", "photography.html")
+        )))
+        page.addView(space(22))
+
+        page.addView(sectionHeading("MORE FROM REBEL", "Beyond entertainment"))
+        val more = listOf(
+            Triple("GAMING", "AAA gaming and immersive worlds", "gaming.html"),
+            Triple("ARCADE", "Play and compete", "arcade.html"),
+            Triple("REALMS", "Explore REBEL worlds", "realms.html"),
+            Triple("COMMUNITY", "Connect with the community", "community.html"),
+            Triple("QUOTES", "Attitude, words and inspiration", "quotes.html")
         )
-        secondary.forEachIndexed { index, item ->
-            val card = premiumPanel(
-                intArrayOf(if (index % 2 == 0) 0xff1c1720.toInt() else 0xff141923.toInt(), 0xff0e1016.toInt()),
-                if (index == 1) gold else red
-            )
-            card.addView(label(item.first, 14, Color.WHITE, true))
-            card.addView(label(item.second, 11, muted, false).apply { setPadding(0, dp(5), 0, dp(10)) })
-            card.addView(label("EXPLORE  ↗", 10, gold, true))
-            card.setOnClickListener { onNavigate(item.third) }
-            page.addView(tilt(card))
-            page.addView(space(9))
+        more.forEach { item ->
+            val tile = panel()
+            tile.addView(label(item.first, 14, white, true))
+            tile.addView(label(item.second, 11, muted, false).apply { setPadding(0, dp(5), 0, dp(9)) })
+            tile.addView(label("EXPLORE  ↗", 10, 0xffffb0b6.toInt(), true))
+            tile.setOnClickListener { onNavigate(item.third) }
+            page.addView(tile, sideMargins())
+            page.addView(space(8))
         }
 
-        val utilities = row {
-            addView(utilityTile("★", "FAVOURITES") { onFavorites() }, LinearLayout.LayoutParams(0, dp(84), 1f))
-            addView(View(context), LinearLayout.LayoutParams(dp(10), 1))
-            addView(utilityTile("⚙", "SETTINGS") { onSettings() }, LinearLayout.LayoutParams(0, dp(84), 1f))
-        }
-        page.addView(utilities)
+        val utility = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+        utility.addView(actionButton("★  MY LIST", false) { onFavorites() }, LinearLayout.LayoutParams(0, dp(48), 1f))
+        utility.addView(spaceWidth(8))
+        utility.addView(actionButton("⚙  SETTINGS", false) { onSettings() }, LinearLayout.LayoutParams(0, dp(48), 1f))
+        page.addView(utility, sideMargins())
         page.addView(space(22))
-        page.addView(label("THE REBEL OFFICIAL  •  YOUR WORLD. YOUR RULES.", 9, muted, true).apply {
+        page.addView(label("THE REBEL OFFICIAL  •  YOUR WORLD. YOUR RULES.", 9, 0xff777780.toInt(), true).apply {
             gravity = Gravity.CENTER
         })
     }
 
-    private fun sectionTitle(title: String, subtitle: String): LinearLayout = LinearLayout(context).apply {
-        orientation = LinearLayout.VERTICAL
-        addView(label(title, 19, Color.WHITE, true))
-        addView(label(subtitle, 11, muted, false).apply { setPadding(0, dp(4), 0, dp(12)) })
-    }
-
-    private fun premiumPanel(colors: IntArray, stroke: Int): LinearLayout = LinearLayout(context).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(dp(16), dp(16), dp(16), dp(16))
-        background = GradientDrawable(GradientDrawable.Orientation.TL_BR, colors).apply {
-            cornerRadius = dp(20).toFloat()
-            setStroke(dp(1), (stroke and 0x00ffffff) or 0x66000000)
-        }
-        elevation = dp(12).toFloat()
-        clipToPadding = false
-    }
-
-    private fun tilt(view: View): View {
-        view.cameraDistance = dp(900).toFloat()
-        view.setOnTouchListener { v, event ->
-            when (event.action) {
-                MotionEvent.ACTION_DOWN -> {
-                    v.animate().cancel()
-                    v.animate()
-                        .scaleX(0.985f)
-                        .scaleY(0.985f)
-                        .translationZ(dp(22).toFloat())
-                        .setDuration(90)
-                        .start()
-                    true
-                }
-                MotionEvent.ACTION_MOVE -> {
-                    val nx = (event.x / v.width.coerceAtLeast(1) - 0.5f) * 2f
-                    val ny = (event.y / v.height.coerceAtLeast(1) - 0.5f) * 2f
-                    v.rotationY = nx * 8f
-                    v.rotationX = -ny * 6f
-                    true
-                }
-                MotionEvent.ACTION_UP -> {
-                    v.animate()
-                        .rotationX(0f)
-                        .rotationY(0f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .translationZ(dp(12).toFloat())
-                        .setDuration(190)
-                        .start()
-                    v.performClick()
-                    true
-                }
-                MotionEvent.ACTION_CANCEL -> {
-                    v.animate()
-                        .rotationX(0f)
-                        .rotationY(0f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .translationZ(dp(12).toFloat())
-                        .setDuration(190)
-                        .start()
-                    true
-                }
-                else -> true
+    private fun animateHero(view: View, title: TextView, subtitle: TextView, eyebrow: TextView) {
+        val colors = arrayOf(
+            intArrayOf(0xff5b101b.toInt(), 0xff24101a.toInt(), 0xff090a0d.toInt()),
+            intArrayOf(0xff172d43.toInt(), 0xff171a28.toInt(), 0xff090a0d.toInt()),
+            intArrayOf(0xff45260f.toInt(), 0xff21151a.toInt(), 0xff090a0d.toInt())
+        )
+        var index = 0
+        val animator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 6200
+            repeatCount = ValueAnimator.INFINITE
+            addUpdateListener {
+                val f = it.animatedValue as Float
+                val a = colors[index % colors.size]
+                val b = colors[(index + 1) % colors.size]
+                val mixed = IntArray(3) { n -> ArgbEvaluator().evaluate(f, a[n], b[n]) as Int }
+                view.background = gradient(mixed)
             }
+            addListener(object : android.animation.AnimatorListenerAdapter() {
+                override fun onAnimationRepeat(animation: android.animation.Animator) { index = (index + 1) % colors.size }
+            })
+            start()
         }
-        return view
+        val features = listOf(
+            Triple("THE REBEL\nUNIVERSE", "Movies. Series. Anime. Trailers. All in one cinematic destination.", "NOW STREAMING  •  REBEL ORIGINALS"),
+            Triple("YOUR NEXT\nOBSESSION", "Discover stories, worlds and entertainment picked for your mood.", "DISCOVER SOMETHING NEW"),
+            Triple("PRESS PLAY.\nFEEL MORE.", "A premium streaming experience built for the REBEL community.", "THE ENTERTAINMENT NEVER STOPS")
+        )
+        var feature = 0
+        val ticker = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 5600
+            repeatCount = ValueAnimator.INFINITE
+            addUpdateListener { if ((it.animatedValue as Float) > .98f) {
+                feature = (feature + 1) % features.size
+                title.animate().alpha(0f).setDuration(180).withEndAction {
+                    title.text = features[feature].first
+                    subtitle.text = features[feature].second
+                    eyebrow.text = features[feature].third
+                    title.animate().alpha(1f).setDuration(320).start()
+                }.start()
+            } }
+            start()
+        }
+        view.tag = listOf(animator, ticker)
     }
 
-    private fun utilityTile(symbol: String, title: String, action: () -> Unit): View =
-        premiumPanel(intArrayOf(0xff29202a.toInt(), 0xff111117.toInt()), gold).apply {
-            gravity = Gravity.CENTER
-            addView(label(symbol, 21, gold, true).apply { gravity = Gravity.CENTER })
-            addView(label(title, 10, Color.WHITE, true).apply { gravity = Gravity.CENTER; setPadding(0, dp(5), 0, 0) })
-            setOnClickListener { action() }
+    private fun pulseBar(view: View, seed: Int) {
+        val animator = ValueAnimator.ofInt(dp(5 + seed % 4 * 3), dp(17 + seed % 3 * 4)).apply {
+            duration = (420L + seed * 37L)
+            repeatMode = ValueAnimator.REVERSE
+            repeatCount = ValueAnimator.INFINITE
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { view.layoutParams = view.layoutParams.apply { height = it.animatedValue as Int }; view.requestLayout() }
+            startDelay = seed * 45L
+            start()
         }
+        view.tag = animator
+    }
 
-    private fun primaryButton(text: String, action: () -> Unit): TextView =
-        label(text, 11, Color.WHITE, true).apply {
-            gravity = Gravity.CENTER
-            setPadding(dp(14), dp(14), dp(14), dp(14))
-            background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-                intArrayOf(0xfff13b4c.toInt(), 0xff9c1024.toInt())).apply { cornerRadius = dp(12).toFloat() }
-            elevation = dp(7).toFloat()
-            setOnClickListener { action() }
+    private fun contentRail(items: List<Triple<String, String, String, String>>): View {
+        val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+        items.forEachIndexed { index, item ->
+            val card = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(14), dp(14), dp(14), dp(13))
+                background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    when (index % 4) {
+                        0 -> intArrayOf(0xff4b111b.toInt(), 0xff171015.toInt())
+                        1 -> intArrayOf(0xff182e42.toInt(), 0xff10141b.toInt())
+                        2 -> intArrayOf(0xff423018.toInt(), 0xff15120f.toInt())
+                        else -> intArrayOf(0xff302044.toInt(), 0xff121018.toInt())
+                    }).apply {
+                    cornerRadius = dp(15).toFloat()
+                    setStroke(dp(1), 0xff3b3035.toInt())
+                }
+                addView(label(item.first, 10, 0xffffb2b8.toInt(), true))
+                addView(label(item.second, 18, white, true).apply { setPadding(0, dp(15), 0, dp(5)) })
+                addView(label(item.third, 10, muted, false))
+                addView(space(15))
+                addView(label("PLAY / EXPLORE  ▶", 9, white, true))
+                setOnClickListener { onNavigate(item.fourth) }
+            }
+            rail.addView(card, LinearLayout.LayoutParams(dp(190), dp(145)).apply { rightMargin = dp(10) })
+            card.scaleX = .96f
+            card.scaleY = .96f
+            card.animate().scaleX(1f).scaleY(1f).setDuration(450L + index * 100L).start()
         }
-
-    private fun pill(value: String, color: Int): TextView = label(value, 9, Color.WHITE, true).apply {
-        setPadding(dp(10), dp(8), dp(10), dp(8))
-        background = GradientDrawable().apply {
-            setColor(0x33222222)
-            cornerRadius = dp(30).toFloat()
-            setStroke(dp(1), color)
+        return HorizontalScrollView(context).apply {
+            isHorizontalScrollBarEnabled = false
+            clipToPadding = false
+            setPadding(dp(16), 0, dp(16), 0)
+            addView(rail)
         }
     }
 
-    private fun row(block: LinearLayout.() -> Unit) = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        block()
+    private fun sectionHeading(title: String, subtitle: String) = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(18), 0, dp(18), dp(12))
+        addView(label(title, 18, white, true))
+        addView(label(subtitle, 11, muted, false).apply { setPadding(0, dp(4), 0, 0) })
     }
 
-    private fun label(value: String, size: Int, color: Int, bold: Boolean): TextView =
-        TextView(context).apply {
-            text = value
-            textSize = size.toFloat()
-            setTextColor(color)
-            if (bold) typeface = Typeface.create("sans-serif", Typeface.BOLD)
-            includeFontPadding = true
+    private fun panel() = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(15), dp(14), dp(15), dp(14))
+        background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            intArrayOf(0xff20151b.toInt(), 0xff101116.toInt())).apply {
+            cornerRadius = dp(14).toFloat()
+            setStroke(dp(1), 0xff38262c.toInt())
         }
-
-    private fun space(height: Int) = View(context).apply {
-        layoutParams = LinearLayout.LayoutParams(1, dp(height))
+        elevation = dp(4).toFloat()
     }
 
-    private fun matchWrap() = LinearLayout.LayoutParams(
-        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-    ).apply { topMargin = dp(3) }
+    private fun actionButton(text: String, primary: Boolean, action: () -> Unit) = TextView(context).apply {
+        this.text = text
+        textSize = 10f
+        typeface = Typeface.create("sans-serif", Typeface.BOLD)
+        gravity = Gravity.CENTER
+        setTextColor(white)
+        setPadding(dp(13), dp(13), dp(13), dp(13))
+        background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+            if (primary) intArrayOf(0xffe50914.toInt(), 0xff9f0710.toInt()) else intArrayOf(0xff242126.toInt(), 0xff141419.toInt())).apply {
+            cornerRadius = dp(9).toFloat()
+            if (!primary) setStroke(dp(1), 0xff503039.toInt())
+        }
+        setOnClickListener { animate().scaleX(.96f).scaleY(.96f).setDuration(80).withEndAction {
+            animate().scaleX(1f).scaleY(1f).setDuration(100).start()
+            action()
+        }.start() }
+    }
 
+    private fun pill(text: String, bg: Int, fg: Int) = TextView(context).apply {
+        this.text = text
+        textSize = 8f
+        typeface = Typeface.DEFAULT_BOLD
+        setTextColor(fg)
+        setPadding(dp(9), dp(7), dp(9), dp(7))
+        background = GradientDrawable().apply { setColor(bg); cornerRadius = dp(30).toFloat() }
+    }
+
+    private fun gradient(colors: IntArray) = GradientDrawable(GradientDrawable.Orientation.TL_BR, colors).apply {
+        cornerRadius = dp(0).toFloat()
+    }
+
+    private fun label(value: String, size: Int, color: Int, bold: Boolean) = TextView(context).apply {
+        text = value
+        textSize = size.toFloat()
+        setTextColor(color)
+        if (bold) typeface = Typeface.create("sans-serif", Typeface.BOLD)
+        includeFontPadding = true
+    }
+
+    private fun space(height: Int) = View(context).apply { layoutParams = LinearLayout.LayoutParams(1, dp(height)) }
+    private fun spaceWidth(width: Int) = View(context).apply { layoutParams = LinearLayout.LayoutParams(dp(width), 1) }
+    private fun sideMargins() = LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(16), 0, dp(16), 0) }
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
