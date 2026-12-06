@@ -148,11 +148,11 @@ class RebelHomeView(
 
         page.addView(sectionHeading("MORE FROM REBEL", "Beyond entertainment"))
         val more = listOf(
-            Triple("GAMING", "AAA gaming and immersive worlds", "gaming.html"),
-            Triple("ARCADE", "Play and compete", "arcade.html"),
-            Triple("REALMS", "Explore REBEL worlds", "realms.html"),
-            Triple("COMMUNITY", "Connect with the community", "community.html"),
-            Triple("QUOTES", "Attitude, words and inspiration", "quotes.html")
+            listOf("GAMING", "AAA gaming and immersive worlds", "gaming.html"),
+            listOf("ARCADE", "Play and compete", "arcade.html"),
+            listOf("REALMS", "Explore REBEL worlds", "realms.html"),
+            listOf("COMMUNITY", "Connect with the community", "community.html"),
+            listOf("QUOTES", "Attitude, words and inspiration", "quotes.html")
         )
         more.forEach { item ->
             val tile = panel()
