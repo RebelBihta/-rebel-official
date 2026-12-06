@@ -146,3 +146,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Site quality workflow run `47626295501` passed for PR head `aca44f5172c15cca906fc1d7140a6f58c411db91`; JavaScript syntax, JSON and local references passed. Android CI run `47625851713` also passed. The Creator Studio Worker source/UI are still not deployed or tested against live Cloudflare secrets.
 
 - V4 now includes `search.html` / `search.js` / `search.css`: local search covers key pages, artist/song discovery, arcade/gaming and the public Creator Studio content feed. Homepage navigation and the Android app search dialog route to it. `sitemap.xml` and `sw.js` include the new search experience. Verify CI and test search on mobile before release.
+
+- PWA update lifecycle is now implemented in V4: installed standalone PWA users receive Update Now / Later when a new service worker waits; user confirmation sends `SKIP_WAITING`, and the app reloads on controller change. The worker bypasses cache for `app-update.json`. Browser visitors are not shown the update dialog. Physical PWA install/update testing remains pending.
