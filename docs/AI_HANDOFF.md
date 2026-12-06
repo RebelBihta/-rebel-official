@@ -164,3 +164,6 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - REBEL Music now includes previous/next transport, shuffle, upcoming queue preview, favourites and recently-played history/filter. Recent and favourites data are local to the device. Verify player control behavior and YouTube embed playback on mobile.
 
 - Latest V4 CI evidence: Android run `47627536630` passed; artifact `15978067630` passed ZIP integrity. Extracted APK SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094` (temporary-key CI artifact only, not a public release). Website quality run `47627536631` passed after the latest Music queue, Arcade and PWA edits.
+
+
+- 2026-12-06: Added REBEL MINI BROWSER to REBEL MUSIC on `release/big-update-v4`. It loads `https://music.youtube.com/` in an iframe and provides back/forward history, reload, home, search, and an external official-site fallback. Files: `music.html`, `rebel-mini-browser.css`, `rebel-mini-browser.js`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`. YouTube can block full-site iframe embedding; this is an external-provider restriction and is not bypassed. Validate in target Android browser/PWA before merge/deploy.
