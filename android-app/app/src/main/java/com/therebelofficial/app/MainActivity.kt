@@ -334,7 +334,7 @@ class MainActivity : Activity() {
                     apkUrl.endsWith(".apk")
                 ) {
                     runOnUiThread {
-                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes)
+                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl)
                     }
                 }
             } catch (_: Exception) {
@@ -343,52 +343,63 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    private fun showAppUpdateDialog(versionName: String, notes: String) {
+    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String) {
         AlertDialog.Builder(this)
-            .setTitle("REBEL V$versionName — FRESH INSTALL")
+            .setTitle("NEW REBEL VERSION  $versionName")
             .setMessage(
-                """A new REBEL version is ready!
+                """A new REBEL app update is available!
 
 $notes
 
-IMPORTANT: This release uses a fresh app signature. First uninstall your current REBEL app. Then open the official download page, download the new APK and install it. Your locally saved favourites and app settings may be lost."""
+Tap DOWNLOAD APK. After it downloads, uninstall your current REBEL app, then open Downloads and install the new APK. This release uses a fresh signing key, so Android requires a fresh install. Your locally saved favourites and app settings may be lost."""
             )
-            .setPositiveButton("OPEN UPDATE PAGE") { _, _ ->
-                try {
-                    startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(baseUrl + "download.html")))
-                } catch (_: Exception) {
-                    Toast.makeText(this, "Open the REBEL download page in your browser.", Toast.LENGTH_LONG).show()
-                }
-            }
+            .setPositiveButton("DOWNLOAD APK") { _, _ -> queueUpdateApk(apkUrl, versionName) }
             .setNegativeButton("LATER", null)
             .setCancelable(true)
             .show()
     }
 
+    private fun queueUpdateApk(apkUrl: String, versionName: String) {
+        try {
+            val request = DownloadManager.Request(Uri.parse(apkUrl)).apply {
+                setTitle("THE REBEL OFFICIAL V$versionName")
+                setDescription("Downloading the latest official REBEL app")
+                setMimeType("application/vnd.android.package-archive")
+                setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                setDestinationInExternalPublicDir(
+                    Environment.DIRECTORY_DOWNLOADS,
+                    "REBEL-OFFICIAL-V$versionName.apk"
+                )
+            }
+            val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
+            updateDownloadId = manager.enqueue(request)
+            prefs.edit().putLong("rebel_update_download_id", updateDownloadId).apply()
+            Toast.makeText(this, "Update downloading — check notifications", Toast.LENGTH_LONG).show()
+        } catch (_: Exception) {
+            Toast.makeText(this, "Could not start the update download. Please try again.", Toast.LENGTH_LONG).show()
+        }
+    }
+
     private fun installDownloadedUpdate(downloadId: Long) {
         val manager = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
-        val apkUri = manager.getUriForDownloadedFile(downloadId)
-        if (apkUri == null) {
+        if (manager.getUriForDownloadedFile(downloadId) == null) {
             Toast.makeText(this, "Update download failed. Please try again.", Toast.LENGTH_LONG).show()
             return
         }
-        if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
-            prefs.edit().putLong("rebel_pending_update_install", downloadId).apply()
-            AlertDialog.Builder(this)
-                .setTitle("ALLOW REBEL APP INSTALL")
-                .setMessage("Android needs your permission to install updates downloaded from the REBEL website. Allow installs for THE REBEL OFFICIAL, then the installer will open.")
-                .setPositiveButton("ALLOW & CONTINUE") { _, _ ->
-                    try {
-                        startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
-                    } catch (_: Exception) {
-                        Toast.makeText(this, "Open Android Settings and allow installs for THE REBEL OFFICIAL.", Toast.LENGTH_LONG).show()
-                    }
+        AlertDialog.Builder(this)
+            .setTitle("REBEL APK DOWNLOADED")
+            .setMessage(
+                "The latest APK is saved in your Downloads folder. Because this release has a new signing key, uninstall your current REBEL app first. Then open Downloads and tap REBEL-OFFICIAL to install the new version."
+            )
+            .setPositiveButton("OPEN DOWNLOADS") { _, _ ->
+                try {
+                    startActivity(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS))
+                } catch (_: Exception) {
+                    Toast.makeText(this, "Open your Downloads app to install REBEL-OFFICIAL.", Toast.LENGTH_LONG).show()
                 }
-                .setNegativeButton("LATER", null)
-                .show()
-            return
-        }
-        openApkInstaller(apkUri)
+            }
+            .setNegativeButton("LATER", null)
+            .show()
     }
 
     private fun openApkInstaller(apkUri: Uri) {
