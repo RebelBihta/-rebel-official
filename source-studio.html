@@ -24,7 +24,7 @@ button.danger{background:#431b27;border-color:#753346}.actions{display:flex;gap:
 @media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.panel{padding:14px}}
 </style></head>
 <body><main>
-<header><div><h1>REBEL <span>SOURCE STUDIO</span></h1><p>Manage authorized MP4 / HLS playback sources from your phone.</p></div><a class="button" href="movies.html">← Movies</a></header>
+<header><div><h1>REBEL <span>SOURCE STUDIO</span></h1><p>Manage authorized MP4 / HLS playback sources from your phone.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="button" href="admin.html">ADMIN CONSOLE ↗</a><a class="button" href="movies.html">← Movies</a></div></header>
 <div class="panel"><div class="warning"><b>Private workflow:</b> This tool only edits a local draft and exports a JSON file. It does not publish to GitHub or store access tokens. Add only media URLs you own or are licensed/authorized to stream. Never paste a catalogue/watch-page URL here.</div></div>
 <section class="panel"><h2>1 · Load source manifest</h2><div class="grid"><div><label>IMPORT EXISTING JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><div><label>OR LOAD LIVE MANIFEST</label><button id="loadLive" type="button">LOAD LIVE SOURCE FILE</button></div></div><div id="notice"></div></section>
 <section class="panel"><h2>2 · Add / update a movie source</h2><div class="grid">
