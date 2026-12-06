@@ -103,8 +103,8 @@ class MainActivity : Activity() {
         listOf(
             "HOME" to { showHome() },
             "MOVIES" to { openPage("movies.html") },
+            "REELS" to { openPage("reels.html") },
             "TRAILERS" to { openPage("trailers.html") },
-            "ANIME" to { openPage("anime.html") },
             "MORE" to { showMore() }
         ).forEach { item ->
             val b = Button(this).apply {
