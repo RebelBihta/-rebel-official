@@ -2,5 +2,7 @@
   "versionCode": 7,
   "versionName": "3.1.0",
   "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk",
-  "releaseNotes": "• In-app latest APK update notification\n• Download the new APK directly from the update popup\n• Download progress and completion guidance\n• Fresh install required for this release: uninstall the previous app, then install the downloaded APK"
+  "releaseNotes": "In-app update notification; direct official APK download; install-mode-aware guidance. This release requires a fresh install because its signing key is rotated.",
+  "installMode": "fresh-install",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest"
 }
