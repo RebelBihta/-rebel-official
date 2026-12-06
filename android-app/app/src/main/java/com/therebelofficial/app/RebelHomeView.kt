@@ -130,19 +130,19 @@ class RebelHomeView(
 
         page.addView(sectionHeading("TRENDING NOW", "Discover what is moving across REBEL"))
         page.addView(contentRail(listOf(
-            Triple("01", "MOVIES", "Blockbusters & cinema", "movies.html"),
-            Triple("02", "WEB SERIES", "Binge-worthy stories", "movies.html"),
-            Triple("03", "ANIME", "Explore anime worlds", "anime.html"),
-            Triple("04", "TRAILERS", "Watch previews", "rebel-stream.html")
+            listOf("01", "MOVIES", "Blockbusters & cinema", "movies.html"),
+            listOf("02", "WEB SERIES", "Binge-worthy stories", "movies.html"),
+            listOf("03", "ANIME", "Explore anime worlds", "anime.html"),
+            listOf("04", "TRAILERS", "Watch previews", "rebel-stream.html")
         )))
         page.addView(space(22))
 
         page.addView(sectionHeading("YOUR ENTERTAINMENT", "Explore every corner of the streaming universe"))
         page.addView(contentRail(listOf(
-            Triple("05", "REBEL STREAM", "Your media hub", "rebel-stream.html"),
-            Triple("06", "REELS ZONE", "Vertical video discovery", "reels.html"),
-            Triple("07", "MUSIC", "Listen & discover", "music.html"),
-            Triple("08", "CREATOR", "Stories and visuals", "photography.html")
+            listOf("05", "REBEL STREAM", "Your media hub", "rebel-stream.html"),
+            listOf("06", "REELS ZONE", "Vertical video discovery", "reels.html"),
+            listOf("07", "MUSIC", "Listen & discover", "music.html"),
+            listOf("08", "CREATOR", "Stories and visuals", "photography.html")
         )))
         page.addView(space(22))
 
@@ -156,10 +156,10 @@ class RebelHomeView(
         )
         more.forEach { item ->
             val tile = panel()
-            tile.addView(label(item.first, 14, white, true))
-            tile.addView(label(item.second, 11, muted, false).apply { setPadding(0, dp(5), 0, dp(9)) })
+            tile.addView(label(item[0], 14, white, true))
+            tile.addView(label(item[1], 11, muted, false).apply { setPadding(0, dp(5), 0, dp(9)) })
             tile.addView(label("EXPLORE  ↗", 10, 0xffffb0b6.toInt(), true))
-            tile.setOnClickListener { onNavigate(item.third) }
+            tile.setOnClickListener { onNavigate(item[2]) }
             page.addView(tile, sideMargins())
             page.addView(space(8))
         }
@@ -233,7 +233,7 @@ class RebelHomeView(
         view.tag = animator
     }
 
-    private fun contentRail(items: List<Triple<String, String, String, String>>): View {
+    private fun contentRail(items: List<List<String>>): View {
         val rail = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         items.forEachIndexed { index, item ->
             val card = LinearLayout(context).apply {
@@ -249,12 +249,12 @@ class RebelHomeView(
                     cornerRadius = dp(15).toFloat()
                     setStroke(dp(1), 0xff3b3035.toInt())
                 }
-                addView(label(item.first, 10, 0xffffb2b8.toInt(), true))
-                addView(label(item.second, 18, white, true).apply { setPadding(0, dp(15), 0, dp(5)) })
-                addView(label(item.third, 10, muted, false))
+                addView(label(item[0], 10, 0xffffb2b8.toInt(), true))
+                addView(label(item[1], 18, white, true).apply { setPadding(0, dp(15), 0, dp(5)) })
+                addView(label(item[2], 10, muted, false))
                 addView(space(15))
                 addView(label("PLAY / EXPLORE  ▶", 9, white, true))
-                setOnClickListener { onNavigate(item.fourth) }
+                setOnClickListener { onNavigate(item[3]) }
             }
             rail.addView(card, LinearLayout.LayoutParams(dp(190), dp(145)).apply { rightMargin = dp(10) })
             card.scaleX = .96f
