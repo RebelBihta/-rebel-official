@@ -12,7 +12,6 @@ const appSource=fs.existsSync(path.join(root,'app.js'))?fs.readFileSync(path.joi
 if(!appSource.includes('device-optimization.css?v=1')||!appSource.includes('device-optimization.js?v=1'))errors.push('Shared device optimization is not loaded by the core app shell');
 const deviceJs=fs.existsSync(path.join(root,'device-optimization.js'))?fs.readFileSync(path.join(root,'device-optimization.js'),'utf8'):'';
 if(!deviceJs.includes('rebel-tv')||!deviceJs.includes('ArrowRight')||!deviceJs.includes('ArrowLeft'))errors.push('Android TV remote navigation support is incomplete');
-if(!sw.includes('rebel-official-v54-device-optimization')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 const adsenseLoader=fs.existsSync(path.join(root,'adsense.js'))?fs.readFileSync(path.join(root,'adsense.js'),'utf8'):'';
 const siteConfig=fs.existsSync(path.join(root,'config.js'))?fs.readFileSync(path.join(root,'config.js'),'utf8'):'';
 if(!adsenseLoader.includes('adsbygoogle.js')||!adsenseLoader.includes('adsenseClientId'))errors.push('Guarded AdSense loader is missing or incomplete');
@@ -27,6 +26,7 @@ for(const file of ['theme-studio.js','theme-studio.css','theme-layouts.css','sw.
 const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(path.join(root,'theme-studio.js'),'utf8'):'';
 const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSync(path.join(root,'theme-layouts.css'),'utf8'):'';
 const sw=fs.existsSync(path.join(root,'sw.js'))?fs.readFileSync(path.join(root,'sw.js'),'utf8'):'';
+if(!sw.includes('rebel-official-v54-device-optimization')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','emerald','liquid-glass'])if(!themeJs.includes("id:'"+id+"'"))errors.push('Theme Studio is missing theme: '+id);
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
