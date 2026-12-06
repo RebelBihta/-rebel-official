@@ -254,3 +254,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added `explore.html` as a four-category directory: Entertainment, Gaming, Music & Creator, and REBEL & Community.
 - Simplified homepage primary navigation and quick links to reduce duplication and visual clutter.
 - Added Explore to the XML sitemap. Existing page URLs and feature destinations remain unchanged.
+
+
+## 2026-12-06 — Premium OTT design layer
+
+- Added shared premium OTT visual styling to the homepage and Movies hub: cinematic dark palette, glass navigation, horizontal poster shelves, depth/hover transitions and responsive layouts.
+- Added optional 3D tilt, subtle hero parallax and scroll reveal with reduced-motion accessibility support.
+- Updated service-worker cache version and shell assets for the new CSS/JS and Explore hub.
