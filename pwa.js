@@ -1,1 +1,51 @@
-(function(){'use strict';var deferred=null,button=document.getElementById('installApp');if('serviceWorker'in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(e){console.warn('REBEL offline support unavailable',e)})})}window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(button){button.hidden=false;button.textContent='INSTALL REBEL APP'}});window.addEventListener('appinstalled',function(){deferred=null;if(button){button.hidden=true}});if(button){if(window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone){button.hidden=true}else{button.hidden=false}button.addEventListener('click',async function(){if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;return}alert('Install REBEL OFFICIAL: Chrome menu (⋮) → Install app / Add to Home screen → Install. Open this website in Chrome on Android.')}})}})();
+(function () {
+  'use strict';
+
+  var deferredPrompt = null;
+  var installButton = document.getElementById('installApp');
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function (error) {
+        console.warn('REBEL offline support unavailable', error);
+      });
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (installButton) {
+      installButton.hidden = false;
+      installButton.textContent = 'INSTALL REBEL APP';
+    }
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    if (installButton) installButton.hidden = true;
+  });
+
+  if (installButton) {
+    if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+      installButton.hidden = true;
+    } else {
+      installButton.hidden = false;
+    }
+
+    installButton.addEventListener('click', async function () {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+          await deferredPrompt.userChoice;
+        } catch (error) {
+          // The browser controls the install prompt outcome.
+        }
+        deferredPrompt = null;
+        return;
+      }
+
+      alert('Install REBEL OFFICIAL: Chrome menu (⋮) → Install app / Add to Home screen → Install. Open this website in Chrome on Android.');
+    });
+  }
+})();
