@@ -10,6 +10,8 @@
   will-change: transform;
 }
 .rebel-library .library-game-card { position:relative; isolation:isolate; }
+.rebel-library .featured-game { position:relative; overflow:hidden; isolation:isolate; }
+.rebel-library .aaa-game-card .aaa-game-art { position:relative; overflow:hidden; }
 .rebel-library .library-game-card::after,
 .rebel-library .aaa-game-card .aaa-game-art::after,
 .rebel-library .featured-game::after {
