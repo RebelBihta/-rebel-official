@@ -195,3 +195,13 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - No placeholder YouTube IDs or unverified iframe sources were added. Existing dedicated movie and series players remain the playback destinations.
 - Availability, language, regional access, ads and publisher embed settings remain controlled by the official providers. Discovery links are not a guarantee that every title or episode is currently free in every region.
 - Sitemap did not require changes because movies.html, goldmines.html and series.html are already listed.
+
+
+## 2026-12-07 — MX VDesi catalogue expansion batch 3 and category filter
+
+- Added five international dramas named by the official MX Player by Prime Video channel as part of its free Hindi-dubbed VDesi catalogue: **Golden Boy**, **Hear Me**, **Lost in Love**, **Love Is in the Air**, and **Forbidden Fruit**.
+- These are catalogue-discovery entries only. No season or episode totals are claimed; each card directs viewers to the official provider catalogue to confirm current regional availability, Hindi audio and full episode access.
+- Added a catalogue-category filter: **Hindi Originals**, **International Dubbed**, and **Anime**. Existing entries are assigned to these categories by language/title, while new entries can specify an explicit category.
+- Kept the existing language and genre filters, official embed validation, and publisher-controlled playback model. No unofficial mirrors, invented episode IDs or unauthorised embeds were added.
+- Source: official MX Player by Prime Video channel video “Best Vdesi Drama's To Watch on Amazon MX Player | Golden Boy, Hear Me, Chrysalis, Lost In Love” (29 Nov 2025): https://www.youtube.com/watch?v=rIQkwaxKP7Q.
+- Current catalogue count: 59 entries (54 existing + 5 new).
