@@ -278,3 +278,13 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Rebuilt cards using DOM APIs, keyboard activation, poster fallback and movie metadata; official YouTube privacy-enhanced playback and official watch fallback are retained.
 - Goldmines assets now v3; PWA cache target `rebel-official-v29-goldmines-catalogue-v11`.
 - CI validation checks the new controls and cache alignment. The existing seeded video IDs have not been individually re-verified in this code change; YouTube availability/embedding restrictions remain in force.
+
+
+## 2026-12-06 — V11 Goldmines front shortcut (development)
+
+- Branch: `v11-goldmines-front-shortcut-20261206`, based on current `main`.
+- The REBEL MOVIES page now places a compact **WATCH GOLDMINES MOVIES** shortcut immediately below its page header and before category navigation/featured catalogue. The shortcut links to the existing `goldmines.html`; it does not duplicate the catalogue or player.
+- Styling uses a compact dark-blue panel with gold play icon/accent, responsive sizing and descriptive text. The old Goldmines section lower on the page remains intact as a secondary entry point.
+- PWA cache target: `rebel-official-v30-goldmines-front-shortcut-v11`.
+- Files: `movies.html`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`.
+- CI, merge, Pages deployment and Android/desktop visual verification must be recorded separately; do not claim them passed until verified.
