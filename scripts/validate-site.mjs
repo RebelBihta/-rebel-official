@@ -23,7 +23,7 @@ const musicHub=fs.existsSync(path.join(root,'music-hub.js'))?fs.readFileSync(pat
 const musicLibrary=fs.existsSync(path.join(root,'music-library.js'))?fs.readFileSync(path.join(root,'music-library.js'),'utf8'):'';
 const miniBrowser=fs.existsSync(path.join(root,'rebel-mini-browser.js'))?fs.readFileSync(path.join(root,'rebel-mini-browser.js'),'utf8'):'';
 for(const asset of ['music-hub.css?v=5','music-hub.js?v=2','music-library.js?v=6','rebel-mini-browser.css?v=2','rebel-mini-browser.js?v=2'])if(!musicPage.includes(asset))errors.push('Music page asset version missing: '+asset);
-if(musicPage.includes('\\\\n'))errors.push('Music page contains escaped newline text instead of markup whitespace');
+if(musicPage.includes('\\n'))errors.push('Music page contains escaped newline text instead of markup whitespace');
 if(!musicHub.includes("rebel:music-search"))errors.push('Music quick search is not connected to the in-page mini browser');
 if(!musicLibrary.includes("rebel:music-search"))errors.push('Song rows are missing in-page YouTube Music search actions');
 if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is missing its music-search event handler');
