@@ -34,7 +34,7 @@ for(const file of pages){
   const html=fs.readFileSync(file,'utf8');
   for(const match of html.matchAll(refPattern)){
     const raw=match[1].trim();
-    if(!raw||/^(?:https?:|mailto:|tel:|data:|javascript:|\/\/|#)/i.test(raw))continue;
+    if(!raw||/^(?:https?:|mailto:|tel:|upi:|data:|javascript:|\/\/|#)/i.test(raw))continue;
     const clean=decodeURIComponent(raw.split(/[?#]/,1)[0]);
     if(!clean||clean.startsWith('{'))continue;
     const target=path.resolve(path.dirname(file),clean);
