@@ -8,7 +8,7 @@ A dedicated Goldmines Telefilms movie collection page at goldmines.html, linked 
 - No downloading, rehosting, stream extraction, DRM bypass, ad bypass, login bypass, or geographic restriction bypass.
 - Video owners can disable embedding. YouTube controls playback, ads, availability, age gates, and account requirements.
 
-## Current verified seed catalogue
+## Current verified full-movie catalogue
 - Mersal — 0DLIN6uYdLA
 - Sarrainodu — B6h-kQLQqec
 - Magadheera — js4HJnv4Zu4
@@ -23,3 +23,7 @@ Edit the movies array in goldmines.js. Confirm the video is published by the ver
 - Test a video with embedding disabled and verify the official YouTube fallback guidance.
 - Check navigation from movies.html and sitemap.
 - Test keyboard activation, search, category filters, and responsive layout.
+
+
+## Catalogue scope
+The channel contains many thousands of uploads, including clips, songs, trailers and Shorts. Do not add every channel upload as a movie. Add only complete official full-movie uploads after checking the verified channel and video duration/title. The current page is a curated verified movie catalogue, not a claim to contain every film ever released by Goldmines.
