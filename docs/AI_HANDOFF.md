@@ -329,3 +329,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Bumped `goldmines.js` to v6 and PWA shell to `rebel-official-v33-cinema-expansion-v11`; validator aligned.
 - All playback remains through official YouTube embed and external watch fallback. YouTube controls embed eligibility, ads, sign-in and region availability.
 - Automated CI, merge and Pages deployment pending; manual Android/desktop playback remains untested.
+
+
+## 2026-12-06 — REBEL CINEMA provenance audit
+- Added `docs/REBEL-CINEMA-CATALOGUE-AUDIT.md` to distinguish studio-attributed records from legacy entries whose exact video provenance has not yet been re-certified.
+- Current catalogue remains at 28 entries; no existing movie was removed or silently relabelled.
+- Audit flags missing source attribution and questionable metadata (including a suspicious year on Raja The Great) for title-by-title confirmation. Do not correct metadata without verifying the actual publisher upload.
+- Next expansion should use official rights-holder channels only: Shemaroo Movies, Shemaroo, Goldmines, Rajshri, Ultra Movie Parlour, NH Studioz, B4U Movies and Pen Movies.
+- Piracy portals, scraped streams, download mirrors, third-party players, DRM bypass and rehosting are out of scope.
+- Physical Android and desktop playback checks remain NOT RUN.

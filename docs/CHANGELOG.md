@@ -217,3 +217,9 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Refreshed Goldmines JS to v6 and PWA shell to v33; aligned the automated validator.
 - No film files are downloaded or rehosted; playback remains through official YouTube embeds and official-watch fallback.
 - Status: implementation branch; CI, merge, Pages deployment and manual device checks pending.
+
+
+## 2026-12-06 — REBEL CINEMA catalogue provenance audit
+- Added a catalogue audit document separating studio-attributed entries from legacy records that still need individual rights-holder verification.
+- Preserved all 28 existing movie entries; no unsupported rights claims or unverified metadata corrections were introduced.
+- Added a legal-source verification checklist and explicitly recorded that physical Android/desktop playback QA remains pending.
