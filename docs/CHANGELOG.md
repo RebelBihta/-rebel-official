@@ -78,3 +78,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 
 - Latest V4 Android CI run `47627536630` passed; temporary-key APK artifact `15978067630` passed ZIP integrity. Extracted APK: 721,185 bytes, SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094`. It is a feature-branch CI artifact, not a public release APK.
 - Latest website quality run `47627536631` passed for the Search, Music queue, Arcade and PWA updates.
+
+
+## 2026-12-06 — REBEL CINEMA catalogue expansion
+- Expanded Goldmines poster-first catalogue to 14 full-movie entries.
+- Added K.G.F: Chapter 1, Dear Comrade, DJ and Bheeshma using official Goldmines uploads.
+- Removed Mersal promo ID from the movie catalogue because it resolves to a short promotional clip, not the complete film.
+- Kept one-tap poster/title playback in the embedded YouTube player.
+- Updated `REBEL-CINEMA-GOLDMINES.md` with sources and verification rules.
