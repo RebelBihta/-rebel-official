@@ -34,6 +34,12 @@ Creator/admin: Creator Studio, Source Studio, Admin, Memory and Community.
 
 This is a source-tree inventory, not a statement that every external feed, embedded title or backend feature is fully operational.
 
+## Unified search
+
+- `search.html`, `search.css` and `search.js` provide the internal search experience for pages, music discovery, games and published Creator Studio feed entries.
+- Homepage navigation links to Search; the Android app's native search dialog opens this same internal page.
+- `sitemap.xml` and the PWA service-worker shell include the search page and its assets.
+
 ## Theme system
 
 The repository contains `theme-studio.css` and `theme-studio.js`; the Android app guide documents seven native theme labels from the Android README. Verify the actual website theme names, persistence, per-page coverage and responsive behavior in code before altering or advertising exact theme parity. Liquid Glass is a requested/recorded design direction and is listed in the Android theme set.
