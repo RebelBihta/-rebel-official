@@ -7,7 +7,7 @@ function setButtons(){back.disabled=position<=0;forward.disabled=position>=histo
 function navigate(url,remember=true){let parsed;try{parsed=new URL(url)}catch(_){return}
 if(parsed.protocol!=='https:'||!(parsed.hostname==='music.youtube.com'||parsed.hostname==='www.youtube.com'||parsed.hostname==='youtube.com')){input.setCustomValidity('Please use the official YouTube Music destination.');input.reportValidity();return}
 input.setCustomValidity('');if(remember){history=history.slice(0,position+1);history.push(parsed.href);position=history.length-1}
-frame.src=parsed.href;input.value=parsed.href===HOME?'':parsed.searchParams.get('q')||parsed.pathname.replace(/^\//,'');setButtons();}
+frame.src=parsed.href;input.value=parsed.href===HOME?'':(parsed.searchParams.get('q')||parsed.pathname.slice(1));setButtons();}
 form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q){navigate(HOME);return}navigate('https://music.youtube.com/search?q='+encodeURIComponent(q))});
 back.addEventListener('click',()=>{if(position>0){position--;frame.src=history[position];setButtons()}});
 forward.addEventListener('click',()=>{if(position<history.length-1){position++;frame.src=history[position];setButtons()}});
