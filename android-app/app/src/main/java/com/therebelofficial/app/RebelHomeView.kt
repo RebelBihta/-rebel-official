@@ -113,7 +113,7 @@ class RebelHomeView(
         preview.addView(bars)
         preview.addView(spaceWidth(10))
         preview.addView(label("CINEMATIC MOTION • TAP TO WATCH", 9, muted, true))
-        preview.setOnClickListener { onNavigate("rebel-stream.html") }
+        preview.setOnClickListener { onNavigate("trailers.html") }
         page.addView(preview, LinearLayout.LayoutParams(-1, dp(54)).apply {
             setMargins(dp(16), dp(14), dp(16), dp(20))
         })
@@ -133,7 +133,7 @@ class RebelHomeView(
             listOf("01", "MOVIES", "Blockbusters & cinema", "movies.html"),
             listOf("02", "WEB SERIES", "Binge-worthy stories", "movies.html"),
             listOf("03", "ANIME", "Explore anime worlds", "anime.html"),
-            listOf("04", "TRAILERS", "Watch previews", "rebel-stream.html")
+            listOf("04", "TRAILERS", "Watch previews", "trailers.html")
         )))
         page.addView(space(22))
 
