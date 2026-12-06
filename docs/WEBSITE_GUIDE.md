@@ -22,6 +22,12 @@ Key entry points:
 - `manifest.webmanifest`, `sw.js`, `pwa.js`, `offline.html` — PWA/offline support
 - `sitemap.xml`, `robots.txt` — search crawler configuration
 
+## REBEL Music playback
+
+- `music-library.js` provides the searchable song list, favourites and in-page playback for entries with verified official YouTube video IDs using the YouTube privacy-enhanced embed host.
+- Tracks without an approved in-page video ID continue to offer official provider search links; never scrape/download protected tracks or claim every catalogue entry is hosted by REBEL.
+- Service-worker shell caching includes the Music hub and library assets, but audio/video streams are not cached.
+
 ## Main content areas observed in repository
 
 Creator/profile: About, Profile, Contact, Social, Photography, Bike, Travel and Quotes.
