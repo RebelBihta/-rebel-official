@@ -98,13 +98,15 @@
     if (pausedBySettings) return;
     pausedBySettings = true;
     try { w.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true })); } catch (e) {}
-    try { w.dispatchEvent(new CustomEvent('rebel:settings-open')); } catch (e) {}\n    try { if (onOpenCallback) onOpenCallback(); } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('rebel:settings-open')); } catch (e) {}
+    try { if (onOpenCallback) onOpenCallback(); } catch (e) {}
   }
   function resumeGame() {
     if (!pausedBySettings) return;
     pausedBySettings = false;
     try { w.dispatchEvent(new KeyboardEvent('keydown', { key: 'p', code: 'KeyP', bubbles: true })); } catch (e) {}
-    try { w.dispatchEvent(new CustomEvent('rebel:settings-close')); } catch (e) {}\n    try { if (onCloseCallback) onCloseCallback(); } catch (e) {}
+    try { w.dispatchEvent(new CustomEvent('rebel:settings-close')); } catch (e) {}
+    try { if (onCloseCallback) onCloseCallback(); } catch (e) {}
   }
 
   function build() {
