@@ -4,7 +4,7 @@
 (()=>{'use strict';
  const client=window.SITE&&window.SITE.adsenseClientId;
  if(!/^ca-pub-\d{16}$/.test(client||''))return;
- if(document.querySelector('script[data-rebel-adsense]'))return;
+ if(document.querySelector('script[data-rebel-adsense],script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'))return;
  const s=document.createElement('script');
  s.async=true;s.crossOrigin='anonymous';s.dataset.rebelAdsense='true';
  s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(client);
