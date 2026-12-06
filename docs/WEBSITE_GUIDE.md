@@ -271,3 +271,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The homepage and REBEL Journal load the guarded AdSense loader. No ad-unit slot IDs were supplied, so no manual ad units were fabricated; enable Auto ads or create ad units in the AdSense account after the site is added and verified.
 - GitHub Pages project-site path means the file is expected at `https://rebelbihta.github.io/-rebel-official/ads.txt`; confirm AdSense's requested domain/path and site verification for the exact property added in the account.
 - Publisher code presence is not content originality or approval. AdSense review, ads.txt crawl, and actual ad serving remain pending.
+
+
+### AdSense verification follow-up — 2026-12-06
+
+- Fixed script execution order on the homepage: the supplied AdSense verification snippet is now directly in the document `<head>`. Previously `adsense.js` ran before `config.js` defined `window.SITE`, so its guarded loader exited without loading the AdSense script.
+- The AdSense snippet now uses publisher ID `ca-pub-1172629988143668` exactly as supplied by the site owner.
+- Important hosting limitation: this is a GitHub Pages project site at `/ -rebel-official/` (without the space: `/-rebel-official/`). Its `ads.txt` is published under that project path, not guaranteed at the host root `https://rebelbihta.github.io/ads.txt`. AdSense's site property and verification crawler must match the actual hosted property; if Google requires root-level `ads.txt` or a top-level domain, GitHub Pages subdomain/path hosting may not satisfy that requirement.
+- Wait for GitHub Pages deployment, then retry AdSense verification. Do not claim approval or ad serving until AdSense confirms it.
