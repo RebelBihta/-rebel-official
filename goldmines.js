@@ -20,6 +20,11 @@ const movies=[
 {id:'zKcXLEnDTRc',title:'Arya 2',year:'2009',stars:'Allu Arjun, Kajal Aggarwal',genre:'Action',tag:'FULL MOVIE'},
 {id:'I3o-UeFZFKo',title:'Fidaa',year:'2017',stars:'Varun Tej, Sai Pallavi',genre:'Romance',tag:'FULL MOVIE'},
 {id:'NenlQz-FkLY',title:'Sivaji: The Boss',year:'2007',stars:'Rajinikanth, Shriya Saran',genre:'Action',tag:'FULL MOVIE'}
+{id:'nWxgK_r4UJY',title:'Musafir (Gulu Gulu)',year:'2022',stars:'Santhanam, Namita Krishnamurthy, Pradeep Singh Rawat',genre:'Comedy',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'ZhYM-Dk-lNM',title:'Oh My Love Guru (Oh My Kadavule)',year:'2020',stars:'Ashok Selvan, Ritika Singh, Vijay Sethupathi',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'Y45W4L79YSY',title:'Aranmanai 3',year:'2021',stars:'Arya, Sundar C, Raashii Khanna, Andrea Jeremiah',genre:'Horror',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'jA3nu18WxLo',title:'Raja Hindustani',year:'1996',stars:'Aamir Khan, Karisma Kapoor',genre:'Romance',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
+{id:'JtRBRHIiDdg',title:'Singham Returns',year:'2014',stars:'Ajay Devgn, Kareena Kapoor Khan',genre:'Action',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'}
 ];
 const $=id=>document.getElementById(id),grid=$('gm-grid'),search=$('gm-search'),empty=$('gm-empty'),filters=$('gm-filters'),player=$('gm-player-shell'),now=$('gm-now-title'),close=$('gm-close-player'),officialLink=$('gm-official-link');
 let activeGenre='All';
