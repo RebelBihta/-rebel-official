@@ -47,17 +47,27 @@ function parseGithubIndiaM3U(text) {
   }
   return parsed;
 }
+async function fetchPlaylist(url){
+  const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Accept':'application/vnd.apple.mpegurl, audio/x-mpegurl, text/plain, */*'}});
+  if(!response.ok)throw new Error('Playlist HTTP '+response.status);
+  return response.text();
+}
 async function loadHindiGithub(){
-  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING INDIA CHANNELS…';$('player-status').textContent='FETCHING IPTV-ORG HINDI PLAYLIST';
+  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING INDIA CHANNELS…';$('player-status').textContent='FETCHING INDIA PLAYLIST';
   try{
-    const response=await fetch(GITHUB_PLAYLIST,{cache:'no-store'});
-    if(!response.ok)throw new Error('Playlist request failed');
-    const text=await response.text();const imported=parseGithubIndiaM3U(text);
-    if(!imported.length)throw new Error('No supported HLS or YouTube entries found');
-    channels=imported;render();$('player-status').textContent=channels.length+' INDIA CHANNELS LOADED · IPTV-ORG';
+    let playlistText=await fetchPlaylist(GITHUB_PLAYLIST);
+    let imported=parseGithubIndiaM3U(playlistText);
+    let source='INDIA';
+    if(!imported.length){
+      playlistText=await fetchPlaylist(HINDI_PLAYLIST);
+      imported=parseGithubIndiaM3U(playlistText);
+      source='HINDI FALLBACK';
+    }
+    if(!imported.length)throw new Error('No supported HTTPS HLS or YouTube entries in India or Hindi playlists');
+    channels=imported;render();$('player-status').textContent=channels.length+' CHANNELS LOADED · IPTV-ORG '+source;
   }catch(error){
-    $('player-status').textContent='INDIA PLAYLIST UNAVAILABLE · RETRY OR IMPORT M3U';
-    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='iptv-org India playlist could not be fetched or had no supported HLS/YouTube entries. Try again, open the source playlist, or import the M3U file.';status.append(p);
+    $('player-status').textContent='PLAYLIST LOAD FAILED · '+String(error.message||'NETWORK / CORS ERROR').toUpperCase();
+    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='Could not fetch playable entries. The playlist host may be offline or block browser CORS, or entries may use unsupported formats. Open the source M3U link and import its downloaded file, or retry later.';status.append(p);
   }finally{button.disabled=false;button.textContent='LOAD INDIA CHANNELS FROM IPTV-ORG';}
 }
 function render() {
