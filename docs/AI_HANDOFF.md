@@ -290,3 +290,16 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - CI, merge, Pages deployment and Android/desktop visual verification must be recorded separately; do not claim them passed until verified.
 
 - CI follow-up: the first PR validation run found two stale hard-coded V29 expectations in `scripts/validate-site.mjs`; updated both to the V30 cache name. Re-run the site-quality workflow against the corrected branch head before merge.
+
+
+## 2026-12-06 — V11 verified free-movie expansion (development)
+
+- Branch: `v11-verified-free-movie-expansion-20261206`.
+- Added 3 studio-verified full-movie listings to the existing catalogue:
+  - `Bhuj: The Pride of India` — Shemaroo Movies — YouTube ID `iy5YmXmhkWY`.
+  - `The Vaccine War` — Shemaroo Movies — YouTube ID `oWsbhJ9rYzI`.
+  - `Nadiya Ke Paar` — Rajshri — YouTube ID `D4dsSqRuQsg`.
+- These are listed as verified source-partner movies, not misattributed as Goldmines uploads. Cards show source studio attribution. The existing 17 catalogue entries were preserved but are not re-certified by this work.
+- Bumped `goldmines.css/js` to v4; PWA cache to `rebel-official-v31-verified-free-movie-expansion-v11`; CI validator expects the new cache and assets.
+- Preserve official YouTube embedding and OPEN fallback. Do not bypass ads, region blocks, account requirements, DRM or embed restrictions. Never download/rehost films.
+- CI/deployment and manual Android/desktop tests pending until confirmed.
