@@ -1,10 +1,19 @@
 {
   "project": "THE REBEL OFFICIAL — Personal Instagram Archive",
-  "status": "partial-recovery; media files recovered locally, not yet hosted on website",
+  "status": "partial recovery verified; website player code committed; media binaries not yet hosted",
   "source_parts_received": [
     1,
     2,
     10
+  ],
+  "missing_archive_parts": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
   ],
   "archive_integrity": "passed",
   "recovered_file_count": 162,
@@ -20,5 +29,8 @@
   "subtitle_count": 32,
   "metadata_json_count": 11,
   "photos_recovered": 0,
-  "note": "The uploaded split archive is incomplete. Photos and remaining media may be in missing parts."
+  "website_player": "personal.html loads personal-media.json and renders playable Reels and Stories when the deployment package contents are present at repository root.",
+  "hosting_status": "pending manual upload of deployment package contents",
+  "deployment_package": "rebel-personal-media-deploy.zip",
+  "instructions": "Extract the deployment ZIP into the repository root, preserving media/ folder structure. The root must contain personal.html, personal-media.json and media/."
 }
