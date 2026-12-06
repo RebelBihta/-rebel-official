@@ -130,3 +130,11 @@ Also corrected original theatrical years and added Goldmines publisher attributi
 - **Fidaa**: historical reporting identifies an Aditya Movies official upload; current video ID and present availability were not independently verified in this pass. Keep flagged.
 - **Sivaji: The Boss**: no sufficiently reliable exact rights-holder upload was verified in this pass. Keep flagged.
 - Do not describe these five titles as all newly verified. Two entries are now source-attributed/currently linked; three remain unresolved. Official-channel upload does not guarantee ongoing availability in every region.
+
+
+## 2026-12-07 — Fidaa current publisher link verified
+
+- **Fidaa (2017)**: replaced legacy video ID `I3o-UeFZFKo` with the current full-length upload `yiiGeMjCY7c` on the verified Aditya Cinemalu channel. The publisher description identifies the film, lead cast and production credits. Evidence: https://www.youtube.com/watch?v=yiiGeMjCY7c
+- Catalogue record now names Aditya Cinemalu as the verified publisher and uses the publisher's current video ID. This is a YouTube publisher embed; region restrictions and video availability remain controlled by the publisher/platform.
+- **DJ** remains pending a stable current full-movie video ID despite historical reporting of an official Goldmines upload. **Sivaji: The Boss** remains pending an exact rights-holder full-movie upload; an official channel clip is not a full-film source.
+- Current five-title target status: K.G.F, Arya 2 and Fidaa are verified; DJ and Sivaji remain unresolved.
