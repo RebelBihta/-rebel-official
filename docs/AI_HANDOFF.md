@@ -180,3 +180,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Mersal promo video ID `0DLIN6uYdLA` was confirmed to be a short promo and excluded. Add Mersal only after locating its complete official full-movie upload ID.
 - YouTube embed permissions and regional/account restrictions remain controlled by YouTube and the rights holder; do not bypass them.
 - Detailed catalogue and verification notes: `REBEL-CINEMA-GOLDMINES.md`.
+
+## 2026-12-06 — Batch integration status
+
+- REBEL Cinema Goldmines expansion was merged to main at `495040dacc45a4429529988462f1c7538c777f66`; curated catalogue count: 17. YouTube embed restrictions remain external constraints.
+- REBEL MOVIES player UX batch adds persistent playback speed (0.5×–2×), volume, Space play/pause, left/right 10-second seek, M mute, and clearer player status messages. Source: `rebel-player-ux-v2.js`.
+- PWA update dialog, waiting-worker activation handshake, and network-only `app-update.json` fetch are already present on main; do not re-implement them. Keep the service-worker cache version incremented when shell assets change.
+- Manifest home-screen shortcuts include Music Zone; Creator Studio offline assets were already present in the main service-worker shell.
+- Native Android `MainActivity.kt` already checks `app-update.json`, compares version codes, downloads the official APK and guides the user through installation. Current release manifest uses `fresh-install` because release signing key continuity is not established. Never claim seamless/in-place APK updates until the same permanent signing key is configured and verified.
+- Build/deployment status must be read from the exact commit's workflow runs. A green site-quality check is not proof of Cloudflare build success, Pages deployment, APK install, or device playback.
