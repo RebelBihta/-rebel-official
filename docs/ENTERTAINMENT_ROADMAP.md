@@ -1,7 +1,7 @@
 # THE REBEL OFFICIAL — Entertainment-First Roadmap
 
 **Decision recorded:** 2026-12-06  
-**Status:** P1 Entertainment Home merged and deployed; P1 Unified Entertainment Search active on a review branch.  
+**Status:** P1 Entertainment Home merged and deployed; P1 Unified Entertainment Search merged to main; P1 My Entertainment Library active on a review branch.  
 **Budget:** Strictly ₹0 / free-only.
 
 ## 1. Owner decisions
@@ -69,7 +69,7 @@ These are proposals, not commitments or implementation claims. Audit the current
 2. Map current entertainment pages and navigation; avoid duplicate hubs.
 3. Design and implement Entertainment Home using existing components and real content.
 4. Consolidate search across entertainment categories.
-5. Unify local saved items / library without losing existing storage formats.
+5. Unify local saved items / library without losing existing storage formats. (Active branch: `feature/unified-my-library-v1`.)
 6. Improve Android TV navigation and entertainment dashboard.
 7. Refine Cinema, Anime, Live TV and Music journeys in small reviewable batches.
 8. Run available free CI checks; record browser/device tests separately. Do not claim physical TV or device QA unless actually performed.
@@ -113,4 +113,4 @@ These are audit targets, not a guarantee that every item is merged, deployed or 
 | 2026-12-06 | New Security & Reliability feature initiative skipped; preserve essential existing protections and routine quality checks. |
 | 2026-12-06 | AdSense / monetization skipped for this roadmap. |
 
-**Owner confirmation / delivery log:** REBEL Entertainment Home v1 was merged to `main` as `a82b5c01980cb6d588556e1fdd28a9df529a9cec`; main quality checks and GitHub Pages deployment passed. Unified Entertainment Search v2 is being upgraded in-place on `feature/unified-entertainment-search-v2`; it extends the existing search page rather than adding a duplicate. CI, merge, deployment and physical-device testing for Search are pending.
+**Owner confirmation / delivery log:** REBEL Entertainment Home v1 was merged to `main` as `a82b5c01980cb6d588556e1fdd28a9df529a9cec`; main quality checks and GitHub Pages deployment passed. Unified Entertainment Search v2 was merged to `main` as `441bfbfb8291e89b3d7612c8475e3f2fbd16c920`; development CI passed, GitHub Pages deployment and physical-device testing were pending at last verification. Unified My Entertainment Library is being implemented as a complete one-pass upgrade on `feature/unified-my-library-v1`; CI, merge, deployment and physical-device testing are pending.
