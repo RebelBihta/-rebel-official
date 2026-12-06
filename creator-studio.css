@@ -10,3 +10,12 @@
 .content-controls .arc-btn{font-size:9px;padding:7px 9px}
 @media(max-width:760px){.studio-filters{grid-template-columns:1fr 1fr}.studio-filters input{grid-column:1/-1}}
 @media(max-width:390px){.studio-stats{gap:6px}.studio-stat{padding:9px}.studio-stat strong{font-size:21px}}
+
+
+/* V4 secure publishing panel */
+.studio-publish-fields{margin-top:18px;padding:16px;border:1px solid #d8bd8340;border-radius:10px;background:linear-gradient(145deg,#171713,#0a0d12)}
+.studio-publish-fields label{display:block;margin:12px 0 6px;color:#cdd1db;font-size:12px;font-weight:800}
+.studio-publish-fields input{display:block;width:100%;min-width:0;border:1px solid #ffffff25;border-radius:7px;background:#090b10;color:#f5f6fa;padding:12px;font:13px var(--body)}
+.studio-publish-fields input:focus-visible{outline:2px solid #f0dfb7;outline-offset:2px}
+.studio-publish-fields .arcade-lead{font-size:12px}
+#publish-live-content:disabled{opacity:.6;cursor:wait}
