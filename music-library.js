@@ -18,7 +18,7 @@ const songs=[
 ];
 const root=document.getElementById('mh-song-library');if(!root)return;
 const key='rebelMusicFavouritesV1';let favs=[];try{favs=JSON.parse(localStorage.getItem(key)||'[]')}catch(_){}
-const providers=[['Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['YouTube Music',q=>'https://music.youtube.com/search?q='+encodeURIComponent(q)],['JioSaavn',q=>'https://www.jiosaavn.com/search/'+encodeURIComponent(q)],['Gaana',q=>'https://gaana.com/search/'+encodeURIComponent(q)]];
+const providers=[['Spotify',q=>'https://open.spotify.com/search/'+encodeURIComponent(q)],['JioSaavn',q=>'https://www.jiosaavn.com/search/'+encodeURIComponent(q)],['Gaana',q=>'https://gaana.com/search/'+encodeURIComponent(q)]];
 const list=document.createElement('div');list.className='ml-list';
 const playerScreen=document.getElementById('ml-player-screen'),nowPlaying=document.getElementById('ml-now-playing');
 let currentIndex=-1,shuffleEnabled=false;
