@@ -29,3 +29,7 @@
 
 
 .ml-transport{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;padding:12px 8px 4px}.ml-transport button{min-height:40px;padding:9px 15px;border:1px solid var(--mh-line,#ffffff24);border-radius:9px;background:#17141a;color:#f7f3f4;font-size:10px;font-weight:900;letter-spacing:1px;cursor:pointer}.ml-transport button[aria-pressed=true]{background:var(--mh-accent,#d92339);border-color:transparent}.ml-transport button:disabled{opacity:.4;cursor:not-allowed}.ml-queue-status{text-align:center;color:var(--mh-muted,#a7a0a8);font-size:10px;letter-spacing:1px;margin:7px 8px 12px;min-height:16px}
+
+/* V11 in-page music search action */
+.mh-provider-row button{display:inline-flex;padding:11px 14px;border:0;border-radius:9px;background:#a51d2b;color:#fff;font-weight:900;font-size:12px;cursor:pointer}
+.ml-actions button:focus-visible,.mh-provider-row button:focus-visible{outline:2px solid #f6d18c;outline-offset:3px}

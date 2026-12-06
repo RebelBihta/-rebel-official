@@ -15,9 +15,19 @@ for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
 if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v3');
-if(!sw.includes('theme-layouts.css?v=3')||!sw.includes('rebel-official-v27-seven-distinct-layouts'))errors.push('PWA shell cache is not updated for theme layouts v3');
+if(!sw.includes('theme-layouts.css?v=3')||!sw.includes('rebel-official-v28-music-mini-browser-v11'))errors.push('PWA shell cache is not updated for theme layouts v3');
 for(const file of themePages){const full=path.join(root,file);if(!fs.existsSync(full)){errors.push('Missing theme-enabled page: '+file);continue;}const html=fs.readFileSync(full,'utf8');if(!html.includes('theme-studio.css?v=9'))errors.push('Theme CSS cache version not refreshed in '+file);if(!html.includes('theme-studio.js?v=10'))errors.push('Theme JS cache version not refreshed in '+file);}
 
+const musicPage=fs.existsSync(path.join(root,'music.html'))?fs.readFileSync(path.join(root,'music.html'),'utf8'):'';
+const musicHub=fs.existsSync(path.join(root,'music-hub.js'))?fs.readFileSync(path.join(root,'music-hub.js'),'utf8'):'';
+const musicLibrary=fs.existsSync(path.join(root,'music-library.js'))?fs.readFileSync(path.join(root,'music-library.js'),'utf8'):'';
+const miniBrowser=fs.existsSync(path.join(root,'rebel-mini-browser.js'))?fs.readFileSync(path.join(root,'rebel-mini-browser.js'),'utf8'):'';
+for(const asset of ['music-hub.css?v=5','music-hub.js?v=2','music-library.js?v=6','rebel-mini-browser.css?v=2','rebel-mini-browser.js?v=2'])if(!musicPage.includes(asset))errors.push('Music page asset version missing: '+asset);
+if(musicPage.includes('\\n'))errors.push('Music page contains escaped newline text instead of markup whitespace');
+if(!musicHub.includes("rebel:music-search"))errors.push('Music quick search is not connected to the in-page mini browser');
+if(!musicLibrary.includes("rebel:music-search"))errors.push('Song rows are missing in-page YouTube Music search actions');
+if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is missing its music-search event handler');
+if(!sw.includes('rebel-mini-browser.js?v=2')||!sw.includes('music-library.js?v=6'))errors.push('PWA shell is missing current V11 music assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
 function walk(dir){
   const out=[];
