@@ -22,6 +22,12 @@ Key entry points:
 - `manifest.webmanifest`, `sw.js`, `pwa.js`, `offline.html` — PWA/offline support
 - `sitemap.xml`, `robots.txt` — search crawler configuration
 
+## REBEL Arcade additions
+
+- The 21-card browser game library includes the Shooting and Sports filters with playable Target Strike and Penalty Shootout mini-games.
+- Both games use the shared canvas engine, support touch/mouse input, keep local personal bests and are linked through game detail pages.
+- PWA shell includes Arcade, game-detail and realm-game pages plus their required local assets for offline opening after caching.
+
 ## REBEL Music playback
 
 - `music-library.js` provides the searchable song list, favourites and in-page playback for entries with verified official YouTube video IDs using the YouTube privacy-enhanced embed host.
