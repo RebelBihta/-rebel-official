@@ -121,3 +121,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Added `ott-motion.js` for restrained pointer-based 3D card tilt, hero parallax and reveal-on-scroll. It respects reduced-motion settings and does not autoplay audio/video.
 - Updated the PWA shell cache to include the new assets and Explore category hub. Existing source pages, provider embeds and playback logic remain intact.
 - This is an original REBEL visual implementation inspired by common OTT interaction patterns, not a copy of Netflix, JioHotstar or Prime Video branding/assets.
+
+
+## REBEL CINEMA OTT homepage — 2026-12-06
+
+- Added a featured-title carousel to the REBEL Movies spotlight with previous/next controls, accessible slide labels, and mobile swipe navigation. It uses existing editorial catalogue cards and poster artwork.
+- Added responsive horizontal shelves for Continue Watching (only when this browser has saved playback progress), Action & Adventure, Sci-Fi & Fantasy, and Thriller & Horror.
+- Shelf cards delegate to the existing movie-card click handler, preserving the existing REBEL Player/provider flow. Resume progress is read from the existing `rebel-watch-*` localStorage keys; no progress is fabricated or synced across devices.
+- Added CSS/JS to the PWA shell. Existing external catalogue embeds and provider playback remain unchanged.
