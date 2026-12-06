@@ -139,3 +139,12 @@ Also corrected original theatrical years and added Goldmines publisher attributi
 - Episode actions route to the official publisher channel search, and the provider controls availability, region access and ordering.
 - Discovery source: https://www.youtube.com/@MXbyPrimeVideo
 - Free-only policy retained: no paid-only exclusives, piracy portals, mirrors or rehosted streams are added.
+
+
+## 2026-12-07 — REBEL SERIES ZONE free-title discovery
+
+- Added **CO-ED — Season 1** as a free-series discovery entry, based on the official MX Player by Prime Video channel's full-episode upload and its description stating the full series is available free on the official MX Player app.
+- Only one full episode is currently independently verified on the official YouTube channel. The website labels it `1 full episode verified` and directs viewers to the official app for the remaining season rather than inventing episode counts or claiming YouTube has the complete season.
+- Official evidence: https://www.youtube.com/watch?v=8U8keaYs4GE
+- WAVES remains listed as an authorised free public-service platform; Prasar Bharati's official catalogue describes its VOD library and original/archive series. Individual WAVES titles should be added only after title-level free-access and episode verification.
+- Free-only and official-source-only policy retained.
