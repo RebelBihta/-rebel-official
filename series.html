@@ -20,7 +20,7 @@
 .rs-card{background:linear-gradient(145deg,#18161b,#0e0f13);border:1px solid #302a31;border-radius:10px;overflow:hidden;min-width:0}.rs-art{height:150px;padding:18px;display:flex;align-items:flex-end;position:relative;background:radial-gradient(circle at 80% 20%,#77313d,transparent 45%),linear-gradient(135deg,#25202a,#09090b)}.rs-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#09090b 0%,transparent 80%)}.rs-art span{position:relative;z-index:1;font-size:10px;font-weight:900;letter-spacing:.2em;color:#f3c9c5;text-transform:uppercase}.rs-body{padding:16px}.rs-body h3{font-size:20px;margin:0 0 7px}.rs-desc{font-size:12px;color:#aaa3a8;line-height:1.6;min-height:38px}.rs-tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.rs-tag{font-size:9px;color:#d8c9c5;border:1px solid #494046;border-radius:99px;padding:5px 8px}.rs-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.rs-card-actions button,.rs-card-actions a{border:1px solid #51434a;background:#181519;color:#fff;padding:10px 12px;border-radius:5px;text-decoration:none;font-size:10px;font-weight:900;cursor:pointer}.rs-card-actions .primary{background:#9f1723;border-color:#bd2633}.rs-episodes{display:none;border-top:1px solid #ffffff18;padding:13px 16px 17px;background:#0b0b0f}.rs-card.open .rs-episodes{display:block}.rs-episodes h4{margin:0 0 10px;font-size:11px;color:var(--rs-gold);letter-spacing:.1em;text-transform:uppercase}.rs-episode-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rs-episode-list a{display:flex;justify-content:space-between;gap:8px;padding:9px;background:#17171d;border:1px solid #302d35;border-radius:5px;color:#e9e4e6;text-decoration:none;font-size:11px}.rs-episode-list a span{color:#ef858c;font-weight:900}.rs-player{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid #3b3036;border-radius:7px;overflow:hidden;margin:10px 0 14px}.rs-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.rs-player-note{font-size:10px;color:#aaa3a8;line-height:1.5;margin:0 0 12px}.rs-note{padding:18px;border:1px solid #51422a;background:#19150e;border-radius:8px;color:#cfc2a8;font-size:12px;line-height:1.65;margin:0 0 35px}.rs-sources{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 55px}.rs-sources a{color:#e8c98d;text-decoration:none;font-size:12px;border-bottom:1px solid #806b43;padding-bottom:3px}
 .rs-empty{grid-column:1/-1;padding:40px;text-align:center;color:#aaa}footer{border-top:1px solid #ffffff18;padding:22px 0;color:#8d878d;font-size:11px}footer .rs-wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.rs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.rs-wrap{width:min(100% - 22px,1320px)}.rs-hero{padding:45px 0 30px}.rs-grid{grid-template-columns:1fr}.rs-art{height:125px}.rs-top nav{align-items:flex-start;flex-direction:column;padding:13px 0}.rs-links{width:100%;padding-bottom:4px}.rs-episode-list{grid-template-columns:1fr}}
-</style>
+\n.rs-inline-playlist{margin:0 0 12px}.rs-video-choice{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;background:#17171d;border:1px solid #51422a;border-radius:5px;color:#f2e7d6;font:inherit;font-size:11px;text-align:left;cursor:pointer}.rs-video-choice span{color:#ef858c;font-weight:900}.rs-video-choice:focus-visible{outline:2px solid var(--rs-gold);outline-offset:2px}\n</style>
 </head>
 <body>
 <header class="rs-top"><div class="rs-wrap"><nav><a class="rs-brand" href="index.html">THE <b>REBEL</b> OFFICIAL</a><div class="rs-links"><a href="index.html">Home</a><a href="entertainment.html">Entertainment</a><a href="movies.html">Movies</a><a href="anime.html">Anime</a><a href="my-list.html">My Library</a></div></nav></div></header>
@@ -53,7 +53,7 @@ const data=[
 {title:'Battleground · Season 1',platform:'mx',label:'MX Player by Prime Video',genre:'Reality',language:'Hindi',season:'Season 1',episodes:35,query:'Battleground Season 1 Full Episodes',desc:'Fitness reality competition; official season playlist.',tag:'35 playlist videos'},
 {title:'Hip Hop India · Season 2',platform:'mx',label:'MX Player by Prime Video',genre:'Reality',language:'Hindi',season:'Season 2',episodes:18,query:'Hip Hop India Season 2 Full Episodes',desc:'Dance competition series; official season playlist.',tag:'18 playlist videos'},
 {title:'Rise and Fall · Season 1',platform:'mx',label:'MX Player by Prime Video',genre:'Reality',language:'Hindi',season:'Season 1',episodes:57,query:'Rise And Fall Season 1 Full Episodes',desc:'Reality competition; official full-episode playlist.',tag:'57 playlist videos'},
-{title:'Battleground · Season 2',platform:'mx',label:'MX Player by Prime Video',genre:'Reality',language:'Hindi',season:'Season 2',episodes:12,query:'Battleground Season 2 Full Episodes',desc:'Official Amazon MX Player Season 2 uploads. Twelve full episodes are currently identified; more may be added by the publisher.',tag:'12 episodes identified'},
+{title:'Battleground · Season 2',platform:'mx',label:'MX Player by Prime Video',genre:'Reality',language:'Hindi',season:'Season 2',episodes:12,query:'Battleground Season 2 Full Episodes',desc:'Official Amazon MX Player Season 2 uploads. Twelve full episodes are currently identified; five verified full-episode videos can play directly below; use the official catalogue for the remaining episodes.',tag:'5 in-page videos · 12 identified',videos:[{episode:1,id:'YF1sodshzpk',watch:'https://www.youtube.com/watch?v=YF1sodshzpk'},{episode:2,id:'Oki_-U1Ucv4',watch:'https://www.youtube.com/watch?v=Oki_-U1Ucv4'},{episode:9,id:'V3EPRxljdx0',watch:'https://www.youtube.com/watch?v=V3EPRxljdx0'},{episode:10,id:'OYzakWDTOM4',watch:'https://www.youtube.com/watch?v=OYzakWDTOM4'},{episode:11,id:'8Wub9Sg4h6E',watch:'https://www.youtube.com/watch?v=8Wub9Sg4h6E'}]},
 {title:'Hustlers',platform:'mx',label:'MX Player by Prime Video',genre:'Drama',language:'Hindi',season:'Official playlist',episodes:2,query:'Hustlers Full Episodes',desc:'Official episode playlist from MX Player.',tag:'2 playlist videos'},
 {title:'CO-ED',platform:'mx',label:'MX Player by Prime Video',genre:'Drama',language:'Hindi',season:'Season 1 · official app',episodes:1,query:'CO-ED Season 1 Full Episode',desc:'MX Player confirms the series is free on its app. One full episode is currently verified on the official YouTube channel; use the official app catalogue for the remaining episodes.',tag:'1 full episode verified',embed:{type:'youtube',id:'8U8keaYs4GE',watch:'https://www.youtube.com/watch?v=8U8keaYs4GE'}},
 {title:"Good Doctor",platform:'mx',label:'MX VDesi · Amazon MX Player',genre:"Drama",language:'Hindi Dubbed',season:'Official MX VDesi catalogue',episodes:0,query:"Good Doctor Hindi Dubbed",desc:"Thai remake of the Korean medical drama; all episodes announced for free streaming in India with Hindi dubbing. Open the official MX Player / Prime Video free catalogue and check the current Hindi audio and season availability.",tag:'Hindi Dubbed · Official free slate'},
@@ -101,17 +101,19 @@ const data=[
 
 ];
 const grid=document.getElementById('rs-grid'),search=document.getElementById('rs-search'),platform=document.getElementById('rs-platform'),genre=document.getElementById('rs-genre'),language=document.getElementById('rs-language');
-function buildOfficialPlayer(x){
+function buildOfficialPlayer(x,idx){
+ const videos=Array.isArray(x.videos)?x.videos.filter(v=>/^[A-Za-z0-9_-]{11}$/.test(v.id||'')):[];
+ if(videos.length){
+  const first=videos[0];
+  return '<div class="rs-player"><iframe id="rs-video-'+idx+'" src="https://www.youtube-nocookie.com/embed/'+first.id+'" title="'+x.title+' Episode '+first.episode+' official video player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="rs-episode-list rs-inline-playlist">'+videos.map(v=>'<button type="button" class="rs-video-choice" data-video="'+v.id+'" data-episode="'+v.episode+'" data-player="rs-video-'+idx+'" data-watch="'+v.watch+'">Episode '+String(v.episode).padStart(2,'0')+' <span>PLAY ▶</span></button>').join('')+'</div><p class="rs-player-note">Official publisher video embedded on this page. Select an episode to play without leaving REBEL. If embedding is disabled in your region, use the official watch page.</p><a class="rs-btn" data-watch-current href="'+first.watch+'" target="_blank" rel="noopener">OPEN CURRENT EPISODE ON YOUTUBE ↗</a>';
+ }
  if(!x.embed)return '';
  const e=x.embed;
  let src='',label='';
- if(e.type==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(e.id||'')){
-  src='https://www.youtube-nocookie.com/embed/'+e.id;label='YouTube';
- }else if(e.type==='dailymotion' && /^[A-Za-z0-9]+$/.test(e.playerId||'') && /^[A-Za-z0-9]+$/.test(e.id||'')){
-  src='https://geo.dailymotion.com/player/'+e.playerId+'.html?video='+e.id;label='Dailymotion';
- }else if(e.type==='archive' && /^[A-Za-z0-9._-]+$/.test(e.id||'')){
-  src='https://archive.org/embed/'+e.id;label='Internet Archive';
- }else{return ''}
+ if(e.type==='youtube' && /^[A-Za-z0-9_-]{11}$/.test(e.id||'')){src='https://www.youtube-nocookie.com/embed/'+e.id;label='YouTube'}
+ else if(e.type==='dailymotion' && /^[A-Za-z0-9]+$/.test(e.playerId||'') && /^[A-Za-z0-9]+$/.test(e.id||'')){src='https://geo.dailymotion.com/player/'+e.playerId+'.html?video='+e.id;label='Dailymotion'}
+ else if(e.type==='archive' && /^[A-Za-z0-9._-]+$/.test(e.id||'')){src='https://archive.org/embed/'+e.id;label='Internet Archive'}
+ else{return ''}
  const watch=e.watch|| (e.type==='youtube'?'https://www.youtube.com/watch?v='+e.id:e.type==='dailymotion'?'https://www.dailymotion.com/video/'+e.id:'https://archive.org/details/'+e.id);
  return '<div class="rs-player"><iframe src="'+src+'" title="'+x.title+' official video player" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="rs-player-note">'+label+' official player. If playback is unavailable, use the publisher watch page. Region limits, ads and embedding controls are set by the publisher.</p><a class="rs-btn" href="'+watch+'" target="_blank" rel="noopener">OPEN ON '+label.toUpperCase()+' ↗</a>';
 }
@@ -122,12 +124,24 @@ function render(){
  document.getElementById('rs-count').textContent=rows.length+' titles · official free sources';
  grid.innerHTML=rows.length?rows.map((x)=>{
   const idx=data.indexOf(x),base=x.platform==='mx'?mx:tvf,official=x.episodes===0?'https://www.mxplayer.in/':base+encodeURIComponent(x.query);
-  const player=buildOfficialPlayer(x);
+  const player=buildOfficialPlayer(x,idx);
   const episodeLinks=x.episodes>0?'<div class="rs-episode-list">'+Array.from({length:x.episodes},(_,i)=>'<a href="'+base+encodeURIComponent(x.query+' '+(i+1))+'" target="_blank" rel="noopener">Episode '+String(i+1).padStart(2,'0')+' <span>FIND ↗</span></a>').join('')+'</div>':'<p style="font-size:11px;color:#cfc2a8;line-height:1.6">Episode count is not independently confirmed here. Open the official MX Player app and search this title to see the current free Hindi audio and full-season availability.</p><a class="rs-btn hot" href="https://www.mxplayer.in/" target="_blank" rel="noopener">OPEN MX PLAYER ↗</a>';
   return '<article class="rs-card" data-index="'+idx+'"><div class="rs-art"><span>'+x.label+'</span></div><div class="rs-body"><h3>'+x.title+'</h3><p class="rs-desc">'+x.desc+'</p><div class="rs-tags"><span class="rs-tag">'+x.genre+'</span><span class="rs-tag">'+x.language+'</span><span class="rs-tag">'+x.tag+'</span></div><div class="rs-card-actions"><button class="primary" data-open="'+idx+'">'+(x.episodes===0?'WATCH OPTIONS ↓':player?'PLAY OFFICIAL EPISODE ↓':'VIEW EPISODES ↓')+'</button><a href="'+official+'" target="_blank" rel="noopener">OFFICIAL SOURCE ↗</a></div></div><div class="rs-episodes"><h4>'+x.season+(x.episodes>0?' · '+x.episodes+' listed videos / episode searches':'')+'</h4>'+player+episodeLinks+'<p style="font-size:10px;color:#918a91;line-height:1.5">Availability, language tracks, embedding permission and episode order are controlled by the publisher.</p></div></article>';
  }).join(''):'<div class="rs-empty">No matching series. Try another search or filter.</div>';
 }
-grid.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;const card=b.closest('.rs-card');card.classList.toggle('open');b.textContent=card.classList.contains('open')?'HIDE EPISODES ↑':'VIEW EPISODES ↓'});
+grid.addEventListener('click',e=>{
+ const choice=e.target.closest('[data-video]');
+ if(choice){
+  const frame=document.getElementById(choice.dataset.player);
+  if(frame){frame.src='https://www.youtube-nocookie.com/embed/'+choice.dataset.video;frame.title='Battleground Season 2 Episode '+choice.dataset.episode+' official video player';}
+  const card=choice.closest('.rs-card'),watch=card&&card.querySelector('[data-watch-current]');
+  if(watch)watch.href=choice.dataset.watch;
+  return;
+ }
+ const b=e.target.closest('[data-open]');if(!b)return;
+ const card=b.closest('.rs-card');card.classList.toggle('open');
+ b.textContent=card.classList.contains('open')?'HIDE EPISODES ↑':'VIEW EPISODES ↓';
+});
 [search,platform,genre,language,document.getElementById('rs-category')].forEach(el=>el.addEventListener('input',render));render();document.getElementById('rs-year').textContent=new Date().getFullYear();
 })();
 </script>
