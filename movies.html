@@ -164,6 +164,13 @@ body{background:radial-gradient(ellipse at 80% -12%,#123a65 0,transparent 38%),l
 @media(max-width:720px){.rm-page{width:calc(100% - 28px)}.rm-nav{margin-inline:-14px;padding-inline:14px}.rm-hero{min-height:490px}.rm-hero:before{background:linear-gradient(90deg,#07111ff0,#07111f9c 70%,#07111f55),linear-gradient(0deg,#07111f 0%,transparent 70%)}.rm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rm-card h3{font-size:11px}.rm-bingr-live{padding:14px!important}.rm-bingr-live-head{align-items:flex-start;gap:12px;flex-direction:column}}
 @media(max-width:480px){.rm-page{width:calc(100% - 22px)}.rm-head{align-items:flex-start}.rm-wordmark{font-size:21px}.rm-head-actions{gap:5px}.rm-head-actions .rm-btn{font-size:8px;padding:0 9px;min-height:36px}.rm-hero{min-height:465px}.rm-hero-content{padding:23px}.rm-hero h1{font-size:48px}.rm-hero p{font-size:12px}.rm-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.rm-poster{aspect-ratio:2/3}.rm-card-body{padding:10px}.rm-card h3{min-height:0}.rm-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rm-category{min-height:132px;padding:13px}.rm-category strong{font-size:16px}.rm-section{margin-top:32px}.rv17-bingr-links{overflow:auto;flex-wrap:nowrap}.rv17-bingr-links a{white-space:nowrap}}
 
+
+/* MOVIEBOX FULL-PAGE EMBED — large 4:3 viewport */
+.rm-moviebox-live{margin-top:28px!important}
+.rm-moviebox-frame-wrap{width:100%;aspect-ratio:4/3;height:auto!important;min-height:0!important;max-height:none!important;overflow:auto!important;background:#05070b}
+.rm-moviebox-frame{display:block;width:100%;height:100%;min-height:0!important;border:0;background:#05070b}
+@supports not (aspect-ratio:4/3){.rm-moviebox-frame-wrap{height:0!important;padding-top:75%}}
+@media(max-width:650px){.rm-moviebox-frame-wrap{aspect-ratio:4/3;min-height:430px!important}.rm-moviebox-frame{min-height:430px!important}}
 </style>
   <link rel="stylesheet" href="rebel-cinema-v15.css?v=15">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
@@ -229,11 +236,11 @@ body{background:radial-gradient(ellipse at 80% -12%,#123a65 0,transparent 38%),l
 </div>
 </section>
 <div class="rm-note">REBEL MOVIES is a discovery interface. The live catalogue, current posters, title details and playback availability are provided by Bingr and may change. Featured REBEL picks are editorial shortcuts; open Bingr Live for the current catalogue. This page does not remove third-party advertising.</div>
-<section class="rm-bingr-live" id="rmBingrLive" aria-label="Live Bingr movie and entertainment catalogue">
- <div class="rm-bingr-live-head"><div><p class="rm-eyebrow"><span class="rm-live-dot"></span> LIVE CATALOGUE · POWERED BY BINGR</p><h2>DISCOVER <span>WHAT'S ON</span></h2><p>Live movies, shows, anime and sports catalogue — browse the current Bingr listings here.</p></div><a class="rm-btn hot" href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">OPEN FULL BINGR ↗</a></div>
- <div class="rm-bingr-frame-wrap"><iframe class="rm-bingr-frame" src="https://bingr.st/home" title="Bingr live entertainment catalogue" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe></div>
- <div class="rm-bingr-fallback"><span>If the catalogue does not appear inside this frame, open Bingr directly — its full live catalogue is still one tap away.</span><a href="https://bingr.st/home" target="_blank" rel="noopener noreferrer">BROWSE BINGR ↗</a></div>
- <p class="rm-bingr-caption">Bingr supplies its own live listings, artwork and availability. REBEL does not copy or host third-party videos or catalogue assets.</p>
+<section class="rm-bingr-live rm-moviebox-live" id="rmMovieBoxLive" aria-label="MovieBox full website preview">
+ <div class="rm-bingr-live-head"><div><p class="rm-eyebrow"><span class="rm-live-dot"></span> EXTERNAL SITE PREVIEW · MOVIEBOX</p><h2>OPEN <span>MOVIEBOX</span></h2><p>Full MovieBox website preview in a large 4:3 viewing window. Scroll inside the frame to browse the site.</p></div><a class="rm-btn hot" href="https://h5.inmoviebox.com/" target="_blank" rel="noopener noreferrer">OPEN MOVIEBOX ↗</a></div>
+ <div class="rm-bingr-frame-wrap rm-moviebox-frame-wrap"><iframe class="rm-bingr-frame rm-moviebox-frame" src="https://h5.inmoviebox.com/" title="MovieBox full website preview" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; picture-in-picture"></iframe></div>
+ <div class="rm-bingr-fallback"><span>If MovieBox blocks embedded viewing in your browser, open its full website directly using the button.</span><a href="https://h5.inmoviebox.com/" target="_blank" rel="noopener noreferrer">OPEN FULL SITE ↗</a></div>
+ <p class="rm-bingr-caption">MovieBox is an external third-party website. Its content, availability, advertising and embedding permissions are controlled by its operator.</p>
 </section>
 <footer class="rm-footer"><span>© <span class="yr"></span> THE REBEL OFFICIAL · REBELBIHTA</span><span><a href="index.html">HOME</a> · <a href="https://bingr.st/home" target="_blank" rel="noopener">BINGR CATALOGUE ↗</a></span></footer>
 </main>
