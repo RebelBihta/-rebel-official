@@ -154,3 +154,5 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - The PWA manifest now adds direct Search and Creator Studio shortcuts. Internal search includes the current artist roster and featured song list; the PWA service-worker cache includes Search, Creator Studio and Music assets.
 
 - Public Creator Studio feed rendering is wired to Quotes/Shayari (quotes.html) and Music (music.html has the #music feed container). End-to-end visibility still depends on publishing content/rebel-content.json through a deployed Worker or manual repository update.
+
+- Arcade V4 adds Target Strike and Penalty Shootout through the shared canvas mini-game engine. They are included in arcade.html filters, game-details.js, search.js and PWA offline cache. Verify both games on touch and mouse before release.
