@@ -260,3 +260,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Spotify, JioSaavn and Gaana remain external official provider links. YouTube Music iframe embedding is provider-controlled and may be refused; keep the OPEN ↗ fallback and never claim playback is guaranteed inside the iframe.
 - Asset versions: `music-hub.css?v=5`, `music-hub.js?v=2`, `music-library.js?v=6`, `rebel-mini-browser.css?v=2`, `rebel-mini-browser.js?v=2`; PWA cache `rebel-official-v28-music-mini-browser-v11`.
 - Validator now checks event wiring, versions and PWA shell references. CI and manual Android/desktop tests are still pending until run; do not mark them passed without evidence.
+
+
+## 12. V11 deployment record — 2026-12-06
+
+- PR #97 merged to `main`: `30fcdc83c38c23b55a580cd5f3a41e8dea5c735f`.
+- Site quality workflow `47654756030`: success.
+- GitHub Pages build/deploy workflow `47654755279`: success.
+- V11 music quick search and per-track YouTube Music search now target the in-page Mini Browser. Existing in-page YouTube player remains for tracks with configured video IDs.
+- Provider-controlled iframe restrictions still apply; physical Android and desktop playback tests remain outstanding.

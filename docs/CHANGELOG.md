@@ -164,3 +164,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Fixed literal escaped newline characters in `music.html`, refreshed music/browser asset versions and advanced the PWA shell cache to `rebel-official-v28-music-mini-browser-v11`.
 - Added automated validation for the music-search event wiring and current PWA asset versions.
 - **Status:** implementation on `v11-music-mini-browser-upgrade-20261206`; CI, review, merge, Pages deployment and real-device/browser playback checks pending. YouTube may refuse iframe embedding; official OPEN links remain the fallback.
+
+
+## 2026-12-06 — V11 Music mini-browser deployed
+
+- Merged PR #97 to `main` at commit `30fcdc83c38c23b55a580cd5f3a41e8dea5c735f`.
+- Music Zone quick search and per-song YouTube Music actions now route into the in-page REBEL Mini Browser; existing official YouTube embedded playback remains available for configured video IDs.
+- Site quality workflow `47654756030` passed. GitHub Pages build and deployment workflow `47654755279` passed.
+- YouTube Music may restrict iframe embedding; the official OPEN ↗ fallback remains necessary. Real-device playback checks are still pending.
