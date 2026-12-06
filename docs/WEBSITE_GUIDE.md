@@ -202,3 +202,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Fixed the M3U parser's line splitting to handle actual CRLF/LF newlines. The previous escaped regular expression could leave the playlist as one line and produce an empty channel list.
 - Updated the loader label, source link, validator and PWA shell cache to v48. Only HTTPS HLS `.m3u8` and YouTube entries are offered; unsupported formats are skipped.
 - This does not guarantee stream availability or authorization. Browser CORS, broadcaster restrictions, offline sources and device codec support may still prevent playback.
+
+
+## REBEL LIVE browser-fetch hardening — 2026-12-06
+
+- The India country M3U remains primary; if it contains no supported HTTPS HLS/YouTube entries, the loader tries the Hindi-language M3U as a fallback.
+- Fetch now explicitly uses CORS mode, omits credentials, requests M3U/plain text, and reports the actual HTTP/network/CORS failure class in the status line.
+- If browser CORS blocks both public playlists, the UI directs the visitor to open/download the source M3U and import it locally. No third-party proxy or access-control bypass is used.
+- Removed duplicated Live TV CSS rule block and corrected India/Hindi source labels.
