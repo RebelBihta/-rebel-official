@@ -210,3 +210,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Fetch now explicitly uses CORS mode, omits credentials, requests M3U/plain text, and reports the actual HTTP/network/CORS failure class in the status line.
 - If browser CORS blocks both public playlists, the UI directs the visitor to open/download the source M3U and import it locally. No third-party proxy or access-control bypass is used.
 - Removed duplicated Live TV CSS rule block and corrected India/Hindi source labels.
+
+
+## REBEL LIVE playback visibility and playlist fallback — 2026-12-06
+
+- Fixed a CSS visibility bug that hid the HTML5 video element whenever HLS.js attached a MediaSource without setting a `src` attribute; the player is now visible for HLS playback.
+- The channel loader now tries the official GitHub Pages playlist, GitHub raw mirror, jsDelivr mirror, and Hindi playlist mirrors in sequence to reduce dependence on a single cross-origin host.
+- M3U parsing now retains supported HTTPS HLS, DASH, and common file streams, as well as official YouTube URLs. HLS uses HLS.js/native HLS; DASH uses dash.js; common file formats use the browser video element. Unsupported MPEG-TS entries are identified rather than misrepresented as playable.
+- Updated Live TV assets and PWA cache to v49. Actual channel availability, stream CORS, DRM, geo/login restrictions and device codecs remain upstream-dependent and are not bypassed.
