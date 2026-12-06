@@ -1,0 +1,12 @@
+# Keep Cloudflare project metadata out of the public static asset bundle
+wrangler.jsonc
+.assetsignore
+
+# Repository and development metadata
+.git/**
+.github/**
+node_modules/**
+.DS_Store
+Thumbs.db
+*.zip
+*.log
