@@ -35,6 +35,8 @@ class MainActivity : Activity() {
     private lateinit var root: LinearLayout
     private lateinit var contentFrame: FrameLayout
     private lateinit var homeView: RebelHomeView
+    private var toolbarView: LinearLayout? = null
+    private var bottomBarView: LinearLayout? = null
     private lateinit var favoriteButton: Button
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
     private var customView: View? = null
@@ -71,6 +73,7 @@ class MainActivity : Activity() {
             letterSpacing = 0.04f
         }
         toolbar.addView(brand, LinearLayout.LayoutParams(0, dp(44), 1f))
+        toolbarView = toolbar
         val back = smallButton("‹")
         back.setOnClickListener { handleBack() }
         toolbar.addView(back)
@@ -123,7 +126,9 @@ class MainActivity : Activity() {
             bottom.addView(b, LinearLayout.LayoutParams(0, dp(48), 1f))
         }
         root.addView(bottom)
+        bottomBarView = bottom
         setContentView(root)
+        applyNativeTheme(prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red")
 
         homeView = buildHomeView()
         if (savedInstanceState != null) {
@@ -353,21 +358,74 @@ class MainActivity : Activity() {
     }
 
     private fun showSettings() {
-        val options = arrayOf("My Favourites", "Reload current page", "Clear cached website files", "About REBEL OFFICIAL")
+        val options = arrayOf("Choose app theme", "My Favourites", "Reload current page", "Clear cached website files", "About REBEL OFFICIAL")
         AlertDialog.Builder(this).setTitle("App Settings")
             .setItems(options) { _, which ->
                 when (which) {
-                    0 -> showFavorites()
-                    1 -> if (webView.visibility == View.VISIBLE) webView.reload() else showHome()
-                    2 -> {
+                    0 -> showThemeChooser()
+                    1 -> showFavorites()
+                    2 -> if (webView.visibility == View.VISIBLE) webView.reload() else showHome()
+                    3 -> {
                         webView.clearCache(true)
                         Toast.makeText(this, "Website cache cleared", Toast.LENGTH_SHORT).show()
                     }
-                    3 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
+                    4 -> AlertDialog.Builder(this).setTitle("THE REBEL OFFICIAL")
                         .setMessage("Premium entertainment app\nVersion 2.2.0\nMovies • Music • Gaming • Creator Universe")
                         .setPositiveButton("OK", null).show()
                 }
             }.setNegativeButton("Close", null).show()
+    }
+
+
+    private fun showThemeChooser() {
+        val ids = arrayOf("rebel-red", "royal-gold", "cyber-neon", "midnight", "pure-light", "emerald", "liquid-glass")
+        val names = arrayOf("REBEL RED", "ROYAL GOLD", "CYBER NEON", "MIDNIGHT", "PURE LIGHT", "EMERALD", "LIQUID GLASS")
+        val selected = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
+        val checked = ids.indexOf(selected).coerceAtLeast(0)
+        AlertDialog.Builder(this).setTitle("REBEL Theme Studio")
+            .setSingleChoiceItems(names, checked) { dialog, which ->
+                val theme = ids[which]
+                prefs.edit().putString("rebel_theme", theme).apply()
+                applyNativeTheme(theme)
+                if (::webView.isInitialized) {
+                    webView.evaluateJavascript("localStorage.setItem('rebelThemeChoiceV1','" + theme + "');document.documentElement.setAttribute('data-rebel-theme','" + theme + "');", null)
+                }
+                Toast.makeText(this, names[which] + " theme saved", Toast.LENGTH_SHORT).show()
+                dialog.dismiss()
+            }
+            .setNegativeButton("Close", null)
+            .show()
+    }
+
+    private fun applyNativeTheme(theme: String) {
+        val bg = when (theme) {
+            "royal-gold" -> Color.rgb(12, 11, 9)
+            "cyber-neon" -> Color.rgb(9, 8, 23)
+            "midnight" -> Color.rgb(16, 18, 22)
+            "pure-light" -> Color.rgb(244, 245, 247)
+            "emerald" -> Color.rgb(7, 18, 15)
+            "liquid-glass" -> Color.rgb(8, 11, 18)
+            else -> Color.rgb(9, 9, 11)
+        }
+        val accent = when (theme) {
+            "royal-gold" -> Color.rgb(199, 154, 59)
+            "cyber-neon" -> Color.rgb(139, 92, 246)
+            "midnight" -> Color.rgb(174, 184, 197)
+            "pure-light" -> Color.rgb(213, 31, 53)
+            "emerald" -> Color.rgb(16, 166, 106)
+            "liquid-glass" -> Color.rgb(169, 216, 255)
+            else -> Color.rgb(225, 29, 42)
+        }
+        val foreground = if (theme == "pure-light") Color.rgb(25, 27, 32) else Color.WHITE
+        window.statusBarColor = bg
+        window.navigationBarColor = bg
+        window.decorView.systemUiVisibility = if (theme == "pure-light") View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
+        root.setBackgroundColor(bg)
+        toolbarView?.setBackgroundColor(bg)
+        bottomBarView?.setBackgroundColor(bg)
+        progress.progressTintList = android.content.res.ColorStateList.valueOf(accent)
+        favoriteButton.setTextColor(foreground)
+        if (::homeView.isInitialized) homeView.setBackgroundColor(bg)
     }
 
     private fun showMore() {
