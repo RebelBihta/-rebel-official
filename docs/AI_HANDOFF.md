@@ -355,3 +355,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Excluded short clips, songs, trailers and unrelated uploads. Do not represent the entire 14K-video channel archive as all movies.
 - Goldmines JS v8; PWA shell cache `rebel-official-v35-goldmines-channel-bulk-v11`; validator aligned.
 - Official YouTube embed and official watch-page fallback only. Manual Android/desktop playback remains pending.
+
+
+## 2026-12-06 — Goldmines bulk expansion round 2 (proposed)
+- Added five full-length uploads: Shikaar (K13, 2019), RCB: Rowdy Chakravarthy Bhai (2017), Krishna The Warrior / Krishnashtami (2016), Rowdy Gentlemen / Darvinte Parinamam (2016), and Ek Jwalamukhi / Desamuduru (2007).
+- Corrected original theatrical years and added Goldmines source attribution for Sarrainodu (2016), Magadheera (2009) and Yevadu (2014).
+- Catalogue grows from 36 to 41 unique video IDs; 36 entries carry named source attribution; five legacy entries remain pending: K.G.F: Chapter 1, DJ, Arya 2, Fidaa and Sivaji: The Boss.
+- Goldmines JS v9; PWA shell cache `rebel-official-v36-goldmines-bulk-round2-v11`; validator aligned.
+- Official YouTube embedded player and official watch fallback only. Manual Android/desktop playback remains pending.

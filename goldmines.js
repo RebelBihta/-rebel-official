@@ -10,9 +10,9 @@ const movies=[
 {id:'Xojf144alBo',title:'Uppena',year:'2026',stars:'Panja Vaisshnav Tej, Krithi Shetty, Vijay Sethupathi',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'uc9wd88XRF8',title:'Do Khiladi',year:'2026',stars:'Siddharth, G. V. Prakash Kumar, Lijomol Jose',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'Bon7e5C7KNU',title:'U Turn 2',year:'2026',stars:'Sundeep Kishan, Anya Singh, Divya Ganesh',genre:'Thriller',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
-{id:'B6h-kQLQqec',title:'Sarrainodu',year:'2022',stars:'Allu Arjun, Rakul Preet Singh, Catherine Tresa',genre:'Action',tag:'4K ULTRA HD'},
-{id:'js4HJnv4Zu4',title:'Magadheera',year:'2018',stars:'Ram Charan, Kajal Aggarwal, Dev Gill',genre:'Drama',tag:'BLOCKBUSTER'},
-{id:'AgwszFUm_yQ',title:'Yevadu',year:'2018',stars:'Ram Charan, Allu Arjun, Shruti Haasan',genre:'Action',tag:'SUPERHIT'},
+{id:'B6h-kQLQqec',title:'Sarrainodu',year:'2016',stars:'Allu Arjun, Rakul Preet Singh, Catherine Tresa',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'js4HJnv4Zu4',title:'Magadheera',year:'2009',stars:'Ram Charan, Kajal Aggarwal, Dev Gill',genre:'Drama',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'AgwszFUm_yQ',title:'Yevadu',year:'2014',stars:'Ram Charan, Allu Arjun, Shruti Haasan',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'ULEQb_l-N08',title:'K.G.F: Chapter 1',year:'2018',stars:'Yash, Srinidhi Shetty',genre:'Action',tag:'FULL MOVIE'},
 {id:'zzhfvt5vZHI',title:'Dear Comrade',year:'2019',stars:'Vijay Deverakonda, Rashmika Mandanna',genre:'Drama',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'BzTFg0m1l_8',title:'DJ',year:'2017',stars:'Allu Arjun, Pooja Hegde',genre:'Action',tag:'FULL MOVIE'},
@@ -36,6 +36,11 @@ const movies=[
 {id:'5ovwTN3jlcM',title:'Chandramukhi',year:'2005',stars:'Rajinikanth, Jyothika, Nayanthara, Prabhu, Vadivelu',genre:'Horror',tag:'OFFICIAL · GOLDMINES',source:'Goldmines'},
 {id:'pbjOKddPUx8',title:'Naayak',year:'2013',stars:'Ram Charan, Kajal Aggarwal, Amala Paul, Pradeep Rawat',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines World'},
 {id:'5xsQYwZ-njs',title:'Main Hoon Lucky The Racer',year:'2014',stars:'Allu Arjun, Shruti Haasan, Shaam, Brahmanandam, Prakash Raj',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Cineplex'},
+{id:'mJ8cGXi3NoY',title:'Shikaar (K13)',year:'2019',stars:'Arulnithi, Shraddha Srinath, Yogi Babu, Gayathrie Shankar',genre:'Thriller',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'01WLDYqDSc8',title:'RCB: Rowdy Chakravarthy Bhai',year:'2017',stars:'Darshan, Deepa Sannidhi, Srujan Lokesh, Sharath Lohitashwa',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'Cbjc7m8C_S4',title:'Krishna The Warrior (Krishnashtami)',year:'2016',stars:'Sunil, Nikki Galrani, Dimple Chopade, Brahmanandam, Ashutosh Rana',genre:'Romance',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'nBxIBjbA2oo',title:'Rowdy Gentlemen (Darvinte Parinamam)',year:'2016',stars:'Prithviraj Sukumaran, Chandini Sreedharan, Soubin Shahir, Hannah Reji Koshy',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
+{id:'Lai07seFk4U',title:'Ek Jwalamukhi (Desamuduru)',year:'2007',stars:'Allu Arjun, Hansika Motwani, Pradeep Rawat, Ali',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 ];
 const $=id=>document.getElementById(id),grid=$('gm-grid'),search=$('gm-search'),empty=$('gm-empty'),filters=$('gm-filters'),player=$('gm-player-shell'),now=$('gm-now-title'),close=$('gm-close-player'),officialLink=$('gm-official-link');
 let activeGenre='All';
