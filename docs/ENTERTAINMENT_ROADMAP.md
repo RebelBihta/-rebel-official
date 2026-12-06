@@ -1,7 +1,7 @@
 # THE REBEL OFFICIAL — Entertainment-First Roadmap
 
 **Decision recorded:** 2026-12-06  
-**Status:** Planning notes only — no feature implementation is authorized by this document.  
+**Status:** Active development — first P1 feature confirmed and started on a review branch.  
 **Budget:** Strictly ₹0 / free-only.
 
 ## 1. Owner decisions
@@ -113,4 +113,4 @@ These are audit targets, not a guarantee that every item is merged, deployed or 
 | 2026-12-06 | New Security & Reliability feature initiative skipped; preserve essential existing protections and routine quality checks. |
 | 2026-12-06 | AdSense / monetization skipped for this roadmap. |
 
-**Next planning checkpoint:** review and rank the proposed P1 items, starting with REBEL Entertainment Home and Unified Entertainment Search. No implementation priority is final until the owner confirms it.
+**Owner confirmation:** REBEL Entertainment Home is locked as the first P1 feature. Development started on `feature/entertainment-home-v1`; CI, deployment and device checks are pending. Unified Entertainment Search remains the next P1 candidate.
