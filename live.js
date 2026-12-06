@@ -1,47 +1,64 @@
 (() => {
+'use strict';
 const $ = id => document.getElementById(id);
 const video = $('live-video');
 let hls = null, channels = [];
-const GITHUB_PLAYLIST = 'https://iptv-org.github.io/iptv/countries/in.m3u';
-const HINDI_PLAYLIST = 'https://iptv-org.github.io/iptv/languages/hin.m3u';
-const MASTER_PLAYLIST = 'https://iptv-org.github.io/iptv/index.m3u';
-const validStream = value => {
-  try {
-    const u = new URL(value.trim());
-    return u.protocol === 'https:' && !u.username && !u.password && /\.m3u8(?:$|[?#])/i.test(u.pathname + u.search + u.hash) && !/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname);
-  } catch (_) { return false; }
+const PLAYLISTS = [
+  'https://iptv-org.github.io/iptv/countries/in.m3u',
+  'https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/in.m3u',
+  'https://cdn.jsdelivr.net/gh/iptv-org/iptv@gh-pages/countries/in.m3u',
+  'https://iptv-org.github.io/iptv/languages/hin.m3u',
+  'https://raw.githubusercontent.com/iptv-org/iptv/gh-pages/languages/hin.m3u'
+];
+const isHttps = value => { try { const u=new URL(value.trim()); return u.protocol==='https:'&&!u.username&&!u.password&&!/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/i.test(u.hostname); } catch (_) { return false; } };
+const streamKind = value => {
+  if (!isHttps(value)) return '';
+  let u; try { u=new URL(value); } catch (_) { return ''; }
+  const path=u.pathname.toLowerCase();
+  if (/\.m3u8$/.test(path)) return 'hls';
+  if (/\.mpd$/.test(path)) return 'dash';
+  if (/\.(mp4|m4v|webm|ogg)$/.test(path)) return 'file';
+  if (/\.(ts|m2ts)$/.test(path)) return 'transport';
+  return '';
 };
-function play(url, title) {
-  if (!validStream(url)) { $('player-status').textContent = 'ENTER A VALID HTTPS M3U8 URL'; return; }
-  if (hls) { hls.destroy(); hls = null; }
-  video.pause(); video.removeAttribute('src'); video.load();
-  $('player-placeholder').hidden = true;
-  $('player-status').textContent = 'LOADING';
-  if (window.Hls && Hls.isSupported()) {
-    hls = new Hls({ enableWorker: true, lowLatencyMode: true });
-    hls.loadSource(url); hls.attachMedia(video);
-    hls.on(Hls.Events.MANIFEST_PARSED, () => { $('player-status').textContent = 'READY · TAP PLAY'; video.play().catch(() => {}); });
-    hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) $('player-status').textContent = 'STREAM ERROR / CORS / UNAVAILABLE'; });
-  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = url; video.play().then(() => $('player-status').textContent = 'PLAYING').catch(() => $('player-status').textContent = 'TAP PLAY');
-  } else $('player-status').textContent = 'HLS NOT SUPPORTED ON THIS DEVICE';
-  $('stream-url').value = url;
+function stopPlayback(){
+  if(hls){hls.destroy();hls=null;}
+  video.pause();video.removeAttribute('src');video.load();
 }
-function isYoutubeUrl(value) {
-  try { const u=new URL(value); return u.protocol==='https:' && (u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be'); } catch (_) { return false; }
+function play(url,title){
+  const kind=streamKind(url);
+  if(!kind){$('player-status').textContent='UNSUPPORTED OR NON-HTTPS STREAM';return;}
+  stopPlayback();$('player-placeholder').hidden=true;$('player-status').textContent='LOADING '+title.toUpperCase();
+  $('stream-url').value=url;
+  if(kind==='hls'){
+    if(window.Hls&&Hls.isSupported()){
+      hls=new Hls({enableWorker:true,lowLatencyMode:true,backBufferLength:30});
+      hls.loadSource(url);hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED,()=>{$('player-status').textContent='READY · TAP PLAY';video.play().catch(()=>{$('player-status').textContent='READY · PRESS PLAY';});});
+      hls.on(Hls.Events.ERROR,(_,data)=>{if(data.fatal){$('player-status').textContent='STREAM ERROR · SOURCE/CORS/OFFLINE';$('player-placeholder').hidden=false;}});
+    } else if(video.canPlayType('application/vnd.apple.mpegurl')){
+      video.src=url;video.play().then(()=>$('player-status').textContent='PLAYING').catch(()=>$('player-status').textContent='TAP PLAY');
+    } else $('player-status').textContent='HLS NOT SUPPORTED ON THIS DEVICE';
+  } else if(kind==='file'){
+    video.src=url;video.play().then(()=>$('player-status').textContent='PLAYING').catch(()=>$('player-status').textContent='SOURCE READY · PRESS PLAY');
+  } else if(kind==='dash'){
+    if(window.dashjs){const player=dashjs.MediaPlayer().create();player.initialize(video,url,true);$('player-status').textContent='DASH STREAM LOADING';}
+    else $('player-status').textContent='DASH PLAYER LIBRARY UNAVAILABLE';
+  } else {
+    $('player-status').textContent='MPEG-TS NOT SUPPORTED DIRECTLY IN THIS BROWSER';
+    $('player-placeholder').hidden=false;
+  }
 }
-function parseGithubIndiaM3U(text) {
-  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/); const parsed=[]; let meta=null;
+function isYoutubeUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&(u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')||u.hostname==='youtu.be');}catch(_){return false;}}
+function parseM3U(text){
+  const lines=String(text).replace(/^\uFEFF/,'').split(/\r?\n/);const parsed=[];let meta=null;
   for(const raw of lines){const line=raw.trim();if(!line)continue;
     if(line.startsWith('#EXTINF')){
       const comma=line.lastIndexOf(',');
-      const name=comma>=0?line.slice(comma+1).replace(/Ⓨ/g,'').trim():'Live channel';
-      const logo=(line.match(/tvg-logo="([^"]+)"/i)||[])[1]||'';
-      const group=(line.match(/group-title="([^"]+)"/i)||[])[1]||'Hindi';
-      meta={name,logo,group};
-    } else if(!line.startsWith('#')&&meta){
-      const type=validStream(line)?'hls':isYoutubeUrl(line)?'youtube':'';
-      if(type&&!parsed.some(ch=>ch.url===line))parsed.push({...meta,url:line,type});
+      meta={name:comma>=0?line.slice(comma+1).trim():'Live channel',logo:(line.match(/tvg-logo="([^"]+)"/i)||[])[1]||'',group:(line.match(/group-title="([^"]+)"/i)||[])[1]||'India'};
+    }else if(!line.startsWith('#')){
+      const type=streamKind(line)||(isYoutubeUrl(line)?'youtube':'');
+      if(type&&!parsed.some(ch=>ch.url===line))parsed.push({... (meta||{name:'Live channel',logo:'',group:'India'}),url:line,type});
       meta=null;
     }
   }
@@ -49,48 +66,46 @@ function parseGithubIndiaM3U(text) {
 }
 async function fetchPlaylist(url){
   const response=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',headers:{'Accept':'application/vnd.apple.mpegurl, audio/x-mpegurl, text/plain, */*'}});
-  if(!response.ok)throw new Error('Playlist HTTP '+response.status);
-  return response.text();
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const body=await response.text();
+  if(!body.trimStart().startsWith('#EXTM3U'))throw new Error('Invalid M3U response');
+  return body;
 }
-async function loadHindiGithub(){
-  const button=$('load-hindi-github');button.disabled=true;button.textContent='LOADING INDIA CHANNELS…';$('player-status').textContent='FETCHING INDIA PLAYLIST';
+async function loadIndia(){
+  const button=$('load-hindi-github');button.disabled=true;button.textContent='CHECKING IPTV SOURCES…';
+  const errors=[];
   try{
-    let playlistText=await fetchPlaylist(GITHUB_PLAYLIST);
-    let imported=parseGithubIndiaM3U(playlistText);
-    let source='INDIA';
-    if(!imported.length){
-      playlistText=await fetchPlaylist(HINDI_PLAYLIST);
-      imported=parseGithubIndiaM3U(playlistText);
-      source='HINDI FALLBACK';
+    for(const url of PLAYLISTS){
+      try{
+        $('player-status').textContent='FETCHING '+(url.includes('/countries/')?'INDIA':'HINDI')+' PLAYLIST';
+        const text=await fetchPlaylist(url);const imported=parseM3U(text);
+        if(imported.length){channels=imported;render();$('player-status').textContent=channels.length+' CHANNELS LOADED · '+(url.includes('/countries/')?'INDIA':'HINDI')+' SOURCE';return;}
+        errors.push('No supported links: '+new URL(url).hostname);
+      }catch(error){errors.push(new URL(url).hostname+': '+(error.message||'fetch failed'));}
     }
-    if(!imported.length)throw new Error('No supported HTTPS HLS or YouTube entries in India or Hindi playlists');
-    channels=imported;render();$('player-status').textContent=channels.length+' CHANNELS LOADED · IPTV-ORG '+source;
+    throw new Error(errors.join(' | '));
   }catch(error){
-    $('player-status').textContent='PLAYLIST LOAD FAILED · '+String(error.message||'NETWORK / CORS ERROR').toUpperCase();
-    const status=$('channel-list');status.replaceChildren();const p=document.createElement('p');p.className='empty';p.textContent='Could not fetch playable entries. The playlist host may be offline or block browser CORS, or entries may use unsupported formats. Open the source M3U link and import its downloaded file, or retry later.';status.append(p);
-  }finally{button.disabled=false;button.textContent='LOAD INDIA CHANNELS FROM IPTV-ORG';}
+    $('player-status').textContent='AUTO LOAD FAILED · TRY IMPORT M3U FILE';
+    const root=$('channel-list');root.replaceChildren();
+    const p=document.createElement('p');p.className='empty';p.textContent='Browser could not fetch a usable playlist. Tap MASTER M3U to open/download it, then use IMPORT M3U FILE. Details: '+String(error.message||'network/CORS error').slice(0,240);root.append(p);
+  }finally{button.disabled=false;button.textContent='LOAD INDIA CHANNELS';}
 }
-function render() {
-  const root = $('channel-list'); root.replaceChildren();
-  if (!channels.length) { const p=document.createElement('p');p.className='empty';p.textContent='No channels loaded. Import your authorised M3U playlist.';root.append(p);return; }
-  channels.forEach(ch => { const b=document.createElement('button');b.className='channel-item';b.type='button';b.textContent=ch.name;const s=document.createElement('small');s.textContent=ch.type==='youtube'?'OFFICIAL YOUTUBE LIVE · OPEN ↗':'HLS STREAM · PLAY HERE';b.append(s);b.addEventListener('click',()=>{if(ch.type==='youtube'){window.open(ch.url,'_blank','noopener,noreferrer');$('player-status').textContent='OPENING OFFICIAL YOUTUBE CHANNEL';}else play(ch.url,ch.name);});root.append(b); });
+function render(){
+  const root=$('channel-list');root.replaceChildren();
+  if(!channels.length){const p=document.createElement('p');p.className='empty';p.textContent='No playable channel entries found. Import an M3U playlist.';root.append(p);return;}
+  channels.forEach(ch=>{
+    const b=document.createElement('button');b.className='channel-item';b.type='button';b.textContent=ch.name||'Live channel';
+    const s=document.createElement('small');s.textContent=ch.type==='youtube'?'OFFICIAL YOUTUBE · OPEN ↗':ch.type.toUpperCase()+' · PLAY';b.append(s);
+    b.addEventListener('click',()=>{if(ch.type==='youtube'){window.open(ch.url,'_blank','noopener,noreferrer');$('player-status').textContent='OPENING YOUTUBE';}else play(ch.url,ch.name||'Live channel');});root.append(b);
+  });
 }
-function parseM3U(text) {
-  const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/); const parsed=[]; let name='Live channel';
-  for (const raw of lines) { const line=raw.trim(); if (!line) continue;
-    if (line.startsWith('#EXTINF')) { const comma=line.lastIndexOf(',');name=comma>=0?line.slice(comma+1).trim():'Live channel'; }
-    else if (!line.startsWith('#') && validStream(line)) { parsed.push({name:name||'Live channel',url:line});name='Live channel'; }
-  }
-  return parsed.slice(0,300);
-}
-$('load-hindi-github').addEventListener('click',loadHindiGithub);
-$('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom authorised stream'));
-$('stream-url').addEventListener('keydown',e=>{if(e.key==='Enter')play($('stream-url').value,'Custom authorised stream')});
-$('m3u-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{const text=await f.text();channels=parseM3U(text);render();$('player-status').textContent=channels.length+' AUTHORISED ENTRIES LOADED';}catch(_){$('player-status').textContent='PLAYLIST COULD NOT BE READ';}e.target.value='';});
-$('load-demo').addEventListener('click',()=>alert('Use a playlist supplied by a broadcaster or provider that has authorised you to view it. Import an .m3u file or paste a direct HTTPS .m3u8 URL. REBEL does not provide pirate channel lists.'));
+$('load-hindi-github').addEventListener('click',loadIndia);
+$('play-url').addEventListener('click',()=>play($('stream-url').value,'Custom stream'));
+$('stream-url').addEventListener('keydown',e=>{if(e.key==='Enter')play($('stream-url').value,'Custom stream');});
+$('m3u-file').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{channels=parseM3U(await f.text());render();$('player-status').textContent=channels.length+' ENTRIES LOADED FROM FILE';}catch(_){$('player-status').textContent='PLAYLIST COULD NOT BE READ';}e.target.value='';});
+$('load-demo').addEventListener('click',()=>alert('Open/download the India M3U playlist, then choose IMPORT M3U FILE. Only use channels and streams you are authorised to watch.'));
 video.addEventListener('playing',()=>$('player-status').textContent='PLAYING');
 video.addEventListener('waiting',()=>$('player-status').textContent='BUFFERING');
-video.addEventListener('error',()=>$('player-status').textContent='SOURCE UNAVAILABLE');
-$('year').textContent=new Date().getFullYear();
-render();
+video.addEventListener('error',()=>$('player-status').textContent='SOURCE UNAVAILABLE · CHECK STREAM');
+$('year').textContent=new Date().getFullYear();render();
 })();
