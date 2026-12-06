@@ -27,7 +27,7 @@ const movies=[
 {id:'JtRBRHIiDdg',title:'Singham Returns',year:'2014',stars:'Ajay Devgn, Kareena Kapoor Khan',genre:'Action',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
 {id:'JUeVsALVgU4',title:'Khiladi 786',year:'2012',stars:'Akshay Kumar, Asin, Mithun Chakraborty',genre:'Action',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
 {id:'j-MxmDFVuA4',title:'Dhol',year:'2007',stars:'Sharman Joshi, Tusshar Kapoor, Kunal Khemu, Rajpal Yadav',genre:'Comedy',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo Movies'},
-{id:'VYNLlBqMOgo',title:'Deewane Huye Paagal',year:'2005',stars:'Akshay Kumar, Shahid Kapoor, Suniel Shetty, Rimi Sen',genre:'Comedy',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo'}
+{id:'VYNLlBqMOgo',title:'Deewane Huye Paagal',year:'2005',stars:'Akshay Kumar, Shahid Kapoor, Suniel Shetty, Rimi Sen',genre:'Comedy',tag:'OFFICIAL · SHEMAROO',source:'Shemaroo'},
 {id:'pvM9jrZFgxQ',title:'Thalaivaa',year:'2013',stars:'Vijay, Amala Paul, Sathyaraj, Abhimanyu Singh',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'CmEvS-ovCUM',title:'Dashing Detective',year:'2017',stars:'Vishal, Prasanna, Vinay Rai, Anu Emmanuel, Andrea Jeremiah',genre:'Thriller',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
 {id:'vGYc_xVRLnk',title:'Theri',year:'2016',stars:'Vijay, Samantha Ruth Prabhu, Amy Jackson',genre:'Action',tag:'OFFICIAL · GOLDMINES',source:'Goldmines Telefilms'},
