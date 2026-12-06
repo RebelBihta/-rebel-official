@@ -148,3 +148,19 @@ Also corrected original theatrical years and added Goldmines publisher attributi
 - Official evidence: https://www.youtube.com/watch?v=8U8keaYs4GE
 - WAVES remains listed as an authorised free public-service platform; Prasar Bharati's official catalogue describes its VOD library and original/archive series. Individual WAVES titles should be added only after title-level free-access and episode verification.
 - Free-only and official-source-only policy retained.
+
+
+## 2026-12-07 — Hindi-dubbed series bulk expansion (27 discovery entries)
+
+Added a dedicated **Hindi Dubbed** language filter and 27 additional international series discovery entries to REBEL SERIES ZONE. All are linked to the official Amazon MX Player app/catalogue rather than third-party mirrors. The entries are:
+
+- Cheer Up; Extraordinary You; Something in the Rain; Tempted; Still 17; She Was Pretty; Weightlifting Fairy Kim Bok-Joo; Suspicious Partner; Come and Hug Me; Wok of Love.
+- Lovely Runner; My Lovely Liar; Twinkling Watermelon; Wedding Impossible; Delightfully Deceitful.
+- What's Wrong With Secretary Kim?; Daydreamer; Gangnam Beauty; My Girlfriend Is An Alien; Put Your Head On My Shoulder; Our Story.
+- Fake It Till You Make It; Wenderella's Diary; Chrysalis; Fish Knows You; Gaus Electronics; Pride and Prejudice.
+
+Verification basis: Amazon's own Hindi K-drama guide lists ten Hindi-dubbed shows and identifies MX Player as free (https://www.aboutamazon.in/news/entertainment/hindi-dubbed-korean-dramas-amazon-mini-tv); Amazon's CJ ENM announcement confirms 18 Korean dramas, including Lovely Runner, My Lovely Liar, Twinkling Watermelon, Wedding Impossible and Delightfully Deceitful, with Hindi audio and free AVOD availability (https://www.aboutamazon.in/news/entertainment/amazon-mx-player-cj-enm-korean-drama-free); Amazon's V-Desi expansion announcement confirms the new Korean/Mandarin/Turkish dubbed slate including Fake It Till You Make It, Wenderella's Diary, Chrysalis, Fish Knows You, Gaus Electronics and Pride and Prejudice (https://www.aboutamazon.in/news/entertainment/amazon-mx-player-waves-2025-announcement); Amazon also lists the six established VDesi titles What's Wrong With Secretary Kim?, Daydreamer, Gangnam Beauty, My Girlfriend Is An Alien, Put Your Head On My Shoulder and Our Story (https://www.aboutamazon.in/news/entertainment/amazon-mx-player-free-streaming-platform).
+
+- The 27 new entries are **discovery links**, not a claim that every season/episode remains available in every region today. Episode counts are deliberately left unasserted until individually verified. Each card explains this and opens the official MX Player catalogue.
+- Existing season/episode finder entries remain intact. The language filter separates `Hindi`, `Hindi Dubbed`, and `All languages`.
+- Free-only / official-source-only policy retained; no piracy sites, mirrors, scraped links or paid-content bypasses.
