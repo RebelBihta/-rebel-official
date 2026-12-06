@@ -2,17 +2,17 @@
 
 This log records repository/documentation changes. Feature completion and deployment status must be verified separately.
 
-## 2026-12-06 — Backup verification phase
+## 2026-12-06 — Backup verification and workflow audit
 
-- Downloaded the latest GitHub Pages workflow artifact (ID `15977202339`) from source commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`.
-- Extracted 221 files from the Pages artifact, including the website, documentation, assets, content, scripts, Android project source subset and the three legacy ZIP archives.
-- Ran `node scripts/validate-site.mjs`: PASSED — 51 JavaScript files, 5 JSON files and local references in 68 HTML pages.
-- Inspected all three legacy ZIPs; all passed `unzip -t`. Calculated and recorded their SHA-256 checksums in `docs/BACKUP_MANIFEST_2026-12-06.md`.
-- Created `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06.zip` (3,582,886 bytes; SHA-256 `df94645024e592691eb526745b9e260942916b9b974987961c31c53f416743ec`); archive integrity check passed.
-- Downloaded Android APK workflow artifact ID `15976802337` and recorded its ZIP and extracted APK hashes in the backup manifest.
-- Committed the backup manifest and updated inventory/readme/handoff references.
-- Important limitation: the source ZIP is a verified Pages/deployment snapshot, not a byte-for-byte repository clone; it excludes `.git` and `.github/workflows/`. Binary upload to a permanent GitHub Release is not exposed by the available GitHub integration, so the ZIP remains available as a local conversation file and its checksum is committed in Git.
-- Physical-device tests, Android build from canonical source, latest workflow result inspection and live deployment verification remain pending.
+- Downloaded latest available Pages artifact ID `15976474073` from run `47625075486`, commit `cb590bc116f806ae0e0db36dcd1bbb4131512884`.
+- Created refreshed source snapshot v2: `THE-REBEL-OFFICIAL-source-snapshot-2026-12-06-v2.zip`, 1,845,993 bytes, SHA-256 `3b5ff7f9c56bdb0f33a82e1049484aa582b3a019669149db62fc130157c7353f`; 223 entries; ZIP integrity passed.
+- Validated v2 snapshot: 51 JavaScript files, 5 JSON files, local references in 69 HTML pages — PASSED.
+- Inspected workflow run `47624877596`: Pages build, artifact upload and deployment jobs all succeeded for commit `e641b147ba89cd1a0d144e9f4cbf403d129804bd`.
+- Inspected later Pages run `47625075486`: cancelled after artifact creation; do not claim that exact commit was deployed.
+- Inspected Android run `47623814759`: build job succeeded; permanent-signed release build skipped and one-run fresh-install signing key path succeeded. Physical install remains untested.
+- Three legacy ZIP files were integrity-checked and SHA-256 checksums recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
+- Updated AI handoff with test evidence, current release/signing caution and remaining deployment/device checks.
+- Binary upload to a permanent GitHub Release is not exposed by the available integration; the ZIP is available as a conversation attachment and its checksum/provenance is committed in Git.
 
 ## 2026-12-06 — Repository knowledge-base audit
 
@@ -24,7 +24,6 @@ This log records repository/documentation changes. Feature completion and deploy
 - Added architecture, website, Android, build/release, deployment, testing and project-inventory guides.
 - Inspected the `app-latest` GitHub Release: `REBEL-OFFICIAL.apk` is present (720,805 bytes; GitHub SHA-256 `5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`); manifest version 3.1.0 / versionCode 7 points to it.
 - Release metadata states the current APK is fresh-install only because its signing key is rotated; uninstalling the old app is required.
-- Latest workflow run results, physical-device tests and live deployment state remain to be verified.
 
 ## Earlier releases
 
