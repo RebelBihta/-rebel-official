@@ -1,0 +1,50 @@
+/* REBEL OTT CINEMATIC LAYER — premium streaming-inspired UI */
+:root{--ott-ink:#05070c;--ott-panel:#101722;--ott-line:#ffffff18;--ott-red:#e50914;--ott-gold:#e8c77a;--ott-blue:#5bb7ff}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:radial-gradient(ellipse at 75% 0%,#19283c 0,transparent 38%),#05070c!important}
+.cinema-header{position:sticky!important;top:0;z-index:100;background:linear-gradient(180deg,#05070cf5,#05070cdd)!important;border-bottom:1px solid #ffffff12!important;backdrop-filter:blur(22px) saturate(150%);box-shadow:0 12px 40px #0005}
+.cinema-header nav{min-height:68px}
+.cinema-header .brand{letter-spacing:.06em;text-shadow:0 3px 18px #000}
+.cinema-header .links a{transition:color .2s,background .2s,transform .2s}
+.cinema-header .links a:hover{color:#fff;transform:translateY(-2px)}
+.cinema-home{overflow:hidden}
+.cinema-hero{min-height:min(78vh,780px)!important;position:relative;isolation:isolate;overflow:hidden!important;background:#080d16!important}
+.cinema-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 72% 40%,#3879a51c,transparent 40%),linear-gradient(0deg,#05070c 0%,transparent 34%)}
+.cinema-hero-bg{transform:scale(1.035);filter:saturate(1.08) contrast(1.06);will-change:transform}
+.cinema-hero-shade{background:linear-gradient(90deg,#05070cf5 0%,#05070cbb 35%,#05070c38 72%,#05070c10 100%),linear-gradient(0deg,#05070c 0%,transparent 48%)!important}
+.hero-kicker{letter-spacing:.2em!important;color:#d8e6f7!important}
+.hero-kicker .live-dot{box-shadow:0 0 16px #e50914}
+.cinema-hero h1{text-shadow:0 8px 40px #000b;letter-spacing:-.055em!important}
+.cinema-hero h1 span{color:#e50914!important;text-shadow:0 0 38px #e509143d}
+.watch-btn{background:linear-gradient(135deg,#f01420,#a9000a)!important;border:1px solid #ff5b64!important;box-shadow:0 12px 36px #e5091440!important;transition:transform .25s,box-shadow .25s!important}
+.watch-btn:hover{transform:translateY(-3px) scale(1.025)!important;box-shadow:0 18px 46px #e5091460!important}
+.info-btn{background:#ffffff12!important;border:1px solid #ffffff35!important;backdrop-filter:blur(12px)}
+.quick-strip{background:linear-gradient(90deg,#0b111b,#111b29,#0b111b)!important;border-block:1px solid #ffffff12!important}
+.quick-strip a{transition:transform .22s,color .22s}
+.quick-strip a:hover{transform:translateY(-3px);color:#fff}
+.shelf-section{position:relative;padding-top:clamp(28px,4vw,52px)!important;padding-bottom:clamp(16px,2vw,28px)!important}
+.shelf-heading{align-items:end!important;margin-bottom:18px!important}
+.shelf-heading h2{letter-spacing:-.035em!important;text-shadow:0 4px 20px #000}
+.shelf-heading h2 span{color:#e8c77a!important}
+.poster-rail{display:flex!important;gap:16px!important;overflow-x:auto!important;overflow-y:visible!important;padding:10px 4px 24px!important;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#47566a transparent;perspective:1200px}
+.poster-rail::-webkit-scrollbar{height:5px}.poster-rail::-webkit-scrollbar-thumb{background:#47566a;border-radius:8px}
+.poster{flex:0 0 clamp(220px,24vw,330px)!important;min-height:clamp(160px,18vw,230px)!important;border:1px solid #ffffff20!important;border-radius:12px!important;overflow:hidden!important;position:relative;isolation:isolate;scroll-snap-align:start;transform-style:preserve-3d;box-shadow:0 14px 35px #0007!important;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s!important}
+.poster:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(135deg,#ffffff12,transparent 38%,#0007);opacity:.8;pointer-events:none}
+.poster:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#03060cf2 0%,#03060c30 68%,transparent);pointer-events:none}
+.poster:hover{transform:translateY(-8px) rotateX(2deg) scale(1.025)!important;border-color:#e8c77a!important;box-shadow:0 26px 55px #000b,0 0 26px #5bb7ff20!important}
+.poster b{transform:translateZ(25px);text-shadow:0 6px 22px #000}
+.poster small,.poster-tag,.poster i{transform:translateZ(18px)}
+.feature-grid{perspective:1200px;gap:16px!important}
+.feature-tile{border:1px solid #ffffff1c!important;border-radius:12px!important;overflow:hidden;box-shadow:0 14px 35px #0006;transform-style:preserve-3d;transition:transform .3s,border-color .3s,box-shadow .3s!important}
+.feature-tile:hover{transform:translateY(-7px) rotateX(2deg)!important;border-color:#e8c77a!important;box-shadow:0 25px 50px #0009!important}
+.feature-tile strong{transform:translateZ(20px)}
+.discover-grid{gap:12px!important}
+.discover-grid>a{border:1px solid #ffffff17!important;border-radius:10px!important;background:linear-gradient(145deg,#172231,#0b111a)!important;transition:transform .25s,border-color .25s,background .25s!important}
+.discover-grid>a:hover{transform:translateY(-5px)!important;border-color:#5bb7ff88!important;background:linear-gradient(145deg,#20364d,#101722)!important}
+.rebel-app-band{background:linear-gradient(110deg,#111c2a,#080d15 72%)!important;border-block:1px solid #ffffff15!important}
+.rebel-social-band{background:linear-gradient(120deg,#111a28,#080d15)!important;border-top:1px solid #ffffff15!important}
+.rebel-social-band h2 span{color:#e8c77a!important}
+#support-rebel{background:linear-gradient(120deg,#111a28,#080d15)!important;border-color:#ffffff18!important}
+@media(min-width:1100px){.poster-rail{margin-inline:-12px;padding-inline:12px!important}.poster{flex-basis:clamp(260px,22vw,340px)!important}}
+@media(max-width:650px){.cinema-header nav{min-height:58px}.cinema-hero{min-height:620px!important}.cinema-hero-shade{background:linear-gradient(0deg,#05070c 0%,#05070ca8 55%,#05070c20 100%)!important}.poster-rail{gap:11px!important;margin-inline:-4px}.poster{flex-basis:76vw!important;min-height:175px!important}.shelf-section{padding-top:30px!important}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.discover-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.poster:hover,.feature-tile:hover{transform:translateY(-3px)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.poster,.feature-tile,.watch-btn{transition:none!important}}
