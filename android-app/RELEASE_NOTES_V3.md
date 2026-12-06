@@ -10,8 +10,8 @@
 
 ## Update safety
 - App version: 3.0.0 (versionCode 6).
-- Website update manifest intentionally remains on 2.3.0 / versionCode 5 until the V3 APK is built, its signing certificate is verified against the currently distributed app, and a production APK URL is confirmed.
-- Current public release contains a debug-signed APK. Do not assume it can update every previously installed build.
+- Website update manifest now targets V3.0.0 / versionCode 6 and the official `app-latest/REBEL-OFFICIAL.apk` release asset.
+- If permanent signing secrets are unavailable, CI creates a one-release signing key and publishes a non-debug release APK. The key is intentionally rotated, so users must uninstall the previous app before installing each new release.
 - The app update flow still requires Android's standard user confirmation. Silent installation is not available to a normal sideloaded app.
 
 ## Validation still required before public release
