@@ -32,7 +32,7 @@ Maintain a premium creator website and companion Android app covering creator id
 - CI workflows: `.github/workflows/site-quality.yml` and `.github/workflows/android-app.yml`.
 - Android source is present under `android-app/`.
 - Three historical ZIP archives are already tracked at repository root: `the_rebel_official_vip5.zip`, `the_rebel_official_vv6.zip`, `the_rebel_official_vvs.zip`. They are preserved, but their internal contents and SHA-256 checksums have not yet been verified.
-- No APK/AAB file was found in the recursive Git tree. CI is configured to upload a 30-day Actions artifact and publish a GitHub Release APK. Latest release status was not checked in this audit.
+- No APK/AAB file is tracked in the recursive Git tree, but the `app-latest` GitHub Release was inspected: it contains `REBEL-OFFICIAL.apk` (720,805 bytes; GitHub SHA-256 `5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`) and an `app-debug.apk` asset. The website manifest points to `REBEL-OFFICIAL.apk`; the release is explicitly fresh-install only because the signing key is rotated.
 
 See `docs/PROJECT_INVENTORY.md` for file names, sizes, IDs and open audit tasks.
 
@@ -120,7 +120,7 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - [ ] Download and inspect the three existing ZIPs; calculate SHA-256 and identify exact version/source contents.
 - [ ] Identify authoritative latest website source snapshot (owner previously referenced V5.3/V10; verify against archive contents and current tree).
 - [ ] Inspect all website assets and nested directories, including images and content.
-- [ ] Inspect latest GitHub Actions runs and latest GitHub Release.
+- [ ] Inspect latest GitHub Actions runs and confirm the release artifact against a physical-device install.
 - [ ] Verify GitHub Pages configuration and current live deployment.
 - [ ] Verify Cloudflare/Supabase deployments and required environment variable names without exposing secret values.
 - [ ] Run `node scripts/validate-site.mjs`.
