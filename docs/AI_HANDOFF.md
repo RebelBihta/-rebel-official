@@ -303,3 +303,17 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Bumped `goldmines.css/js` to v4; PWA cache to `rebel-official-v31-verified-free-movie-expansion-v11`; CI validator expects the new cache and assets.
 - Preserve official YouTube embedding and OPEN fallback. Do not bypass ads, region blocks, account requirements, DRM or embed restrictions. Never download/rehost films.
 - CI/deployment and manual Android/desktop tests pending until confirmed.
+
+
+## 2026-12-06 — V11 verified studio-partner catalogue expansion
+- Branch: `v11-cinema-partner-catalogue-20261206`, based on main commit `98eeb2d06633605f6452453c93e3d090c55eae3e`.
+- Added five full-length films from verified rights-holder channels to REBEL CINEMA:
+  - Musafir (Gulu Gulu) — Goldmines Telefilms — `nWxgK_r4UJY`.
+  - Oh My Love Guru (Oh My Kadavule) — Goldmines Telefilms — `ZhYM-Dk-lNM`.
+  - Aranmanai 3 — Goldmines Telefilms — `Y45W4L79YSY`.
+  - Raja Hindustani — Shemaroo Movies — `jA3nu18WxLo`.
+  - Singham Returns — Shemaroo Movies — `JtRBRHIiDdg`.
+- Every new card records the rights-holder source and uses the existing official YouTube privacy-enhanced player and OPEN fallback.
+- Bumped Goldmines JS asset to v5 and PWA shell to `rebel-official-v32-cinema-partner-catalogue-v11`; validator aligned.
+- The new IDs were matched to official verified channel video pages and full-movie listings. YouTube embedding, ads, sign-in and regional availability remain provider-controlled.
+- Manual Android/desktop playback and visual checks remain pending. Do not claim all embeds work until tested.

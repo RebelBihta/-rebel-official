@@ -43,3 +43,14 @@ Other included titles: Sembi, My Dear Bhootham, Raja The Great, RDX Love, Uppena
 - Arya 2 — `zKcXLEnDTRc`
 - Fidaa — `I3o-UeFZFKo`
 - Sivaji: The Boss — `NenlQz-FkLY`
+
+
+## Verified partner additions — 6 December 2026
+The catalogue has five additional full-movie entries from verified rights-holder channels:
+- Musafir (Gulu Gulu) — Goldmines Telefilms — `nWxgK_r4UJY` — 2:15:14 listing.
+- Oh My Love Guru (Oh My Kadavule) — Goldmines Telefilms — `ZhYM-Dk-lNM` — 2:17:00 listing.
+- Aranmanai 3 — Goldmines Telefilms — `Y45W4L79YSY`.
+- Raja Hindustani — Shemaroo Movies — `jA3nu18WxLo`.
+- Singham Returns — Shemaroo Movies — `JtRBRHIiDdg`.
+
+Each new catalogue entry displays its source studio. Continue to verify the channel and full-movie title/duration before adding further entries. An official upload does not guarantee that YouTube permits embedding on every device or in every region.

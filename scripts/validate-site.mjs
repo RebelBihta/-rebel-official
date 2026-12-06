@@ -15,7 +15,7 @@ for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
 if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v3');
-if(!sw.includes('theme-layouts.css?v=3')||!sw.includes('rebel-official-v31-verified-free-movie-expansion-v11'))errors.push('PWA shell cache is not updated for theme layouts v3');
+if(!sw.includes('theme-layouts.css?v=3')||!sw.includes('rebel-official-v32-cinema-partner-catalogue-v11'))errors.push('PWA shell cache is not updated for theme layouts v3');
 for(const file of themePages){const full=path.join(root,file);if(!fs.existsSync(full)){errors.push('Missing theme-enabled page: '+file);continue;}const html=fs.readFileSync(full,'utf8');if(!html.includes('theme-studio.css?v=9'))errors.push('Theme CSS cache version not refreshed in '+file);if(!html.includes('theme-studio.js?v=10'))errors.push('Theme JS cache version not refreshed in '+file);}
 
 const musicPage=fs.existsSync(path.join(root,'music.html'))?fs.readFileSync(path.join(root,'music.html'),'utf8'):'';
@@ -30,10 +30,10 @@ if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is miss
 if(!sw.includes('rebel-mini-browser.js?v=2')||!sw.includes('music-library.js?v=6'))errors.push('PWA shell is missing current V11 music assets');
 const goldminesPage=fs.existsSync(path.join(root,'goldmines.html'))?fs.readFileSync(path.join(root,'goldmines.html'),'utf8'):'';
 const goldminesJs=fs.existsSync(path.join(root,'goldmines.js'))?fs.readFileSync(path.join(root,'goldmines.js'),'utf8'):'';
-if(!goldminesPage.includes('goldmines.css?v=4')||!goldminesPage.includes('goldmines.js?v=4'))errors.push('Goldmines page asset versions are not current');
+if(!goldminesPage.includes('goldmines.css?v=4')||!goldminesPage.includes('goldmines.js?v=5'))errors.push('Goldmines page asset versions are not current');
 if(!goldminesPage.includes('id="gm-search"')||!goldminesPage.includes('id="gm-filters"'))errors.push('Goldmines catalogue search/filter controls are missing');
 if(!goldminesJs.includes("search.addEventListener('input',render)")||!goldminesJs.includes('buildFilters()'))errors.push('Goldmines catalogue search or genre filtering is not wired');
-if(!sw.includes('rebel-official-v31-verified-free-movie-expansion-v11')||!sw.includes('goldmines.js?v=4')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
+if(!sw.includes('rebel-official-v32-cinema-partner-catalogue-v11')||!sw.includes('goldmines.js?v=5')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
 function walk(dir){
   const out=[];
