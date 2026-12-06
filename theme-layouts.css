@@ -1,0 +1,69 @@
+/* REBEL FULL-WEBSITE DESIGN SYSTEM — v1
+   Design profiles intentionally change composition, navigation, cards and spacing,
+   while preserving each page's content and interactive feature markup. */
+:root{--rl-max:1440px;--rl-gap:clamp(14px,2vw,28px);--rl-radius:18px;--rl-nav:rgba(10,10,14,.88);--rl-card:var(--rebel-surface);--rl-shadow:0 18px 48px #0003}
+html[data-rebel-layout] body{font-family:var(--rebel-font,Manrope,system-ui,sans-serif)}
+html[data-rebel-layout] main{isolation:isolate}
+html[data-rebel-layout] main>section{transition:padding .28s ease,background .28s ease,border-radius .28s ease}
+html[data-rebel-layout] header,html[data-rebel-layout] .cinema-header,html[data-rebel-layout] .arcade-top{background:var(--rl-nav);border-bottom:1px solid var(--rebel-border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+html[data-rebel-layout] .wrap,html[data-rebel-layout] .arcade-wrap{max-width:var(--rl-max)}
+html[data-rebel-layout] .card,html[data-rebel-layout] .poster,html[data-rebel-layout] .feature-tile,html[data-rebel-layout] .discover-grid>a,html[data-rebel-layout] .mh-card,html[data-rebel-layout] .ml-song,html[data-rebel-layout] .library-game-card,html[data-rebel-layout] .aaa-game-card{background:var(--rl-card);border:1px solid var(--rebel-border);border-radius:var(--rl-radius);box-shadow:var(--rl-shadow);overflow:hidden}
+html[data-rebel-layout] .btn,html[data-rebel-layout] button,html[data-rebel-layout] .watch-btn,html[data-rebel-layout] .info-btn,html[data-rebel-layout] .arc-btn{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+html[data-rebel-layout] .btn:active,html[data-rebel-layout] .watch-btn:active,html[data-rebel-layout] .info-btn:active{transform:scale(.98)}
+html[data-rebel-layout] .shelf-section{padding-block:clamp(38px,6vw,88px)}
+html[data-rebel-layout] .quick-links,html[data-rebel-layout] .arcade-navlinks{scrollbar-width:thin}
+html[data-rebel-layout] input,html[data-rebel-layout] select,html[data-rebel-layout] textarea{border-radius:12px}
+html[data-rebel-layout] footer{background:var(--rebel-surface);border-top:1px solid var(--rebel-border)}
+/* LUXURY EDITORIAL: quiet typography, gold detailing, magazine rhythm */
+html[data-rebel-layout="luxury"]{--rl-max:1320px;--rl-gap:30px;--rl-radius:7px;--rl-nav:rgba(12,10,8,.94);--rebel-font:Georgia,"Times New Roman",serif}
+html[data-rebel-layout="luxury"] .cinema-header,html[data-rebel-layout="luxury"] header{border-bottom:1px solid #c79a3b66}
+html[data-rebel-layout="luxury"] .brand,html[data-rebel-layout="luxury"] .arcade-brand{letter-spacing:.16em;text-transform:uppercase}
+html[data-rebel-layout="luxury"] .cinema-hero{min-height:72svh}
+html[data-rebel-layout="luxury"] .cinema-hero-content{max-width:1080px;text-align:center;margin-inline:auto}
+html[data-rebel-layout="luxury"] .hero-actions,html[data-rebel-layout="luxury"] .hero-bottom-note{justify-content:center}
+html[data-rebel-layout="luxury"] .shelf-heading{border-bottom:1px solid var(--rebel-border);padding-bottom:18px;margin-bottom:26px}
+html[data-rebel-layout="luxury"] .poster,html[data-rebel-layout="luxury"] .feature-tile{border-radius:5px}
+html[data-rebel-layout="luxury"] .discover-grid{gap:18px}
+html[data-rebel-layout="luxury"] .discover-grid>a{padding:30px 24px;border-radius:5px}
+html[data-rebel-layout="luxury"] .watch-btn,html[data-rebel-layout="luxury"] .btn.primary{border-radius:3px;text-transform:uppercase;letter-spacing:.14em}
+/* CINEMATIC: immersive hero, wide media rails, oversized titles */
+html[data-rebel-layout="cinematic"]{--rl-max:1500px;--rl-gap:22px;--rl-radius:14px;--rl-nav:rgba(5,5,8,.72)}
+html[data-rebel-layout="cinematic"] .cinema-hero{min-height:min(88svh,900px);border-radius:0 0 28px 28px;overflow:hidden}
+html[data-rebel-layout="cinematic"] .cinema-hero h1{font-size:clamp(3.4rem,10vw,9rem);line-height:.82;letter-spacing:-.09em}
+html[data-rebel-layout="cinematic"] .hero-copy{max-width:560px;font-size:clamp(1rem,2vw,1.3rem)}
+html[data-rebel-layout="cinematic"] .poster-rail{gap:18px;padding-bottom:12px}
+html[data-rebel-layout="cinematic"] .poster{min-width:clamp(210px,23vw,310px);min-height:340px}
+html[data-rebel-layout="cinematic"] .shelf-section{padding-block:clamp(48px,7vw,100px)}
+html[data-rebel-layout="cinematic"] .feature-grid{gap:18px}
+html[data-rebel-layout="cinematic"] .feature-tile{min-height:250px}
+/* GAMING HUD: angular surfaces, compact controls, grid-first content */
+html[data-rebel-layout="gaming"]{--rl-max:1480px;--rl-gap:16px;--rl-radius:4px;--rl-nav:rgba(7,8,14,.96)}
+html[data-rebel-layout="gaming"] body{background-image:linear-gradient(#8b5cf608 1px,transparent 1px),linear-gradient(90deg,#8b5cf608 1px,transparent 1px);background-size:36px 36px}
+html[data-rebel-layout="gaming"] .cinema-header,html[data-rebel-layout="gaming"] .arcade-top{border-bottom:2px solid var(--rebel-accent)}
+html[data-rebel-layout="gaming"] .cinema-hero{min-height:66svh}
+html[data-rebel-layout="gaming"] .cinema-hero h1,html[data-rebel-layout="gaming"] h1,html[data-rebel-layout="gaming"] .library-heading h2{font-family:"Archivo Black",Impact,sans-serif;text-transform:uppercase;letter-spacing:-.045em}
+html[data-rebel-layout="gaming"] .poster-rail,html[data-rebel-layout="gaming"] .feature-grid,html[data-rebel-layout="gaming"] .discover-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));overflow:visible}
+html[data-rebel-layout="gaming"] .poster{min-width:0;min-height:270px}
+html[data-rebel-layout="gaming"] .card,html[data-rebel-layout="gaming"] .poster,html[data-rebel-layout="gaming"] .feature-tile,html[data-rebel-layout="gaming"] .discover-grid>a{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));border-radius:0}
+html[data-rebel-layout="gaming"] .watch-btn,html[data-rebel-layout="gaming"] .btn,html[data-rebel-layout="gaming"] .arc-btn{border-radius:3px;text-transform:uppercase;letter-spacing:.08em}
+/* MINIMAL: airy spacing, clean surfaces, calmer hierarchy */
+html[data-rebel-layout="minimal"]{--rl-max:1260px;--rl-gap:26px;--rl-radius:20px;--rl-nav:rgba(255,255,255,.88);--rl-card:#fff;--rl-shadow:0 12px 34px #1b263512}
+html[data-rebel-layout="minimal"] body{background:#f4f6f8;color:#171b22}
+html[data-rebel-layout="minimal"] header,html[data-rebel-layout="minimal"] .cinema-header{color:#171b22;border-color:#dfe3e8}
+html[data-rebel-layout="minimal"] .links a,html[data-rebel-layout="minimal"] .brand{color:#202631}
+html[data-rebel-layout="minimal"] .cinema-hero{background:#e9edf2;color:#171b22;min-height:62svh}
+html[data-rebel-layout="minimal"] .cinema-hero-shade{background:linear-gradient(90deg,#eef1f5f2,#eef1f5a8,#eef1f52a)}
+html[data-rebel-layout="minimal"] .cinema-hero h1,html[data-rebel-layout="minimal"] .hero-copy,html[data-rebel-layout="minimal"] .hero-bottom-note{color:#171b22}
+html[data-rebel-layout="minimal"] .poster,html[data-rebel-layout="minimal"] .feature-tile{box-shadow:0 10px 28px #10182812}
+html[data-rebel-layout="minimal"] .quick-strip{background:#fff;border-color:#e2e6eb}
+html[data-rebel-layout="minimal"] .quick-links a{color:#252b35}
+html[data-rebel-layout="minimal"] .shelf-section{padding-block:clamp(44px,7vw,92px)}
+html[data-rebel-layout="minimal"] footer{background:#fff;color:#66707d;border-color:#e1e5ea}
+@media(max-width:700px){
+ html[data-rebel-layout="luxury"] .cinema-hero{min-height:66svh}
+ html[data-rebel-layout="cinematic"] .cinema-hero{min-height:78svh;border-radius:0 0 18px 18px}
+ html[data-rebel-layout="gaming"] .poster-rail{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-rebel-layout="gaming"] .poster{min-height:220px}
+ html[data-rebel-layout="minimal"] .cinema-hero{min-height:56svh}
+}
+@media(prefers-reduced-motion:reduce){html[data-rebel-layout] *,html[data-rebel-layout] *:before,html[data-rebel-layout] *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

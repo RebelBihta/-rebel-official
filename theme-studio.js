@@ -12,8 +12,10 @@ var themes=[
 {id:'liquid-glass',name:'LIQUID GLASS',desc:'Frosted glass + reflections',a:'#e34b66',b:'#a9d8ff'}
 ];
 function safeGet(k,f){try{return localStorage.getItem(k)||f}catch(e){return f}}
-function apply(theme,accent){if(!themes.some(function(t){return t.id===theme}))theme='rebel-red';document.documentElement.setAttribute('data-rebel-theme',theme);document.documentElement.setAttribute('data-glass-accent',accent||'red');var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='pure-light'?'#f4f5f7':theme==='liquid-glass'?'#080b12':theme==='royal-gold'?'#0c0b09':theme==='emerald'?'#07120f':'#09090d';}
-var current=safeGet(KEY,'rebel-red'),accent=safeGet(ACCENT,'red');apply(current,accent);
+function layoutFor(theme){return ({'royal-gold':'luxury','cyber-neon':'gaming','pure-light':'minimal','rebel-red':'cinematic','midnight':'cinematic','emerald':'cinematic','liquid-glass':'cinematic'})[theme]||'cinematic'}
+function loadDesignSystem(){if(document.getElementById('rebel-theme-layouts-css'))return;var link=document.createElement('link');link.id='rebel-theme-layouts-css';link.rel='stylesheet';link.href='theme-layouts.css?v=1';document.head.appendChild(link)}
+function apply(theme,accent){if(!themes.some(function(t){return t.id===theme}))theme='rebel-red';document.documentElement.setAttribute('data-rebel-theme',theme);document.documentElement.setAttribute('data-rebel-layout',layoutFor(theme));document.documentElement.setAttribute('data-glass-accent',accent||'red');var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==='pure-light'?'#f4f5f7':theme==='liquid-glass'?'#080b12':theme==='royal-gold'?'#0c0b09':theme==='emerald'?'#07120f':'#09090d';}
+var current=safeGet(KEY,'rebel-red'),accent=safeGet(ACCENT,'red');loadDesignSystem();apply(current,accent);
 function open(){var panel=document.getElementById('rebel-theme-panel');if(panel){panel.setAttribute('aria-hidden','false');var b=panel.querySelector('[data-theme="'+current+'"]');if(b)b.focus();}}
 function close(){var panel=document.getElementById('rebel-theme-panel');if(panel){panel.setAttribute('aria-hidden','true');var launcher=document.getElementById('rebel-theme-launcher');if(launcher)launcher.focus();}}
 function choose(id){current=id;try{localStorage.setItem(KEY,id)}catch(e){}apply(current,accent);document.querySelectorAll('.rebel-theme-option').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-theme')===id))});}
