@@ -12,7 +12,7 @@
   };
   var ORDER = ['low', 'medium', 'high'];
   var DEFAULTS = { quality: 'auto', master: 0.8, sfx: 0.9, music: 0.5, muted: false, showFps: false };
-  var state = load(), callbacks = [], audio = null, masterGain = null;
+  var state = load(), callbacks = [], audio = null, masterGain = null, musicNodes = [];
   var autoLevel = detectStart(), fps = 0, frames = 0, last = performance.now();
   var lowSeconds = 0, highSeconds = 0, fpsEl = null, panel = null, gameName = '';
   var rendererRef = null, renderWrapped = false, pausedBySettings = false, onOpenCallback = null, onCloseCallback = null;
@@ -45,7 +45,14 @@
   function level() { return state.quality === 'auto' ? autoLevel : state.quality; }
   function quality() { return PRESETS[level()]; }
   function legacyQuality() { return level() === 'low' ? 'performance' : level() === 'high' ? 'ultra' : 'balanced'; }
+  function syncMusic() {
+    var volume = state.muted ? 0 : state.master * state.music;
+    musicNodes = musicNodes.filter(function (node) { return node && !node.paused || node && node.isConnected !== false; });
+    musicNodes.forEach(function (node) { try { node.volume = volume; } catch (e) {} });
+    try { w.dispatchEvent(new CustomEvent('rebel:musicvolumechange', { detail: { volume: volume, muted: state.muted } })); } catch (e) {}
+  }
   function notify() {
+    syncMusic();
     callbacks.slice().forEach(function (fn) { try { fn(api); } catch (e) {} });
     try { w.dispatchEvent(new CustomEvent('rebel:settingschange', { detail: { state: Object.assign({}, state), quality: quality() } })); } catch (e) {}
   }
