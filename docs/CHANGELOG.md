@@ -70,3 +70,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 
 - Latest V4 Android CI run `47627536630` passed; temporary-key APK artifact `15978067630` passed ZIP integrity. Extracted APK: 721,185 bytes, SHA-256 `888ef27fec0f8fbdb05ad917c9ee97b36ac5e5ffee38ec6f23c676d67a047094`. It is a feature-branch CI artifact, not a public release APK.
 - Latest website quality run `47627536631` passed for the Search, Music queue, Arcade and PWA updates.
+
+
+## 2026-12-06 — REBEL MUSIC Mini Browser
+
+- Added an in-page REBEL MINI BROWSER section to `music.html`, targeting the official YouTube Music website.
+- Added mobile-responsive browser controls for back, forward, reload, home, search and opening the current official destination externally. Navigation is restricted to HTTPS YouTube/YouTube Music hosts.
+- Added `rebel-mini-browser.css` and `rebel-mini-browser.js`; added both to the PWA shell and bumped its cache version. Third-party pages and streams are not cached.
+- **Compatibility note:** YouTube may prevent its full website from being embedded by browser security headers or app policies. The official OPEN link is provided as a fallback; no restriction is bypassed.
+- **Status:** Source committed to `release/big-update-v4`; CI, real-device iframe compatibility and production deployment remain pending.
