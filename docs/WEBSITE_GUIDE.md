@@ -50,6 +50,7 @@ This is a source-tree inventory, not a statement that every external feed, embed
 ## Installed PWA updates
 
 - `pwa.js` detects a waiting service worker in an installed standalone PWA and presents an Update Now / Later prompt.
+- The PWA registration/update client is included on the main visitor pages (including Search, Music, Quotes, Arcade, Creator Studio, game details and media pages) so navigation does not drop the update prompt lifecycle.
 - `sw.js` waits for the user's Update Now action before activating an existing app's replacement worker, then the PWA reloads under the new controller.
 - The APK release manifest is fetched network-only by the service worker so update metadata is not stuck in an old cache.
 - First install remains automatic; browser visitors are not shown the installed-app update dialog.
