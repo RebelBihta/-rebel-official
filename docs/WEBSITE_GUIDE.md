@@ -279,3 +279,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - The AdSense snippet now uses publisher ID `ca-pub-1172629988143668` exactly as supplied by the site owner.
 - Important hosting limitation: this is a GitHub Pages project site at `/ -rebel-official/` (without the space: `/-rebel-official/`). Its `ads.txt` is published under that project path, not guaranteed at the host root `https://rebelbihta.github.io/ads.txt`. AdSense's site property and verification crawler must match the actual hosted property; if Google requires root-level `ads.txt` or a top-level domain, GitHub Pages subdomain/path hosting may not satisfy that requirement.
 - Wait for GitHub Pages deployment, then retry AdSense verification. Do not claim approval or ad serving until AdSense confirms it.
+
+## Device optimization layer — 2026-12-06 (development)
+- Shared assets: `device-optimization.css?v=1` and `device-optimization.js?v=1`, injected by `app.js` for pages using the core app shell.
+- Android: minimum 44px primary touch targets, 16px form controls to avoid mobile browser zoom, safe horizontal overflow and touch-friendly horizontal shelves.
+- Tablet: intermediate grid breakpoints.
+- PC: wider content container and desktop interaction sizing.
+- Android TV / Google TV: user-agent class `rebel-tv`, larger typography and navigation, visible focus ring, spatial Arrow-key navigation, Enter activation, and Escape/Back handling for open dialogs/menu.
+- PWA cache key: `rebel-official-v54-device-optimization`.
+- This is progressive enhancement. Pages without `app.js` do not receive the shared device layer. Physical-device testing is still required; do not claim universal TV/browser compatibility based only on code.
