@@ -208,7 +208,7 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Active work branch: `v10-final-build-20261206` (created from the then-current `main` commit `879f98967cf046c5cce36ef28ae5c2800f26098f`).
 - `theme-studio.js` now loads `theme-layouts.css?v=2` and records stylesheet readiness/failure on the root element.
 - `theme-layouts.css` retains four design profiles (Luxury Editorial, Cinematic, Gaming HUD, Minimal) and adds broad selectors for non-cinema pages and generic cards/sections/buttons.
-- Refreshed Theme Studio cache-busting URLs on the ten main theme-enabled pages: Home, Gaming, Arcade, Realms, Movies, Music, Quotes, Creator Studio, Reels and REBEL Browser.
+- Refreshed Theme Studio cache-busting URLs across 33 theme-enabled site pages: Home, Gaming, Arcade, Realms, Movies, Music, Quotes, Creator Studio, Reels, REBEL Browser, About, Anime, Bike, Community, Contact, Live, Photography, Profile, REBEL Player, REBEL Stream, Social, Source Studio, Trailers, Travel, Download, Realm, Realm Game, Realm Ops, REBEL City 3D, Game Details, Memory, Search and Offline.
 - `sw.js` cache name is `rebel-official-v26-theme-layouts-v2`; shell references updated theme assets.
 - Site validator now checks the seven theme IDs, four layout profiles, ten core page references and service-worker cache version.
 - CI, production merge/deployment, browser screenshots and Android physical-device tests are still required. Keep all existing ZIP archives and historical releases unchanged.
