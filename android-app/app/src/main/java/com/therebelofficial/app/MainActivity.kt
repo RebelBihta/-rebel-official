@@ -534,7 +534,7 @@ class MainActivity : Activity() {
 
     private fun showSearchDialog() {
         val field = android.widget.EditText(this).apply {
-            hint = "Search REBEL pages, music, games..."
+            hint = "Search REBEL pages, songs, games, quotes..."
             setSingleLine(true)
             setTextColor(Color.WHITE)
             setHintTextColor(Color.LTGRAY)
