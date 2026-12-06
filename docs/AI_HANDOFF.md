@@ -347,3 +347,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Goldmines JS cache target v7; PWA shell target `rebel-official-v34-cinema-verified-bulk-v11`; validator aligned.
 - Official YouTube embed and official watch-page fallback remain the only playback paths. No scraping, downloading, rehosting or restriction bypass.
 - Manual Android/desktop playback QA remains NOT RUN.
+
+
+## 2026-12-06 — Goldmines channel bulk expansion (proposed)
+- Added five full-length films from verified Goldmines-owned channels: Speedunnodu (2016), Aruvi (2016), Chandramukhi (2005), Naayak (2013, Goldmines World) and Main Hoon Lucky The Racer (2014, Goldmines Cineplex).
+- Catalogue grows from 31 to 36 unique video IDs. 28 entries have named publisher attribution; eight legacy entries still require individual verification.
+- Excluded short clips, songs, trailers and unrelated uploads. Do not represent the entire 14K-video channel archive as all movies.
+- Goldmines JS v8; PWA shell cache `rebel-official-v35-goldmines-channel-bulk-v11`; validator aligned.
+- Official YouTube embed and official watch-page fallback only. Manual Android/desktop playback remains pending.
