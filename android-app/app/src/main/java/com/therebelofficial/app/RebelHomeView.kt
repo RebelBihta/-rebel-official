@@ -77,7 +77,7 @@ class RebelHomeView(
         val identity = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(11), 0, 0, 0)
-            addView(label("THE REBEL OFFICIAL", 14, foreground, true))
+            addView(label("THE REBEL OFFICIAL", 14, this@RebelHomeView.foreground, true))
             addView(label("YOUR WORLD. YOUR RULES.", 9, muted, true).apply { letterSpacing = .12f })
         }
         header.addView(identity, LinearLayout.LayoutParams(0, -2, 1f))
@@ -96,7 +96,7 @@ class RebelHomeView(
         }
         hero.addView(label("✦  THE ENTERTAINMENT UNIVERSE", 9, accent, true).apply { letterSpacing = .16f })
         hero.addView(space(14))
-        hero.addView(label("ONE APP.\nENDLESS WORLDS.", 34, foreground, true).apply {
+        hero.addView(label("ONE APP.\nENDLESS WORLDS.", 34, this@RebelHomeView.foreground, true).apply {
             letterSpacing = -.045f
             setLineSpacing(dp(1).toFloat(), 1f)
         })
@@ -139,7 +139,7 @@ class RebelHomeView(
             page.addView(sectionHeading("PICK UP WHERE YOU LEFT OFF", "Your recent REBEL destination"))
             val resume = panel()
             resume.addView(label("CONTINUE WATCHING", 9, accent, true).apply { letterSpacing = .12f })
-            resume.addView(label(lastTitle, 15, foreground, true).apply { setPadding(0, dp(8), 0, dp(12)) })
+            resume.addView(label(lastTitle, 15, this@RebelHomeView.foreground, true).apply { setPadding(0, dp(8), 0, dp(12)) })
             resume.addView(actionButton("RESUME  →", true) { onResume() })
             page.addView(resume, sideMargins())
             page.addView(space(23))
@@ -191,7 +191,7 @@ class RebelHomeView(
             }
             addView(label(icon, 20, accent, true))
             addView(space(7))
-            addView(label(title, 10, foreground, true))
+            addView(label(title, 10, this@RebelHomeView.foreground, true))
             addView(label(sub, 8, muted, false).apply { setPadding(0, dp(3), 0, 0) })
             setOnClickListener { onNavigate(when (index) {
                 0 -> "movies.html"; 1 -> "music.html"; 2 -> "gaming.html"; else -> "arcade.html"
@@ -211,7 +211,7 @@ class RebelHomeView(
                     setStroke(dp(1), stroke)
                 }
                 addView(label(item[0], 9, accent, true).apply { letterSpacing = .12f })
-                addView(label(item[1], 15, foreground, true).apply { setPadding(0, dp(17), 0, dp(6)) })
+                addView(label(item[1], 15, this@RebelHomeView.foreground, true).apply { setPadding(0, dp(17), 0, dp(6)) })
                 addView(label(item[2], 10, muted, false))
                 addView(space(15))
                 addView(label("OPEN COLLECTION  →", 8, accent, true))
@@ -233,7 +233,7 @@ class RebelHomeView(
     private fun sectionHeading(title: String, subtitle: String) = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(18), 0, dp(18), dp(12))
-        addView(label(title, 14, foreground, true).apply { letterSpacing = .02f })
+        addView(label(title, 14, this@RebelHomeView.foreground, true).apply { letterSpacing = .02f })
         addView(label(subtitle, 10, muted, false).apply { setPadding(0, dp(4), 0, 0) })
     }
 
