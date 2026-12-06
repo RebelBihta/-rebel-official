@@ -181,3 +181,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Updated Goldmines CSS/JS versions and PWA cache to `rebel-official-v29-goldmines-catalogue-v11`.
 - Added CI checks for Goldmines controls, event wiring and PWA asset versions.
 - **Status:** development branch; CI, review, merge and deployment pending. Existing video IDs remain subject to YouTube availability/embedding restrictions; this change does not independently re-verify film completeness or ownership for each catalogue item.
+
+
+## 2026-12-06 — V11 Goldmines front-page shortcut (development)
+
+- Added a compact **WATCH GOLDMINES MOVIES** shortcut directly below the REBEL MOVIES page header, above the category navigation and featured catalogue. It links to the existing `goldmines.html` page; no duplicate catalogue or player was created.
+- Styled the shortcut as a compact dark-blue/gold responsive strip with clear title, description and arrow; it remains visible on mobile without taking over the hero.
+- Updated the PWA service-worker cache to `rebel-official-v30-goldmines-front-shortcut-v11` so installed visitors can receive the revised Movies page.
+- Files changed: `movies.html`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`.
+- **Status:** implementation on `v11-goldmines-front-shortcut-20261206`; CI, PR review/merge and Pages deployment pending. Manual Android/desktop visual checks remain outstanding.
