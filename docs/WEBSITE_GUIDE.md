@@ -137,3 +137,12 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Added a device-local My List using `rebel-my-list-v1` in localStorage, with add/remove toggle and storage-failure feedback.
 - Added related-title shortcuts based on matching genre metadata. Existing player source selection and provider controls remain in place.
 - Added responsive styling and PWA shell precache entries. My List is local to the current browser/device; no account sync is implied.
+
+
+## REBEL CINEMA My List
+
+- `my-list.html` displays titles saved from the movie details panel using the `rebel-my-list-v1` local-storage key.
+- Saved records include the title ID, title, available catalogue metadata, provider URL, poster URL and save timestamp. Existing saved records without a poster remain readable with a title fallback tile.
+- Visitors can remove individual titles, clear the local list, and switch between newest-first and oldest-first ordering.
+- The list is browser/device-local and is not account-synced. Provider links open the saved provider URL; REBEL does not claim provider availability.
+- Movies navigation, Explore Entertainment shortcuts and the PWA shell link to the new page. The detail script now stores poster URLs for newly saved titles.
