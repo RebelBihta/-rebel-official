@@ -239,3 +239,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Excluded clips, songs, trailers and shorts; playback continues through official YouTube embeds and watch-page fallback.
 - Bumped Goldmines JS to v8 and PWA cache to v35; aligned validator and catalogue audit.
 - Physical Android/desktop playback remains pending.
+
+
+## 2026-12-06 — Goldmines channel bulk expansion round 2
+- Added Shikaar (K13), RCB: Rowdy Chakravarthy Bhai, Krishna The Warrior (Krishnashtami), Rowdy Gentlemen (Darvinte Parinamam) and Ek Jwalamukhi (Desamuduru) from Goldmines full-movie uploads.
+- Corrected original release years and added source attribution for Sarrainodu, Magadheera and Yevadu.
+- Catalogue now has 41 unique video IDs; 36 source-attributed entries and five legacy entries still pending verification.
+- Bumped Goldmines JS to v9 and PWA cache to v36; aligned automated validator and audit documentation.
+- No videos are downloaded or rehosted; playback stays on the official YouTube player/fallback. Device playback remains pending.
