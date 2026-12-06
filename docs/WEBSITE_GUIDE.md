@@ -194,3 +194,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Parses M3U entries, de-duplicates URLs, and sends direct HTTPS HLS streams to the existing HLS.js/native HLS player. Official YouTube live URLs open on YouTube. Non-HLS/non-YouTube entries are skipped.
 - Playlist is community-maintained; streams may be offline, geo-restricted, CORS-blocked or unavailable. Inclusion in a public playlist is not a guarantee of broadcaster authorization or uninterrupted playback. REBEL does not bypass DRM, login, geo-blocks or provider controls; use only streams the viewer is entitled to access.
 - Updated Live TV script references, PWA shell cache to v47, validator, and this guide.
+
+
+## REBEL LIVE India IPTV playlist fix — 2026-12-06
+
+- Switched the primary public playlist to iptv-org's India country playlist: `https://iptv-org.github.io/iptv/countries/in.m3u`; the Hindi-language playlist remains a documented alternative.
+- Fixed the M3U parser's line splitting to handle actual CRLF/LF newlines. The previous escaped regular expression could leave the playlist as one line and produce an empty channel list.
+- Updated the loader label, source link, validator and PWA shell cache to v48. Only HTTPS HLS `.m3u8` and YouTube entries are offered; unsupported formats are skipped.
+- This does not guarantee stream availability or authorization. Browser CORS, broadcaster restrictions, offline sources and device codec support may still prevent playback.
