@@ -171,3 +171,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - The catalogue currently seeds four verified Goldmines uploads (Mersal, Sarrainodu, Magadheera, Yevadu). Movie selection loads the official YouTube privacy-enhanced iframe inside the page. YouTube owner embedding restrictions and other playback controls are not bypassed.
 - Do not mark as deployed until the PR is merged and a successful GitHub Pages deployment is verified. Test Android Chrome and desktop playback; some videos may disallow embeds.
 
+
+
+## REBEL CINEMA — Goldmines catalogue status (2026-12-06)
+- Current poster-first Goldmines collection contains 14 curated full-movie entries.
+- Each card shows only its poster and movie title; selecting it loads the official YouTube embed in-page.
+- Do not list clips, Shorts, trailers, teasers or songs as movies.
+- Mersal promo video ID `0DLIN6uYdLA` was confirmed to be a short promo and excluded. Add Mersal only after locating its complete official full-movie upload ID.
+- YouTube embed permissions and regional/account restrictions remain controlled by YouTube and the rights holder; do not bypass them.
+- Detailed catalogue and verification notes: `REBEL-CINEMA-GOLDMINES.md`.
