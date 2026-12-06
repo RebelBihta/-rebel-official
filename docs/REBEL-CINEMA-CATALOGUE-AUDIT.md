@@ -174,3 +174,15 @@ Added six Thai drama series and four anime series to REBEL SERIES ZONE, with the
 - Anime: **Spy × Family**, **Demon Slayer**, **One Punch Man**, **JoJo's Bizarre Adventure**. These are named in Amazon MX Player's official announcement of its free Hindi-dubbed anime category. Reference: https://www.aboutamazon.in/news/entertainment/amazon-mx-player-waves-2025-announcement.
 
 All 10 are marked as official-catalogue discovery entries; episode counts are not asserted and users are directed to the official MX Player / Prime Video free catalogue to confirm current availability and language track. No third-party mirror, unauthorised stream, or paid-content bypass is included. The series catalogue now contains 54 entries (including prior entries).
+
+
+## 2026-12-07 — REBEL SERIES ZONE official embed-player support
+
+- Added a responsive, lazy-loaded official-player component to the series card expansion UI.
+- The player builder accepts only validated provider identifiers for YouTube, Dailymotion (requires the publisher's configured Player ID), and Internet Archive item identifiers. It constructs provider URLs itself; arbitrary third-party iframe URLs are not accepted.
+- Added the first series embed candidate: **CO-ED — one full episode** (`8U8keaYs4GE`) from the official MX Player by Prime Video YouTube upload. The official YouTube watch-page link is always shown as a fallback. YouTube may disable embedding, and the site does not bypass that restriction.
+- Other series remain official-catalogue links until an exact full episode, publisher attribution and provider embed permission are verified. No search-result URLs or unverified re-uploads are embedded.
+- MX Player, Amazon miniTV, JioHotstar, Tubi and Pluto TV remain link-out destinations unless the provider explicitly supplies an authorised embed method.
+- Dailymotion's current iframe integration requires a valid configured Player ID; a generic legacy iframe is not used. Internet Archive items must be public-domain or appropriately licensed before adding an embed record.
+- QA scope: source-level validation and CI are required; real-device playback, regional availability and publisher-side embed permissions must be checked separately.
+- Official implementation references: YouTube IFrame Player docs (https://developers.google.com/youtube/player_parameters), YouTube embed help (https://support.google.com/youtube/answer/171780), Dailymotion iframe docs (https://developers.dailymotion.com/docs/iframe-web), Dailymotion migration requirements (https://developers.dailymotion.com/reference/migration-guide-new-embed-endpoint), and Internet Archive embed guidance (https://archivesupport.zendesk.com/hc/en-us/articles/360016634811-Managing-and-Editing-Your-Items-Tips-Troubleshooting).
