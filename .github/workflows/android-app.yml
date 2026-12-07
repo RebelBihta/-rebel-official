@@ -56,23 +56,52 @@ jobs:
           gradle --no-daemon assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
-      - name: Generate one-release signing key for fresh-install distribution
-        if: steps.signing.outputs.ready != 'true'
+      - name: Require permanent signing on main
+        if: github.ref == 'refs/heads/main' && steps.signing.outputs.ready != 'true'
         run: |
-          KEY_PASS=$(openssl rand -hex 32)
-          KEYSTORE="$RUNNER_TEMP/rebel-fresh-install.jks"
-          keytool -genkeypair -v -keystore "$KEYSTORE" -storepass "$KEY_PASS" -alias rebel-release -keypass "$KEY_PASS" -dname "CN=THE REBEL OFFICIAL, OU=Android, O=REBEL, L=Patna, ST=Bihar, C=IN" -keyalg RSA -keysize 2048 -validity 10000
-          echo "REBEL_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "REBEL_KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
-          echo "REBEL_KEY_ALIAS=rebel-release" >> "$GITHUB_ENV"
-          echo "REBEL_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
-      - name: Build fresh-install release APK
-        if: steps.signing.outputs.ready != 'true'
+          echo "::error::Permanent production signing secrets are required for main-branch releases. No temporary signing key will be generated."
+          exit 1
+      - name: Build signed release APK
+        if: steps.signing.outputs.ready == 'true'
         working-directory: android-app
+        env:
+          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-release.jks
+          REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
+          REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
+          REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
         run: |
           gradle --no-daemon assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
+      - name: Build debug artifact when permanent signing is unavailable on a PR
+        if: steps.signing.outputs.ready != 'true' && github.ref != 'refs/heads/main'
+        working-directory: android-app
+        run: |
+          gradle --no-daemon assembleDebug
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/REBEL-OFFICIAL-debug.apk
+      - name: Verify permanent release certificate
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          EXPECTED_CERT_SHA256: ${{ vars.REBEL_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+
+          EXPECTED="$(printf '%s' "$EXPECTED_CERT_SHA256" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          if [ -z "$EXPECTED" ] || ! [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]; then
+            echo "::error::REBEL_CERT_SHA256 is missing or is not a valid SHA-256 fingerprint."
+            exit 1
+          fi
+
+          CERT_LINE=$("$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs android-app/dist/REBEL-OFFICIAL.apk | grep -m1 'certificate SHA-256 digest:')
+          ACTUAL="$(printf '%s' "${CERT_LINE##*: }" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+
+          if [ "$ACTUAL" != "$EXPECTED" ]; then
+            echo "::error::Release APK certificate does not match REBEL_CERT_SHA256. Refusing release."
+            exit 1
+          fi
+
+          echo "Permanent release certificate fingerprint verified."
       - name: Read Android release version
         id: version
         run: |
@@ -107,21 +136,7 @@ jobs:
           target_commitish: main
           body: |
             Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
-            Permanently signed Android build. Install over the previous version to retain app data.
-          files: android-app/dist/REBEL-OFFICIAL.apk
-          overwrite_files: false
-          make_latest: true
-      - name: Publish fresh-install versioned APK
-        if: steps.signing.outputs.ready != 'true' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: app-v${{ steps.version.outputs.name }}
-          name: REBEL OFFICIAL Android v${{ steps.version.outputs.name }}
-          target_commitish: main
-          body: |
-            Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
-            Fresh-install release. The production signing key is not configured, so this build uses a one-release signing key.
-            Uninstall an older REBEL OFFICIAL installation before installing this APK. Existing releases are retained and never overwritten.
+            Signed with the permanent production certificate and verified against REBEL_CERT_SHA256. Install over the previous version only when the installed app uses this same certificate.
           files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: false
           make_latest: true
