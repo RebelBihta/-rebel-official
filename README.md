@@ -14,7 +14,7 @@ This repository is the canonical source of truth for the website and its compani
 - PeerJS 1.5.4 cloud signalling + WebRTC data/media connections; no Firebase, Supabase, OTP, custom application backend or message database.
 - Phone number is the public PeerJS identity (prefixed `wapp-` for PeerJS ID compatibility). No phone ownership verification; number exposure and impersonation risks are documented in `REBEL_CONNECT_PRIVACY.html`.
 - Contacts may persist locally; message bodies stay in memory only. No chat archive or offline delivery.
-- Android MainActivity has restricted HTTPS-origin WebView camera/microphone permission handling. Real-device testing and build validation remain pending; this is not production-ready.
+- Android MainActivity has restricted HTTPS-origin WebView camera/microphone permission handling; development target is version 3.6.1 / code 19. Real-device testing and build validation remain pending; this is not production-ready.
 - Architecture, test steps and release gates: `docs/REBEL_CONNECT_PLAN.md` and `docs/REBEL_CONNECT_SETUP.md`.
 
 ## Start here — required reading
