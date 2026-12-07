@@ -57,3 +57,12 @@ Never label this implementation production-ready or independently audited until 
 - Adds an emoji picker and session-only last-message preview in the contact list.
 - Keeps all message bodies in memory only. No persistent chat history, offline delivery, cloud sync, attachment storage, groups, OTP or custom backend is introduced.
 - UI and browser behavior still require visual and two-device testing on Android Chrome and the installed Android WebView.
+
+
+## Backend architecture approval — 2026-12-07
+
+- Owner approved a full backend architecture upgrade. Selected Cloudflare Workers + D1 + private R2 + SQLite-backed Durable Objects as the zero-cost-first architecture; the existing PeerJS client remains a legacy fallback until backend release gates pass.
+- Added docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md with current free-tier quotas, security/threat model, passkey identity, ciphertext-only persistence invariant, media controls, phased delivery, API contract and deployment boundary.
+- Added backend/rebel-connect/migrations/0001_core.sql and backend/rebel-connect/README.md as the initial schema/foundation. This is not deployed and is not production-ready.
+- Explicitly deferred group calls/SFU and TURN guarantees because a dependable hosted relay is not assumed free. SMS OTP and paid services are excluded by default.
+- Next: implement Worker + WebAuthn/session APIs and tests, then crypto protocol integration before enabling persisted messages. No live credentials or secrets are committed.
