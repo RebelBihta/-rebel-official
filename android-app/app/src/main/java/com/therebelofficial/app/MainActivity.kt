@@ -523,16 +523,22 @@ class MainActivity : Activity() {
     )
 
     private fun showHome() {
-        webView.visibility = View.GONE
+        // The streaming home owns its full canvas; keep legacy bars off this screen.
+        toolbarView?.visibility = View.GONE
+        bottomBarView?.visibility = View.GONE
         progress.visibility = View.GONE
+        webView.visibility = View.GONE
         if (homeView.parent == null) contentFrame.addView(homeView, FrameLayout.LayoutParams(-1, -1))
         homeView.visibility = View.VISIBLE
         favoriteButton.text = "☆"
+        window.decorView.systemUiVisibility = immersiveFlags()
     }
 
     private fun showWebView() {
         homeView.visibility = View.GONE
         webView.visibility = View.VISIBLE
+        toolbarView?.visibility = View.VISIBLE
+        bottomBarView?.visibility = View.VISIBLE
         updateFavoriteIcon()
     }
 
