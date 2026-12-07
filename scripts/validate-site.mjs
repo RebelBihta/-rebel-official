@@ -14,9 +14,9 @@ const deviceJs=fs.existsSync(path.join(root,'device-optimization.js'))?fs.readFi
 if(!deviceJs.includes('rebel-tv')||!deviceJs.includes('ArrowRight')||!deviceJs.includes('ArrowLeft'))errors.push('Android TV remote navigation support is incomplete');
 const tvPlayerJs=fs.existsSync(path.join(root,'tv-player-controls.js'))?fs.readFileSync(path.join(root,'tv-player-controls.js'),'utf8'):'';
 const tvPlayerCss=fs.existsSync(path.join(root,'tv-player-controls.css'))?fs.readFileSync(path.join(root,'tv-player-controls.css'),'utf8'):'';
-if(!tvPlayerJs.includes('ENABLE REMOTE CONTROLS')||!tvPlayerJs.includes('FULLSCREEN')||!tvPlayerJs.includes('VOL +'))errors.push('REBEL TV remote player controls are incomplete');
+if(!tvPlayerJs.includes('ENABLE REMOTE CONTROLS')||!tvPlayerJs.includes('FULLSCREEN')||!tvPlayerJs.includes('VOL +')||!tvPlayerJs.includes('EXIT FULLSCREEN')||!tvPlayerJs.includes('fullscreenchange')||!tvPlayerJs.includes('MediaPlayPause'))errors.push('REBEL TV remote player controls are incomplete');
 if(!tvPlayerCss.includes('tv-player-controls')||!tvPlayerCss.includes(':focus'))errors.push('REBEL TV player focus styles are missing');
-for(const page of ['movies.html','rebel-player.html']){const html=fs.existsSync(path.join(root,page))?fs.readFileSync(path.join(root,page),'utf8'):'';if(!html.includes('tv-player-controls.css?v=1')||!html.includes('tv-player-controls.js?v=1'))errors.push('REBEL TV player controls are not loaded on '+page);}
+for(const page of ['movies.html','rebel-player.html']){const html=fs.existsSync(path.join(root,page))?fs.readFileSync(path.join(root,page),'utf8'):'';if(!html.includes('tv-player-controls.css?v=2')||!html.includes('tv-player-controls.js?v=2'))errors.push('REBEL TV player controls are not loaded on '+page);}
 const tvHome=fs.existsSync(path.join(root,'tv-home.html'))?fs.readFileSync(path.join(root,'tv-home.html'),'utf8'):'';
 const tvCss=fs.existsSync(path.join(root,'tv-home.css'))?fs.readFileSync(path.join(root,'tv-home.css'),'utf8'):'';
 if(!tvHome.includes('tv-home.css?v=1')||!tvHome.includes('tv-home.js?v=1')||!tvHome.includes('device-optimization.css?v=1'))errors.push('REBEL TV Home page is missing its required assets');
@@ -36,13 +36,13 @@ for(const file of ['theme-studio.js','theme-studio.css','theme-layouts.css','sw.
 const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(path.join(root,'theme-studio.js'),'utf8'):'';
 const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSync(path.join(root,'theme-layouts.css'),'utf8'):'';
 const sw=fs.existsSync(path.join(root,'sw.js'))?fs.readFileSync(path.join(root,'sw.js'),'utf8'):'';
-if(!sw.includes('rebel-official-v64-tv-player-controls')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
-if(!sw.includes('rebel-official-v64-tv-player-controls')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
+if(!sw.includes('rebel-official-v65-tv-player-robustness')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
+if(!sw.includes('rebel-official-v65-tv-player-robustness')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','emerald','liquid-glass'])if(!themeJs.includes("id:'"+id+"'"))errors.push('Theme Studio is missing theme: '+id);
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
 if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v3');
-if(!sw.includes('theme-layouts.css?v=3')||!sw.includes("const CACHE='rebel-official-v64-tv-player-controls'"))errors.push('PWA shell cache is not updated for theme layouts v3 and REBEL Entertainment Home');
+if(!sw.includes('theme-layouts.css?v=3')||!sw.includes("const CACHE='rebel-official-v65-tv-player-robustness'"))errors.push('PWA shell cache is not updated for theme layouts v3 and REBEL Entertainment Home');
 for(const file of themePages){const full=path.join(root,file);if(!fs.existsSync(full)){errors.push('Missing theme-enabled page: '+file);continue;}const html=fs.readFileSync(full,'utf8');if(!html.includes('theme-studio.css?v=9'))errors.push('Theme CSS cache version not refreshed in '+file);if(!html.includes('theme-studio.js?v=10'))errors.push('Theme JS cache version not refreshed in '+file);}
 
 const entertainmentPage=fs.existsSync(path.join(root,'entertainment.html'))?fs.readFileSync(path.join(root,'entertainment.html'),'utf8'):'';
@@ -52,7 +52,7 @@ const unifiedSearchPage=fs.existsSync(path.join(root,'search.html'))?fs.readFile
 const unifiedSearchJs=fs.existsSync(path.join(root,'search.js'))?fs.readFileSync(path.join(root,'search.js'),'utf8'):'';
 if(!['movie','anime','live','music','game','page','creator'].every(kind=>unifiedSearchPage.includes('data-kind="'+kind+'"')))errors.push('Unified Search is missing one or more entertainment category filters');
 if(!unifiedSearchJs.includes('discoverCatalogues')||!unifiedSearchJs.includes("loadCatalogue('movies.html'")||!unifiedSearchJs.includes("loadCatalogue('anime.html'")||!unifiedSearchJs.includes("loadCatalogue('arcade.html'")||!unifiedSearchJs.includes("loadCatalogue('live.html'")||!unifiedSearchJs.includes('rebel-search-history-v2'))errors.push('Unified Search catalogue indexing or device-local recent search is missing');
-if(!sw.includes('rebel-official-v64-tv-player-controls')||!sw.includes('search.css?v=2')||!sw.includes('search.js?v=3'))errors.push('PWA shell is missing Unified Search v2 assets');
+if(!sw.includes('rebel-official-v65-tv-player-robustness')||!sw.includes('search.css?v=2')||!sw.includes('search.js?v=3'))errors.push('PWA shell is missing Unified Search v2 assets');
 if(!entertainmentJs.includes('rebel-entertainment-recent-v1')||!entertainmentJs.includes('eh-clear'))errors.push('REBEL Entertainment Home local history or clear action is missing');
 const musicPage=fs.existsSync(path.join(root,'music.html'))?fs.readFileSync(path.join(root,'music.html'),'utf8'):'';
 const musicHub=fs.existsSync(path.join(root,'music-hub.js'))?fs.readFileSync(path.join(root,'music-hub.js'),'utf8'):'';
@@ -122,7 +122,7 @@ for(const key of ['rebel-my-list-v1','rebel-anime-favourites-v1','rebelMusicFavo
 if(!animeZone.includes('rebel-anime-favourites-v1')||!animeZone.includes('rebel-anime-recent-v1')||!animeZone.includes('anime-library-save'))errors.push('Anime save and recent-history integration is missing');
 if(!cinemaDetails.includes('rebel-movie-recent-v1')||!cinemaDetails.includes('resumeId'))errors.push('Cinema recent history or library resume handoff is missing');
 if(!libraryJs.includes('rebel-watch-')||!libraryPage.includes('data-tab="continue"'))errors.push('Continue Watching does not use actual saved cinema progress');
-if(!sw.includes('rebel-official-v64-tv-player-controls')||!sw.includes('my-list.css?v=2')||!sw.includes('my-list.js?v=2'))errors.push('PWA shell is missing Unified My Library assets');
+if(!sw.includes('rebel-official-v65-tv-player-robustness')||!sw.includes('my-list.css?v=2')||!sw.includes('my-list.js?v=2'))errors.push('PWA shell is missing Unified My Library assets');
 if(!libraryCss.includes('prefers-reduced-motion')||!libraryCss.includes('focus-visible'))errors.push('Unified My Library accessibility styles are missing');
 
 if(errors.length){
@@ -132,3 +132,5 @@ if(errors.length){
 }
 console.log('REBEL SITE CHECKS PASSED');
 console.log('Validated '+js.length+' JavaScript files, '+json.length+' JSON files and local references in '+pages.length+' HTML pages.');
+
+if(!tvPlayerJs.includes('FULLSCREEN NOT AVAILABLE IN THIS BROWSER')||!tvPlayerJs.includes('stalled')||!tvPlayerJs.includes('stopImmediatePropagation'))errors.push('REBEL TV player recovery and Back handling are incomplete');
