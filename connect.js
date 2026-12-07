@@ -6,11 +6,36 @@
   const $ = id => document.getElementById(id);
   const PREFIX = 'wapp-';
   const MAX_MESSAGE = 4000;
+  const HISTORY_KEY = 'rebel-connect-chat-history-v1';
+  const MAX_HISTORY_PER_CHAT = 100;
+  const MAX_HISTORY_TOTAL_CHARS = 350000;
   let peer = null, myNumber = '', activeNumber = '', activeConnection = null;
   let activeCall = null, localStream = null, pendingCall = null;
   let contacts = [], connections = Object.create(null), online = Object.create(null), unread = Object.create(null);
   let pingTimer = null, ringTimer = null, destroyed = false;
   const liveMessages = Object.create(null);
+  function readHistory(number) {
+    if (liveMessages[number]) return liveMessages[number];
+    try {
+      const all = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+      const rows = Array.isArray(all[number]) ? all[number] : [];
+      liveMessages[number] = rows.filter(row => row && typeof row.message === 'string' && row.message.length <= MAX_MESSAGE && typeof row.outgoing === 'boolean').slice(-MAX_HISTORY_PER_CHAT);
+    } catch (_) { liveMessages[number] = []; }
+    return liveMessages[number];
+  }
+  function persistHistory(number) {
+    try {
+      const all = JSON.parse(localStorage.getItem(HISTORY_KEY) || '{}');
+      all[number] = (liveMessages[number] || []).slice(-MAX_HISTORY_PER_CHAT);
+      let serialized = JSON.stringify(all);
+      while (serialized.length > MAX_HISTORY_TOTAL_CHARS && Object.keys(all).length) {
+        const oldest = Object.keys(all).sort((a,b) => (all[a]?.[0]?.createdAt || 0) - (all[b]?.[0]?.createdAt || 0))[0];
+        if (!oldest) break;
+        delete all[oldest]; serialized = JSON.stringify(all);
+      }
+      localStorage.setItem(HISTORY_KEY, serialized);
+    } catch (_) { status('Chat history could not be saved on this device.', true); }
+  }
   let replyDraft = '';
 
   const cleanNumber = value => {
@@ -104,18 +129,19 @@
     const copy = document.createElement('button'); copy.type='button'; copy.textContent='Copy';
     copy.addEventListener('click',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(item.message).catch(()=>status('Copy is unavailable in this browser.',true));else status('Copy is unavailable in this browser.',true);});
     const remove = document.createElement('button'); remove.type='button'; remove.textContent='Delete for me';
-    remove.addEventListener('click',()=>{const rows=liveMessages[activeNumber]||[];rows.splice(index,1);renderActiveMessages();});
+    remove.addEventListener('click',()=>{const rows=readHistory(activeNumber);rows.splice(index,1);persistHistory(activeNumber);renderActiveMessages();});
     tools.append(reply,copy,remove); bubble.append(body,meta,tools); return bubble;
   }
   function renderActiveMessages() {
     const list=$('chat-messages'); if(!list)return; list.replaceChildren();
-    (liveMessages[activeNumber]||[]).forEach((item,index)=>list.appendChild(renderMessage(item,index)));
+    readHistory(activeNumber).forEach((item,index)=>list.appendChild(renderMessage(item,index)));
     list.scrollTop=list.scrollHeight;
   }
   function appendMessage(message, outgoing) {
-    if (!liveMessages[activeNumber]) liveMessages[activeNumber] = [];
+    if (!liveMessages[activeNumber]) liveMessages[activeNumber] = readHistory(activeNumber);
     liveMessages[activeNumber].push({ message, outgoing, createdAt:Date.now() });
-    if (liveMessages[activeNumber].length > 120) liveMessages[activeNumber].shift();
+    if (liveMessages[activeNumber].length > MAX_HISTORY_PER_CHAT) liveMessages[activeNumber].shift();
+    persistHistory(activeNumber);
     renderActiveMessages();
   }
   function clearChat() {
@@ -124,6 +150,7 @@
   }
   function setActiveChat(number) {
     activeNumber = number;
+    readHistory(number);
     unread[number] = 0;
     renderContacts();
     if ($('cname')) $('cname').textContent = safeName(number);
@@ -159,9 +186,10 @@
       if (activeNumber !== number) {
         // Keep messages only in this page session so switching contacts does not lose them.
         // This is not offline delivery: the recipient must be online and the page must remain open.
-        if (!liveMessages[number]) liveMessages[number] = [];
+        if (!liveMessages[number]) liveMessages[number] = readHistory(number);
         liveMessages[number].push({ message: data, outgoing: false, createdAt:Date.now() });
-        if (liveMessages[number].length > 120) liveMessages[number].shift();
+        if (liveMessages[number].length > MAX_HISTORY_PER_CHAT) liveMessages[number].shift();
+        persistHistory(number);
         unread[number] = Math.min(999, (unread[number] || 0) + 1);
         renderContacts();
         notify(safeName(number), 'New message received. Open REBEL CONNECT to view it.');
@@ -484,6 +512,14 @@
   $('emoji-panel')?.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const input=$('message-text');if(input&&!input.disabled){input.value+=button.textContent;input.focus();}$('emoji-panel').hidden=true;});
   $('cancel-reply')?.addEventListener('click',()=>{replyDraft='';$('reply-preview').hidden=true;});
   $('send-message')?.addEventListener('click', sendMessage);
+  $('clear-chat-history')?.addEventListener('click', () => {
+    if (!activeNumber) return;
+    if (!window.confirm('Delete this conversation history from this device? This will not delete the other person’s copy.')) return;
+    liveMessages[activeNumber] = [];
+    persistHistory(activeNumber);
+    renderActiveMessages();
+    status('This conversation history was cleared on this device.');
+  });
   $('message-text')?.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
   $('voice-call')?.addEventListener('click', () => startCall(false));
   $('video-call')?.addEventListener('click', () => startCall(true));
