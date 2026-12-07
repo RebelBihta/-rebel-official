@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL CONNECT foundation (development)
+
+- Added responsive dark cinematic messenger interface, privacy model and implementation/security plan.
+- Added REBEL CONNECT to main website navigation, PWA shell cache v67 and sitemap.
+- Locked phone OTP with limited free quota, no server/client chat history and no offline delivery.
+- Fail-closed UI explicitly disables OTP, message sending and voice/video calls until authentication, scoped realtime signalling, reviewed E2EE and WebRTC are provisioned and tested. No fake demo activity is shown.
+- Status: foundation only; backend provisioning, provider credentials, integration, CI, Pages deployment and physical-device validation remain pending.
+
 ## 2026-12-07 — Android v3.5.3 shared poster loader (published)
 
 - Adds shared `RebelPosterLoader.kt` for Android mobile and Android TV dashboard artwork.
