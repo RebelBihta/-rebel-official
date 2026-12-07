@@ -1,25 +1,28 @@
 import { spawn } from "node:child_process";
+import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
 
 const origin = "https://rebelbihta.github.io";
 const base = "http://127.0.0.1:8787";
-const child = spawn("npx", ["wrangler", "dev", "--local", "--ip", "127.0.0.1", "--port", "8787"], {
+const child = spawn(process.execPath, ["./node_modules/wrangler/bin/wrangler.js", "dev", "--local", "--ip", "127.0.0.1", "--port", "8787"], {
+  detached: true,
   stdio: ["ignore", "pipe", "pipe"],
 });
 let logs = "";
-child.stdout.on("data", (chunk) => { logs += chunk.toString(); });
-child.stderr.on("data", (chunk) => { logs += chunk.toString(); });
+child.stdout.on("data", (chunk) => { logs = (logs + chunk.toString()).slice(-12000); });
+child.stderr.on("data", (chunk) => { logs = (logs + chunk.toString()).slice(-12000); });
 
 async function request(path, options = {}) {
   return fetch(base + path, {
     ...options,
+    signal: AbortSignal.timeout(4000),
     headers: { Origin: origin, ...(options.headers || {}) },
   });
 }
 
 try {
   let ready = false;
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 30; i++) {
     if (child.exitCode !== null) throw new Error("Wrangler exited early. " + logs);
     try {
       const response = await request("/health");
@@ -35,7 +38,10 @@ try {
     throw new Error("Health endpoint or no-store headers failed.");
   }
 
-  const blockedOrigin = await fetch(base + "/health", { headers: { Origin: "https://attacker.example" } });
+  const blockedOrigin = await fetch(base + "/health", {
+    headers: { Origin: "https://attacker.example" },
+    signal: AbortSignal.timeout(4000),
+  });
   if (blockedOrigin.status !== 403) throw new Error("Untrusted origin was not rejected.");
 
   const unauthenticated = await request("/v1/me");
@@ -66,5 +72,9 @@ try {
 
   console.log("REBEL CONNECT Worker smoke tests passed: origin policy, private route auth, input validation, passkey registration/login option generation.");
 } finally {
-  child.kill("SIGTERM");
+  if (child.pid) {
+    try { process.kill(-child.pid, "SIGTERM"); } catch {}
+    child.kill("SIGTERM");
+    await Promise.race([once(child, "exit").catch(() => {}), delay(3000)]);
+  }
 }
