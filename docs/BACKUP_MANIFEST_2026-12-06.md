@@ -98,6 +98,8 @@ The APK is a workflow artifact from a feature branch, not the same binary as the
 
 ## V11 merged implementation and Android build evidence — 2026-12-07
 
+- V11 source snapshot artifact `THE-REBEL-OFFICIAL-V11-source-2026-12-06`, Actions artifact ID `16030103719`, run `47751198283`, branch head `061d1f6f1ddedba9e2755e70a809565d0ffd73d2`. Outer artifact size 2,685,823 bytes; artifact SHA-256 `6c3b5bd41278e977e325ebcb158f4f943accee535fec54781193c1e5c186c825`; expires 2027-01-06T04:43:06Z.
+- Inner source archive `THE-REBEL-OFFICIAL-V11-source-2026-12-06.zip`: 2,726,303 bytes; 281 entries; 3,781,197 uncompressed bytes; SHA-256 `0d111388914aeab35e301ee22e79b4c86e2acfe89ed33d34edac308171a7a8a6`. Downloaded and verified with `unzip -t`; archive integrity passed. The ZIP excludes `.git` and dependency/cache folders; GitHub remains the canonical repository history.
 - V11 PR #133 merged to main at `5df3b97838b180e8ebb33fe26fe3e7749b0cfd99`.
 - Android workflow run `47749104155`: success; artifact `REBEL-OFFICIAL-Android-APK`, ID `16028663208`, ZIP size 721,487 bytes, SHA-256 `8564989511c64207bcda063200060a4433345490a59cfebe545e1fca0acbe904`, expiry 2027-01-06T04:26:08Z. This artifact is temporary and is not a permanent release asset.
 - Site quality workflow run `47749104184`: success.
