@@ -4,7 +4,7 @@
 - Mobile theme application updates native system bars, shell, toolbar, navigation, progress indicator, favourites control, rebuilt home palette and active WebView theme integration.
 - Android TV remote MENU now includes Theme Studio; selection persists, rebuilds the dashboard and updates hero, cards and D-pad focus surfaces.
 - Mobile discovery rails load catalogue artwork from the same TMDB image CDN sources already used by the website, asynchronously with gradient fallback. Cards gain elevation and touch-depth animation.
-- Android TV cards gain stronger focus scale, elevation and perspective while retaining remote navigation.
+- Android TV now has a dedicated horizontal live-poster rail using the existing movie catalogue artwork; cards gain stronger focus scale, elevation and perspective while retaining remote navigation.
 - Existing browser, player, downloads, favourites and destinations are retained. No scraping, proxying or DRM bypass.
 - Status: development branch only; CI, PR, release, deployment and physical phone/TV verification pending. Existing releases remain immutable.
 
