@@ -98,20 +98,38 @@ class TvMainActivity : Activity() {
         return scroll
     }
 
-    private data class TvPoster(val title:String,val image:String,val url:String)
+    private data class TvPoster(val title:String,val image:String,val url:String,val trailerQuery:String="",val category:String="FEATURED")
 
     private fun posterRail(page:LinearLayout) {
-        page.addView(label("LIVE POSTERS  •  FEATURED PICKS",19,Color.WHITE,true))
+        page.addView(label("LIVE POSTERS  •  REMOTE CURATED PICKS",19,Color.WHITE,true))
         page.addView(gap(5))
-        page.addView(label("Real catalogue artwork • Select a poster to explore",11,palette.muted,false))
+        page.addView(label("Catalogue updates arrive from REBEL without an app update",11,palette.muted,false))
         page.addView(gap(12))
-        val posters = listOf(
-            TvPoster("AVENGERS: DOOMSDAY","https://image.tmdb.org/t/p/w500/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg","movies.html"),
-            TvPoster("THE ODYSSEY","https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg","movies.html"),
-            TvPoster("SUNRISE ON THE REAPING","https://image.tmdb.org/t/p/w500/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg","movies.html"),
-            TvPoster("SPIDER-MAN: BRAND NEW DAY","https://image.tmdb.org/t/p/w500/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg","movies.html"),
-            TvPoster("DUNE: PART THREE","https://image.tmdb.org/t/p/w500/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg","trailers.html")
+        val fallback = listOf(
+            TvPoster("Dune: Part Two","https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg","trailers.html","Dune Part Two official trailer Warner Bros","SCI-FI"),
+            TvPoster("Deadpool & Wolverine","https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg","trailers.html","Deadpool and Wolverine official trailer Marvel","ACTION"),
+            TvPoster("Solo Leveling","https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtjuEWJt6dJ1.jpg","anime.html","Solo Leveling official anime trailer Aniplex","ANIME"),
+            TvPoster("Demon Slayer","https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6awsKxL.jpg","trailers.html","Demon Slayer official trailer Aniplex","ANIME"),
+            TvPoster("Avatar: The Way of Water","https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg","movies.html","Avatar The Way of Water official trailer 20th Century Studios","SCI-FI")
         )
+        val host=FrameLayout(this)
+        host.addView(buildPosterScroll(fallback))
+        page.addView(host,LinearLayout.LayoutParams(-1,dp(190)))
+        RebelFeaturedCatalogue.load(this,fallback.map {
+            RebelFeaturedCatalogue.Entry(it.title,it.category,"",it.category,it.image,it.url,it.trailerQuery)
+        }) { entries ->
+            val refreshed=entries.map { TvPoster(it.title,it.posterUrl,it.destination,it.trailerQuery,it.category) }
+            host.post {
+                if(!isFinishing && !isDestroyed) {
+                    host.removeAllViews()
+                    host.addView(buildPosterScroll(refreshed))
+                }
+            }
+        }
+        page.addView(gap(28))
+    }
+
+    private fun buildPosterScroll(posters:List<TvPoster>):HorizontalScrollView {
         val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
         posters.forEach { item ->
             val card=LinearLayout(this).apply {
@@ -139,17 +157,19 @@ class TvMainActivity : Activity() {
                     v.elevation=if(focused)dp(20).toFloat() else dp(4).toFloat()
                     v.rotationY=if(focused)-1.5f else 0f
                 }
-                setOnClickListener { open(item.url) }
+                setOnClickListener {
+                    if(item.url=="trailers.html" && item.trailerQuery.isNotBlank()) open("trailers.html?q="+Uri.encode(item.trailerQuery))
+                    else open(item.url)
+                }
             }
             row.addView(card,LinearLayout.LayoutParams(dp(174),dp(190)).apply { rightMargin=dp(14) })
         }
-        page.addView(HorizontalScrollView(this).apply {
+        return HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled=false
             clipToPadding=false
             overScrollMode=View.OVER_SCROLL_NEVER
             addView(row)
-        })
-        page.addView(gap(28))
+        }
     }
 
     private data class Card(val icon:String,val title:String,val sub:String,val url:String)
