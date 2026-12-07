@@ -792,3 +792,9 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added a manual PeerJS signalling reconnect action alongside the existing automatic reconnect.
 - Added responsive account action controls and an explicit phone-number identity sharing warning.
 - Bumped connect CSS/JS cache versions. Existing PeerJS messaging and calling protocol remain unchanged.
+
+
+## 2026-12-07 — REBEL CONNECT E2EE library screening
+- Compared official Signal libsignal, legacy JS/TypeScript implementations and the browser-capable OpenE2EE Signal Protocol SDK.
+- Documented non-interoperability, maintenance, license, browser storage/XSS, Android WebView/Keystore and dependency-pinning considerations.
+- Selected no production crypto dependency yet. E2EE prototype and real-device security testing are the next gates; persistent messaging remains disabled.
