@@ -32,5 +32,5 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Generate Cloudflare runtime types and typecheck
         run: npm run typecheck
-      - name: Apply D1 migrations to local SQLite
-        run: npm run db:migrate:local
+      - name: Validate D1 schema, constraints and relationships in SQLite
+        run: npm run validate:migration
