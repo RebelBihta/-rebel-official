@@ -499,3 +499,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added hardware media-key support where exposed by the browser, clearer stalled/error states, safer seek bounds and larger touch/remote targets.
 - Updated Movies and standalone Player asset versions, PWA cache to `rebel-official-v65-tv-player-robustness`, and automated source validation.
 - **Status:** code-level development update only; real Android TV / Google TV remote and browser testing remains pending.
+
+
+## 2026-12-07 — REBEL Android built-in browser navigation (development)
+- Updated Android phone/tablet and Android TV WebView navigation so all top-level HTTPS destinations, including custom links and redirect chains, stay inside the app.
+- Back navigation uses the existing WebView history and returns to REBEL Home when history is exhausted.
+- HTTP destinations are blocked for transport security; tel/mailto/sms/geo links can open their matching Android apps. Unsupported schemes remain blocked.
+- Updated Android README/handoff/inventory. No production APK or release was published; Android CI and physical-device testing are pending.
