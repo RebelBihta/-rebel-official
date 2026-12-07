@@ -86,8 +86,8 @@ const createSession = async (env: Env, userId: string, credentialId?: string, re
     await env.DB.prepare("UPDATE devices SET last_seen_at=? WHERE id=?").bind(now, device.id).run();
   }
   await env.DB.prepare(
-    "INSERT INTO sessions (id,user_id,device_id,token_hash,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?,?,?)"
-  ).bind(sessionId, userId, device.id, await hash(token), now, expires, now).run();
+    "INSERT INTO sessions (id,user_id,device_id,token_hash,created_at,expires_at,last_seen_at,reauthenticated_at) VALUES (?,?,?,?,?,?,?,?)"
+  ).bind(sessionId, userId, device.id, await hash(token), now, expires, now, now).run();
   return { token, expiresAt: expires, deviceId: device.id };
 };
 const authenticate = async (request: Request, env: Env) => {
@@ -97,7 +97,7 @@ const authenticate = async (request: Request, env: Env) => {
   if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return null;
   const now = Math.floor(Date.now() / 1000);
   const session = await env.DB.prepare(
-    "SELECT s.id AS session_id,s.user_id,s.last_seen_at,u.username,u.display_name,u.avatar_object_key FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.disabled_at IS NULL LIMIT 1"
+    "SELECT s.id AS session_id,s.user_id,s.device_id,s.reauthenticated_at,s.last_seen_at,u.username,u.display_name,u.avatar_object_key FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.disabled_at IS NULL LIMIT 1"
   ).bind(await hash(token), now).first<Record<string, unknown>>();
   if (!session) return null;
   if (now - Number(session.last_seen_at || 0) >= 300) {
