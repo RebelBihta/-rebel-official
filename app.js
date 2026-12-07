@@ -3,7 +3,7 @@
   var C = window.SITE || {}, D = document;
   /* Load the shared visitor Theme Studio on every page using the core app shell. */
   if (!D.getElementById('rebel-device-styles')) { var deviceCss = D.createElement('link'); deviceCss.id = 'rebel-device-styles'; deviceCss.rel = 'stylesheet'; deviceCss.href = 'device-optimization.css?v=1'; D.head.appendChild(deviceCss); }
-  if (!D.getElementById('rebel-device-script')) { var deviceJs = D.createElement('script'); deviceJs.id = 'rebel-device-script'; deviceJs.src = 'device-optimization.js?v=1'; deviceJs.defer = true; D.head.appendChild(deviceJs); }
+  if (!D.getElementById('rebel-device-script')) { var deviceJs = D.createElement('script'); deviceJs.id = 'rebel-device-script'; deviceJs.src = 'device-optimization.js?v=2'; deviceJs.defer = true; D.head.appendChild(deviceJs); }
   if (!D.getElementById('rebel-theme-styles')) { var themeCss = D.createElement('link'); themeCss.id = 'rebel-theme-styles'; themeCss.rel = 'stylesheet'; themeCss.href = 'theme-studio.css?v=6'; D.head.appendChild(themeCss); }
   if (!D.getElementById('rebel-theme-script')) { var themeJs = D.createElement('script'); themeJs.id = 'rebel-theme-script'; themeJs.src = 'theme-studio.js?v=6'; themeJs.defer = true; D.head.appendChild(themeJs); }
   D.documentElement.classList.add('js');
