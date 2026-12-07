@@ -210,6 +210,18 @@ if(!sw.includes('home-performance.css?v=1'))errors.push('PWA shell is missing ho
 
 if(!tvPlayerJs.includes('FULLSCREEN NOT AVAILABLE IN THIS BROWSER')||!tvPlayerJs.includes('stalled')||!tvPlayerJs.includes('stopImmediatePropagation'))errors.push('REBEL TV player recovery and Back handling are incomplete');
 
+
+const adminWorker=fs.existsSync(path.join(root,'cloudflare-worker/rebel-admin.js'))?fs.readFileSync(path.join(root,'cloudflare-worker/rebel-admin.js'),'utf8'):'';
+const adminPage=fs.existsSync(path.join(root,'admin.html'))?fs.readFileSync(path.join(root,'admin.html'),'utf8'):'';
+const creatorPage=fs.existsSync(path.join(root,'creator-studio.html'))?fs.readFileSync(path.join(root,'creator-studio.html'),'utf8'):'';
+const creatorScript=fs.existsSync(path.join(root,'creator-studio.js'))?fs.readFileSync(path.join(root,'creator-studio.js'),'utf8'):'';
+const adminSetup=fs.existsSync(path.join(root,'REBEL-ADMIN-SETUP.md'))?fs.readFileSync(path.join(root,'REBEL-ADMIN-SETUP.md'),'utf8'):'';
+if(!adminWorker.includes('/auth/callback')||!adminWorker.includes('ALLOWED_GITHUB_LOGIN')||!adminWorker.includes('SESSION_KV')||!adminWorker.includes('SESSION_KV.delete')||!adminWorker.includes('x-rebel-request'))errors.push('REBEL Admin Worker must enforce GitHub OAuth, revocable KV sessions and protected API requests');
+if(adminWorker.includes('x-rebel-admin-password')||adminWorker.includes('ADMIN_PASSWORD'))errors.push('Legacy shared admin password authentication must not return');
+if(!adminPage.includes('SIGN IN WITH GITHUB')||adminPage.includes('x-rebel-admin-password')||!adminPage.includes('rebel_session='))errors.push('Admin Console must use the GitHub OAuth in-memory session flow');
+if(!creatorPage.includes('creator-github-login')||creatorPage.includes('publish-admin-password')||!creatorScript.includes('/api/content/publish')||!creatorScript.includes('Authorization')||!creatorScript.includes('/api/logout'))errors.push('Creator Studio must use the GitHub OAuth session for publishing and sign-out');
+if(!adminSetup.includes('SESSION_KV')||!adminSetup.includes('GITHUB_CLIENT_SECRET')||!adminSetup.includes('ALLOWED_GITHUB_LOGIN'))errors.push('REBEL Admin deployment guide is missing OAuth/KV configuration steps');
+
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
   for(const error of errors)console.error(' - '+error);
