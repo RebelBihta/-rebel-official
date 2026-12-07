@@ -14,7 +14,7 @@ Requires Node.js and Wrangler/D1 local tooling. From the repository root:
 1. Install the pinned Wrangler development dependency once package configuration is added.
 2. Create a local D1 database using the local-only Wrangler environment.
 3. Run npm run validate:migration to execute the migration against an in-memory SQLite database and check expected tables, foreign keys and cascade behavior.
-4. Wrangler's local D1 migration command returned SQLITE_AUTH in the initial CI attempt; the current CI validates the schema directly with SQLite instead. This does not prove a remote D1 database has been provisioned or migrated.
+4. The first Wrangler migration attempt exposed a restricted PRAGMA in the initial schema. After removing it, CI successfully applied migration 0001 to local D1. CI also runs an independent in-memory SQLite schema/constraint check. This does not prove a remote D1 database has been provisioned or migrated.
 5. Never run a remote migration until a backup/restore drill and explicit deployment review have passed.
 
 The existing root wrangler.jsonc deploys the static site and is intentionally unchanged. The Connect API will have its own Wrangler configuration in this directory so it cannot accidentally publish the website root or alter Pages behavior.
