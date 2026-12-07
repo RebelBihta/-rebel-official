@@ -369,3 +369,7 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - `rebel-v11-home.css?v=1` styles the responsive homepage cards.
 - `rebel-browser-bridge.js?v=2` routes external HTTP(S) anchors through `rebel-browser.html?url=...` on shared app-shell pages. Same-origin navigation, downloads and native protocol links are excluded; use `data-no-rebel-browser` or `data-rebel-browser="off"` to opt out. Providers can block iframe embedding.
 - PWA cache key is `rebel-official-v76-home-browser` and includes the Browser page, bridge and homepage CSS.
+
+
+## V14 maintenance notes
+The all-page audit is executed in GitHub Actions as part of Site Quality. It checks static HTML source and local file references; it does not emulate mobile browsers or replace manual checks on Android. Review warning output and remediate only confirmed defects, preserving page-specific designs and features.
