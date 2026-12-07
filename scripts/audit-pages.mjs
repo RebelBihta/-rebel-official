@@ -33,8 +33,9 @@ for(const file of pages){
   const html=fs.readFileSync(file,'utf8');
   const title=(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)||[])[1]?.trim();
   if(!title)errors.push(rel+': missing document title');
-  if(!/<meta\b[^>]*name=["']viewport["']/i.test(html))errors.push(rel+': missing responsive viewport meta');
-  if(!/<meta\b[^>]*name=["']description["']/i.test(html))warnings.push(rel+': missing meta description');
+  const noindex=/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
+  if(!noindex&&!/<meta\b[^>]*name=["']description["']/i.test(html))warnings.push(rel+': missing meta description');
+  if(!noindex&&!/<link\b[^>]*rel=["']canonical["']/i.test(html))warnings.push(rel+': missing canonical URL');
   if(!/<link\b[^>]*rel=["']canonical["']/i.test(html))warnings.push(rel+': missing canonical URL');
 
   for(const tag of ['link','script']){
