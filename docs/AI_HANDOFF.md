@@ -1,11 +1,11 @@
-## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (implementation branch)
+## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (merged)
 
-- Branch: `perf/rebel-homepage-mobile-performance-v12`, based on the deployed V11 main branch.
+- PR #170 merged to `main` at `6c79d8e3448691dce8ec0cee1ab754a16c6e5acd`; Site Quality run 47874032065 passed.
 - Shared `app.js` now resolves device optimization assets from the GitHub Pages repository root, preventing relative-path failures on nested pages.
 - Theme Studio fallback loading waits until the document has parsed and checks for existing stylesheet/script tags first, avoiding duplicate Theme Studio instances on pages that already include them.
 - Shared fallback versions are aligned to device optimization JS v3, Theme Studio CSS v9 and JS v10.
 - Homepage duplicate stale Browser bridge v1 include removed; the shared v2 loader remains.
-- Scope is website-only; no REBEL CONNECT or Android native source changes. CI and deployment pending; physical device/browser verification remains separate.
+- Scope is website-only; no REBEL CONNECT or Android native source changes. Site Quality passed; Pages deployment and physical device/browser verification are not independently confirmed.
 
 
 ## 2026-12-07 — REBEL V11 homepage and global in-site browser (merged + deployed)
