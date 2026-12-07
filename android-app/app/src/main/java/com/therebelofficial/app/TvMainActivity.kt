@@ -128,10 +128,13 @@ class TvMainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view:WebView?,request:WebResourceRequest?):Boolean {
                 val uri=request?.url?:return false
                 if(!request.isForMainFrame)return false
-                val host=uri.host?.lowercase().orEmpty()
-                if(uri.scheme=="https" && (host=="rebelbihta.github.io" || host.endsWith(".rebelbihta.github.io")))return false
-                if(uri.scheme=="https" || uri.scheme=="http") { try{startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){}; return true }
-                return true
+                // Keep HTTPS custom links and redirect chains inside the REBEL TV app.
+                when(uri.scheme?.lowercase()) {
+                    "https" -> return false
+                    "http" -> { Toast.makeText(this@TvMainActivity,"Blocked insecure HTTP page. Use HTTPS.",Toast.LENGTH_LONG).show(); return true }
+                    "tel","mailto","sms","geo" -> { try{startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){Toast.makeText(this@TvMainActivity,"No compatible app found",Toast.LENGTH_SHORT).show()}; return true }
+                    else -> return true
+                }
             }
             override fun onPageFinished(view:WebView?,url:String?) { inWeb=true; web.requestFocus() }
         }
