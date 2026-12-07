@@ -2,9 +2,9 @@
 
 > **Mandatory:** Read this file, `README.md`, `docs/PROJECT_INVENTORY.md` and the relevant technical guide before making changes. This document is the cross-AI continuity record.
 
-Last repository inspection/update: 2026-12-06.
+Last repository inspection/update: 2026-12-07.
 
-## 1. Identity and constraints
+## Latest verified update — 2026-12-07\n\n- PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android CI fresh-install build and website quality validation passed on PR head `d7b21921e7ce6a4def714976c534300b3a6f0275`. The permanent-signed release path was skipped because production signing secrets are unavailable. Physical crash reproduction and Logcat root-cause confirmation remain pending.\n- Active integrated Movie Hub upgrade branch: `release/rebel-movie-hub-v4.0-unified`, based on the latest main. The stale `release/big-update-v4` branch is 270 commits behind and diverged; do not merge it directly.\n- Trailer Studio v2 is implemented on the integrated branch, with curated poster artwork, filters/search, internal browser routing and PWA cache update. Its CI/deployment status must be checked before calling it live.\n\n## 1. Identity and constraints
 
 - Project: **THE REBEL OFFICIAL**
 - Site title: **The Rebel Official | Gaming Creator, Music and Visuals**
@@ -60,7 +60,7 @@ Maintain a premium creator website and companion Android app covering creator id
 
 - Project: `android-app/`
 - Package/application ID and namespace: `com.therebelofficial.app`
-- Version: `3.1.0`, versionCode `7`
+- Version: `3.5.1`, versionCode `15` (PR #145 merged; main-branch release publication pending verification).
 - minSdk 26, targetSdk 34, compileSdk 35
 - AGP 8.7.3; Kotlin Android plugin 2.0.21
 - CI uses Java 17 and Gradle 8.9
@@ -68,7 +68,7 @@ Maintain a premium creator website and companion Android app covering creator id
 - App README describes native dashboard/navigation, themes, favourites, recent activity, Continue Watching, WebView, HTML5 media, fullscreen, file chooser, downloads and offline cache. Treat these as documented features; physical-device tests remain separate.
 
 ### Update system
-- Website manifest: `app-update.json`; currently declares versionCode 7 / versionName 3.1.0.
+- Website manifest: `app-update.json`; currently targets versionCode 15 / versionName 3.5.1 and the versioned `app-v3.5.1` asset; verify the main workflow/release before telling users to install.
 - APK URL in manifest points to the GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - Android requires user confirmation to install; do not promise silent installation.
