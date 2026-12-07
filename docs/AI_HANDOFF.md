@@ -532,3 +532,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Added `supabase/functions/connect-auth/index.ts` to verify Firebase ID tokens and mint scoped short-lived Supabase Realtime JWTs. Server secrets belong only in Supabase Edge Function secrets.
 - Added migration `supabase/migrations/202612070001_rebel_connect_ephemeral.sql` for one-time invite hashes and short-lived two-member session metadata with private Realtime Broadcast RLS. No message table.
 - Follow `docs/REBEL_CONNECT_SETUP.md` for project setup and deployment. Current code is not live until user configures Firebase/Supabase. Message transport and WebRTC calls are still pending; do not enable UI controls prematurely.
+
+
+### REBEL CONNECT peer transport implementation update
+- `connect.js` now establishes private Supabase Realtime signalling and a 1:1 WebRTC peer connection. Text uses RTCDataChannel; audio/video use WebRTC transceivers. Messages remain in memory/DOM only and disappear on reload.
+- Both participants must compare a six-byte DTLS certificate fingerprint safety code out-of-band and confirm before the composer/call buttons unlock. Do not bypass this gate.
+- Edge Function can issue short-lived coturn REST credentials from `TURN_URLS` + `TURN_SHARED_SECRET`; STUN-only mode may fail on restrictive NAT.
+- Android `MainActivity` grants WebView audio/video capture only for HTTPS `rebelbihta.github.io`, after runtime camera/mic permission prompts. Manifest declares optional camera/mic features.
+- Android development version is 3.5.4 / code 18; no release APK exists. Real Firebase/Supabase setup and physical testing remain outstanding.
