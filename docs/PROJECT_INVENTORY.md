@@ -1,10 +1,10 @@
-## Android v3.5.1 crash-resilience candidate — development
+## Android v3.5.1 crash-resilience release — published (2026-12-07)
 
-- Branch: `fix/rebel-v3.5-launcher-startup-crash-audit`.
-- VersionCode 15 / versionName 3.5.1; immutable v3.5.0 remains unchanged.
-- Launcher alias refresh is now best-effort and isolated per platform group; OEM/PackageManager errors are logged rather than crashing Activity startup.
-- `app-update.json` now targets the future immutable `app-v3.5.1` release asset.
-- Status: CI and static audit pending; physical phone/TV crash reproduction and Logcat verification still required. A passing build alone is not proof that the reported crash is fixed.
+- PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`.
+- Android main-branch workflow run 47792121341 and site-quality run 47792121403 passed.
+- VersionCode 15 / versionName 3.5.1. APK release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1
+- APK size 744,553 bytes; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
+- Fresh-install only because permanent signing secrets are not configured. Physical phone/TV crash reproduction and Logcat root-cause verification remain pending.
 
 ## Android v3.4.0 release — published (2026-12-07)
 
@@ -66,7 +66,7 @@
 
 Repository: https://github.com/RebelBihta/-rebel-official
 Baseline inspected: `main` (2026-12-07); active integrated development branch: `release/rebel-movie-hub-v4.0-unified`
-Inspection date: 2026-12-06
+Inspection date: 2026-12-07
 Git tree entries: 219 (recursive tree response, not truncated).
 
 ## Tracked source areas
