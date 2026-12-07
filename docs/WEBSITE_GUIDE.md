@@ -329,3 +329,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Preserved all four existing Movie Box provider links and the existing redirect/browser flow. Updated the script cache version to v2.
 - This is a navigation shortcut only; Zoryva controls its own content, playback, availability, login, ads and embedding restrictions. No scraping, proxying or access-control bypass was added.
 - **Status:** source change on a development branch; automated validation, PR review, merge and live deployment remain pending.
+
+
+## REBEL MOVIE HUB — external provider shortcuts (2026-12-07)
+- Movies page brand: **REBEL MOVIE HUB**.
+- **Movie Box** shelf has exactly four links supplied by the owner: movibox.net, movieboxhd.net, themoviebox.xyz and movieboxonline.net.
+- **ZORYVA STREAM** is an independent standalone shelf, separate from Movie Box, linking to zoryva.me.
+- Provider cards open through the site's REBEL inbuilt browser using the validated `rebel-browser.html?url=` redirect route.
+- These are navigation shortcuts only. Provider content, playback, ads, access, sign-in and iframe support are controlled by each external website.
