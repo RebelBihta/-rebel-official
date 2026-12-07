@@ -1,3 +1,10 @@
+## 2026-12-07 — REBEL V17 homepage live showcase (development)
+
+- Adds feed-driven homepage Live Tiles and featured poster artwork using the existing JSON catalogues.
+- Adds responsive visual hierarchy, lazy-loaded poster images, safe local destination allowlists and fallback rendering.
+- Service worker advances to `rebel-official-v81-live-showcase`; new CSS/JS are precached and both JSON feeds refresh network-first.
+- Website-only. CI / Pages deployment pending; no physical-device QA claimed.
+
 ## 2026-12-07 — REBEL V16 shared premium surface system (development)
 
 - Introduces a shared progressive CSS layer for common cards, posters, tiles, buttons and form controls without flattening page-specific designs.
