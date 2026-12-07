@@ -1,3 +1,12 @@
+## Android signing and release safety (2026-12-07)
+
+- Production releases require the four existing GitHub Actions secrets documented in `docs/BUILD_AND_RELEASE.md`.
+- The workflow validates and uses the supplied keystore; it never generates a replacement or temporary production signing key.
+- If signing secrets are incomplete, CI produces only a debug test APK artifact. No public GitHub Release or APK asset is created.
+- A production APK may be labelled as an in-place update only after its signing certificate SHA-256 fingerprint is verified against the currently distributed app.
+- Existing release tags and APK assets must remain immutable.
+- See `docs/ANDROID_SIGNING_SAFETY.md` and `docs/BUILD_AND_RELEASE.md`.
+
 ## REBEL native update checker — current release
 
 - The native app reads the shared root `app-update.json` manifest (not a second version file), compares `versionCode` with the installed APK and checks on Activity creation/resume, throttled to once every six hours.

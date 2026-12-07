@@ -30,7 +30,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Configure permanent release signing
+      - name: Configure existing permanent release signing
         id: signing
         env:
           REBEL_KEYSTORE_BASE64: ${{ secrets.REBEL_KEYSTORE_BASE64 }}
@@ -38,43 +38,42 @@ jobs:
           REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
           REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
         run: |
+          set -euo pipefail
           if [ -n "$REBEL_KEYSTORE_BASE64" ] && [ -n "$REBEL_KEYSTORE_PASSWORD" ] && [ -n "$REBEL_KEY_ALIAS" ] && [ -n "$REBEL_KEY_PASSWORD" ]; then
-            echo "$REBEL_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/rebel-release.jks"
+            KEYSTORE="$RUNNER_TEMP/rebel-existing-production.jks"
+            printf '%s' "$REBEL_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE"
+            test -s "$KEYSTORE"
+            keytool -list -keystore "$KEYSTORE" -storepass "$REBEL_KEYSTORE_PASSWORD" -alias "$REBEL_KEY_ALIAS" >/dev/null
+            echo "REBEL_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Permanent signing secrets are incomplete. Only a debug test APK will be built; no public release will be created."
           fi
-      - name: Build signed release APK
+      - name: Build permanently signed release APK
         if: steps.signing.outputs.ready == 'true'
         working-directory: android-app
         env:
-          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-release.jks
+          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-existing-production.jks
           REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
           REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
           REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
         run: |
+          set -euo pipefail
           gradle --no-daemon assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
-      - name: Generate one-release signing key for fresh-install distribution
-        if: steps.signing.outputs.ready != 'true'
-        run: |
-          KEY_PASS=$(openssl rand -hex 32)
-          KEYSTORE="$RUNNER_TEMP/rebel-fresh-install.jks"
-          keytool -genkeypair -v -keystore "$KEYSTORE" -storepass "$KEY_PASS" -alias rebel-release -keypass "$KEY_PASS" -dname "CN=THE REBEL OFFICIAL, OU=Android, O=REBEL, L=Patna, ST=Bihar, C=IN" -keyalg RSA -keysize 2048 -validity 10000
-          echo "REBEL_KEYSTORE_PATH=$KEYSTORE" >> "$GITHUB_ENV"
-          echo "REBEL_KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
-          echo "REBEL_KEY_ALIAS=rebel-release" >> "$GITHUB_ENV"
-          echo "REBEL_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
-      - name: Build fresh-install release APK
+      - name: Build debug-only test APK (no release signing key)
         if: steps.signing.outputs.ready != 'true'
         working-directory: android-app
         run: |
-          gradle --no-daemon assembleRelease
+          set -euo pipefail
+          gradle --no-daemon assembleDebug
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
+          cp app/build/outputs/apk/debug/app-debug.apk dist/REBEL-OFFICIAL-DEBUG-TEST.apk
       - name: Read Android release version
         id: version
+        if: steps.signing.outputs.ready == 'true'
         run: |
           VERSION_NAME=$(awk -F"'" '/versionName/ {print $2; exit}' android-app/app/build.gradle)
           VERSION_CODE=$(awk '/versionCode/ {print $2; exit}' android-app/app/build.gradle)
@@ -82,7 +81,7 @@ jobs:
           echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
       - name: Guard immutable release tag
-        if: github.ref == 'refs/heads/main'
+        if: steps.signing.outputs.ready == 'true' && github.ref == 'refs/heads/main'
         env:
           RELEASE_VERSION: ${{ steps.version.outputs.name }}
         run: |
@@ -91,10 +90,10 @@ jobs:
             echo "::error::Release ${TAG} already exists. Increment versionName and versionCode before publishing; existing releases are never overwritten."
             exit 1
           fi
-      - name: Upload APK artifact
+      - name: Upload Android build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: REBEL-OFFICIAL-Android-APK
+          name: ${{ steps.signing.outputs.ready == 'true' && 'REBEL-OFFICIAL-Android-SIGNED-RELEASE' || 'REBEL-OFFICIAL-Android-DEBUG-TEST' }}
           path: android-app/dist/*.apk
           if-no-files-found: error
           retention-days: 30
@@ -107,21 +106,7 @@ jobs:
           target_commitish: main
           body: |
             Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
-            Permanently signed Android build. Install over the previous version to retain app data.
-          files: android-app/dist/REBEL-OFFICIAL.apk
-          overwrite_files: false
-          make_latest: true
-      - name: Publish fresh-install versioned APK
-        if: steps.signing.outputs.ready != 'true' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: app-v${{ steps.version.outputs.name }}
-          name: REBEL OFFICIAL Android v${{ steps.version.outputs.name }}
-          target_commitish: main
-          body: |
-            Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
-            Fresh-install release. The production signing key is not configured, so this build uses a one-release signing key.
-            Uninstall an older REBEL OFFICIAL installation before installing this APK. Existing releases are retained and never overwritten.
+            Built using the configured permanent production signing key. Verify the signing certificate fingerprint matches the installed production app before distributing as an in-place update.
           files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: false
           make_latest: true

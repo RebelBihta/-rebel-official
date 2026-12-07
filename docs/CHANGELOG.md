@@ -1,3 +1,13 @@
+## 2026-12-07 — Android production signing fail-closed safeguard
+
+- Removes the CI fallback that generated a one-run keystore and published a fresh-install APK when production signing secrets were missing.
+- CI now validates the supplied existing keystore file and alias before using it for a release build.
+- If any permanent signing secret is missing, CI builds only a debug test APK artifact; it does not create a release tag or publish a GitHub Release.
+- Keeps versioned release tags/assets immutable and retains the 30-day Actions artifact policy.
+- Adds `docs/ANDROID_SIGNING_SAFETY.md` and updates the Android build/release guide and app README.
+- Does not modify Android source, versionCode/versionName, app-update.json, existing APKs, releases, or any keystore.
+- Validation status: workflow YAML and CI behavior must be confirmed by the GitHub Actions run after this commit; no APK build or physical-device test is claimed here.
+
 ## 2026-12-07 — REBEL dual update notification system (implementation branch)
 
 - Synchronizes the canonical `app-update.json` metadata to the published Android v3.6.1 release (versionCode 19) and its exact immutable APK/release URLs; correctly labels it fresh-install because permanent signing is not configured.
