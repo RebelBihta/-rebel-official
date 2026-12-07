@@ -20,7 +20,6 @@ else{
 }
 const trailersHtml=fs.existsSync(path.join(root,'trailers.html'))?fs.readFileSync(path.join(root,'trailers.html'),'utf8'):'';
 if(!trailersHtml.includes('rebel-trailer-studio.js?v=2'))errors.push('REBEL Trailer Studio v3.6 remote catalogue script is not loaded');
-if(!sw.includes('content/featured-posters.json')||!sw.includes('rebel-trailer-studio.js?v=2'))errors.push('PWA shell is missing remote featured catalogue assets');
 
 for(const file of ['device-optimization.css','device-optimization.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing device optimization asset: '+file);
 const appSource=fs.existsSync(path.join(root,'app.js'))?fs.readFileSync(path.join(root,'app.js'),'utf8'):'';
@@ -51,6 +50,7 @@ for(const file of ['theme-studio.js','theme-studio.css','theme-layouts.css','sw.
 const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(path.join(root,'theme-studio.js'),'utf8'):'';
 const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSync(path.join(root,'theme-layouts.css'),'utf8'):'';
 const sw=fs.existsSync(path.join(root,'sw.js'))?fs.readFileSync(path.join(root,'sw.js'),'utf8'):'';
+if(!sw.includes('content/featured-posters.json')||!sw.includes('rebel-trailer-studio.js?v=2'))errors.push('PWA shell is missing remote featured catalogue assets');
 if(!sw.includes('rebel-official-v67-remote-featured-catalogue')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
 if(!sw.includes('rebel-official-v67-remote-featured-catalogue')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','emerald','liquid-glass'])if(!themeJs.includes("id:'"+id+"'"))errors.push('Theme Studio is missing theme: '+id);
