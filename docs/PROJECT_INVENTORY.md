@@ -1,3 +1,11 @@
+## REBEL CONNECT backend bootstrap — development
+
+- Firebase Phone OTP browser flow with in-memory auth persistence and public config template (`connect-config.js`).
+- Supabase Edge Function verifies Firebase ID tokens and issues short-lived private Realtime JWTs.
+- One-time 5-minute invite codes; invite/session metadata only, with 12-hour session expiry. Private Broadcast RLS limits each topic to two session members. No chat message table.
+- Setup: `docs/REBEL_CONNECT_SETUP.md`; architecture and acceptance gates: `docs/REBEL_CONNECT_PLAN.md`.
+- Current status: code added, but no Firebase/Supabase projects configured or deployment/device testing. Actual message transport and voice/video WebRTC are not implemented; controls remain disabled.
+
 ## REBEL CONNECT foundation — 2026-12-07
 
 - Added `connect.html`, `connect.css`, `connect.js` and `REBEL_CONNECT_PRIVACY.html`.
