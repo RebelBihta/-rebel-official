@@ -1,3 +1,12 @@
+## Android v3.3.1 release candidate (2026-12-07)
+
+- Release branch: `release/v3.3.1-borderless-ui`.
+- Android versionCode 10 / versionName 3.3.1; unique release tag planned: `app-v3.3.1` (v3.3.0 remains immutable).
+- Contains PR #135 full-screen borderless Netflix-inspired mobile UI and matching cinematic Android TV dashboard, plus the already merged V11 browser/remote features.
+- `app-update.json` and Android Mobile / Android TV download cards now target the v3.3.1 GitHub Release asset.
+- Status: release candidate only; PR review, main CI, release publication and physical device tests pending.
+- Signing secrets are still not configured; install remains fresh-install only. Uninstall the previous build before installing this APK.
+
 ## Latest Android UI work in progress (2026-12-07)
 
 - Mobile native home redesigned as a full-screen, borderless, Netflix-inspired streaming interface: immersive system bars, cinematic hero, horizontal poster rails and minimal utility navigation.
