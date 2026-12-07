@@ -1,3 +1,12 @@
+## 2026-12-07 — Android TV remote navigation v2
+
+- Replaced the global spatial focus scan with section/landmark-scoped D-pad navigation; it prefers controls in the current section and only moves to another section when no same-section target exists in that direction.
+- Excluded floating Theme Studio launcher and hidden theme panel from normal remote navigation. Theme controls become navigable only while the Theme panel is explicitly opened.
+- Removed the load-time focus jump into the page body; initial focus is limited to the header navigation. Search fields, filters and genre controls are never auto-activated.
+- Added explicit focus visibility/scroll tracking and Back/Escape handling for the topmost open layer.
+- Bumped the PWA shell to `rebel-official-v61-tv-focus-navigation` and refreshed the cached remote-navigation script.
+- Physical Android TV testing remains NOT RUN; browser/vendor key mapping and real remote behavior must be verified on a TV before claiming full compatibility.
+
 ## 2026-12-07 — REBEL V11 all-phases batch started
 
 - Arcade library search now matches game names case-insensitively, including mixed-case catalogue metadata.
