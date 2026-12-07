@@ -32,7 +32,7 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Manifest targets versionCode 17 / versionName 3.5.3 on the current development branch; the last published release is v3.5.2.
+- The current development branch targets versionCode 17 / versionName 3.5.3. The last published release is versionCode 16 / versionName 3.5.2.
 - Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.2/REBEL-OFFICIAL.apk
 - GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2
 - GitHub reports APK size 745,097 bytes and digest `sha256:253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`.
