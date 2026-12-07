@@ -111,8 +111,8 @@ class RebelHomeView(
         page.addView(sectionTitle("EXPLORE REBEL", "Find your next favourite"))
         posterRail(listOf(
             Poster("CINEMA", "Movies & blockbusters", "movies.html", 0xff55131f.toInt(), "https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg"),
-            Poster("SERIES", "Binge-worthy worlds", "movies.html#series", 0xff25354b.toInt(), "https://image.tmdb.org/t/p/w500/7jTgJZ9u9Y7V8b8mN8x3Kz3g6z.jpg"),
-            Poster("ANIME", "Enter another universe", "anime.html", 0xff38254d.toInt(), "https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"),
+            Poster("SERIES", "Binge-worthy worlds", "movies.html#series", 0xff25354b.toInt(), "https://image.tmdb.org/t/p/w500/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg"),
+            Poster("ANIME", "Enter another universe", "anime.html", 0xff38254d.toInt(), "https://image.tmdb.org/t/p/w500/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg"),
             Poster("TRAILERS", "First look, big screen", "trailers.html", 0xff4a321e.toInt(), "https://image.tmdb.org/t/p/w500/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg")
         )).also { page.addView(it) }
         page.addView(space(22))
@@ -162,13 +162,13 @@ class RebelHomeView(
                 setPadding(dp(13), dp(13), dp(11), dp(13))
                 background = GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
-                    intArrayOf(item.color, 0xff101116.toInt())
+                    intArrayOf(palette.accentDeep, palette.surface)
                 ).apply { cornerRadius = dp(5).toFloat() }
                 elevation = dp(7).toFloat()
                 cameraDistance = dp(900).toFloat()
                 val artwork = android.widget.ImageView(context).apply {
                     scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
-                    layoutParams = LinearLayout.LayoutParams(-1, dp(92))
+                    layoutParams = LinearLayout.LayoutParams(-1, dp(68))
                     item.imageUrl?.let { loadPoster(it, this) }
                 }
                 addView(artwork)
@@ -221,9 +221,9 @@ class RebelHomeView(
         textSize = 10f
         gravity = Gravity.CENTER
         typeface = Typeface.create("sans-serif", Typeface.BOLD)
-        setTextColor(if (primary) Color.BLACK else white)
+        setTextColor(if (primary) palette.foreground else white)
         background = GradientDrawable().apply {
-            setColor(if (primary) Color.WHITE else 0x55333338)
+            setColor(if (primary) palette.accent else palette.surface)
             cornerRadius = dp(4).toFloat()
         }
         setOnClickListener { action() }
