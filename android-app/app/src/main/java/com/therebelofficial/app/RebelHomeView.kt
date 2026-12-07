@@ -142,11 +142,11 @@ class RebelHomeView(
         )
         page.addView(sectionTitle("PLAY YOUR WAY", "Live destinations — updated without an APK release"))
         val liveTilesHost = FrameLayout(context).apply {
-            addView(posterRail(fallbackTiles.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", it.icon) }))
+            addView(posterRail(fallbackTiles.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", "", it.icon) }))
         }
         page.addView(liveTilesHost)
         RebelLiveTiles.load(context, fallbackTiles) { entries ->
-            val cards = entries.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", it.icon) }
+            val cards = entries.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", "", it.icon) }
             liveTilesHost.post {
                 if (liveTilesHost.isAttachedToWindow) {
                     liveTilesHost.removeAllViews()
