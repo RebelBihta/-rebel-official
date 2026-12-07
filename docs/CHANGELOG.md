@@ -1,4 +1,4 @@
-## 2026-12-07 — REBEL MOVIE HUB unified v4.0 batch (development)
+## 2026-12-07 — REBEL MOVIE HUB unified v4.0 batch (merged and deployed)
 
 - Created isolated branch `release/rebel-movie-hub-v4.0-unified` from the latest main after merging the v3.5.1 crash-resilience patch.
 - Added REBEL Trailer Studio v2: curated remote poster catalogue, category filters, instant title/category search, accessible focus states, reduced-motion support and official YouTube trailer discovery.

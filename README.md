@@ -52,8 +52,8 @@ See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outst
 ## Latest batch integration — 2026-12-07
 
 - Android crash-resilience PR #145 merged at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; PR Android build and website validation passed. Physical device crash diagnosis is still pending.
-- Active combined upgrade branch: `release/rebel-movie-hub-v4.0-unified`; its master plan is `docs/REBEL_MOVIE_HUB_V4_UNIFIED_PLAN.md`.
-- REBEL Trailer Studio v2 is implemented on that branch with curated poster discovery, category filters, title search, internal browser routing and PWA cache integration. Site-quality CI passed (run 47793931808); Pages deployment is pending merge.
+- REBEL Movie Hub v4.0 website batch is merged to `main` at `75dc1887f91dd1d4e7b5c8d672dea71cce596611`; its plan is `docs/REBEL_MOVIE_HUB_V4_UNIFIED_PLAN.md`.
+- Site-quality validation run `47794552242` and GitHub Pages build/deploy run `47794551023` passed. Trailer Studio v2, curated posters, filters/search, internal browser routing, and Movie Box/Zoryva PWA cache integration are deployed. Physical-device and browser playback checks remain pending.
 
 ## Latest batch integration — 2026-12-06
 
