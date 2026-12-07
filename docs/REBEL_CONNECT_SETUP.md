@@ -14,7 +14,7 @@ This version needs **no Firebase, Supabase, OTP, database or custom application 
 - The number is part of the public PeerJS ID; the signalling provider and connected peer can see it.
 - No OTP means anyone can claim another person's number. PeerJS ID collision is not identity verification.
 - PeerJS public cloud is still a third-party signalling server. This design removes our own backend, not all servers.
-- TURN is not configured. Direct WebRTC may fail on restrictive carrier/Wi-Fi NATs. Do not promise universal connectivity.
+- PeerJS applies its default public STUN/TURN ICE configuration. Some restrictive carrier/Wi-Fi NATs may still fail. TURN relays can see connection metadata and carry encrypted traffic; do not promise universal connectivity.
 - Contacts may persist locally; message bodies do not. No offline delivery.
 - Serve only over HTTPS or localhost; browsers require secure context for microphone/camera.
 - On Android, allow camera and microphone only when prompted by the official app/WebView.
