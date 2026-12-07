@@ -1,3 +1,14 @@
+## REALMS live-source audit and first fix (2026-12-08)
+
+- Working branch: `feature/realms-live-v1` (based on current `main`; production branch not changed).
+- Audited the REALMS hub, six realm catalogue definitions, realm detail renderer, mini-game route registry, 3D experience entry pages, PWA shell and project inventory.
+- Confirmed six realms and 20 core catalogue destinations. All 20 referenced HTML destinations exist in the repository: six Classic Arcade games, four Rebel City games, three Norse games, three Nightmare games, two Dragon Empire games and two Galaxy X games.
+- Confirmed three additional standalone experiences exist: `neon-drift.html`, `realm-ops.html`, and `rebel-city-3d.html`; they are separate from the 20 core catalogue destinations and should not be silently double-counted.
+- Found a heading renderer defect in `realms.js`: the first-word regex was over-escaped, so the intended accent span could fail to wrap the realm heading. Fixed it to use the whitespace matcher and bumped the script query version from v3 to v4 on both hub and detail pages.
+- Existing score persistence uses per-game localStorage keys (`rebel_realm_best_<game-key>`), plus separate keys for 3D experiences. Preserve these keys during future upgrades.
+- Existing standalone 3D pages load Three.js from jsDelivr at runtime; they require network access and WebGL. Their fallback messages exist, but physical Android and desktop checks are still required.
+- Validation scope so far is repository/source-level only. No claim of live-device visual testing, gameplay QA, or production deployment is made. Next: verify the working-branch diff and run available site-quality checks before opening a review.
+
 ## REBEL v3.6.0 remote featured catalogue — published (2026-12-07)
 
 - Branch: `feature/rebel-v3.6-remote-featured-catalogue`; versionCode 18 / versionName 3.6.0.
