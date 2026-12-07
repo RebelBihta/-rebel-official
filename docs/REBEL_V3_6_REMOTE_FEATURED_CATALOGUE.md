@@ -1,7 +1,7 @@
 # REBEL v3.6 — Remote Featured Catalogue
 
 Date: 2026-12-07  
-Status: implementation branch; CI and device validation pending  
+Status: merged and published; physical-device validation pending  
 Target Android release: versionName 3.6.0 / versionCode 18
 
 ## Goal
@@ -39,10 +39,10 @@ Create one remote-managed featured poster and official-trailer discovery source 
 
 ## Release gates
 
-- [ ] Site-quality validator checks feed schema, HTTPS poster URLs, allowed destinations, trailer queries and PWA cache entries.
-- [ ] Android release build passes for phone and TV package.
-- [ ] Main-branch release workflow publishes immutable `app-v3.6.0` asset and checksum.
-- [ ] Main-branch Pages deployment succeeds.
+- [x] Site-quality validator checks feed schema, HTTPS poster URLs, allowed destinations, trailer queries and PWA cache entries (PR run 47799547683; main run 47799753197).
+- [x] Android release build passes for phone and TV package (PR run 47799547736; main run 47799753219).
+- [x] Main-branch release workflow published immutable `app-v3.6.0` asset (751,325 bytes; SHA-256 `${digest}`).
+- [x] Main-branch Pages deployment run 47799752703 passed.
 - [ ] Test remote feed refresh, invalid-feed rejection, cached/offline fallback and updated poster cards on Android phone and Android TV.
 - [ ] Test Trailer Studio query prefill, categories, search, image fallback and inbuilt browser routing.
 - [ ] Test all seven themes and D-pad focus after remote catalogue replacement.
