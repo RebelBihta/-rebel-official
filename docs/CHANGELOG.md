@@ -11,7 +11,7 @@
 
 - Bumps Android versionCode to 15 / versionName 3.5.1; v3.5.0 and earlier release assets remain immutable.
 - Hardens dynamic phone and Android TV launcher-alias updates: package-manager/OEM launcher failures are logged and isolated instead of propagating into Activity startup or theme selection.
-- Updates app updater metadata and Mobile/TV download links to the versioned app-v3.5.1 release URL. PR #145 merged as `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android fresh-install build and site-quality checks passed on the PR head. Main-branch release publication must still be verified.
+- Updates app updater metadata and Mobile/TV download links to the versioned app-v3.5.1 release URL. PR #145 merged as `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android fresh-install build and site-quality checks passed on the PR head. Main-branch release published as `app-v3.5.1` (744,553-byte APK; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`).
 - Physical-device verification is still required. If the app continues to crash, capture the Android crash screen or Logcat stack trace to identify any unrelated startup fault.
 
 ## 2026-12-07 — Android v3.4.0 published
