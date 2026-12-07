@@ -73,6 +73,24 @@ jobs:
           gradle --no-daemon assembleRelease
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
+      - name: Read Android release version
+        id: version
+        run: |
+          VERSION_NAME=$(awk -F"'" '/versionName/ {print $2; exit}' android-app/app/build.gradle)
+          VERSION_CODE=$(awk '/versionCode/ {print $2; exit}' android-app/app/build.gradle)
+          test -n "$VERSION_NAME" && test -n "$VERSION_CODE"
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+      - name: Guard immutable release tag
+        if: github.ref == 'refs/heads/main'
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.name }}
+        run: |
+          TAG="app-v${RELEASE_VERSION}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${TAG}" >/dev/null 2>&1; then
+            echo "::error::Release ${TAG} already exists. Increment versionName and versionCode before publishing; existing releases are never overwritten."
+            exit 1
+          fi
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
@@ -80,36 +98,30 @@ jobs:
           path: android-app/dist/*.apk
           if-no-files-found: error
           retention-days: 30
-      - name: Publish signed latest APK
+      - name: Publish permanently signed versioned APK
         if: steps.signing.outputs.ready == 'true' && github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: app-latest
-          name: REBEL OFFICIAL Android - Latest
+          tag_name: app-v${{ steps.version.outputs.name }}
+          name: REBEL OFFICIAL Android v${{ steps.version.outputs.name }}
           target_commitish: main
           body: |
-            Latest permanently signed Android build of The REBEL Official app.
-            Download REBEL-OFFICIAL.apk and install it on your Android device.
+            Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
+            Permanently signed Android build. Install over the previous version to retain app data.
           files: android-app/dist/REBEL-OFFICIAL.apk
-          overwrite_files: true
+          overwrite_files: false
           make_latest: true
-      - name: Publish fresh-install APK to website downloads
+      - name: Publish fresh-install versioned APK
         if: steps.signing.outputs.ready != 'true' && github.ref == 'refs/heads/main'
-        run: |
-          # Sync the clean checkout before creating the generated APK file.
-          # Pulling after the copy makes Git report unstaged/untracked changes.
-          git pull --rebase origin main
-          mkdir -p downloads
-          cp android-app/dist/REBEL-OFFICIAL.apk downloads/REBEL-OFFICIAL-v3.2.0.apk
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add downloads/REBEL-OFFICIAL-v3.2.0.apk
-          git commit -m "release(android): publish fresh-install APK v3.2.0"
-          git push
-      - name: Block public release until permanent signing is configured
-        if: steps.signing.outputs.ready != 'true' && github.ref == 'refs/heads/main'
-        run: |
-          echo "## APK release not published" >> "$GITHUB_STEP_SUMMARY"
-          echo "Permanent Android signing secrets are missing. The APK was built as a CI artifact only; app-latest was not overwritten with a rotating signing key." >> "$GITHUB_STEP_SUMMARY"
-          echo "Configure the same permanent production keystore used by the installed app before publishing an in-place update." >> "$GITHUB_STEP_SUMMARY"
-
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: app-v${{ steps.version.outputs.name }}
+          name: REBEL OFFICIAL Android v${{ steps.version.outputs.name }}
+          target_commitish: main
+          body: |
+            Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
+            Fresh-install release. The production signing key is not configured, so this build uses a one-release signing key.
+            Uninstall an older REBEL OFFICIAL installation before installing this APK. Existing releases are retained and never overwritten.
+          files: android-app/dist/REBEL-OFFICIAL.apk
+          overwrite_files: false
+          make_latest: true
