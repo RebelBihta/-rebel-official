@@ -626,7 +626,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Scope: static source audit only; no claim of visual browser testing, PageSpeed/Lighthouse measurement, or physical Android testing.
 
 
-## 2026-12-07 — REBEL V15 premium mobile experience (merged pending)
+## 2026-12-07 — REBEL V15 premium mobile experience (merged + deployed)
+
+- PR #174 merged to `main` at `b30fafa37d0adda68b4e39d96e4b517fe9d570c9`.
+- Main Site Quality run 47878984952 passed; GitHub Pages deployment run 47878983054 passed.
+- Versioned source snapshot `THE-REBEL-OFFICIAL-V15-source-2026-12-07` uploaded successfully (artifact ID 16086536044).
+
 
 - Extends the shared device optimization layer with scrollable, safe-area-aware mobile navigation for long menus and horizontal navigation rails.
 - Improves touch ergonomics for arcade navigation and the fixed REBEL dock; adds safe-area-aware bottom spacing so page content is not hidden behind the dock on supported mobile browsers.
