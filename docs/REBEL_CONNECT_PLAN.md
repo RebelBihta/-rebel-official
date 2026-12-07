@@ -37,3 +37,8 @@ Status: **PeerJS client implementation added on development branch; provider ava
 7. Obtain an independent security/privacy review before inviting public users.
 
 Never label this implementation production-ready or independently audited until those gates pass.
+
+## Security hardening update
+- Incoming data channels and calls are now restricted to numbers explicitly saved in the recipient's local contacts; unknown callers are rejected rather than silently added.
+- This is an abuse-reduction allowlist only. It does not verify phone-number ownership or prevent a malicious peer from spoofing a saved number.
+- Re-test inbound chat/call behavior on two devices after adding each other's numbers to contacts. Keep the public-number identity warning visible.
