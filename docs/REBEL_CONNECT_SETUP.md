@@ -30,3 +30,6 @@ Run \`node scripts/validate-site.mjs\` and the Android CI/build workflow. Then t
 - PeerJS CDN/signalling outage: the app cannot connect until the external service is available.
 
 Do not add Firebase/Supabase credentials or claim verified phone ownership.
+
+## Incoming contact allowlist
+Before testing incoming chats or calls, each device must manually add the other person's full international phone number to its local contacts. Unknown incoming numbers are rejected. This is a local spam-reduction measure, not identity verification; confirm identity out-of-band before sharing private information.
