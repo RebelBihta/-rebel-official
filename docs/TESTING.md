@@ -187,14 +187,14 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Reproduce original reported crash and capture Logcat; CI does not prove a device crash root cause is fixed.
 
 
-## REBEL v3.6.0 remote featured catalogue — development
+## REBEL v3.6.0 remote featured catalogue — published
 
 - [x] Added shared `content/featured-posters.json` with schema `rebel-featured-catalogue-v1` and 11 curated entries.
 - [x] Added Android parser/fetcher with HTTPS-only feed, schema/field/destination validation, bounded response size and cached offline fallback.
 - [x] Wired mobile and Android TV poster rails to render fallback cards immediately and refresh from the shared catalogue.
 - [x] Wired Trailer Studio to load the same catalogue, preserve search/category filters and prefill title searches from `?q=`.
 - [x] Added PWA v67 precache entry and network-first refresh for the catalogue with offline cache fallback.
-- [ ] Site-quality validator and Android release CI for v3.6.0.
+- [x] PR Android build run 47799547736 and site-quality run 47799547683 passed; main Android build run 47799753219 and site-quality run 47799753197 passed.
 - [ ] Verify remote refresh, invalid-feed rejection and offline cache on real Android phone/TV.
 - [ ] Verify trailer query prefill, filters, image fallback, themes and D-pad focus on devices.
 - [ ] Original APK crash reproduction/Logcat remains NOT RUN.
