@@ -1,3 +1,13 @@
+## Android Mobile + Android TV cinematic refresh / unified themes — development (2026-12-07)
+
+- Branch: feature/rebel-mobile-tv-3d-live-theme-v1.
+- Shared native palette covers REBEL RED, ROYAL GOLD, CYBER NEON, MIDNIGHT, PURE LIGHT, EMERALD and LIQUID GLASS.
+- Mobile selection updates native shell, system bars, controls, home palette and active website theme hook.
+- TV MENU includes Theme Studio; TV dashboard reads and persists the same theme preference and updates hero/cards/focus treatment.
+- Mobile discovery rails load existing catalogue poster artwork asynchronously from the website's TMDB image CDN sources, with gradient fallback and 3D touch response.
+- TV cards receive stronger D-pad focus depth and perspective.
+- Status: development only; CI, PR, release, deployment and physical-device tests pending. Existing APK releases are unchanged.
+
 ## Website REBEL Browser v2 — development (2026-12-07)
 - Added validated custom/redirect URL routing through `rebel-browser.html?url=<encoded-https-url>`.
 - Shared bridge file: `rebel-browser-bridge.js`; links can opt in with `data-rebel-browser`, `data-rebel-redirect`, or `target="_rebel_browser"`. JavaScript API: `REBEL.openInBrowser(url)` / `REBEL.browserUrl(url)`.
