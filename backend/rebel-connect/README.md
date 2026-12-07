@@ -44,6 +44,7 @@ The deploy command is intentionally fail-closed. Do not enable remote deploy or 
 - `POST /v1/auth/recovery/verify`: consume one code atomically and issue a new session; rate-limited and returns generic invalid-credential errors.
 - `GET /v1/devices`, `DELETE /v1/devices/:id`: list/revoke devices and their active sessions.
 - `GET /v1/sessions`, `DELETE /v1/sessions/:id`: list/revoke individual sessions.
+- Sensitive account changes require a fresh passkey step-up ceremony bound to the active session and IP, valid for five minutes. A recovery-code-created session is treated as freshly authenticated.
 - Device labels are coarse platform labels derived from User-Agent; raw User-Agent strings are not stored.
 - Device/passkey associations are added by migration 0002. Recovery codes are not an email/SMS reset channel; users must keep them offline.
 - Current backend returns bearer session tokens in JSON; the client must hold them in memory only. Do not persist them to localStorage, IndexedDB, or cookies from JavaScript.
