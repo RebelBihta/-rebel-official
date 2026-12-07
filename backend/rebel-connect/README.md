@@ -1,0 +1,24 @@
+# REBEL CONNECT backend foundation
+
+This directory contains the Cloudflare Worker/D1 backend foundation. It is not deployed and must not be connected to the live website until authentication, authorization, E2EE integration and release gates in docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md pass.
+
+## Contents
+
+- migrations/0001_core.sql — initial relational schema.
+- The Worker source, Wrangler bindings, WebAuthn ceremony implementation and API tests will be added in Phase 1.
+
+## Local migration validation
+
+Requires Node.js and Wrangler/D1 local tooling. From the repository root:
+
+1. Install the pinned Wrangler development dependency once package configuration is added.
+2. Create a local D1 database using the local-only Wrangler environment.
+3. Apply migration 0001_core.sql.
+4. Run schema tests for foreign keys, uniqueness, allowed enum values, pagination indexes and cascade/restrict behavior.
+5. Never run the migration against production until a backup/restore drill and explicit deployment review have passed.
+
+The existing root wrangler.jsonc deploys the static site and is intentionally unchanged. The Connect API will have its own Wrangler configuration in this directory so it cannot accidentally publish the website root or alter Pages behavior.
+
+## Security invariant
+
+The messages table accepts opaque ciphertext envelopes only. Do not build a route that inserts plaintext text into payload_ciphertext. A crypto_version is mandatory so clients cannot silently downgrade to an unencrypted format. This schema is a data-model foundation, not proof that an E2EE protocol has been implemented.
