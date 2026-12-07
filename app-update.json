@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "3.3.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.3.0/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL V11: built-in HTTPS browser for Android mobile and Android TV, TV Browser shortcut and remote URL entry, improved D-pad section navigation, and TV player remote controls. Fresh install required because the production signing key is not configured.",
+  "versionCode": 10,
+  "versionName": "3.3.1",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.3.1/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.3.1: full-screen borderless Netflix-inspired mobile home and refreshed Android TV cinematic dashboard, alongside V11 browser and remote-navigation features. Fresh install required because the production signing key is not configured.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.3.0"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.3.1"
 }
