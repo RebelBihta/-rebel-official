@@ -18,6 +18,22 @@ else{
   }
  }catch(error){errors.push('Featured poster catalogue JSON is invalid: '+error.message)}
 }
+const liveTilesPath=path.join(root,'content','live-tiles.json');
+if(!fs.existsSync(liveTilesPath))errors.push('Missing shared live home tiles feed');
+else{
+ try{
+  const feed=JSON.parse(fs.readFileSync(liveTilesPath,'utf8'));
+  if(feed.schema!=='rebel-live-tiles-v1'||!Array.isArray(feed.items)||!feed.items.length||feed.items.length>12)errors.push('Live home tiles feed schema/items are invalid');
+  const allowedTiles=new Set(['movies.html','anime.html','gaming.html','arcade.html','music.html','live.html','realms.html','reels.html','community.html','photography.html','connect.html','quotes.html','trailers.html','series.html']);
+  for(const item of (feed.items||[])){
+   if(!item.title||item.title.length>32||!allowedTiles.has(item.destination)||typeof item.subtitle!=='string'||item.subtitle.length>70)errors.push('Live tile is missing valid title, subtitle or safe destination');
+   if(item.posterUrl&&!/^https:\/\//i.test(item.posterUrl))errors.push('Live tile artwork must use HTTPS');
+  }
+ }catch(error){errors.push('Live home tiles JSON is invalid: '+error.message)}
+}
+const nativeHome=fs.existsSync(path.join(root,'android-app/app/src/main/java/com/therebelofficial/app/RebelHomeView.kt'))?fs.readFileSync(path.join(root,'android-app/app/src/main/java/com/therebelofficial/app/RebelHomeView.kt'),'utf8'):'';
+const nativeTv=fs.existsSync(path.join(root,'android-app/app/src/main/java/com/therebelofficial/app/TvMainActivity.kt'))?fs.readFileSync(path.join(root,'android-app/app/src/main/java/com/therebelofficial/app/TvMainActivity.kt'),'utf8'):'';
+if(!nativeHome.includes('RebelLiveTiles.load')||!nativeTv.includes('RebelLiveTiles.load'))errors.push('Android phone and TV must both consume the live home tile feed');
 const trailersHtml=fs.existsSync(path.join(root,'trailers.html'))?fs.readFileSync(path.join(root,'trailers.html'),'utf8'):'';
 if(!trailersHtml.includes('rebel-trailer-studio.js?v=2'))errors.push('REBEL Trailer Studio v3.6 remote catalogue script is not loaded');
 
