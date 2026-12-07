@@ -125,7 +125,9 @@ class TvMainActivity : Activity() {
                 val artwork=ImageView(this@TvMainActivity).apply {
                     scaleType=ImageView.ScaleType.CENTER_CROP
                     layoutParams=LinearLayout.LayoutParams(-1,dp(132))
-                    loadTvPoster(item.image,this)
+                    background=GradientDrawable(GradientDrawable.Orientation.TL_BR,intArrayOf(palette.accentDeep,palette.surface))
+                    contentDescription=item.title + " poster"
+                    RebelPosterLoader.load(item.image,this)
                 }
                 addView(artwork)
                 addView(gap(8))
@@ -148,19 +150,6 @@ class TvMainActivity : Activity() {
             addView(row)
         })
         page.addView(gap(28))
-    }
-
-    private fun loadTvPoster(url:String,target:ImageView) {
-        Thread {
-            try {
-                val connection=java.net.URL(url).openConnection()
-                connection.connectTimeout=7000
-                connection.readTimeout=7000
-                connection.setRequestProperty("User-Agent","REBELAndroidTV/3.4.0")
-                val bitmap=connection.getInputStream().use { android.graphics.BitmapFactory.decodeStream(it) }
-                if(bitmap!=null) target.post { target.setImageBitmap(bitmap) }
-            } catch (_:Exception) { }
-        }.start()
     }
 
     private data class Card(val icon:String,val title:String,val sub:String,val url:String)
