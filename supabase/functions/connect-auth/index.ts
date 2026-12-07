@@ -48,6 +48,10 @@ Deno.serve(async req => {
     const action = String(body.action ?? "");
     let sessionId = "";
     if (action === "create_invite") {
+      const { data: openInvites, error: limitError } = await admin.from("connect_invites").select("id")
+        .eq("created_by", uid).gt("expires_at", new Date().toISOString()).limit(3);
+      if (limitError) throw limitError;
+      if ((openInvites ?? []).length >= 3) return json({ error: "You already have three active invites. Wait for them to expire." }, 429);
       const inviteCode = hex(crypto.getRandomValues(new Uint8Array(24)));
       const id = crypto.randomUUID();
       const { error } = await admin.from("connect_invites").insert({
