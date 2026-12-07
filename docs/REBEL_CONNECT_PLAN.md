@@ -17,7 +17,7 @@ Status: **PeerJS client implementation added on development branch; provider ava
 - The phone number is public in the PeerJS ID and is visible to the signalling provider and the peer. There is no number ownership verification; impersonation is possible.
 - No message content is intentionally persisted or sent to an application database. Contacts are stored in localStorage only.
 - No offline queue. Both users must be online.
-- TURN is not configured. Some NAT/firewall combinations may fail; adding a TURN service later would introduce a relay and possible cost/metadata processing.
+- PeerJS 1.5.4 supplies default public STUN and shared TURN endpoints. TURN may relay encrypted traffic and expose connection metadata to the relay operator; service availability and restrictive-network connectivity are not guaranteed. No separately managed TURN service is configured.
 
 ## Implemented client behavior
 - Activate own number, detect PeerJS ID collision, add/search contacts, best-effort online pings, direct connect, temporary chat, generic notifications, incoming/outgoing voice/video call, accept/reject/end, and stop local media tracks on teardown.
