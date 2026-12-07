@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL V16 shared premium surface system (development)
+
+- Introduces a shared progressive CSS layer for common cards, posters, tiles, buttons and form controls without flattening page-specific designs.
+- Adds consistent premium surface depth, accessible focus states, touch-friendly mobile behavior and reduced-motion safeguards.
+- Shared app.js loader injects the stylesheet across root and nested pages; PWA shell cache advances to rebel-official-v80-premium-surfaces and precaches the asset.
+- Validator now guards the shared stylesheet and cache version. Website-only; native app and REBEL CONNECT untouched.
+- Status: PR validation and Pages deployment pending; physical-device QA not claimed.
+
 ## 2026-12-07 — REBEL V13 homepage rendering and mobile optimization (merged)
 
 - Removes the homepage's unused Three.js CDN download, unused `hero3d.js` and unused `hero3d.css` reference; no `#hero3d` canvas exists in the homepage DOM.

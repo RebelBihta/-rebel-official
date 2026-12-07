@@ -1,0 +1,21 @@
+/* REBEL V16 — shared premium surface system.
+   Unify common cards and controls without flattening page-specific layouts. */
+:root{--rebel-v16-line:rgba(226,190,126,.2);--rebel-v16-line-hot:rgba(226,190,126,.48);--rebel-v16-panel:linear-gradient(145deg,rgba(25,24,29,.96),rgba(10,11,15,.98));--rebel-v16-shadow:0 16px 42px rgba(0,0,0,.28)}
+:where(.card,.social,.empty,.qod,.note,.feature-tile,.discover-grid a,.rui-card,.poster){-webkit-tap-highlight-color:transparent}
+:where(.card,.social,.empty,.qod,.note){border-color:var(--rebel-v16-line);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+:where(.card.item,.social,.discover-grid a,.rui-card,.feature-tile,.poster){transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background-color .22s ease}
+:where(.card.item,.social,.discover-grid a,.rui-card,.feature-tile,.poster):focus-visible{outline:2px solid #e2c58e;outline-offset:4px;border-color:var(--rebel-v16-line-hot)}
+:where(.card.item,.social,.discover-grid a,.rui-card,.feature-tile,.poster):hover{border-color:var(--rebel-v16-line-hot);box-shadow:var(--rebel-v16-shadow),0 0 24px rgba(190,37,57,.1)}
+.card.item{background:var(--rebel-v16-panel);overflow:hidden}
+.card.item>img,.card.item>.ratio{width:100%;border-radius:10px;overflow:hidden}
+.card.item>img{aspect-ratio:16/9;object-fit:cover;margin:0 0 18px}
+.card.item h3{letter-spacing:.01em}
+:where(button,.btn,.watch-btn,.info-btn,input,select,textarea){font-family:inherit}
+:where(button,.btn,.watch-btn,.info-btn){-webkit-appearance:none}
+:where(input,select,textarea){border-color:var(--rebel-v16-line);border-radius:10px}
+:where(input,select,textarea):focus-visible{outline:2px solid #e2c58e!important;outline-offset:2px!important;border-color:#e2c58e!important}
+:where(.btn,.watch-btn,.info-btn){border-radius:8px;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+:where(.btn,.watch-btn,.info-btn):focus-visible{outline:2px solid #f2d9a8;outline-offset:4px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){:where(.card.item,.social,.discover-grid a,.rui-card,.feature-tile,.poster):hover{transform:translateY(-4px)}:where(.btn,.watch-btn,.info-btn):hover{transform:translateY(-2px);filter:brightness(1.08)}}
+@media(max-width:760px){:where(.card,.social,.empty,.qod,.note){border-radius:12px}.card.item{padding:clamp(16px,4vw,22px)}:where(.card.item,.social,.discover-grid a,.rui-card,.feature-tile,.poster):hover{transform:none;box-shadow:0 10px 26px rgba(0,0,0,.22)}}
+@media(prefers-reduced-motion:reduce){:where(.card.item,.social,.discover-grid a,.rui-card,.feature-tile,.poster,.btn,.watch-btn,.info-btn){transition:none!important}}

@@ -1,3 +1,12 @@
+## 2026-12-07 — REBEL V16 shared premium surface system (PR validation pending)
+
+- Adds rebel-v16-premium.css as a shared, progressive visual layer for common cards, poster tiles, buttons, forms and focus states; it preserves existing page-specific layouts and feature styles.
+- Loads the stylesheet through the shared app.js shell so nested pages receive the same treatment without editing every HTML page.
+- Adds restrained premium border/shadow/hover states, consistent rounded surfaces, accessible keyboard focus, mobile-safe hover behavior and reduced-motion safeguards.
+- Advances PWA shell cache to rebel-official-v80-premium-surfaces and precaches the new CSS.
+- Updates validation to require the V16 shared stylesheet and current cache key.
+- Website-only change. No SEO metadata, page destinations, content feeds, native Android source or REBEL CONNECT behavior changed. Automated validation and Pages deployment are pending; no physical-device visual test or PageSpeed score is claimed.
+
 ## 2026-12-07 — REBEL V13 homepage rendering and mobile optimization (merged)
 
 - PR #171 merged to `main` at `7612e2f54e2ea2e66622523c9a6872654b8f39f7`; Site Quality validation passed in run 47875155283.

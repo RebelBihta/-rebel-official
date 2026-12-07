@@ -18,6 +18,13 @@
     deviceCss.href = '/-rebel-official/device-optimization.css?v=2';
     D.head.appendChild(deviceCss);
   }
+  if (!hasAsset('link[href*="rebel-v16-premium.css"]')) {
+    var premiumCss = D.createElement('link');
+    premiumCss.id = 'rebel-v16-premium-styles';
+    premiumCss.rel = 'stylesheet';
+    premiumCss.href = '/-rebel-official/rebel-v16-premium.css?v=1';
+    D.head.appendChild(premiumCss);
+  }
   if (!hasAsset('script[src*="device-optimization.js"]')) {
     var deviceJs = D.createElement('script');
     deviceJs.id = 'rebel-device-script';
