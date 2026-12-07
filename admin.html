@@ -1,28 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#081321"><meta name="robots" content="noindex,nofollow"><title>REBEL Admin Console</title>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#08090c"><meta name="robots" content="noindex,nofollow">
+<title>REBEL Admin Dashboard</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#153d67,transparent 42%),#081321;color:#edf5ff;font:14px system-ui}main{width:min(900px,calc(100% - 28px));margin:auto;padding:25px 0 60px}h1{font-size:clamp(25px,6vw,42px);margin:0;letter-spacing:-1px}h1 span{color:#53adff}p{color:#9bb0c7;line-height:1.6}.panel{padding:18px;margin:15px 0;border:1px solid #294866;border-radius:12px;background:#0d1c2e}label{display:block;margin:12px 0 6px;color:#a9c9e9;font-size:11px;font-weight:800;letter-spacing:.1em}input,textarea{width:100%;padding:12px;border:1px solid #345574;border-radius:7px;background:#091728;color:#fff;font:inherit}textarea{min-height:300px;font:12px/1.5 ui-monospace,monospace;resize:vertical}button,a{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #3b6590;border-radius:7px;background:#153a5e;color:#fff;font-weight:800;text-decoration:none;cursor:pointer}button.primary{background:linear-gradient(120deg,#1687ff,#0753a2);border-color:#399bff}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}#status{display:none;padding:12px;border-radius:7px;background:#122b45;color:#b9ddff;margin-top:12px;overflow-wrap:anywhere}.warning{border-left:3px solid #e6b85e;padding:10px 12px;background:#281f13;color:#e7d2a7;font-size:12px}.muted{font-size:11px;color:#829bb5}@media(max-width:600px){.panel{padding:14px}}
-</style><link rel="stylesheet" href="theme-studio.css?v=9"></head><body><main>
-<header><h1>REBEL <span>ADMIN</span></h1><p>Private publishing console · Movie source manifest</p><div class="actions"><a href="source-studio.html">← Source Studio</a><a href="creator-studio.html">Creator Studio →</a></div></header>
-<section class="panel"><div class="warning"><b>Account security:</b> Sign in with the allowlisted GitHub account. Sessions expire after four hours and remain in this tab's memory only. The GitHub token and OAuth secret never enter this page.</div>
-<label>CLOUDFLARE WORKER API URL</label><input id="endpoint" type="url" placeholder="https://rebel-admin.YOUR-SUBDOMAIN.workers.dev" autocomplete="url">
-<div class="actions"><button class="primary" id="login">SIGN IN WITH GITHUB</button><button id="check">CHECK SESSION</button><button id="logout">SIGN OUT</button><button id="health">CHECK API</button></div><p id="identity" class="muted">Not signed in.</p></section>
-<section class="panel"><label>MOVIE-SOURCES.JSON</label><textarea id="manifest" spellcheck="false" placeholder='{"version":1,"movies":{}}'></textarea><div class="actions"><button id="load">LOAD LIVE MANIFEST</button><button id="import">IMPORT JSON</button><button id="download">DOWNLOAD JSON</button><button class="primary" id="publish">PUBLISH TO WEBSITE</button></div><input id="file" type="file" accept=".json,application/json" hidden><div id="status"></div><p class="muted">Publishing creates a timestamped backup in .rebel-backups/ before updating movie-sources.json. Only direct HTTPS MP4/HLS sources and HTTPS VTT subtitles are accepted.</p></section>
-</main><script>
+:root{color-scheme:dark;--bg:#08090c;--panel:#11151d;--line:#293241;--muted:#9aa6b8;--red:#f04452;--gold:#d8bd83;--blue:#1687ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#30151c 0,transparent 38%),radial-gradient(ellipse at 0 25%,#10243b 0,transparent 35%),var(--bg);color:#f5f6fa;font:14px system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(1100px,calc(100% - 28px));margin:auto;padding:24px 0 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.brand small,.eyebrow{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}.brand h1{font-size:clamp(27px,6vw,44px);letter-spacing:-1.5px;margin:4px 0}.brand h1 span{color:var(--red)}p{color:var(--muted);line-height:1.55}
+.panel,.tile{border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#141a24,#0c1017);padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.tile{display:block;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.tile:hover{border-color:#a77d55;transform:translateY(-2px)}.tile b{display:block;font-size:15px;margin:8px 0 4px}.tile p{font-size:12px;margin:0}.tile .symbol{font-size:22px}
+h2{font-size:17px;margin:0 0 8px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px}.stat{padding:12px;border:1px solid #ffffff18;border-radius:9px;background:#090d14}.stat strong{display:block;font-size:24px;color:#fff}.stat span{font-size:9px;letter-spacing:1.2px;color:var(--muted);font-weight:900}
+label{display:block;margin:12px 0 6px;color:#b7c6d9;font-size:10px;font-weight:900;letter-spacing:1.2px}
+input,textarea{width:100%;padding:12px;border:1px solid #344258;border-radius:8px;background:#080d15;color:#fff;font:inherit}textarea{min-height:240px;font:12px/1.5 ui-monospace,monospace;resize:vertical}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #42536a;border-radius:8px;background:#182435;color:#fff;font-weight:800;text-decoration:none;cursor:pointer;font-size:12px}
+button.primary,.btn.primary{background:linear-gradient(120deg,#e33c4c,#941f2d);border-color:#f05b67}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions>*{flex:0 0 auto}
+#status,.notice{padding:12px;border-radius:8px;background:#101e30;color:#b9ddff;margin-top:12px;overflow-wrap:anywhere;font-size:12px}
+.notice{background:#211b12;color:#e8d6ad;border-left:3px solid var(--gold)}
+.muted{font-size:11px;color:#8291a6}.identity{font-size:12px;color:#b8c7d8}
+.status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d49c43;margin-right:7px}
+.status-dot.ok{background:#42c88b}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){main{width:calc(100% - 20px);padding-top:17px}.grid{grid-template-columns:1fr}.panel{padding:14px}.brand h1{font-size:31px}.actions>*{flex:1 1 auto}}
+</style>
+<link rel="stylesheet" href="theme-studio.css?v=9">
+</head>
+<body><main>
+<header>
+ <div class="brand"><small>THE REBEL OFFICIAL · PRIVATE CONTROL ROOM</small><h1>REBEL <span>ADMIN</span></h1><p style="margin:0">One dashboard for your website, creator content and publishing.</p></div>
+ <a class="btn" href="index.html">← VIEW WEBSITE</a>
+</header>
+
+<section class="grid" aria-label="Admin tools">
+ <a class="tile" href="creator-studio.html"><span class="symbol">✍️</span><b>Creator Studio</b><p>Create, edit and publish Quotes, Attitude Shayari and Music posts.</p></a>
+ <a class="tile" href="source-studio.html"><span class="symbol">🎬</span><b>Movie Source Studio</b><p>Manage authorised movie playback sources and subtitles.</p></a>
+ <a class="tile" href="arcade.html"><span class="symbol">🎮</span><b>REBEL Arcade</b><p>Open the gaming section and check the public experience.</p></a>
+ <a class="tile" href="music.html"><span class="symbol">♫</span><b>Music Page</b><p>Preview the public music section.</p></a>
+ <a class="tile" href="quotes.html"><span class="symbol">✦</span><b>Quotes & Shayari</b><p>Preview published quote and Shayari content.</p></a>
+ <a class="tile" href="README.md"><span class="symbol">📚</span><b>Project Guide</b><p>Website documentation, setup notes and project structure.</p></a>
+</section>
+
+<section class="panel">
+ <div class="section-head"><div><div class="eyebrow">01 / ACCOUNT SECURITY</div><h2>Cloudflare Worker Connection</h2></div><span class="muted"><span class="status-dot" id="api-dot"></span><span id="api-state">Not checked</span></span></div>
+ <div class="notice"><b>Security:</b> Sign in only with the allowlisted GitHub account. Sessions expire after four hours and stay in this tab's memory. Never paste a GitHub token or OAuth secret into this page.</div>
+ <label for="endpoint">CLOUDFLARE WORKER API URL</label><input id="endpoint" type="url" inputmode="url" placeholder="https://rebel-admin.YOUR-SUBDOMAIN.workers.dev" autocomplete="url">
+ <div class="actions"><button class="primary" id="login">SIGN IN WITH GITHUB</button><button id="check">CHECK SESSION</button><button id="logout">SIGN OUT</button><button id="health">TEST CONNECTION</button></div>
+ <p id="identity" class="identity">Not signed in.</p><div id="status" hidden></div>
+</section>
+
+<section class="panel" style="margin-top:14px">
+ <div class="section-head"><div><div class="eyebrow">02 / LIVE WEBSITE CONTENT</div><h2>Published Content Overview</h2></div><button id="refresh-content">REFRESH COUNTS</button></div>
+ <p class="muted">Read-only overview of the public feed. Use Creator Studio to add, edit, remove, draft and publish content.</p>
+ <div class="stats">
+  <div class="stat"><strong id="count-total">—</strong><span>TOTAL POSTS</span></div>
+  <div class="stat"><strong id="count-quotes">—</strong><span>QUOTES</span></div>
+  <div class="stat"><strong id="count-shayari">—</strong><span>SHAYARI</span></div>
+  <div class="stat"><strong id="count-music">—</strong><span>MUSIC</span></div>
+ </div>
+ <div class="actions"><a class="btn primary" href="creator-studio.html">OPEN CONTENT MANAGER</a><a class="btn" href="quotes.html">VIEW PUBLIC CONTENT</a></div>
+ <p class="muted" id="feed-updated">Feed has not been checked yet.</p>
+</section>
+
+<section class="panel" style="margin-top:14px">
+ <div class="eyebrow">03 / MOVIE SOURCE PUBLISHING</div><h2>Movie Sources Manifest</h2>
+ <p class="muted">Load or publish movie-sources.json. A timestamped backup is created before every update.</p>
+ <label for="manifest">MOVIE-SOURCES.JSON</label><textarea id="manifest" spellcheck="false" placeholder='{"version":1,"movies":{}}'></textarea>
+ <div class="actions"><button id="load">LOAD LIVE MANIFEST</button><button id="import">IMPORT JSON</button><button id="download">DOWNLOAD JSON</button><button class="primary" id="publish">PUBLISH TO WEBSITE</button></div>
+ <input id="file" type="file" accept=".json,application/json" hidden>
+ <p class="muted">Only direct HTTPS MP4/HLS sources and HTTPS VTT subtitles are accepted. Previous backups are retained in .rebel-backups/.</p>
+</section>
+
+<footer class="muted" style="padding:20px 4px">THE REBEL OFFICIAL · Admin Console · Keep your Worker secrets private.</footer>
+</main>
+<script>
 (()=>{'use strict';const $=id=>document.getElementById(id);let session='',busy=false;
 function endpoint(){const value=$('endpoint').value.trim().replace(/\/$/,'');if(!/^https:\/\/[^/]+$/i.test(value))throw Error('Enter your HTTPS Worker base URL.');return value}
-function status(value){$('status').style.display='block';$('status').textContent=value}
+function status(value){$('status').hidden=false;$('status').textContent=value}
 function saveEndpoint(){const value=endpoint();localStorage.setItem('rebel_admin_worker_url_v2',value);return value}
-function readSession(){const match=location.hash.match(/(?:^#|&)rebel_session=([^&]+)/);if(match){session=decodeURIComponent(match[1]);history.replaceState(null,'',location.pathname+location.search);}}
+function readSession(){const match=location.hash.match(/(?:^#|&)rebel_session=([^&]+)/);if(match){session=decodeURIComponent(match[1]);history.replaceState(null,'',location.pathname+location.search)}}
 async function call(path,method='GET',body){if(busy)throw Error('Please wait for the current request.');if(!session)throw Error('Sign in with GitHub first.');busy=true;try{const r=await fetch(endpoint()+path,{method,headers:{authorization:'Bearer '+session,'x-rebel-request':'1',...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});const d=await r.json().catch(()=>({error:'Invalid API response'}));if(!r.ok)throw Error(d.error||'Request failed ('+r.status+')');return d}finally{busy=false}}
-$('login').onclick=()=>{try{const base=saveEndpoint();location.href=base+'/auth/login?return_to=admin.html'}catch(e){status(e.message)}};
+$('login').onclick=()=>{try{location.href=saveEndpoint()+'/auth/login?return_to=admin.html'}catch(e){status(e.message)}};
 $('check').onclick=async()=>{try{const d=await call('/api/auth/me');$('identity').textContent='Signed in as @'+d.login+' · session expires in about 4 hours.';status('Session verified.')}catch(e){session='';$('identity').textContent='Not signed in.';status(e.message)}};
-$('logout').onclick=async()=>{try{if(session)await call('/api/logout','POST',{});}catch(e){status('Server sign-out could not be confirmed: '+e.message)}finally{session='';$('identity').textContent='Signed out. Sign in again to continue.';status('Session cleared from this tab.');}};
-$('health').onclick=async()=>{try{const r=await fetch(endpoint()+'/api/health',{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'API unavailable');status('API online: '+d.service)}catch(e){status(e.message)}};
+$('logout').onclick=async()=>{try{if(session)await call('/api/logout','POST',{});}catch(e){status('Server sign-out could not be confirmed: '+e.message)}finally{session='';$('identity').textContent='Signed out. Sign in again to continue.';status('Session cleared from this tab.')}};
+$('health').onclick=async()=>{try{const r=await fetch(endpoint()+'/api/health',{cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'API unavailable');$('api-dot').classList.add('ok');$('api-state').textContent='Online';status('API online: '+d.service)}catch(e){$('api-dot').classList.remove('ok');$('api-state').textContent='Unavailable';status(e.message)}};
 $('load').onclick=async()=>{try{const d=await call('/api/manifest');$('manifest').value=JSON.stringify(d,null,2);status('Live manifest loaded.')}catch(e){status(e.message)}};
 $('publish').onclick=async()=>{if(!confirm('Publish this manifest to the live website? A backup will be created first.'))return;try{const d=await call('/api/publish','POST',JSON.parse($('manifest').value));status(d.message+' Commit: '+(d.commit||'pending')+' Backup: '+d.backup)}catch(e){status(e.message)}};
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{$('manifest').value=JSON.stringify(JSON.parse(await f.text()),null,2);status('JSON imported.')}catch(_){status('Invalid JSON file.')}};
 $('download').onclick=()=>{try{const b=new Blob([JSON.stringify(JSON.parse($('manifest').value),null,2)+'\n'],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='movie-sources.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){status('JSON error: '+e.message)}};
+async function refreshFeed(){const button=$('refresh-content');button.disabled=true;try{const r=await fetch('content/rebel-content.json?admin='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Feed request failed ('+r.status+')');const data=await r.json(),items=Array.isArray(data)?data:data.items;if(!Array.isArray(items))throw Error('Feed format is invalid');const count=t=>items.filter(x=>x.type===t).length;$('count-total').textContent=items.length;$('count-quotes').textContent=count('quote');$('count-shayari').textContent=count('shayari');$('count-music').textContent=count('music');$('feed-updated').textContent='Feed loaded successfully · '+(data.generated_at||'Last update not specified');}catch(e){$('feed-updated').textContent='Could not load public feed: '+e.message}finally{button.disabled=false}}
+$('refresh-content').onclick=refreshFeed;
 try{$('endpoint').value=localStorage.getItem('rebel_admin_worker_url_v2')||'';readSession();if(session)$('check').click()}catch(e){status(e.message)}
+refreshFeed();
 })();
-</script><script src="theme-studio.js?v=8" defer></script></body></html>
+</script>
+<script src="theme-studio.js?v=10" defer></script>
+</body></html>
