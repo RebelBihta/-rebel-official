@@ -856,3 +856,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added an all-HTML-page audit to Site Quality CI for responsive metadata, SEO metadata, duplicate CSS/JS includes, image alt attributes, and local references.
 - Moved the REBEL TV player recovery/Back-handling validation before the validator's final pass/fail gate so failures are enforced.
 - No website feature, native Android source, REBEL CONNECT behavior, or historical release backup was intentionally changed.
+
+
+## 2026-12-07 — REBEL V15 premium mobile experience
+
+- Adds consistent mobile navigation overflow handling, horizontal rail touch scrolling, minimum navigation touch targets and safe-area-aware dock spacing.
+- Improves Movie Hub action wrapping and Series filter sizing on narrow screens.
+- Updates the shared device CSS version and PWA shell cache to `rebel-official-v79-mobile-premium`.
+- Preserves page-specific design, content, navigation destinations, Android TV behavior and reduced-motion support. Physical device/browser visual QA remains outstanding.
