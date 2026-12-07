@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL CONNECT PeerJS rebuild (development)
+
+- Replaced the Firebase OTP + Supabase prototype with PeerJS 1.5.4 cloud signalling and WebRTC peer connections.
+- Added public mobile-number PeerJS identity, contacts/search, local contact storage, best-effort presence, temporary text chat, voice/video calling, incoming-call accept/reject, generic notifications and media cleanup.
+- No OTP, Firebase, Supabase, custom application backend, message database, chat archive or offline delivery. Phone number is visible in the public PeerJS ID; ownership is not verified and impersonation is possible.
+- Website + Android phone app only; Android TV excluded. Android WebView camera/mic permissions are limited to the trusted HTTPS website origin.
+- PWA cache advanced to v70. TURN is not configured; restrictive NATs may fail. CI, APK build and two-device tests remain pending.
+
 ## 2026-12-07 — REBEL CONNECT peer transport (development)
 
 - Added one-to-one WebRTC DataChannel chat and voice/video media transport, with no server-side message archive or local history.
