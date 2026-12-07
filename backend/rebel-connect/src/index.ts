@@ -147,7 +147,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     });
     const challengeId = crypto.randomUUID();
     await saveChallenge(env, challengeId, {
-      challenge: options.challenge, flow: "registration", userId, username, displayName, webauthnUserId,
+      challenge: options.challenge, flow: "registration", userId, username, displayName, webauthnUserId, ip: getIp(request),
       expiresAt: Date.now() + 5 * 60 * 1000,
     });
     return json({ challengeId, options }, 200, origin);
@@ -158,7 +158,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const body = await parseBody(request);
     if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object") return json({ error: "Invalid request." }, 400, origin);
     const saved = await takeChallenge(env, body.challengeId);
-    if (!saved || saved.flow !== "registration" || typeof saved.challenge !== "string" || typeof saved.userId !== "string" || typeof saved.username !== "string" || typeof saved.displayName !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
+    if (!saved || saved.flow !== "registration" || saved.ip !== getIp(request) || typeof saved.challenge !== "string" || typeof saved.userId !== "string" || typeof saved.username !== "string" || typeof saved.displayName !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
     try {
       const verification = await verifyRegistrationResponse({
         response: body.response as never,
@@ -211,7 +211,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (!session) return json({ error: "Authentication required." }, 401, origin);
     if (!(await consumeRate(env, getIp(request), "reauth-verify", 10, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
     const body = await parseBody(request);
-    if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object" || typeof (body.response as Record<string, unknown>).id !== "string") return json({ error: "Invalid request." }, 400, origin);
+    if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object" || typeof (body.response as Record<string, unknown>).id !== "string" || ((body.response as Record<string, unknown>).id as string).length > 2048) return json({ error: "Invalid request." }, 400, origin);
     const saved = await takeChallenge(env, body.challengeId);
     if (!saved || saved.flow !== "reauthentication" || saved.userId !== session.user_id || saved.sessionId !== session.session_id || saved.ip !== getIp(request) || typeof saved.challenge !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
     const credentialId = (body.response as Record<string, unknown>).id as string;
