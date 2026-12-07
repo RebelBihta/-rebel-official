@@ -16,11 +16,33 @@
 <h1>CHOOSE YOUR <span>REBEL EXPERIENCE.</span></h1>
 <p class="intro">Choose the version for your device. The Android TV edition opens a dedicated big-screen dashboard with remote-friendly navigation. The Android package includes the mobile and TV launcher experiences.</p>
 <div class="platforms">
-<article class="platform" id="android-mobile"><div class="tag">FOR PHONES & TABLETS</div><h2>ANDROID MOBILE</h2><p>Designed for Android phones and tablets with touch navigation, mobile dashboard, search, downloads and the REBEL entertainment experience.</p><a class="download" href="https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk">↓ DOWNLOAD ANDROID APP</a><div class="small">Android APK · v3.6.0 · Free · Fresh install</div></article>
-<article class="platform" id="android-tv"><div class="tag">FOR ANDROID TV & GOOGLE TV</div><h2>ANDROID TV / GOOGLE TV</h2><p>Dedicated cinematic TV home with featured movie poster rail, 3D focus cards, shared seven-theme styling, D-pad navigation, OK select, Back, Menu shortcuts and media remote key support.</p><a class="download" href="https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk">↓ DOWNLOAD ANDROID TV APP</a><div class="small">Universal Android APK · v3.6.0 · Includes the dedicated Android TV / Google TV launcher and mobile launcher.</div></article>
+<article class="platform" id="android-mobile"><div class="tag">FOR PHONES & TABLETS</div><h2>ANDROID MOBILE</h2><p>Designed for Android phones and tablets with touch navigation, mobile dashboard, search, downloads and the REBEL entertainment experience.</p><a class="download" href="https://github.com/RebelBihta/-rebel-official/releases/latest/download/REBEL-OFFICIAL.apk">↓ DOWNLOAD ANDROID APP</a><div class="small">Android APK · <span class="latest-version">Latest release</span> · Free</div></article>
+<article class="platform" id="android-tv"><div class="tag">FOR ANDROID TV & GOOGLE TV</div><h2>ANDROID TV / GOOGLE TV</h2><p>Dedicated cinematic TV home with featured movie poster rail, 3D focus cards, shared seven-theme styling, D-pad navigation, OK select, Back, Menu shortcuts and media remote key support.</p><a class="download" href="https://github.com/RebelBihta/-rebel-official/releases/latest/download/REBEL-OFFICIAL.apk">↓ DOWNLOAD ANDROID TV APP</a><div class="small">Universal Android APK · <span class="latest-version">Latest release</span> · Includes the dedicated Android TV / Google TV launcher and mobile launcher.</div></article>
 </div>
-<div class="notice"><b>IMPORTANT — FRESH INSTALL REQUIRED FOR V3.5.3</b><br>This APK is signed with a one-time fresh-install key because the permanent production signing key is not configured yet. If an older REBEL app is already installed, uninstall it before installing this build. Future in-place updates require configuring and preserving the permanent signing key.</div>
+<div class="notice" id="release-notice"><b>INSTALLATION NOTE</b><br>Download the latest official release. If the release notes say “Fresh-install release”, uninstall the older REBEL app before installing. If it is permanently signed, you can install it over the existing app.</div>
 <div class="steps"><div class="step"><b>01 · CHOOSE DEVICE</b><span>Select Android Mobile or Android TV / Google TV above.</span></div><div class="step"><b>02 · DOWNLOAD APK</b><span>Download the official APK after the matching build is published.</span></div><div class="step"><b>03 · INSTALL</b><span>Open the APK and follow Android's installation prompts.</span></div></div>
 </section></div></main>
+<script>
+(async function(){
+  const versionNodes=document.querySelectorAll(".latest-version");
+  const notice=document.getElementById("release-notice");
+  try {
+    const response=await fetch("https://api.github.com/repos/RebelBihta/-rebel-official/releases/latest",{headers:{Accept:"application/vnd.github+json"},cache:"no-store"});
+    if(!response.ok) throw new Error("Release metadata unavailable");
+    const release=await response.json();
+    const version=(release.tag_name||"").replace(/^app-v/,"");
+    versionNodes.forEach(node=>node.textContent=version ? "v"+version : "Latest release");
+    const body=release.body||"";
+    const fresh=/fresh-install release|one-release signing key/i.test(body);
+    const date=release.published_at ? new Date(release.published_at).toLocaleDateString() : "";
+    notice.innerHTML=fresh
+      ? "<b>FRESH INSTALL REQUIRED · "+(version?"v"+version:"LATEST BUILD")+"</b><br>This release uses a one-release signing key. Uninstall the older REBEL app before installing this APK. Your app data may be removed when uninstalling."
+      : "<b>UPDATE AVAILABLE · "+(version?"v"+version:"LATEST BUILD")+"</b><br>This release uses the permanent signing key. Install it over the existing REBEL app to update.";
+    if(date) notice.innerHTML += "<br><span style=\"opacity:.8\">Published: "+date+"</span>";
+  } catch (_) {
+    versionNodes.forEach(node=>node.textContent="Latest release");
+  }
+})();
+</script>
 <footer>© THE REBEL OFFICIAL · <a href="index.html">Back to website</a></footer><script src="theme-studio.js?v=10" defer></script>
 </body></html>
