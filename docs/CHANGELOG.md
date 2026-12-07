@@ -1,3 +1,11 @@
+
+
+## 2026-12-07 — Android v3.7.0 released and in-app update enabled
+
+- Published immutable GitHub release `app-v3.7.0` with `REBEL-OFFICIAL.apk`.
+- Release workflow completed successfully: permanent production signing configuration, APK build, signer identity verification against the configured permanent key, immutable tag guard, and release publication all passed.
+- Updated root `app-update.json` to versionCode 21 / versionName 3.7.0, using the verified v3.7.0 APK URL and in-place update mode. Existing v3.6.2 and older releases remain unchanged.
+- Site/Pages deployment for the live tile feed and app-update manifest is now the final verification step. Physical Android phone and Android TV testing remains outstanding.
 ## 2026-12-07 — Android v3.7.0 premium native UI + live content (release candidate)
 
 - Adds a shared `content/live-tiles.json` feed for Android phone and Android TV home destinations, with HTTPS fetch, strict schema and local-destination allow-list validation, last-valid-feed caching and built-in fallback tiles.
