@@ -525,3 +525,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - New interface files: `connect.html`, `connect.css`, `connect.js`; privacy notice: `REBEL_CONNECT_PRIVACY.html`; full architecture/security gates: `docs/REBEL_CONNECT_PLAN.md`.
 - Added main navigation link, sitemap entries and PWA shell cache v67.
 - Current status is UI foundation only. Backend, OTP, encrypted messaging, WebRTC calls, provider setup and physical-device tests are pending. Controls remain disabled; do not claim a live service.
+
+
+### REBEL CONNECT backend bootstrap update
+- Added Firebase phone OTP client flow in `connect.js`; `connect-config.js` is a public-only placeholder template. Auth persistence is set to NONE; no chat history is stored.
+- Added `supabase/functions/connect-auth/index.ts` to verify Firebase ID tokens and mint scoped short-lived Supabase Realtime JWTs. Server secrets belong only in Supabase Edge Function secrets.
+- Added migration `supabase/migrations/202612070001_rebel_connect_ephemeral.sql` for one-time invite hashes and short-lived two-member session metadata with private Realtime Broadcast RLS. No message table.
+- Follow `docs/REBEL_CONNECT_SETUP.md` for project setup and deployment. Current code is not live until user configures Firebase/Supabase. Message transport and WebRTC calls are still pending; do not enable UI controls prematurely.
