@@ -375,6 +375,8 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 The all-page audit is executed in GitHub Actions as part of Site Quality. It checks static HTML source and local file references; it does not emulate mobile browsers or replace manual checks on Android. Review warning output and remediate only confirmed defects, preserving page-specific designs and features.
 
 
-## REBEL V15 mobile layer
+## REBEL V15 mobile layer (merged + deployed)
+
+PR #174 is merged to `main` at `b30fafa37d0adda68b4e39d96e4b517fe9d570c9`. Site Quality run 47878984952 and GitHub Pages deployment run 47878983054 passed. V15 source snapshot artifact is available from the Site Quality workflow run.
 
 The shared `device-optimization.css?v=2` adds mobile navigation scroll containment, safe-area handling, horizontal rail ergonomics, and dock/content spacing. It is loaded through the shared `app.js` fallback and precached by the PWA shell under `rebel-official-v79-mobile-premium`. The Android TV navigation script and page-specific styles remain in place. This is a CSS-level responsive enhancement; it does not claim visual browser or physical-device testing.
