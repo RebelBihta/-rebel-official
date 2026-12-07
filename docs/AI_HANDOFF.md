@@ -451,3 +451,9 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - The app's Back action walks browsing history before returning to native home. Non-web intents (tel/mailto/sms/geo) may open their matching Android apps; HTTP and unsupported schemes are blocked.
 - No extra browser engine or paid dependency was added. Websites can still refuse WebView embedding or require provider sign-in; this does not bypass DRM or site restrictions.
 - Android CI and physical-device verification are pending.
+
+
+## 2026-12-07 — REBEL TV browser controls
+- Android TV now exposes a dedicated BROWSER launcher on the dashboard and in the MENU shortcut list.
+- Remote-friendly URL dialog accepts a domain or full HTTPS URL, normalizes bare domains to HTTPS, validates the host and opens in the embedded WebView. Reload is available from the dialog.
+- Existing Back behavior traverses WebView history then returns to TV Home. Real remote testing remains pending; do not claim vendor-wide compatibility before testing.
