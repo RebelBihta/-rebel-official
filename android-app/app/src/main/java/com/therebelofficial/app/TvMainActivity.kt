@@ -33,6 +33,7 @@ class TvMainActivity : Activity() {
         super.onCreate(savedInstanceState)
         themeId = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
         palette = RebelThemePalette.from(themeId)
+        RebelLauncherTheme.apply(this, themeId)
         requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         window.statusBarColor = dark
         window.navigationBarColor = dark
@@ -266,6 +267,7 @@ class TvMainActivity : Activity() {
                 themeId = ids[which]
                 prefs.edit().putString("rebel_theme", themeId).apply()
                 palette = RebelThemePalette.from(themeId)
+                RebelLauncherTheme.apply(this, themeId)
                 root.removeView(home)
                 home = dashboard()
                 root.addView(home, 0, FrameLayout.LayoutParams(-1,-1))
