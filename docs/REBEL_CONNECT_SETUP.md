@@ -38,3 +38,10 @@ Before testing incoming chats or calls, each device must manually add the other 
 ## Backend migration status
 
 The existing live PeerJS client remains the active implementation while the Cloudflare backend is built and tested. The approved architecture and free-tier/security limits are documented in docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md. Do not enter production credentials into the repository, do not switch the live client to an unconfigured API, and do not treat schema creation as a deployed backend. Passkey authentication, authorization tests and a reviewed E2EE protocol are mandatory before persistent messages are enabled.
+
+
+## Quick usability updates
+- After activating your PeerJS ID, use **Copy My Connect ID** to copy the phone-number ID, or **Share My ID** to open the Android/browser share sheet with the Connect page link and ID.
+- **Reconnect Signal** becomes available if PeerJS signalling disconnects; automatic retry remains enabled as well.
+- These actions are optional and user-triggered. The ID is still your full international phone number; share only with trusted people. No phone ownership verification is added.
+- These controls do not add offline delivery, persistent history or a new backend. The current live transport remains PeerJS/WebRTC.
