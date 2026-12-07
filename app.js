@@ -2,13 +2,49 @@
   'use strict';
   var C = window.SITE || {}, D = document;
   /* Android APK update notices are handled inside the native app, not on the website. */
-  /* Load the shared in-site browser redirect bridge. */
-  if (!D.getElementById('rebel-browser-bridge')) { var browserBridge = D.createElement('script'); browserBridge.id = 'rebel-browser-bridge'; browserBridge.src = '/-rebel-official/rebel-browser-bridge.js?v=2'; browserBridge.defer = true; D.head.appendChild(browserBridge); }
-  /* Load the shared visitor Theme Studio on every page using the core app shell. */
-  if (!D.getElementById('rebel-device-styles')) { var deviceCss = D.createElement('link'); deviceCss.id = 'rebel-device-styles'; deviceCss.rel = 'stylesheet'; deviceCss.href = 'device-optimization.css?v=1'; D.head.appendChild(deviceCss); }
-  if (!D.getElementById('rebel-device-script')) { var deviceJs = D.createElement('script'); deviceJs.id = 'rebel-device-script'; deviceJs.src = 'device-optimization.js?v=3'; deviceJs.defer = true; D.head.appendChild(deviceJs); }
-  if (!D.getElementById('rebel-theme-styles')) { var themeCss = D.createElement('link'); themeCss.id = 'rebel-theme-styles'; themeCss.rel = 'stylesheet'; themeCss.href = 'theme-studio.css?v=6'; D.head.appendChild(themeCss); }
-  if (!D.getElementById('rebel-theme-script')) { var themeJs = D.createElement('script'); themeJs.id = 'rebel-theme-script'; themeJs.src = 'theme-studio.js?v=6'; themeJs.defer = true; D.head.appendChild(themeJs); }
+  /* Use repository-root URLs so shared assets also resolve from nested pages. */
+  function hasAsset(selector) { return !!D.querySelector(selector); }
+  if (!hasAsset('script[src*="rebel-browser-bridge.js"]')) {
+    var browserBridge = D.createElement('script');
+    browserBridge.id = 'rebel-browser-bridge';
+    browserBridge.src = '/-rebel-official/rebel-browser-bridge.js?v=2';
+    browserBridge.defer = true;
+    D.head.appendChild(browserBridge);
+  }
+  if (!hasAsset('link[href*="device-optimization.css"]')) {
+    var deviceCss = D.createElement('link');
+    deviceCss.id = 'rebel-device-styles';
+    deviceCss.rel = 'stylesheet';
+    deviceCss.href = '/-rebel-official/device-optimization.css?v=1';
+    D.head.appendChild(deviceCss);
+  }
+  if (!hasAsset('script[src*="device-optimization.js"]')) {
+    var deviceJs = D.createElement('script');
+    deviceJs.id = 'rebel-device-script';
+    deviceJs.src = '/-rebel-official/device-optimization.js?v=3';
+    deviceJs.defer = true;
+    D.head.appendChild(deviceJs);
+  }
+  /* Some pages include Theme Studio explicitly. Wait until parsing finishes before
+     adding a fallback, preventing a second Theme Studio instance on those pages. */
+  function ensureThemeAssets() {
+    if (!hasAsset('link[href*="theme-studio.css"]')) {
+      var themeCss = D.createElement('link');
+      themeCss.id = 'rebel-theme-styles';
+      themeCss.rel = 'stylesheet';
+      themeCss.href = '/-rebel-official/theme-studio.css?v=9';
+      D.head.appendChild(themeCss);
+    }
+    if (!hasAsset('script[src*="theme-studio.js"]')) {
+      var themeJs = D.createElement('script');
+      themeJs.id = 'rebel-theme-script';
+      themeJs.src = '/-rebel-official/theme-studio.js?v=10';
+      themeJs.defer = true;
+      D.head.appendChild(themeJs);
+    }
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', ensureThemeAssets, { once: true });
+  else ensureThemeAssets();
   D.documentElement.classList.add('js');
   if (C.showSetupHints === false) D.documentElement.classList.add('nohints');
   function q(s) { return D.querySelector(s); }
