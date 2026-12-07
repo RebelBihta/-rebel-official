@@ -1,11 +1,11 @@
-## 2026-12-07 — Android v3.5.3 shared poster loader (development)
+## 2026-12-07 — Android v3.5.3 shared poster loader (published)
 
 - Adds shared `RebelPosterLoader.kt` for Android mobile and Android TV dashboard artwork.
 - Uses a bounded three-thread worker pool and 10% memory LRU cache to avoid one unbounded thread per poster and repeat network downloads.
 - Restricts remote images to HTTPS; follows normal redirects; checks response status, image MIME type and 12 MB response limit; applies connect/read timeouts; decodes sampled RGB_565 thumbnails.
 - Adds content descriptions and theme-colored fallback surfaces when artwork is missing or remote image requests fail.
-- Bumps versionCode 17 / versionName 3.5.3; updates updater manifest and Android download page to the future immutable `app-v3.5.3` asset.
-- Status: development branch; CI, release and physical phone/TV validation pending. v3.5.2 and earlier release assets remain immutable.
+- Bumps versionCode 17 / versionName 3.5.3; updates updater manifest and Android download page to immutable published `app-v3.5.3` asset.
+- Status: merged PR #150; main Android run 47797452948, site-quality run 47797452734 and Pages deployment run 47797449970 passed. Release asset size 746,429 bytes; SHA-256 `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`. Physical phone/TV validation remains pending. v3.5.2 and earlier release assets remain immutable.
 
 ## 2026-12-07 — Android v3.5.2 complete native theme palette (development)
 

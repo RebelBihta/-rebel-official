@@ -172,3 +172,16 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [x] Added sampled RGB_565 decoding, response status/MIME/size checks, timeouts, safe redirect handling and themed fallback surfaces.
 - [ ] Android CI release build and website quality validation.
 - [ ] Test first-load, cache-hit, offline/failing-image fallback, scrolling and memory behavior on Android phone and Android TV.
+
+
+## Android v3.5.3 shared poster loader release evidence — 2026-12-07
+
+- [x] PR #150 Android build run 47797219407 passed.
+- [x] PR #150 site-quality run 47797219374 passed.
+- [x] PR #150 merged to main at `8e9e8101e84f5a9f5accf10f11a6e8448dd9b13a`.
+- [x] Main Android release build run 47797452948 passed.
+- [x] Main site-quality run 47797452734 passed.
+- [x] GitHub Pages deployment run 47797449970 passed.
+- [x] Immutable release `app-v3.5.3` published; APK size 746,429 bytes; SHA-256 `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`.
+- [ ] Physical Android phone/TV cold poster load, warm cache, offline fallback, scrolling and memory checks.
+- [ ] Reproduce original reported crash and capture Logcat; CI does not prove a device crash root cause is fixed.

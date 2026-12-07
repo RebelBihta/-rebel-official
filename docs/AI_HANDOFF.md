@@ -7,7 +7,7 @@ Last repository inspection/update: 2026-12-07.
 ## Latest verified update — 2026-12-07
 
 - Android crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; main Android CI and site quality passed (runs 47792121341 and 47792121403).
-- Android v3.5.2 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.2/REBEL-OFFICIAL.apk; SHA-256 `253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e` (745,097 bytes). Permanent signing is not configured; back up data before uninstalling an older build.
+- Android v3.5.3 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.3/REBEL-OFFICIAL.apk; SHA-256 `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d` (746,429 bytes). Permanent signing is not configured; back up data before uninstalling an older build.
 - PR #146 merged as `75dc1887f91dd1d4e7b5c8d672dea71cce596611`. Site-quality validation run 47794552242 and GitHub Pages build/deploy run 47794551023 both passed.
 - Deployed Movie Hub batch includes Trailer Studio v2, curated poster catalogue, category/search filters, official YouTube trailer discovery, internal browser bridge routing, duplicate-search fix, Movie Box/Zoryva/Hindi cinema PWA cache integration and escaped-newline markup corrections.
 - Poster data is curated static metadata, not a live TMDB API. Trailer buttons route to official YouTube search results, not an embedded guaranteed player. Real-device visual/playback verification remains pending.
@@ -28,12 +28,12 @@ Last repository inspection/update: 2026-12-07.
 - v3.5.3 candidate branch `perf/rebel-v3.5.3-shared-poster-cache`, versionCode 17, introduces a shared HTTPS-only cached poster loader for mobile and TV. CI and device verification pending.
 - Do not claim device-level crash is fixed without physical reproduction and Logcat.
 
-## Android v3.5.3 shared poster loader — development
+## Android v3.5.3 shared poster loader — published
 
 - Branch: `perf/rebel-v3.5.3-shared-poster-cache`; versionCode 17 / versionName 3.5.3.
 - Adds shared HTTPS-only poster loading for mobile and TV with a bounded three-thread executor, LRU bitmap cache, sampled RGB_565 decode, timeouts, response/MIME/size checks and themed fallback surfaces.
 - Replaces one-thread-per-image downloads in `RebelHomeView.kt` and `TvMainActivity.kt`.
-- CI, merge and physical phone/TV verification pending. v3.5.2 remains the current published release.
+- PR #150 merged at `8e9e8101e84f5a9f5accf10f11a6e8448dd9b13a`; Android run 47797452948, site-quality run 47797452734 and Pages deployment run 47797449970 passed. Release `app-v3.5.3` published with SHA-256 `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`. Physical phone/TV verification remains pending.
 
 ## 1. Identity and constraints
 

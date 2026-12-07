@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-07.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.5.3` (versionCode 17; development branch pending CI/merge)
+- Version in `android-app/app/build.gradle`: `3.5.3` (versionCode 17; published)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,10 +32,10 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- The current development branch targets versionCode 17 / versionName 3.5.3. The last published release is versionCode 16 / versionName 3.5.2.
-- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.2/REBEL-OFFICIAL.apk
-- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2
-- GitHub reports APK size 745,097 bytes and digest `sha256:253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`.
+- Current published release: versionCode 17 / versionName 3.5.3.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.3/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.3
+- GitHub reports APK size 746,429 bytes and digest `sha256:147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
@@ -59,11 +59,11 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 - The launcher, status/navigation bars, progress indicator, favourites control, home palette and WebView theme integration remain connected to the same theme preference.
 - Published as `app-v3.5.2`; versionCode 16. APK digest: `sha256:253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`. Fresh-install only while permanent signing is unavailable.
 
-## v3.5.3 shared poster loader — development
+## v3.5.3 shared poster loader — published
 
 - Adds `RebelPosterLoader.kt`, shared by mobile and TV dashboards. It restricts remote artwork to HTTPS, uses a bounded three-thread executor, 10% memory LRU cache, sampled RGB_565 decoding, response/content-type/size checks, timeouts and safe themed placeholders on failure.
 - Replaces one-thread-per-poster downloads in `RebelHomeView` and `TvMainActivity`; versionCode 17 / versionName 3.5.3.
-- CI and physical device validation are pending.
+- Main Android workflow 47797452948, site-quality workflow 47797452734 and Pages deployment 47797449970 passed for merge commit `8e9e8101e84f5a9f5accf10f11a6e8448dd9b13a`. Release `app-v3.5.3` is published; APK SHA-256: `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`. Physical device validation remains pending.
 
 ## Build
 
