@@ -76,7 +76,7 @@
     auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
     supabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
       auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-      realtime: { params: { eventsPer second: 5 } }
+      realtime: { params: { eventsPerSecond: 5 } }
     });
     if ($('send-otp')) $('send-otp').disabled = false;
     status('Ready · phone verification configured');
