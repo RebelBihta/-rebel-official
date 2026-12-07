@@ -548,3 +548,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added a visible BROWSER shortcut on the Android TV home dashboard and a Browser / Open URL option in the TV remote MENU.
 - URL entry dialog supports remote text input, accepts bare domains by adding HTTPS, validates the HTTPS host, and provides Open/Reload actions. The existing WebView handles the page and redirect chain in-app.
 - D-pad behavior relies on native Android focus/dialog controls; test on physical Android TV / Google TV remotes before release.
+
+
+## 2026-12-07 — Android built-in browser video fullscreen orientation (v3.3.3 candidate)
+- In the mobile app's embedded WebView, entering a website video fullscreen requests sensor-landscape orientation so the device rotates horizontally for playback.
+- Exiting video fullscreen or using the app Back action restores the exact previous requested orientation and the app's immersive system UI.
+- Scope is the mobile built-in browser only; Android TV's dedicated landscape activity is unchanged. Sites that do not expose HTML5/WebView fullscreen controls cannot trigger this behavior.
+- Version candidate: Android versionCode 12 / versionName 3.3.3. CI and physical-device verification are pending; no release is published by this change alone.
