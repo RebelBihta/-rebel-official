@@ -106,3 +106,5 @@ body{background:#080c11;color:#f3f6fa}
 .account-hint{font-size:10px;line-height:1.55;color:#9ba8b5;margin:5px 0 14px}
 .account-actions button:disabled{opacity:.42;cursor:not-allowed}
 @media(max-width:760px){.account-actions{gap:8px}.account-actions button{min-height:42px;font-size:10px}}
+
+.call-actions #clear-chat-history{width:auto;min-width:48px;padding:0 9px;font-size:8px;letter-spacing:.08em;color:#ff9aa4;border-color:#68404a}.call-actions #clear-chat-history:hover{background:#3a1b24}
