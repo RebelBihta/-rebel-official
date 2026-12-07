@@ -1,3 +1,11 @@
+## REBEL V13 homepage rendering notes (implementation branch)
+
+- The homepage no longer downloads the unused Three.js CDN bundle: the current homepage contains no `#hero3d` canvas, and the old loader returned immediately without using the library.
+- The duplicate generic reveal script is not loaded on the homepage; the existing V17 reveal system remains.
+- `banner.jpg` is preloaded as the hero background.
+- `home-performance.css` applies native offscreen rendering to below-fold sections and reduces expensive transforms/backdrop effects on touch-sized screens while respecting reduced-motion preferences.
+- PWA shell cache: `rebel-official-v78-home-rendering`.
+
 ## REBEL V12 shared asset loading notes (merged)
 
 - Shared assets injected by `app.js` use absolute GitHub Pages project paths (for example `/-rebel-official/device-optimization.js`) so nested pages do not resolve them relative to their own folders.
