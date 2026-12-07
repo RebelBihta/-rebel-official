@@ -3,10 +3,12 @@ import { DatabaseSync } from "node:sqlite";
 
 const migration1 = readFileSync(new URL("../migrations/0001_core.sql", import.meta.url), "utf8");
 const migration2 = readFileSync(new URL("../migrations/0002_device_credentials.sql", import.meta.url), "utf8");
+const migration3 = readFileSync(new URL("../migrations/0003_session_step_up.sql", import.meta.url), "utf8");
 const db = new DatabaseSync(":memory:");
 db.exec("PRAGMA foreign_keys = ON");
 db.exec(migration1);
 db.exec(migration2);
+db.exec(migration3);
 
 const expected = [
   "users", "passkey_credentials", "recovery_codes", "devices", "sessions",
@@ -30,6 +32,8 @@ db.prepare("INSERT INTO conversation_members (conversation_id,user_id,role,joine
 db.prepare("INSERT INTO messages (id,conversation_id,sender_id,client_message_id,payload_ciphertext,payload_nonce,crypto_version,created_at) VALUES (?,?,?,?,?,?,?,?)")
   .run("message-test-1", "conversation-test-1", "user-test-1", "client-test-1", new Uint8Array([9, 8, 7]), new Uint8Array(12), "test-envelope-v1", now);
 
+const sessionColumns = new Set(db.prepare("PRAGMA table_info(sessions)").all().map((row) => row.name));
+if (!sessionColumns.has("reauthenticated_at")) throw new Error("Session step-up migration was not applied");
 const deviceId = "device-test-1";
 db.prepare("INSERT INTO devices (id,user_id,label,platform,credential_id,created_at,last_seen_at) VALUES (?,?,?,?,?,?,?)")
   .run(deviceId, "user-test-1", "Test Android", "android", "credential-test-1", now, now);
