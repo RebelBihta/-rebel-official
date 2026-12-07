@@ -740,6 +740,7 @@ class MainActivity : Activity() {
 
     private fun applyNativeTheme(theme: String) {
         val palette = RebelThemePalette.from(theme)
+        RebelLauncherTheme.apply(this, theme)
         window.statusBarColor = palette.background
         window.navigationBarColor = palette.background
         window.decorView.systemUiVisibility = if (theme == "pure-light") View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else immersiveFlags()
