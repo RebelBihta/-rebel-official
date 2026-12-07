@@ -17,8 +17,11 @@ import android.widget.*
 
 class TvMainActivity : Activity() {
     private val base = "https://rebelbihta.github.io/-rebel-official/"
-    private val dark = Color.rgb(7,8,11)
-    private val red = Color.rgb(226,29,48)
+    private val prefs by lazy { getSharedPreferences("rebel_app_v2", MODE_PRIVATE) }
+    private var themeId = "rebel-red"
+    private var palette = RebelThemePalette.from(themeId)
+    private val dark get() = palette.background
+    private val red get() = palette.accent
     private lateinit var root: FrameLayout
     private lateinit var home: ScrollView
     private lateinit var web: WebView
@@ -28,6 +31,8 @@ class TvMainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        themeId = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
+        palette = RebelThemePalette.from(themeId)
         requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         window.statusBarColor = dark
         window.navigationBarColor = dark
@@ -65,16 +70,17 @@ class TvMainActivity : Activity() {
         page.addView(header); page.addView(gap(26))
         val hero = LinearLayout(this).apply {
             orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(28),dp(24),dp(28),dp(24))
-            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(0xff5a101d.toInt(),0xff21131a.toInt(),0xff101116.toInt()))
+            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(palette.heroStart,palette.heroMiddle,palette.surface))
         }
         val copy=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL
-            addView(label("THE ENTERTAINMENT UNIVERSE",12,0xffff6978.toInt(),true))
+            addView(label("THE ENTERTAINMENT UNIVERSE",12,palette.accent,true))
             addView(gap(9)); addView(label("ONE APP. ENDLESS WORLDS.",30,Color.WHITE,true))
-            addView(gap(7)); addView(label("Movies  •  Music  •  Gaming  •  Anime  •  Creator experiences",15,0xffc1c3ca.toInt(),false))
+            addView(gap(7)); addView(label("Movies  •  Music  •  Gaming  •  Anime  •  Creator experiences",15,palette.muted,false))
         }
         hero.addView(copy,LinearLayout.LayoutParams(0,-2,1f))
         hero.addView(tvButton("EXPLORE NOW   ›") { open("explore.html") },LinearLayout.LayoutParams(dp(210),dp(62)))
-        page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(28))
+        page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(24))
+        posterRail(page)
         rail(page,"DISCOVER","Choose a destination", listOf(
             Card("🎬","REBEL CINEMA","Movies & collections","movies.html"),Card("♫","MUSIC","Listen & discover","music.html"),
             Card("🎮","GAMING","Games & worlds","gaming.html"),Card("▣","ARCADE","Play instantly","arcade.html"),
@@ -91,6 +97,71 @@ class TvMainActivity : Activity() {
         return scroll
     }
 
+    private data class TvPoster(val title:String,val image:String,val url:String)
+
+    private fun posterRail(page:LinearLayout) {
+        page.addView(label("LIVE POSTERS  •  FEATURED PICKS",19,Color.WHITE,true))
+        page.addView(gap(5))
+        page.addView(label("Real catalogue artwork • Select a poster to explore",11,palette.muted,false))
+        page.addView(gap(12))
+        val posters = listOf(
+            TvPoster("AVENGERS: DOOMSDAY","https://image.tmdb.org/t/p/w500/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg","movies.html"),
+            TvPoster("THE ODYSSEY","https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg","movies.html"),
+            TvPoster("SUNRISE ON THE REAPING","https://image.tmdb.org/t/p/w500/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg","movies.html"),
+            TvPoster("SPIDER-MAN: BRAND NEW DAY","https://image.tmdb.org/t/p/w500/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg","movies.html"),
+            TvPoster("DUNE: PART THREE","https://image.tmdb.org/t/p/w500/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg","trailers.html")
+        )
+        val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+        posters.forEach { item ->
+            val card=LinearLayout(this).apply {
+                orientation=LinearLayout.VERTICAL
+                setPadding(dp(8),dp(8),dp(8),dp(10))
+                background=focusBg(false)
+                isFocusable=true
+                isFocusableInTouchMode=true
+                elevation=dp(4).toFloat()
+                cameraDistance=dp(1100).toFloat()
+                val artwork=ImageView(this@TvMainActivity).apply {
+                    scaleType=ImageView.ScaleType.CENTER_CROP
+                    layoutParams=LinearLayout.LayoutParams(-1,dp(132))
+                    loadTvPoster(item.image,this)
+                }
+                addView(artwork)
+                addView(gap(8))
+                addView(label(item.title,11,Color.WHITE,true))
+                setOnFocusChangeListener { v,focused ->
+                    v.background=focusBg(focused)
+                    v.scaleX=if(focused)1.07f else 1f
+                    v.scaleY=if(focused)1.07f else 1f
+                    v.elevation=if(focused)dp(20).toFloat() else dp(4).toFloat()
+                    v.rotationY=if(focused)-1.5f else 0f
+                }
+                setOnClickListener { open(item.url) }
+            }
+            row.addView(card,LinearLayout.LayoutParams(dp(174),dp(190)).apply { rightMargin=dp(14) })
+        }
+        page.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled=false
+            clipToPadding=false
+            overScrollMode=View.OVER_SCROLL_NEVER
+            addView(row)
+        })
+        page.addView(gap(28))
+    }
+
+    private fun loadTvPoster(url:String,target:ImageView) {
+        Thread {
+            try {
+                val connection=java.net.URL(url).openConnection()
+                connection.connectTimeout=7000
+                connection.readTimeout=7000
+                connection.setRequestProperty("User-Agent","REBELAndroidTV/3.4.0")
+                val bitmap=connection.getInputStream().use { android.graphics.BitmapFactory.decodeStream(it) }
+                if(bitmap!=null) target.post { target.setImageBitmap(bitmap) }
+            } catch (_:Exception) { }
+        }.start()
+    }
+
     private data class Card(val icon:String,val title:String,val sub:String,val url:String)
     private fun rail(page:LinearLayout,title:String,sub:String,cards:List<Card>) {
         page.addView(label(title,18,Color.WHITE,true)); page.addView(gap(4)); page.addView(label(sub,12,0xff9297a3.toInt(),false)); page.addView(gap(12))
@@ -100,9 +171,9 @@ class TvMainActivity : Activity() {
                 orientation=LinearLayout.VERTICAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(18),dp(14),dp(14),dp(12))
                 background=focusBg(false); isFocusable=true; isFocusableInTouchMode=true
                 contentDescription=c.title+". "+c.sub
-                addView(label(c.icon,27,0xffff6575.toInt(),true)); addView(gap(8))
-                addView(label(c.title,15,Color.WHITE,true)); addView(gap(4)); addView(label(c.sub,11,0xffaeb2bc.toInt(),false))
-                setOnFocusChangeListener { v,f -> v.background=focusBg(f); v.scaleX=if(f)1.045f else 1f; v.scaleY=if(f)1.045f else 1f; v.elevation=if(f)dp(12).toFloat() else 0f }
+                addView(label(c.icon,27,palette.accent,true)); addView(gap(8))
+                addView(label(c.title,15,Color.WHITE,true)); addView(gap(4)); addView(label(c.sub,11,palette.muted,false))
+                setOnFocusChangeListener { v,f -> v.background=focusBg(f); v.scaleX=if(f)1.07f else 1f; v.scaleY=if(f)1.07f else 1f; v.elevation=if(f)dp(18).toFloat() else dp(3).toFloat(); v.rotationY=if(f)-1.5f else 0f }
                 setOnClickListener { open(c.url) }
             }
             row.addView(tile,LinearLayout.LayoutParams(dp(205),dp(126)).apply { rightMargin=dp(14) })
@@ -138,7 +209,12 @@ class TvMainActivity : Activity() {
                     else -> return true
                 }
             }
-            override fun onPageFinished(view:WebView?,url:String?) { inWeb=true; web.requestFocus() }
+            override fun onPageFinished(view:WebView?,url:String?) {
+                inWeb=true
+                val safeTheme=themeId.replace(Regex("[^a-z-]"),"")
+                web.evaluateJavascript("try{localStorage.setItem('rebelThemeChoiceV1','$safeTheme');document.documentElement.setAttribute('data-rebel-theme','$safeTheme');if(window.RebelTheme)window.RebelTheme.apply('$safeTheme',localStorage.getItem('rebelGlassAccentV1')||'red');}catch(e){}",null)
+                web.requestFocus()
+            }
         }
     }
 
@@ -177,10 +253,33 @@ class TvMainActivity : Activity() {
         dialog.show()
     }
     private fun menu() {
-        AlertDialog.Builder(this).setTitle("REBEL TV MENU").setItems(arrayOf("Home","Browser / Open URL","Search","Movies","Music","Gaming","Arcade","Anime","Exit")){_,i->
-            when(i){0->showHome();1->browser();2->search();3->open("movies.html");4->open("music.html");5->open("gaming.html");6->open("arcade.html");7->open("anime.html");8->finish()}
+        AlertDialog.Builder(this).setTitle("REBEL TV MENU").setItems(arrayOf("Home","Browser / Open URL","Search","Movies","Music","Gaming","Arcade","Anime","Theme Studio","Exit")){_,i->
+            when(i){0->showHome();1->browser();2->search();3->open("movies.html");4->open("music.html");5->open("gaming.html");6->open("arcade.html");7->open("anime.html");8->showThemeChooser();9->finish()}
         }.show()
     }
+    private fun showThemeChooser() {
+        val ids = arrayOf("rebel-red","royal-gold","cyber-neon","midnight","pure-light","emerald","liquid-glass")
+        val names = arrayOf("REBEL RED","ROYAL GOLD","CYBER NEON","MIDNIGHT","PURE LIGHT","EMERALD","LIQUID GLASS")
+        val checked = ids.indexOf(themeId).coerceAtLeast(0)
+        AlertDialog.Builder(this).setTitle("REBEL TV THEME STUDIO")
+            .setSingleChoiceItems(names, checked) { dialog, which ->
+                themeId = ids[which]
+                prefs.edit().putString("rebel_theme", themeId).apply()
+                palette = RebelThemePalette.from(themeId)
+                root.removeView(home)
+                home = dashboard()
+                root.addView(home, 0, FrameLayout.LayoutParams(-1,-1))
+                window.statusBarColor = palette.background
+                window.navigationBarColor = palette.background
+                if (inWeb) {
+                    val safeTheme = themeId.replace(Regex("[^a-z-]"), "")
+                    web.evaluateJavascript("try{localStorage.setItem('rebelThemeChoiceV1','$safeTheme');document.documentElement.setAttribute('data-rebel-theme','$safeTheme');if(window.RebelTheme)window.RebelTheme.apply('$safeTheme',localStorage.getItem('rebelGlassAccentV1')||'red');}catch(e){}", null)
+                }
+                dialog.dismiss()
+                home.post { firstFocusable(home)?.requestFocus() }
+            }.setNegativeButton("CLOSE", null).show()
+    }
+
     private fun mediaToggle() {
         if(inWeb)web.evaluateJavascript("(function(){var m=document.querySelector('video,audio');if(!m)return false;if(m.paused){m.play();return true;}m.pause();return true;})()"){if(it=="false")Toast.makeText(this,"No active media player",Toast.LENGTH_SHORT).show()}
     }
@@ -206,7 +305,7 @@ class TvMainActivity : Activity() {
         setOnFocusChangeListener{v,f->v.background=focusBg(f);v.scaleX=if(f)1.04f else 1f;v.scaleY=if(f)1.04f else 1f}
         setOnClickListener{action()}
     }
-    private fun focusBg(f:Boolean)=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, if(f) intArrayOf(0xff5b1722.toInt(),0xff35141c.toInt()) else intArrayOf(0xff191b22.toInt(),0xff111318.toInt())).apply { cornerRadius=dp(5).toFloat() }
+    private fun focusBg(f:Boolean)=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, if(f) intArrayOf(palette.accentDeep,palette.accent) else intArrayOf(palette.surface,dark)).apply { cornerRadius=dp(9).toFloat() }
     private fun shape(c:Int)=GradientDrawable().apply{setColor(c);cornerRadius=dp(18).toFloat()}
     private fun label(s:String,size:Int,color:Int,bold:Boolean)=TextView(this).apply{text=s;textSize=size.toFloat();setTextColor(color);typeface=if(bold)Typeface.DEFAULT_BOLD else Typeface.DEFAULT}
     private fun gap(h:Int)=View(this).apply{layoutParams=LinearLayout.LayoutParams(1,dp(h))}

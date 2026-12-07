@@ -1,3 +1,13 @@
+## 2026-12-07 — REBEL Android + Android TV cinematic 3D / live-poster / unified theme batch (development)
+
+- Added a shared native palette for all seven themes; Mobile and TV read/write the same saved rebel_theme preference.
+- Mobile theme application updates native system bars, shell, toolbar, navigation, progress indicator, favourites control, rebuilt home palette and active WebView theme integration.
+- Android TV remote MENU now includes Theme Studio; selection persists, rebuilds the dashboard and updates hero, cards and D-pad focus surfaces.
+- Mobile discovery rails load catalogue artwork from the same TMDB image CDN sources already used by the website, asynchronously with gradient fallback. Cards gain elevation and touch-depth animation.
+- Android TV now has a dedicated horizontal live-poster rail using the existing movie catalogue artwork; cards gain stronger focus scale, elevation and perspective while retaining remote navigation.
+- Existing browser, player, downloads, favourites and destinations are retained. No scraping, proxying or DRM bypass.
+- Status: development branch only; CI, PR, release, deployment and physical phone/TV verification pending. Existing releases remain immutable.
+
 ## 2026-12-07 — Android v3.3.2 immersive streaming shell correction
 
 - Corrected the mobile app shell so the redesigned home screen is truly edge-to-edge: legacy top toolbar and bottom navigation are hidden while the native streaming home is visible.

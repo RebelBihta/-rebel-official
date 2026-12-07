@@ -20,10 +20,11 @@ class RebelHomeView(
     lastTitle: String?,
     private val theme: String
 ) : ScrollView(context) {
-    private val bg = 0xff08090c.toInt()
-    private val white = Color.WHITE
-    private val muted = 0xffa6a9b2.toInt()
-    private val red = 0xffe12635.toInt()
+    private val palette = RebelThemePalette.from(theme)
+    private val bg = palette.background
+    private val white = palette.foreground
+    private val muted = palette.muted
+    private val red = palette.accent
 
     init {
         setBackgroundColor(bg)
@@ -66,7 +67,7 @@ class RebelHomeView(
             setPadding(dp(23), dp(30), dp(23), dp(24))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
-                intArrayOf(0xff60101c.toInt(), 0xff291019.toInt(), 0xff101116.toInt(), bg)
+                intArrayOf(palette.heroStart, palette.heroMiddle, palette.surface, bg)
             )
             minimumHeight = dp(300)
         }
@@ -109,10 +110,10 @@ class RebelHomeView(
 
         page.addView(sectionTitle("EXPLORE REBEL", "Find your next favourite"))
         posterRail(listOf(
-            Poster("CINEMA", "Movies & blockbusters", "movies.html", 0xff55131f.toInt()),
-            Poster("SERIES", "Binge-worthy worlds", "series.html", 0xff25354b.toInt()),
-            Poster("ANIME", "Enter another universe", "anime.html", 0xff38254d.toInt()),
-            Poster("TRAILERS", "First look, big screen", "trailers.html", 0xff4a321e.toInt())
+            Poster("CINEMA", "Movies & blockbusters", "movies.html", 0xff55131f.toInt(), "https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg"),
+            Poster("SERIES", "Binge-worthy worlds", "movies.html#series", 0xff25354b.toInt(), "https://image.tmdb.org/t/p/w500/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg"),
+            Poster("ANIME", "Enter another universe", "anime.html", 0xff38254d.toInt(), "https://image.tmdb.org/t/p/w500/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg"),
+            Poster("TRAILERS", "First look, big screen", "trailers.html", 0xff4a321e.toInt(), "https://image.tmdb.org/t/p/w500/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg")
         )).also { page.addView(it) }
         page.addView(space(22))
 
@@ -150,7 +151,7 @@ class RebelHomeView(
         })
     }
 
-    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int)
+    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int, val imageUrl: String? = null)
 
     private fun posterRail(items: List<Poster>): View {
         val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
@@ -161,12 +162,27 @@ class RebelHomeView(
                 setPadding(dp(13), dp(13), dp(11), dp(13))
                 background = GradientDrawable(
                     GradientDrawable.Orientation.TL_BR,
-                    intArrayOf(item.color, 0xff101116.toInt())
+                    intArrayOf(palette.accentDeep, palette.surface)
                 ).apply { cornerRadius = dp(5).toFloat() }
-                addView(label("✦", 18, 0xffff7a86.toInt(), true))
-                addView(space(39))
+                elevation = dp(7).toFloat()
+                cameraDistance = dp(900).toFloat()
+                val artwork = android.widget.ImageView(context).apply {
+                    scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                    layoutParams = LinearLayout.LayoutParams(-1, dp(68))
+                    item.imageUrl?.let { loadPoster(it, this) }
+                }
+                addView(artwork)
+                addView(label("✦", 18, red, true))
+                addView(space(4))
                 addView(label(item.title, 13, white, true))
                 addView(label(item.subtitle, 9, 0xffd0d1d6.toInt(), false).apply { setPadding(0, dp(4), 0, 0) })
+                setOnTouchListener { v, event ->
+                    when (event.action) {
+                        android.view.MotionEvent.ACTION_DOWN -> v.animate().scaleX(1.045f).scaleY(1.045f).translationZ(dp(12).toFloat()).setDuration(110).start()
+                        android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> v.animate().scaleX(1f).scaleY(1f).translationZ(0f).setDuration(160).start()
+                    }
+                    false
+                }
                 setOnClickListener { onNavigate(item.url) }
             }
             row.addView(poster, LinearLayout.LayoutParams(dp(132), dp(164)).apply { rightMargin = dp(10) })
@@ -178,6 +194,19 @@ class RebelHomeView(
             setPadding(dp(20), 0, dp(20), 0)
             addView(row)
         }
+    }
+
+    private fun loadPoster(url: String, target: android.widget.ImageView) {
+        Thread {
+            try {
+                val connection = java.net.URL(url).openConnection()
+                connection.connectTimeout = 7000
+                connection.readTimeout = 7000
+                connection.setRequestProperty("User-Agent", "REBELAndroidApp/3.4.0")
+                val bitmap = connection.getInputStream().use { android.graphics.BitmapFactory.decodeStream(it) }
+                if (bitmap != null) post { target.setImageBitmap(bitmap) }
+            } catch (_: Exception) { }
+        }.start()
     }
 
     private fun sectionTitle(title: String, subtitle: String) = LinearLayout(context).apply {
@@ -192,9 +221,9 @@ class RebelHomeView(
         textSize = 10f
         gravity = Gravity.CENTER
         typeface = Typeface.create("sans-serif", Typeface.BOLD)
-        setTextColor(if (primary) Color.BLACK else white)
+        setTextColor(if (primary) palette.foreground else white)
         background = GradientDrawable().apply {
-            setColor(if (primary) Color.WHITE else 0x55333338)
+            setColor(if (primary) palette.accent else palette.surface)
             cornerRadius = dp(4).toFloat()
         }
         setOnClickListener { action() }
