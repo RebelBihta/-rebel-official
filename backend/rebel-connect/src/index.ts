@@ -105,6 +105,8 @@ const authenticate = async (request: Request, env: Env) => {
   }
   return session;
 };
+const recentlyAuthenticated = (session: Record<string, unknown>) =>
+  Number(session.reauthenticated_at || 0) >= Math.floor(Date.now() / 1000) - 5 * 60;
 const allowedOrigin = (request: Request, env: Env) => request.headers.get("Origin") === env.SITE_ORIGIN;
 
 async function handle(request: Request, env: Env): Promise<Response> {
@@ -181,6 +183,71 @@ async function handle(request: Request, env: Env): Promise<Response> {
     }
   }
 
+  if (url.pathname === "/v1/auth/reauth/options" && request.method === "POST") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!(await consumeRate(env, getIp(request), "reauth", 10, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
+    const rows = await env.DB.prepare("SELECT credential_id,transports_json FROM passkey_credentials WHERE user_id=?")
+      .bind(session.user_id).all<Record<string, unknown>>();
+    if (!rows.results.length) return json({ error: "No passkeys are registered." }, 409, origin);
+    const options = await generateAuthenticationOptions({
+      rpID: env.RP_ID,
+      userVerification: "required",
+      allowCredentials: rows.results.map((row) => ({
+        id: String(row.credential_id),
+        transports: JSON.parse(String(row.transports_json || "[]")),
+      })),
+    });
+    const challengeId = crypto.randomUUID();
+    await saveChallenge(env, challengeId, {
+      challenge: options.challenge, flow: "reauthentication", userId: String(session.user_id),
+      sessionId: String(session.session_id), ip: getIp(request), expiresAt: Date.now() + 5 * 60 * 1000,
+    });
+    return json({ challengeId, options }, 200, origin);
+  }
+
+  if (url.pathname === "/v1/auth/reauth/verify" && request.method === "POST") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!(await consumeRate(env, getIp(request), "reauth-verify", 10, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
+    const body = await parseBody(request);
+    if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object" || typeof (body.response as Record<string, unknown>).id !== "string") return json({ error: "Invalid request." }, 400, origin);
+    const saved = await takeChallenge(env, body.challengeId);
+    if (!saved || saved.flow !== "reauthentication" || saved.userId !== session.user_id || saved.sessionId !== session.session_id || saved.ip !== getIp(request) || typeof saved.challenge !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
+    const credentialId = (body.response as Record<string, unknown>).id as string;
+    const record = await env.DB.prepare("SELECT credential_id,user_id,webauthn_user_id,public_key,sign_count,transports_json FROM passkey_credentials WHERE credential_id=? AND user_id=?")
+      .bind(credentialId, session.user_id).first<Record<string, unknown>>();
+    if (!record) return json({ error: "Passkey verification failed." }, 401, origin);
+    const assertionData = (body.response as Record<string, unknown>).response as Record<string, unknown> | undefined;
+    if (typeof assertionData?.userHandle !== "string" || assertionData.userHandle !== record.webauthn_user_id) return json({ error: "Passkey verification failed." }, 401, origin);
+    try {
+      const verification = await verifyAuthenticationResponse({
+        response: body.response as never,
+        expectedChallenge: saved.challenge,
+        expectedOrigin: env.SITE_ORIGIN,
+        expectedRPID: env.RP_ID,
+        requireUserVerification: true,
+        credential: {
+          id: String(record.credential_id),
+          publicKey: new Uint8Array(record.public_key as ArrayBuffer),
+          counter: Number(record.sign_count),
+          transports: JSON.parse(String(record.transports_json || "[]")),
+        },
+      });
+      if (!verification.verified) return json({ error: "Passkey verification failed." }, 401, origin);
+      const now = Math.floor(Date.now() / 1000);
+      await env.DB.batch([
+        env.DB.prepare("UPDATE passkey_credentials SET sign_count=?,last_used_at=? WHERE credential_id=?")
+          .bind(verification.authenticationInfo.newCounter, now, credentialId),
+        env.DB.prepare("UPDATE sessions SET reauthenticated_at=?,last_seen_at=? WHERE id=? AND user_id=? AND revoked_at IS NULL")
+          .bind(now, now, session.session_id, session.user_id),
+      ]);
+      return json({ ok: true, reauthenticatedAt: now, expiresIn: 300 }, 200, origin);
+    } catch {
+      return json({ error: "Passkey verification failed." }, 401, origin);
+    }
+  }
+
   if (url.pathname === "/v1/account/passkeys" && request.method === "GET") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
@@ -192,6 +259,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/v1/account/passkeys/register/options" && request.method === "POST") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!recentlyAuthenticated(session)) return json({ error: "Recent passkey verification required." }, 403, origin);
     if (!(await consumeRate(env, getIp(request), "add-passkey", 8, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
     const user = await env.DB.prepare("SELECT id,username,display_name FROM users WHERE id=? AND disabled_at IS NULL LIMIT 1").bind(session.user_id).first<Record<string, unknown>>();
     if (!user) return json({ error: "Account unavailable." }, 404, origin);
@@ -224,6 +292,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/v1/account/passkeys/register/verify" && request.method === "POST") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!recentlyAuthenticated(session)) return json({ error: "Recent passkey verification required." }, 403, origin);
     if (!(await consumeRate(env, getIp(request), "add-passkey-verify", 8, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
     const body = await parseBody(request);
     if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object") return json({ error: "Invalid request." }, 400, origin);
@@ -256,6 +325,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname.startsWith("/v1/account/passkeys/") && request.method === "DELETE") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!recentlyAuthenticated(session)) return json({ error: "Recent passkey verification required." }, 403, origin);
     const credentialId = decodeURIComponent(url.pathname.slice("/v1/account/passkeys/".length));
     if (!credentialId || credentialId.length > 2048) return json({ error: "Invalid passkey id." }, 400, origin);
     const row = await env.DB.prepare("SELECT credential_id FROM passkey_credentials WHERE credential_id=? AND user_id=?")
@@ -277,6 +347,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname === "/v1/account/recovery-codes" && request.method === "POST") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!recentlyAuthenticated(session)) return json({ error: "Recent passkey verification required." }, 403, origin);
     const now = Math.floor(Date.now() / 1000);
     const codes = Array.from({ length: 10 }, () => b64url(randomBytes(16)));
     const codeHashes = await Promise.all(codes.map((code) => hash(code)));
@@ -316,6 +387,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname.startsWith("/v1/devices/") && request.method === "DELETE") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!recentlyAuthenticated(session)) return json({ error: "Recent passkey verification required." }, 403, origin);
     const deviceId = url.pathname.slice("/v1/devices/".length);
     if (!/^[0-9a-f-]{36}$/i.test(deviceId)) return json({ error: "Invalid device id." }, 400, origin);
     const now = Math.floor(Date.now() / 1000);
@@ -386,6 +458,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   if (url.pathname.startsWith("/v1/sessions/") && request.method === "DELETE") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!recentlyAuthenticated(session)) return json({ error: "Recent passkey verification required." }, 403, origin);
     const targetId = url.pathname.slice("/v1/sessions/".length);
     if (!/^[0-9a-f-]{36}$/i.test(targetId)) return json({ error: "Invalid session id." }, 400, origin);
     const result = await env.DB.prepare("UPDATE sessions SET revoked_at=? WHERE id=? AND user_id=? AND revoked_at IS NULL")
