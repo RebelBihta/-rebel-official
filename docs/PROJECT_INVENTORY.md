@@ -190,7 +190,7 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 
 ## Android v3.5.0 — dynamic launcher themes (development)
 - Branch: `feature/rebel-v3.5-dynamic-launcher-live-cinema`.
-- Adds seven theme-coloured vector launcher assets and independent Android phone / Android TV launcher aliases.
+- Adds seven theme-coloured vector launcher assets, seven matching Android TV banners, and independent Android phone / Android TV launcher aliases.
 - `RebelLauncherTheme` persists launcher alias state from the shared `rebel_theme` preference; phone and TV theme selectors both invoke it.
 - App version: 3.5.0 / versionCode 14. The v3.4.0 release remains immutable; no release asset or updater metadata is changed until the new build passes CI and release checks.
 - Existing website-powered trailer catalogue and built-in WebView playback remain the source of live trailer content; the native trailer card opens that current catalogue rather than duplicating provider streams.
