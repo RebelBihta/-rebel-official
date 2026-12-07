@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const root=process.cwd();
 const ignored=new Set(['.git','node_modules']);
-const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html','connect.html','REBEL_CONNECT_PRIVACY.html','connect-config.js'];
+const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html','connect.html','REBEL_CONNECT_PRIVACY.html'];
 const errors=[];
 
 for(const file of ['device-optimization.css','device-optimization.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing device optimization asset: '+file);
@@ -81,12 +81,11 @@ if(!sw.includes('goldmines.js?v=9')||!sw.includes('goldmines.css?v=4'))errors.pu
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
 const connectPage=fs.existsSync(path.join(root,'connect.html'))?fs.readFileSync(path.join(root,'connect.html'),'utf8'):'';
 const connectScript=fs.existsSync(path.join(root,'connect.js'))?fs.readFileSync(path.join(root,'connect.js'),'utf8'):'';
-if(!connectPage.includes('connect.css?v=2')||!connectPage.includes('connect.js?v=3') || !connectPage.includes('connect-config.js')||!connectPage.includes('OTP LOGIN')||!connectPage.includes('BACKEND NOT CONFIGURED'))errors.push('REBEL CONNECT foundation page or fail-closed setup status is missing');
-const connectBackend=fs.existsSync(path.join(root,'supabase/functions/connect-auth/index.ts'))?fs.readFileSync(path.join(root,'supabase/functions/connect-auth/index.ts'),'utf8'):'';
-const connectSql=fs.existsSync(path.join(root,'supabase/migrations/202612070001_rebel_connect_ephemeral.sql'))?fs.readFileSync(path.join(root,'supabase/migrations/202612070001_rebel_connect_ephemeral.sql'),'utf8'):'';
-if(!connectBackend.includes('jwtVerify')||!connectBackend.includes('connect_accept_invite')||!connectBackend.includes('SUPABASE_JWT_SECRET')||!connectBackend.includes('get_ice')||!connectSql.includes('connect_sessions')||connectSql.includes('create table if not exists public.messages'))errors.push('REBEL CONNECT backend must verify Firebase identity and use ephemeral session-only storage');
-if(!connectScript.includes('signInWithPhoneNumber')||!connectScript.includes('accept_invite')||!connectScript.includes('RTCPeerConnection')||!connectScript.includes('fingerprintCode')||!connectScript.includes('RTCDataChannel')||!connectScript.includes('persistSession: false')||!connectScript.includes('No chat history or message persistence'))errors.push('REBEL CONNECT must clearly avoid simulating OTP before provider setup');
-if(!sw.includes('connect.html')||!sw.includes('connect.css?v=2')||!sw.includes('connect.js?v=3')||!sw.includes('connect-config.js'))errors.push('PWA shell is missing REBEL CONNECT static assets');
+const connectCss=fs.existsSync(path.join(root,'connect.css'))?fs.readFileSync(path.join(root,'connect.css'),'utf8'):'';
+const connectPrivacy=fs.existsSync(path.join(root,'REBEL_CONNECT_PRIVACY.html'))?fs.readFileSync(path.join(root,'REBEL_CONNECT_PRIVACY.html'),'utf8'):'';
+if(!connectPage.includes('connect.css?v=3')||!connectPage.includes('connect.js?v=5')||!connectPage.includes('peerjs@1.5.4')||!connectPage.includes('id=\"own-phone\"')||!connectPage.includes('id=\"inc\"'))errors.push('REBEL CONNECT PeerJS page or incoming-call UI is incomplete');
+if(!connectScript.includes('new Peer(')||!connectScript.includes('peer.connect(')||!connectScript.includes('peer.call(')||!connectScript.includes('getUserMedia')||!connectScript.includes('rebel-connect-contacts-v1')||connectScript.includes('signInWithPhoneNumber')||connectScript.includes('supabase'))errors.push('REBEL CONNECT must use PeerJS only and keep chat history out of persistent storage');
+if(!connectPrivacy.includes('public PeerJS ID')||!connectPrivacy.includes('No OTP')||!connectPrivacy.includes('Android TV is explicitly excluded')||!connectCss.includes('.incoming-overlay')||!sw.includes('connect.html')||!sw.includes('connect.css?v=3')||!sw.includes('connect.js?v=5')||sw.includes('connect-config.js'))errors.push('REBEL CONNECT privacy, incoming call styles or PWA assets are incomplete');
 function walk(dir){
   const out=[];
   for(const item of fs.readdirSync(dir,{withFileTypes:true})){
