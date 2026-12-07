@@ -69,12 +69,30 @@ Deno.serve(async req => {
       });
       if (error) return json({ error: "Invite invalid, expired, or already used" }, 400);
       sessionId = String(data);
-    } else if (action === "refresh_token") {
+      const { data: accepted, error: acceptedError } = await admin.from("connect_sessions").select("user_a,user_b").eq("id", sessionId).maybeSingle();
+      if (acceptedError || !accepted) return json({ error: "Session could not be loaded" }, 503);
+      peerUid = accepted.user_a === uid ? accepted.user_b : accepted.user_a;
+    } else if (action === "refresh_token" || action === "get_ice") {
       sessionId = String(body.session_id ?? "");
       if (!/^[0-9a-f-]{36}$/i.test(sessionId)) return json({ error: "Invalid session" }, 400);
       const { data, error } = await admin.from("connect_sessions").select("id,user_a,user_b")
         .eq("id", sessionId).gt("expires_at", new Date().toISOString()).maybeSingle();
       if (error || !data || (data.user_a !== uid && data.user_b !== uid)) return json({ error: "Session not active" }, 403);
+      peerUid = data.user_a === uid ? data.user_b : data.user_a;
+      if (action === "get_ice") {
+        const iceServers: Array<Record<string, unknown>> = [{ urls: ["stun:stun.l.google.com:19302"] }];
+        const turnUrls = (Deno.env.get("TURN_URLS") ?? "").split(",").map(v => v.trim()).filter(Boolean);
+        const turnSecret = Deno.env.get("TURN_SHARED_SECRET");
+        if (turnUrls.length && turnSecret) {
+          const expiry = Math.floor(Date.now() / 1000) + 10 * 60;
+          const username = `${expiry}:${uid}`;
+          const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(turnSecret), { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
+          const signature = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(username)));
+          const credential = btoa(String.fromCharCode(...signature));
+          iceServers.push({ urls: turnUrls, username, credential });
+        }
+        return json({ ice_servers: iceServers, peer_uid: peerUid });
+      }
     } else {
       return json({ error: "Unknown action" }, 400);
     }
