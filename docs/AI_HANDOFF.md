@@ -1,6 +1,6 @@
 ## Latest development handoff — REBEL CONNECT PeerJS (2026-12-07)
 
-- Current branch: `feature/rebel-connect-peerjs-v1`; current PR is being prepared against latest main.
+- Current branch: `feature/rebel-connect-peerjs-v1`; PR #155 is open against latest main.
 - The user confirmed a backend-free PeerJS-style model and explicitly accepted using the mobile number as the public PeerJS identity.
 - Current implementation replaces Firebase/Supabase OTP and custom signalling with PeerJS 1.5.4 cloud signalling + WebRTC data/media connections. This is no custom app backend, not server-free.
 - Scope is Website + Android phone app only; Android TV excluded.
