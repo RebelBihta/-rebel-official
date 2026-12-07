@@ -1,3 +1,14 @@
+## 2026-12-07 — REBEL dual update notification system (implementation branch)
+
+- Synchronizes the canonical `app-update.json` metadata to the published Android v3.6.1 release (versionCode 19) and its exact immutable APK/release URLs; correctly labels it fresh-install because permanent signing is not configured.
+- Adds `rebel-update.js`, a version-aware website browser popup with Update Now routing to the Android download page and per-version dismissal.
+- Loads the website notice from the shared `app.js` shell; suppresses the browser popup in native REBEL WebView so the existing native Android updater remains the single prompt there.
+- Keeps the existing native Android updater: it fetches the same manifest, compares versionCode, runs on Activity creation/resume with a six-hour throttle, and uses Android Download Manager plus explicit install guidance.
+- Bumps PWA cache to v70, precaches the notice script and retains no-store/network bypass for `app-update.json`.
+- Adds validator checks and `docs/REBEL_UPDATE_SYSTEM.md` covering source of truth, release procedure and signing caveats.
+- Status: branch `feature/rebel-dual-update-notifier-v1`; PR/CI/deployment and physical browser/device checks pending. No APK source/version changes in this website-only update notice batch.
+
+
 ## 2026-12-07 — REBEL v3.6.0 remote featured catalogue (published)
 
 - Adds `content/featured-posters.json` as one remote-managed curated catalogue shared by Android mobile, Android TV and Trailer Studio.

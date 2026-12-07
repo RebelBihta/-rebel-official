@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "3.6.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.6.0: adds one shared remote featured-poster catalogue for Android mobile, Android TV and REBEL Trailer Studio. Update curated titles, poster artwork, categories, destinations and official trailer searches by publishing content/featured-posters.json without requiring another APK update. Native apps cache the last valid catalogue and retain built-in fallback cards offline. The website PWA uses network-first catalogue refresh with offline cache fallback. Fresh install required while permanent signing key is unavailable.",
+  "versionCode": 19,
+  "versionName": "3.6.1",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.6.1: introduces REBEL CONNECT for one-to-one chat and voice/video calling on the website and Android mobile app, saved-contact inbound controls, and Android WebView media permission handling. Includes the latest mobile and Android TV experience. This release uses a one-release signing key: fresh installation is required; back up important local data before uninstalling the previous app.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.1"
 }

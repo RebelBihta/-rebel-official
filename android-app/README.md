@@ -1,3 +1,11 @@
+## REBEL native update checker — current release
+
+- The native app reads the shared root `app-update.json` manifest (not a second version file), compares `versionCode` with the installed APK and checks on Activity creation/resume, throttled to once every six hours.
+- Current manifest target: v3.6.1 / versionCode 19. The published APK uses a one-release signing key, so the correct install mode is `fresh-install`; back up important local data and uninstall the older app before installing.
+- Future `in-place` updates are permitted only after configuring and using the original permanent production signing certificate. Never mark a release in-place based only on version numbers.
+- See `docs/REBEL_UPDATE_SYSTEM.md` for the website browser prompt, shared metadata contract and release checklist.
+
+
 ## V3.4.0 — published
 - VersionCode 13 / versionName 3.4.0. Includes cinematic poster rails for Mobile and Android TV, animated 3D touch/focus surfaces and unified seven-theme native Theme Studio.
 - Android TV Theme Studio is available from remote MENU. Mobile and TV persist the same theme selection.
