@@ -195,6 +195,9 @@ for(const destination of ['entertainment.html','movies.html','tv-home.html','gam
 if(!homeCss.includes('.rui-grid')||!homeCss.includes('@media(max-width:620px)')||!homeCss.includes('prefers-reduced-motion'))errors.push('REBEL V11 homepage responsive/accessibility styles are incomplete');
 if(!browserBridge.includes('rebel-browser.html')||!browserBridge.includes('mailto:')||!browserBridge.includes('data-no-rebel-browser'))errors.push('REBEL global browser redirect safety and protocol exclusions are missing');
 if(!appSource.includes('/-rebel-official/rebel-browser-bridge.js?v=2')&&!themeJs.includes('rebel-browser-bridge.js?v=2'))errors.push('Global REBEL Browser bridge is not loaded by shared site scripts');
+if(!appSource.includes('/-rebel-official/device-optimization.css?v=1')||!appSource.includes('/-rebel-official/device-optimization.js?v=3'))errors.push('Shared device optimization assets must use repository-root URLs and current cache versions');
+if(!appSource.includes('DOMContentLoaded')||!appSource.includes('script[src*="theme-studio.js"]')||appSource.includes('theme-studio.js?v=6'))errors.push('Shared Theme Studio loader must avoid duplicate page includes and use the current asset version');
+if(homePage.includes('rebel-browser-bridge.js?v=1'))errors.push('Homepage must not load a second stale Browser bridge script');
 
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
