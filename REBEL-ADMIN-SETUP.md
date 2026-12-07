@@ -1,6 +1,6 @@
 # REBEL Admin Backend — GitHub OAuth (Cloudflare Workers)
 
-This Worker protects Admin Console, Movie Source publishing and Creator Studio publishing with GitHub OAuth. Only the GitHub login named in `ALLOWED_GITHUB_LOGIN` can obtain a short-lived session. The Worker signs a four-hour bearer session; the token stays in page memory and is not written to localStorage. Every protected API checks the session, exact site Origin and a custom request header.
+This Worker protects Admin Console, Movie Source publishing and Creator Studio publishing with GitHub OAuth and a Cloudflare KV-backed revocable session registry. Only the GitHub login named in `ALLOWED_GITHUB_LOGIN` can obtain a short-lived session. The Worker signs a four-hour bearer session and records its nonce in KV so Sign Out can revoke it immediately; the token stays in page memory and is not written to localStorage. Every protected API checks the session, exact site Origin and a custom request header.
 
 ## 1. Create the Worker (no custom domain required)
 
@@ -29,6 +29,8 @@ In Worker **Settings → Variables and Secrets**, add these variables:
 | `GITHUB_BRANCH` | `main` |
 | `GITHUB_CLIENT_ID` | Client ID from the OAuth App |
 | `ALLOWED_GITHUB_LOGIN` | `RebelBihta` |
+
+Create a Cloudflare **KV namespace** named `REBEL_SESSIONS`. In Worker **Settings → Bindings**, add a KV Namespace binding with variable name `SESSION_KV` and select that namespace. The Worker requires this binding to create, validate and revoke sessions.
 
 Add these as **Secrets** (not plain variables):
 
