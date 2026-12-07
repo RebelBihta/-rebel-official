@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 
-const sql = readFileSync(new URL("../migrations/0001_core.sql", import.meta.url), "utf8");
+const migration1 = readFileSync(new URL("../migrations/0001_core.sql", import.meta.url), "utf8");
+const migration2 = readFileSync(new URL("../migrations/0002_device_credentials.sql", import.meta.url), "utf8");
 const db = new DatabaseSync(":memory:");
 db.exec("PRAGMA foreign_keys = ON");
-db.exec(sql);
+db.exec(migration1);
+db.exec(migration2);
 
 const expected = [
   "users", "passkey_credentials", "recovery_codes", "devices", "sessions",
@@ -28,6 +30,13 @@ db.prepare("INSERT INTO conversation_members (conversation_id,user_id,role,joine
 db.prepare("INSERT INTO messages (id,conversation_id,sender_id,client_message_id,payload_ciphertext,payload_nonce,crypto_version,created_at) VALUES (?,?,?,?,?,?,?,?)")
   .run("message-test-1", "conversation-test-1", "user-test-1", "client-test-1", new Uint8Array([9, 8, 7]), new Uint8Array(12), "test-envelope-v1", now);
 
+const deviceId = "device-test-1";
+db.prepare("INSERT INTO devices (id,user_id,label,platform,credential_id,created_at,last_seen_at) VALUES (?,?,?,?,?,?,?)")
+  .run(deviceId, "user-test-1", "Test Android", "android", "credential-test-1", now, now);
+db.prepare("INSERT INTO recovery_codes (id,user_id,code_hash,created_at) VALUES (?,?,?,?)")
+  .run("recovery-test-1", "user-test-1", new Uint8Array([4, 5, 6]), now);
+const linked = db.prepare("SELECT credential_id FROM devices WHERE id=?").get(deviceId).credential_id;
+if (linked !== "credential-test-1") throw new Error("Device/passkey association failed");
 const foreignKeyErrors = db.prepare("PRAGMA foreign_key_check").all();
 if (foreignKeyErrors.length) throw new Error("Foreign key violations detected");
 const messageCount = db.prepare("SELECT count(*) AS count FROM messages").get().count;
@@ -35,7 +44,9 @@ if (messageCount !== 1) throw new Error("Message schema smoke test failed");
 db.prepare("DELETE FROM conversations WHERE id=?").run("conversation-test-1");
 db.prepare("DELETE FROM users WHERE id=?").run("user-test-1");
 const cascaded = db.prepare("SELECT count(*) AS count FROM passkey_credentials").get().count;
-if (cascaded !== 0) throw new Error("User deletion did not cascade to passkeys");
+const devicesAfterDelete = db.prepare("SELECT count(*) AS count FROM devices").get().count;
+const recoveryAfterDelete = db.prepare("SELECT count(*) AS count FROM recovery_codes").get().count;
+if (cascaded !== 0 || devicesAfterDelete !== 0 || recoveryAfterDelete !== 0) throw new Error("User deletion did not cascade to account security records");
 
-console.log("REBEL CONNECT D1 schema validated: " + expected.length + " tables, constraints, foreign keys and cascade behavior.");
+console.log("REBEL CONNECT D1 schema validated: " + expected.length + " tables, migrations 0001-0002, constraints, foreign keys, passkey/device links and cascade behavior.");
 db.close();
