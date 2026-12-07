@@ -481,3 +481,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added the new assets to the PWA shell cache and bumped its cache key to `rebel-official-v54-device-optimization`.
 - Restored the guarded AdSense loader script reference on the homepage after config.js; updated the loader to avoid duplicate loading when the verification snippet is already present.
 - Existing pages, content and features are preserved. Automated checks and real-device visual testing are pending; Android TV hardware/browser compatibility must be verified on a physical TV.
+
+
+## 2026-12-07 — REBEL TV Home (development)
+- Added a dedicated `tv-home.html` big-screen hub with remote-friendly shelves for Entertainment, Gaming Worlds, Music & Live, plus My Library and Creator Studio shortcuts.
+- Added clear focusable cards and a large-screen layout; the shared Android TV D-pad layer remains responsible for directional focus and OK/Enter activation.
+- Added TV Home to the main navigation and homepage quick strip, included its assets in the PWA shell and advanced the cache key to `rebel-official-v63-rebel-tv-home`.
+- Scope excludes Web Series content changes; the existing Web Series work remains paused.
+- **Status:** development branch only. Automated validation and physical Android TV / Google TV remote testing are pending; no merge or deployment is claimed.
