@@ -3,6 +3,7 @@
 - Created isolated branch `release/rebel-movie-hub-v4.0-unified` from the latest main after merging the v3.5.1 crash-resilience patch.
 - Added REBEL Trailer Studio v2: curated remote poster catalogue, category filters, instant title/category search, accessible focus states, reduced-motion support and official YouTube trailer discovery.
 - Fixed duplicate trailer-search submission: the previous inline page handler and discovery script could both open separate YouTube destinations. The page now has one submit owner and routes through the REBEL inbuilt browser bridge when available.
+- Fixed literal escaped-newline text in the Movie Hub page head/player controls. Added the existing Movie Box/Zoryva and Hindi cinema scripts to the PWA precache, with validator coverage. Movie Box remains the four user-supplied domains and Zoryva stays a separate destination, both opening through the REBEL browser page.
 - Added poster-load failure fallback, theme-aware trailer controls/cards and the new script/page to the PWA shell cache (v66).
 - Updated the site validator's PWA cache expectation from v65 to v66; the previous hard-coded assertion rejected the intentional cache version bump and produced misleading missing-assets errors.
 - Poster records are curated metadata with remote TMDB image URLs; this is not a live TMDB API feed. Trailer actions open official YouTube search results; no third-party video is rehosted or falsely labelled as embedded/live playback.
