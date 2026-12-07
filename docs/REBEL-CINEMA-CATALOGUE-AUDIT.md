@@ -251,3 +251,33 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Episode titles, order and Season 1 episode count match the official The Viral Fever uploads and season listings.
 - Official channel: https://www.youtube.com/@TheViralFever. Individual video sources: https://www.youtube.com/watch?v=0Kl1ucZuSZ8 ; https://www.youtube.com/watch?v=7xdt3z85hu4 ; https://www.youtube.com/watch?v=WeWXC_ivl5s ; https://www.youtube.com/watch?v=MYQB8SNy8Gc ; https://www.youtube.com/watch?v=5H8xQF0PwvA.
 - Playback remains subject to YouTube embed settings, regional availability and ads. No unofficial streams or mirrors were added.
+
+
+## 2026-12-07 — REBEL SERIES ZONE bulk player and catalogue clarity pass
+
+- Corrected a malformed opening object brace in the catalogue JavaScript data array so the page script can parse and render.
+- Added five individually verified full episodes of **Saas Bahu Achaar Pvt. Ltd.** to the responsive in-page YouTube player, all published by the verified official The Viral Fever channel:
+  - Episode 1 — Hisaab Kitaab: `0oMsVpLvI7I`
+  - Episode 2 — Shani Rekha: `3BBiu82oZ1k`
+  - Episode 3 — Safed Jhooth: `k2lHbMcTSb0`
+  - Episode 4 — Sticker: `wZQYtO4Ud60`
+  - Episode 5 — BOGO: `mmg2CGH8TKc`
+- Episode 6 is mentioned by TVF as upcoming, but no episode 6 video ID was added; it will be listed only after the official full upload is verified.
+- Reworded generic catalogue episode links from **FIND** to **SEARCH OFFICIAL** so search destinations are not confused with playable in-page episodes.
+- Official channel: https://www.youtube.com/@TheViralFever. Individual official uploads: https://www.youtube.com/watch?v=0oMsVpLvI7I ; https://www.youtube.com/watch?v=3BBiu82oZ1k ; https://www.youtube.com/watch?v=k2lHbMcTSb0 ; https://www.youtube.com/watch?v=wZQYtO4Ud60 ; https://www.youtube.com/watch?v=mmg2CGH8TKc.
+- Episode titles and runtimes are corroborated by the official TVF channel listing and Apple TV season guide. The latter is used only for metadata cross-checking; playback is via TVF's official YouTube uploads.
+- Playback remains subject to YouTube embedding, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
+
+
+## 2026-12-07 — Family Kirana Store Season 3 official in-page player
+
+- Added **Family Kirana Store Season 3** with four official full episodes in the in-page player:
+  - Episode 1 — Bohni: `NTfbAIAoc7Y`
+  - Episode 2 — Mohalle Mein Gundagardi: `p-7tRYYXZeI`
+  - Episode 3 — Naya Grahak: `YtYjP63tLTc`
+  - Episode 4 — Dukaan mein CCTV: `3r_5BpDiDIA`
+- All four uploads are attributed to The Viral Fever's verified official channel. Episode 4's official upload is dated 4 December 2026; the season continues to receive new weekly episodes, so this is a four-episode current snapshot rather than a claimed completed season.
+- Improved catalogue wording: only exact verified video IDs appear as in-page playable choices; generic episode discovery links are explicitly marked **SEARCH OFFICIAL**, not **FIND** or **PLAY**.
+- Official channel: https://www.youtube.com/@TheViralFever. Individual uploads: https://www.youtube.com/watch?v=NTfbAIAoc7Y ; https://www.youtube.com/watch?v=p-7tRYYXZeI ; https://www.youtube.com/watch?v=YtYjP63tLTc ; https://www.youtube.com/watch?v=3r_5BpDiDIA.
+- Sources: official TVF channel listings and upload descriptions, corroborated by indexed video records: https://subsrank.com/video/NTfbAIAoc7Y ; https://subsrank.com/video/p-7tRYYXZeI ; https://subsrank.com/video/YtYjP63tLTc ; https://zolotube.com/watch?v=3r_5BpDiDIA.
+- Playback remains subject to YouTube embedding, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
