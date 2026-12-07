@@ -28,3 +28,10 @@ The app checks `app-update.json` on the REBEL website when opened/resumed (at mo
 GitHub Actions workflow: **Build REBEL Android App**. A push affecting `android-app/**` runs a Java 17 / Gradle 8.9 debug build. Download artifact **REBEL-OFFICIAL-Android-APK** after the workflow succeeds.
 
 A debug APK is for direct installation. A signed release APK requires a private signing key. Cloud build success confirms compilation; real-device playback, downloads, fullscreen and offline-cache behavior still need device testing.
+
+
+## V3.3.0 — Built-in in-app browser navigation
+- Normal HTTPS links, custom URLs and HTTPS redirect chains now remain inside the app's existing native WebView instead of launching Chrome or another external browser.
+- Android TV uses the same in-app navigation policy; the Back button walks WebView history before returning to the REBEL home screen.
+- Insecure HTTP pages and unsupported schemes are blocked. Phone, email, SMS and map links may hand off to their matching Android apps.
+- This is an embedded WebView browser surface, not a separate Chromium browser engine. Some sites may block WebView embedding, require sign-in or restrict playback; provider restrictions and DRM are not bypassed.
