@@ -19,6 +19,8 @@ jobs:
           node-version: 20
       - name: Validate JavaScript, JSON and local page references
         run: node scripts/validate-site.mjs
+      - name: Audit every HTML page for responsive metadata and duplicate assets
+        run: node scripts/audit-pages.mjs
       - name: Create versioned V11 source snapshot
         run: |
           ARCHIVE="THE-REBEL-OFFICIAL-V11-source-2026-12-06.zip"
