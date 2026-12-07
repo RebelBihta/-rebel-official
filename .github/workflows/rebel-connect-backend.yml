@@ -34,3 +34,7 @@ jobs:
         run: npm run typecheck
       - name: Validate D1 schema, constraints and relationships in SQLite
         run: npm run validate:migration
+      - name: Apply D1 migration to local Cloudflare SQLite
+        run: npm run db:migrate:local
+      - name: Run Worker API smoke tests
+        run: npm run test:smoke
