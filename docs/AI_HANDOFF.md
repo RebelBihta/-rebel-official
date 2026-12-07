@@ -465,3 +465,14 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Preserved all four existing Movie Box provider links and the existing redirect/browser flow. Updated the script cache version to v2.
 - This is a navigation shortcut only; Zoryva controls its own content, playback, availability, login, ads and embedding restrictions. No scraping, proxying or access-control bypass was added.
 - **Status:** source change on a development branch; automated validation, PR review, merge and live deployment remain pending.
+
+
+## 2026-12-07 — REBEL MOVIE HUB / Movie Box / Zoryva separation
+- The public Movies landing page branding is **REBEL MOVIE HUB**.
+- `rebel-moviebox-redirect.js` renders exactly four Movie Box provider cards: movibox.net, movieboxhd.net, themoviebox.xyz and movieboxonline.net.
+- **ZORYVA STREAM** is a separate independent section/card and must never be grouped under Movie Box.
+- Both use `rebel-browser.html?url=<encoded-https-url>` for the website's inbuilt browser.
+- Preserve the existing movies.html catalogue modules and their local-library behavior when modifying this page.
+- Validate mobile two-column Movie Box cards, separate Zoryva styling, anchor navigation and redirect routing before merge.
+- External-site restrictions are not bypassed; no scraping/proxying/rehosting is part of these launch cards.
+- Current status: development branch; CI, merge, GitHub Pages deployment and physical Android checks pending.
