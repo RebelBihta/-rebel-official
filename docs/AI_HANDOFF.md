@@ -4,7 +4,15 @@
 
 Last repository inspection/update: 2026-12-07.
 
-## Latest verified update — 2026-12-07\n\n- PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android CI fresh-install build and website quality validation passed on PR head `d7b21921e7ce6a4def714976c534300b3a6f0275`. The permanent-signed release path was skipped because production signing secrets are unavailable. Physical crash reproduction and Logcat root-cause confirmation remain pending.\n- Active integrated Movie Hub upgrade branch: `release/rebel-movie-hub-v4.0-unified`, based on the latest main. The stale `release/big-update-v4` branch is 270 commits behind and diverged; do not merge it directly.\n- Trailer Studio v2 is implemented on the integrated branch, with curated poster artwork, filters/search, internal browser routing and PWA cache update. Its CI/deployment status must be checked before calling it live.\n\n## 1. Identity and constraints
+## Latest verified update — 2026-12-07
+
+- PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; main-branch Android CI and site-quality workflows passed (runs 47792121341 and 47792121403).
+- Published Android v3.5.1 fresh-install APK: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`. Permanent signing is not configured; uninstall may be required after backing up data.
+- The launcher alias patch is defensive hardening, not confirmed root-cause proof for the reported crash. Physical crash reproduction and Logcat remain pending.
+- Active integrated Movie Hub upgrade branch: `release/rebel-movie-hub-v4.0-unified`. The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge it directly.
+- Trailer Studio v2 is implemented on the integrated branch; PR #146 site-quality validation and Pages deployment remain pending.
+
+## 1. Identity and constraints
 
 - Project: **THE REBEL OFFICIAL**
 - Site title: **The Rebel Official | Gaming Creator, Music and Visuals**
@@ -69,10 +77,10 @@ Maintain a premium creator website and companion Android app covering creator id
 
 ### Update system
 - Website manifest: `app-update.json`; currently targets versionCode 15 / versionName 3.5.1 and the versioned `app-v3.5.1` asset; verify the main workflow/release before telling users to install.
-- APK URL in manifest points to the GitHub Release asset `app-latest/REBEL-OFFICIAL.apk`.
+- APK URL in manifest points to the versioned `app-v3.5.1/REBEL-OFFICIAL.apk` asset.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - Android requires user confirmation to install; do not promise silent installation.
-- CI supports permanent signing only when all four production signing secrets are configured. The latest inspected Android workflow run skipped the permanent-signed release build, generated a one-run fresh-install signing key, and uploaded an APK artifact. This is confirmed by the job steps; do not assume in-place update compatibility.
+- CI supports permanent signing only when all four production signing secrets are configured. The v3.5.1 main-branch workflow generated a one-run fresh-install signing key and published the versioned APK. Permanent signing was skipped; do not assume in-place update compatibility.
 - Do not commit keystore/signing secrets. In-place updates require the same package and signing certificate as the installed app.
 
 ## 6. Backup audit completed on 2026-12-06
