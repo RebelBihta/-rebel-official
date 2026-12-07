@@ -777,3 +777,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Device labels are coarse platform labels; raw User-Agent values are not persisted.
 - Added migration and Worker smoke-test coverage for the new account/device routes.
 - No production deployment, UI cutover or APK changes. Real device ceremonies and full security tests remain pending.
+
+
+### Account-security implementation follow-up
+- Added session-bound, IP-bound five-minute passkey step-up authentication for sensitive account changes.
+- Bound initial registration challenges to the originating IP; add-passkey challenges are bound to the active user session and IP.
+- Added migration 0003 for session reauthentication timestamps.
+- Expanded automated schema checks for migration 0003, one-time recovery-code consumption/replay rejection and last-passkey protection.
+- Latest completed backend CI on the preceding source revision passed production dependency audit, strict typecheck, all three local D1 migrations and Worker smoke tests; final small challenge-binding hardening is queued for its own CI run.
