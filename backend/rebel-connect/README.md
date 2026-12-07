@@ -22,3 +22,10 @@ The existing root wrangler.jsonc deploys the static site and is intentionally un
 ## Security invariant
 
 The messages table accepts opaque ciphertext envelopes only. Do not build a route that inserts plaintext text into payload_ciphertext. A crypto_version is mandatory so clients cannot silently downgrade to an unencrypted format. This schema is a data-model foundation, not proof that an E2EE protocol has been implemented.
+
+
+## Passkey foundation status
+
+The initial Worker routes implement account registration and login with discoverable WebAuthn passkeys, single-use five-minute challenges held in a Durable Object, IP-based attempt throttles, hashed bearer-session tokens, session introspection and logout. The token is returned to the client and must remain in JavaScript memory only; do not persist it in localStorage or IndexedDB. A page reload requires passkey authentication again. This deliberately avoids relying on third-party cookies from the GitHub Pages origin. Add a same-site API domain before considering a persistent HttpOnly-cookie session.
+
+The API is a foundation only. It does not yet implement chat, media, push, E2EE, device management, account recovery or production abuse controls. Do not deploy until a D1 database is created, the migration is applied locally, TypeScript and integration tests pass, the expected RP ID/origin are verified on real devices, and security review is complete.
