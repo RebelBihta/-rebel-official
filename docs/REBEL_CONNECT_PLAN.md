@@ -1,6 +1,6 @@
 # REBEL CONNECT — implementation and security plan
 
-Status: **foundation UI only; backend not provisioned; not production-ready**. Updated 2026-12-07.
+Status: **backend bootstrap code added; provider projects not configured; peer chat/calls not yet implemented; not production-ready**. Updated 2026-12-07.
 
 ## Locked product decisions
 - Product name: REBEL CONNECT.
@@ -14,7 +14,7 @@ Status: **foundation UI only; backend not provisioned; not production-ready**. U
 - `connect.html`, `connect.css`, `connect.js`: responsive interface foundation.
 - `REBEL_CONNECT_PRIVACY.html`: intended privacy/retention model.
 - UI fails closed: OTP, chat composer, voice call and video call controls are disabled. It does not generate fake messages, presence or calls.
-- No provider credentials, backend services, encryption, WebRTC signalling or production authentication are included.
+- Added Firebase ID-token verification Edge Function, one-time invite lifecycle, ephemeral session metadata schema, private Realtime topic RLS, and public client config template. Provider credentials are not included.\n- Firebase OTP and invite/session bootstrap are coded but not tested against a configured Firebase/Supabase project. Message transport and WebRTC calling remain disabled.
 
 ## Proposed architecture
 1. **Identity:** Firebase Authentication Phone provider, limited free quota subject to country, anti-abuse limits and current pricing. Enable app verification/reCAPTCHA, allowed domains, SMS region policy and rate limits. Phone/account metadata remains with the authentication provider.
@@ -34,8 +34,8 @@ Status: **foundation UI only; backend not provisioned; not production-ready**. U
 - Authentication records, security/rate-limit records and provider network metadata are exceptions and must be disclosed. A truly zero-data service is incompatible with phone OTP and abuse prevention.
 - Users can still screenshot, copy, photograph screens, or expose previews through OS notifications.
 
-## Required setup before enabling live controls
-- Create/configure Firebase project and Phone Authentication; verify quota/pricing and allowed SMS regions.
+## Implemented backend bootstrap (code only)\n- `supabase/functions/connect-auth/index.ts` verifies Firebase ID tokens against Google's secure-token JWKS and issues short-lived Supabase Realtime JWTs.\n- `supabase/migrations/202612070001_rebel_connect_ephemeral.sql` stores only invite hashes and participant/session metadata with 5-minute invite and 12-hour session expiry; no messages table is created.\n- Private Realtime Broadcast RLS restricts the topic to the two Firebase UIDs in the unexpired session.\n- `connect.js` supports Firebase phone OTP (in-memory auth persistence), one-time invite creation/redemption, private relay join and in-memory token refresh.\n- Setup instructions: `docs/REBEL_CONNECT_SETUP.md`.\n- Current boundary: no chat payload, WebRTC voice/video, TURN service, fingerprint verification, attachments or push notifications are implemented. Do not enable composer or call controls.\n\n## Required setup before enabling live controls
+- Follow `docs/REBEL_CONNECT_SETUP.md` to create/configure Firebase Phone Authentication and Supabase; verify quota/pricing and allowed SMS regions.
 - Create Supabase project; enable Realtime; configure private-channel authorization.
 - Implement and deploy Firebase-token verification + scoped realtime-token minting edge function.
 - Add reviewed E2EE library and security/key-verification flow.
