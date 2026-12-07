@@ -1,3 +1,12 @@
+## 2026-12-07 — Android v3.5.2 complete native theme palette (development)
+
+- Fixes a confirmed theme inconsistency: the mobile bottom navigation selected state previously retained a hard-coded REBEL red color when another theme was selected.
+- Makes the toolbar brand mark/title/subtitle, toolbar action buttons, bottom navigation active/inactive states and background palette-driven across all seven native themes.
+- Keeps launcher alias switching, system bars, progress indicator, favourites control, home palette and WebView theme injection synchronized.
+- Bumps Android versionCode to 16 / versionName 3.5.2. The release asset and updater metadata target immutable tag `app-v3.5.2`.
+- Fresh-install signing is still required until permanent production signing secrets are configured.
+- Status: development branch; Android CI and site quality checks pending. Physical phone/TV visual verification remains required.
+
 ## 2026-12-07 — REBEL MOVIE HUB unified v4.0 batch (merged and deployed)
 
 - Created isolated branch `release/rebel-movie-hub-v4.0-unified` from the latest main after merging the v3.5.1 crash-resilience patch.
