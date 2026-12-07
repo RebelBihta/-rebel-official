@@ -205,6 +205,10 @@ class TvMainActivity : Activity() {
                 root.addView(home, 0, FrameLayout.LayoutParams(-1,-1))
                 window.statusBarColor = palette.background
                 window.navigationBarColor = palette.background
+                if (inWeb) {
+                    val safeTheme = themeId.replace(Regex("[^a-z-]"), "")
+                    web.evaluateJavascript("try{localStorage.setItem('rebelThemeChoiceV1','$safeTheme');document.documentElement.setAttribute('data-rebel-theme','$safeTheme');if(window.RebelTheme)window.RebelTheme.apply('$safeTheme',localStorage.getItem('rebelGlassAccentV1')||'red');}catch(e){}", null)
+                }
                 dialog.dismiss()
                 home.post { firstFocusable(home)?.requestFocus() }
             }.setNegativeButton("CLOSE", null).show()
