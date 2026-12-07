@@ -14,6 +14,13 @@ Last repository inspection/update: 2026-12-07.
 - The launcher alias patch is defensive hardening, not confirmed root-cause proof for the user's reported crash. Physical crash reproduction and Logcat remain pending.
 - The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge it directly.
 
+## Android v3.5.2 candidate — 2026-12-07
+
+- Development branch: `fix/rebel-v3.5.2-complete-native-theme-palette`; versionCode 16 / versionName 3.5.2.
+- Fixes hard-coded REBEL red selected state in mobile bottom navigation and makes toolbar brand/title/subtitle/action buttons plus selected navigation use `RebelThemePalette`.
+- `app-update.json` and `download.html` point to the future immutable `app-v3.5.2` release. Do not tell the user it is published until Android CI and main-branch release publication pass.
+- Physical phone/TV visual verification remains pending; this patch addresses a confirmed source-level theme inconsistency but does not certify all seven themes on hardware.
+
 ## 1. Identity and constraints
 
 - Project: **THE REBEL OFFICIAL**
