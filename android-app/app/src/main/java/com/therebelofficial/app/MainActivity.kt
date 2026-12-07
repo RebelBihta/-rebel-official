@@ -49,6 +49,7 @@ class MainActivity : Activity() {
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
+    private var orientationBeforeVideoFullscreen: Int? = null
     private val homeUrl = "https://rebelbihta.github.io/-rebel-official/index.html"
     private val baseUrl = "https://rebelbihta.github.io/-rebel-official/"
     private val siteHost = "rebelbihta.github.io"
@@ -79,12 +80,13 @@ class MainActivity : Activity() {
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(18), dp(6), dp(14), dp(6))
-            setBackgroundColor(dark)
+            setPadding(dp(12), dp(3), dp(10), dp(3))
+            setBackgroundColor(Color.argb(174, 9, 9, 11))
+            elevation = dp(4).toFloat()
         }
         val brandMark = TextView(this).apply {
             text = "R"
-            textSize = 19f
+            textSize = 16f
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
             typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
@@ -93,20 +95,20 @@ class MainActivity : Activity() {
                 cornerRadius = dp(13).toFloat()
             }
         }
-        toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(40), dp(40)))
+        toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(30), dp(30)))
         val brandStack = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(10), 0, 0, 0)
+            setPadding(dp(8), 0, 0, 0)
             addView(TextView(this@MainActivity).apply {
                 text = "THE REBEL OFFICIAL"
-                textSize = 12f
+                textSize = 10f
                 setTextColor(Color.WHITE)
                 typeface = Typeface.create("sans-serif", Typeface.BOLD)
                 letterSpacing = .045f
             })
             addView(TextView(this@MainActivity).apply {
                 text = "ENTERTAINMENT  •  GAMING  •  MUSIC"
-                textSize = 7f
+                textSize = 6f
                 setTextColor(Color.rgb(158, 160, 170))
                 letterSpacing = .08f
             })
@@ -129,7 +131,7 @@ class MainActivity : Activity() {
             progressTintList = android.content.res.ColorStateList.valueOf(red)
             progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Color.rgb(35, 35, 38))
         }
-        root.addView(progress, LinearLayout.LayoutParams(-1, dp(3)))
+        root.addView(progress, LinearLayout.LayoutParams(-1, dp(2)))
 
         contentFrame = FrameLayout(this)
         root.addView(contentFrame, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -142,8 +144,8 @@ class MainActivity : Activity() {
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(dp(8), dp(4), dp(8), dp(4))
-            setBackgroundColor(dark)
+            setPadding(dp(6), dp(2), dp(6), dp(2))
+            setBackgroundColor(Color.argb(184, 9, 9, 11))
             elevation = dp(12).toFloat()
         }
         val navItems = listOf(
@@ -158,7 +160,7 @@ class MainActivity : Activity() {
             val nav = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(dp(3), dp(5), dp(3), dp(5))
+                setPadding(dp(2), dp(2), dp(2), dp(2))
                 background = GradientDrawable().apply {
                     setColor(if (selected) Color.rgb(47, 18, 25) else Color.TRANSPARENT)
                     cornerRadius = dp(12).toFloat()
@@ -166,14 +168,14 @@ class MainActivity : Activity() {
                 addView(TextView(this@MainActivity).apply {
                     text = item.first
                     gravity = Gravity.CENTER
-                    textSize = if (index == 4) 15f else 20f
+                    textSize = if (index == 4) 13f else 17f
                     setTextColor(if (selected) Color.WHITE else Color.rgb(145, 148, 158))
                     typeface = Typeface.DEFAULT_BOLD
                 })
                 addView(TextView(this@MainActivity).apply {
                     text = item.second
                     gravity = Gravity.CENTER
-                    textSize = 8f
+                    textSize = 7f
                     letterSpacing = .04f
                     setTextColor(if (selected) Color.WHITE else Color.rgb(145, 148, 158))
                     typeface = Typeface.create("sans-serif", Typeface.BOLD)
@@ -279,6 +281,10 @@ class MainActivity : Activity() {
                 }
                 customView = view
                 customViewCallback = callback
+                if (orientationBeforeVideoFullscreen == null) {
+                    orientationBeforeVideoFullscreen = requestedOrientation
+                }
+                requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 (window.decorView as ViewGroup).addView(
                     view,
                     ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -296,7 +302,8 @@ class MainActivity : Activity() {
                 customViewCallback?.onCustomViewHidden()
                 customViewCallback = null
                 root.visibility = View.VISIBLE
-                window.decorView.systemUiVisibility = 0
+                restoreOrientationAfterVideoFullscreen()
+                window.decorView.systemUiVisibility = immersiveFlags()
             }
         }
 
@@ -611,8 +618,8 @@ class MainActivity : Activity() {
         }
         val wrap = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(22), dp(8), dp(22), 0)
-            addView(field, LinearLayout.LayoutParams(-1, dp(52)))
+            setPadding(dp(16), dp(4), dp(16), 0)
+            addView(field, LinearLayout.LayoutParams(-1, dp(44)))
         }
         AlertDialog.Builder(this)
             .setTitle("SEARCH THE REBEL UNIVERSE")
@@ -795,6 +802,12 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun restoreOrientationAfterVideoFullscreen() {
+        val previous = orientationBeforeVideoFullscreen ?: return
+        orientationBeforeVideoFullscreen = null
+        requestedOrientation = previous
+    }
+
     private fun exitCustomView() {
         val view = customView ?: return
         (window.decorView as ViewGroup).removeView(view)
@@ -802,7 +815,8 @@ class MainActivity : Activity() {
         customViewCallback?.onCustomViewHidden()
         customViewCallback = null
         root.visibility = View.VISIBLE
-        window.decorView.systemUiVisibility = 0
+        restoreOrientationAfterVideoFullscreen()
+        window.decorView.systemUiVisibility = immersiveFlags()
     }
 
     @Deprecated("Deprecated Android callback retained for broad device compatibility")
@@ -860,12 +874,12 @@ class MainActivity : Activity() {
         isAllCaps = false
         setTextColor(Color.WHITE)
         background = GradientDrawable().apply {
-            setColor(Color.rgb(24, 25, 30))
+            setColor(Color.argb(190, 24, 25, 30))
             cornerRadius = dp(12).toFloat()
-            setStroke(dp(1), Color.rgb(53, 55, 64))
+            setStroke(dp(1), Color.argb(115, 100, 103, 115))
         }
-        minWidth = dp(40)
-        minHeight = dp(40)
+        minWidth = dp(34)
+        minHeight = dp(34)
         setPadding(0, 0, 0, 0)
         stateListAnimator = null
     }
