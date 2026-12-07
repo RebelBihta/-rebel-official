@@ -37,6 +37,12 @@ This repository is the canonical source of truth for the website and its compani
 - Every accepted change must update the relevant docs and changelog.
 - Prefer free solutions; get explicit approval before introducing paid services.
 
+## REBEL v3.6.0 — remote featured catalogue (development)
+
+- Candidate branch `feature/rebel-v3.6-remote-featured-catalogue`; Android versionCode 18 / versionName 3.6.0.
+- Shared remote-curated poster/trailer metadata in `content/featured-posters.json` feeds Android mobile, Android TV and Trailer Studio; native apps retain a cached offline catalogue and built-in fallback cards.
+- Plan and release gates: [REBEL v3.6 Remote Featured Catalogue](docs/REBEL_V3_6_REMOTE_FEATURED_CATALOGUE.md). CI and device verification pending; v3.5.3 remains the current published APK.
+
 ## Current verified repository snapshot
 
 - Static multi-page website source and supporting CSS/JS are present at repository root.
