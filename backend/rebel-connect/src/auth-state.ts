@@ -43,7 +43,7 @@ export class AuthState implements DurableObject {
     }
 
     if (url.pathname === "/rate/check") {
-      const body = await request.json<{ key: string; limit: number; windowMs: number }>();
+      const body = await request.json() as { key: string; limit: number; windowMs: number };
       if (!body.key || !Number.isInteger(body.limit) || body.limit < 1 || !Number.isInteger(body.windowMs) || body.windowMs < 1000) {
         return Response.json({ error: "Invalid rate limit" }, { status: 400 });
       }
