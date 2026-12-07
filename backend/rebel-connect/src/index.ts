@@ -263,8 +263,15 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (!row) return json({ error: "Passkey not found." }, 404, origin);
     const count = await env.DB.prepare("SELECT count(*) AS count FROM passkey_credentials WHERE user_id=?").bind(session.user_id).first<{count:number}>();
     if (Number(count?.count || 0) <= 1) return json({ error: "Add another passkey before removing the last one." }, 409, origin);
-    await env.DB.prepare("DELETE FROM passkey_credentials WHERE credential_id=? AND user_id=?").bind(credentialId, session.user_id).run();
-    return json({ ok: true }, 200, origin);
+    const now = Math.floor(Date.now() / 1000);
+    const linkedDevices = await env.DB.prepare("SELECT id FROM devices WHERE user_id=? AND credential_id=? AND revoked_at IS NULL")
+      .bind(session.user_id, credentialId).all<{id:string}>();
+    await env.DB.batch([
+      ...linkedDevices.results.map((device) => env.DB.prepare("UPDATE devices SET revoked_at=? WHERE id=?").bind(now, device.id)),
+      ...linkedDevices.results.map((device) => env.DB.prepare("UPDATE sessions SET revoked_at=? WHERE device_id=? AND revoked_at IS NULL").bind(now, device.id)),
+      env.DB.prepare("DELETE FROM passkey_credentials WHERE credential_id=? AND user_id=?").bind(credentialId, session.user_id),
+    ]);
+    return json({ ok: true, revokedDevices: linkedDevices.results.length }, 200, origin);
   }
 
   if (url.pathname === "/v1/account/recovery-codes" && request.method === "POST") {
@@ -272,10 +279,11 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (!session) return json({ error: "Authentication required." }, 401, origin);
     const now = Math.floor(Date.now() / 1000);
     const codes = Array.from({ length: 10 }, () => b64url(randomBytes(16)));
+    const codeHashes = await Promise.all(codes.map((code) => hash(code)));
     const statements = [
       env.DB.prepare("DELETE FROM recovery_codes WHERE user_id=?").bind(session.user_id),
-      ...codes.map((code) => env.DB.prepare("INSERT INTO recovery_codes (id,user_id,code_hash,created_at) VALUES (?,?,?,?)")
-        .bind(crypto.randomUUID(), session.user_id, hash(code), now)),
+      ...codes.map((code, index) => env.DB.prepare("INSERT INTO recovery_codes (id,user_id,code_hash,created_at) VALUES (?,?,?,?)")
+        .bind(crypto.randomUUID(), session.user_id, codeHashes[index], now)),
     ];
     await env.DB.batch(statements);
     return json({ ok: true, codes, warning: "These codes are shown once. Store them offline. Generating new codes invalidates all previous codes." }, 201, origin);
@@ -375,7 +383,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     return json({ sessions: rows.results.map((row) => ({ id: row.id, createdAt: row.created_at, lastSeenAt: row.last_seen_at, expiresAt: row.expires_at, deviceId: row.device_id, deviceLabel: row.label, platform: row.platform, current: row.id === session.session_id })) }, 200, origin);
   }
 
-  if (url.pathname === "/v1/sessions/" && request.method === "DELETE") {
+  if (url.pathname.startsWith("/v1/sessions/") && request.method === "DELETE") {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
     const targetId = url.pathname.slice("/v1/sessions/".length);
