@@ -62,3 +62,13 @@ Do not assume that a configured integration is deployed, provisioned or working.
 - **Native APK updates:** `app-update.json` includes `installMode`. `fresh-install` is the safe current mode; `in-place` is permitted only after permanent signing continuity is verified. Android CI blocks public release when permanent signing secrets are absent.
 
 These V4 additions are on `release/big-update-v4` / PR #86 and are not yet deployed to production.
+
+
+## REBEL CONNECT foundation (2026-12-07)
+
+- Website entry: `connect.html`, with `connect.css` and fail-closed `connect.js`; privacy model: `REBEL_CONNECT_PRIVACY.html`.
+- Detailed design and launch gates: `docs/REBEL_CONNECT_PLAN.md`.
+- Locked choices: phone OTP with limited free quota, no chat history, no offline delivery.
+- The current page is an interface scaffold only. OTP, chat, calls and presence are deliberately disabled. No provider credentials or backend are committed.
+- Proposed future backend: Firebase Phone Auth; server-verified identity and scoped Supabase Realtime private Broadcast/Presence; reviewed E2EE; WebRTC 1:1 calling with budget-capped TURN.
+- Do not add persistent message storage, logs containing message bodies, public realtime channels or service-role secrets to clients.
