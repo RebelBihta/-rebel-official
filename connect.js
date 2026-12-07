@@ -120,6 +120,9 @@
   function openConnection(connection) {
     const number = connection.peer.startsWith(PREFIX) ? connection.peer.slice(PREFIX.length) : '';
     if (!/^\d{8,15}$/.test(number)) { connection.close(); return; }
+    // Only accept inbound channels from numbers the user explicitly saved.
+    // Abuse-reduction only: public PeerJS IDs are not proof of identity.
+    if (!contacts.some(item => item.num === number)) { connection.close(); return; }
     if (connection.metadata && connection.metadata.ping) {
       connection.on('open', () => { online[number] = true; renderContacts(); connection.close(); });
       return;
@@ -309,8 +312,12 @@
   }
   function onIncomingCall(call) {
     const number = call.peer.startsWith(PREFIX) ? call.peer.slice(PREFIX.length) : '';
-    if (!/^\d{8,15}$/.test(number) || number === myNumber) { call.close(); return; }
-    ensureContact(number);
+    if (!/^\d{8,15}$/.test(number) || number === myNumber || !contacts.some(item => item.num === number)) {
+      // Unknown callers are rejected; save a contact manually before expecting calls.
+      call.close();
+      return;
+    }
+    if (pendingCall) { try { pendingCall.close(); } catch (_) {} }
     pendingCall = call;
     if ($('incName')) $('incName').textContent = safeName(number);
     if ($('incType')) $('incType').textContent = (call.metadata?.video ? 'Video' : 'Voice') + ' call incoming';
