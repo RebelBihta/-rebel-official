@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const root=process.cwd();
 const ignored=new Set(['.git','node_modules']);
-const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html','connect.html','REBEL_CONNECT_PRIVACY.html'];
+const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html','connect.html','REBEL_CONNECT_PRIVACY.html','connect-config.js'];
 const errors=[];
 
 for(const file of ['device-optimization.css','device-optimization.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing device optimization asset: '+file);
@@ -84,8 +84,8 @@ const connectScript=fs.existsSync(path.join(root,'connect.js'))?fs.readFileSync(
 if(!connectPage.includes('connect.css?v=2')||!connectPage.includes('connect.js?v=3') || !connectPage.includes('connect-config.js')||!connectPage.includes('OTP LOGIN')||!connectPage.includes('BACKEND NOT CONFIGURED'))errors.push('REBEL CONNECT foundation page or fail-closed setup status is missing');
 const connectBackend=fs.existsSync(path.join(root,'supabase/functions/connect-auth/index.ts'))?fs.readFileSync(path.join(root,'supabase/functions/connect-auth/index.ts'),'utf8'):'';
 const connectSql=fs.existsSync(path.join(root,'supabase/migrations/202612070001_rebel_connect_ephemeral.sql'))?fs.readFileSync(path.join(root,'supabase/migrations/202612070001_rebel_connect_ephemeral.sql'),'utf8'):'';
-if(!connectBackend.includes('jwtVerify')||!connectBackend.includes('connect_accept_invite')||!connectBackend.includes('SUPABASE_JWT_SECRET')||!connectSql.includes('connect_sessions')||connectSql.includes('create table if not exists public.messages'))errors.push('REBEL CONNECT backend must verify Firebase identity and use ephemeral session-only storage');
-if(!connectScript.includes('signInWithPhoneNumber')||!connectScript.includes('accept_invite')||!connectScript.includes('persistSession: false')||!connectScript.includes('No chat history or message persistence'))errors.push('REBEL CONNECT must clearly avoid simulating OTP before provider setup');
+if(!connectBackend.includes('jwtVerify')||!connectBackend.includes('connect_accept_invite')||!connectBackend.includes('SUPABASE_JWT_SECRET')||!connectBackend.includes('get_ice')||!connectSql.includes('connect_sessions')||connectSql.includes('create table if not exists public.messages'))errors.push('REBEL CONNECT backend must verify Firebase identity and use ephemeral session-only storage');
+if(!connectScript.includes('signInWithPhoneNumber')||!connectScript.includes('accept_invite')||!connectScript.includes('RTCPeerConnection')||!connectScript.includes('fingerprintCode')||!connectScript.includes('RTCDataChannel')||!connectScript.includes('persistSession: false')||!connectScript.includes('No chat history or message persistence'))errors.push('REBEL CONNECT must clearly avoid simulating OTP before provider setup');
 if(!sw.includes('connect.html')||!sw.includes('connect.css?v=1')||!sw.includes('connect.js?v=2')||!sw.includes('connect-config.js'))errors.push('PWA shell is missing REBEL CONNECT static assets');
 function walk(dir){
   const out=[];
