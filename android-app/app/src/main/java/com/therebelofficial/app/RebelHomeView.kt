@@ -4,8 +4,10 @@ import android.content.Context
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -109,12 +111,27 @@ class RebelHomeView(
         }
 
         page.addView(sectionTitle("EXPLORE REBEL", "Find your next favourite"))
-        posterRail(listOf(
-            Poster("CINEMA", "Movies & blockbusters", "movies.html", 0xff55131f.toInt(), "https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg"),
-            Poster("SERIES", "Binge-worthy worlds", "movies.html#series", 0xff25354b.toInt(), "https://image.tmdb.org/t/p/w500/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg"),
-            Poster("ANIME", "Enter another universe", "anime.html", 0xff38254d.toInt(), "https://image.tmdb.org/t/p/w500/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg"),
-            Poster("TRAILERS", "First look, big screen", "trailers.html", 0xff4a321e.toInt(), "https://image.tmdb.org/t/p/w500/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg")
-        )).also { page.addView(it) }
+        val fallbackFeatured = listOf(
+            Poster("Dune: Part Two", "The desert calls. Return to Arrakis.", "trailers.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", "Dune Part Two official trailer Warner Bros", "SCI-FI", "2024"),
+            Poster("Deadpool & Wolverine", "Maximum chaos. Maximum attitude.", "trailers.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg", "Deadpool and Wolverine official trailer Marvel", "ACTION", "2024"),
+            Poster("Solo Leveling", "The hunter who rises above all.", "anime.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtjuEWJt6dJ1.jpg", "Solo Leveling official anime trailer Aniplex", "ANIME", "2024"),
+            Poster("Demon Slayer", "A breathtaking journey of swords and courage.", "trailers.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6awsKxL.jpg", "Demon Slayer official trailer Aniplex", "ANIME", "2024")
+        )
+        val featuredRailHost = FrameLayout(context).apply { addView(posterRail(fallbackFeatured)) }
+        page.addView(featuredRailHost)
+        RebelFeaturedCatalogue.load(context, fallbackFeatured.map {
+            RebelFeaturedCatalogue.Entry(it.title, it.category, it.year, it.subtitle, it.imageUrl.orEmpty(), it.url, it.trailerQuery.orEmpty())
+        }) { entries ->
+            val refreshed = entries.map {
+                Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl, it.trailerQuery, it.category, it.year)
+            }
+            featuredRailHost.post {
+                if (featuredRailHost.isAttachedToWindow) {
+                    featuredRailHost.removeAllViews()
+                    featuredRailHost.addView(posterRail(refreshed))
+                }
+            }
+        }
         page.addView(space(22))
 
         page.addView(sectionTitle("PLAY YOUR WAY", "Games, music and live experiences"))
@@ -151,7 +168,7 @@ class RebelHomeView(
         })
     }
 
-    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int, val imageUrl: String? = null)
+    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int, val imageUrl: String? = null, val trailerQuery: String? = null, val category: String = "FEATURED", val year: String = "")
 
     private fun posterRail(items: List<Poster>): View {
         val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
@@ -185,7 +202,7 @@ class RebelHomeView(
                     }
                     false
                 }
-                setOnClickListener { onNavigate(item.url) }
+                setOnClickListener { onNavigate(if (item.url == "trailers.html" && !item.trailerQuery.isNullOrBlank()) "trailers.html?q=" + Uri.encode(item.trailerQuery) else item.url) }
             }
             row.addView(poster, LinearLayout.LayoutParams(dp(132), dp(164)).apply { rightMargin = dp(10) })
         }
