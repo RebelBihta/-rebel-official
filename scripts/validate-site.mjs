@@ -66,7 +66,12 @@ if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is miss
 if(!sw.includes('rebel-mini-browser.js?v=2')||!sw.includes('music-library.js?v=7'))errors.push('PWA shell is missing current V11 music assets');
 const movieHubPage=fs.existsSync(path.join(root,'movies.html'))?fs.readFileSync(path.join(root,'movies.html'),'utf8'):'';
 if(!movieHubPage.includes('moviebox-inspired.css?v=1')||!movieHubPage.includes('rebel-moviebox-redirect.js?v=2')||!movieHubPage.includes('rebel-hindi-movies.js?v=2'))errors.push('Movie Hub is missing Movie Box/Zoryva or Hindi cinema integration');
-if(!sw.includes('rebel-moviebox-redirect.js?v=2')||!sw.includes('rebel-hindi-movies.js?v=2'))errors.push('PWA shell is missing Movie Box/Zoryva and Hindi cinema assets');
+if(!sw.includes('moviebox-inspired.css?v=1')||!sw.includes('rebel-moviebox-redirect.js?v=2')||!sw.includes('rebel-hindi-movies.js?v=2'))errors.push('PWA shell is missing Movie Box/Zoryva and Hindi cinema assets');
+const movieBoxScript=fs.existsSync(path.join(root,'rebel-moviebox-redirect.js'))?fs.readFileSync(path.join(root,'rebel-moviebox-redirect.js'),'utf8'):'';
+const browserPage=fs.existsSync(path.join(root,'rebel-browser.html'))?fs.readFileSync(path.join(root,'rebel-browser.html'),'utf8'):'';
+for(const host of ['movibox.net','movieboxhd.net','themoviebox.xyz','movieboxonline.net'])if(!movieBoxScript.includes(host))errors.push('Movie Box provider missing: '+host);
+if(!movieBoxScript.includes('https://zoryva.me/')||!movieBoxScript.includes("section.id='rmMovieBox'")||!movieBoxScript.includes("z.id='rmZoryva'"))errors.push('Independent Zoryva Stream section is missing');
+if(!browserPage.includes("new URLSearchParams(location.search).get('url')")||!browserPage.includes('function valid'))errors.push('REBEL Browser custom HTTPS redirect handling is missing');
 const goldminesPage=fs.existsSync(path.join(root,'goldmines.html'))?fs.readFileSync(path.join(root,'goldmines.html'),'utf8'):'';
 const goldminesJs=fs.existsSync(path.join(root,'goldmines.js'))?fs.readFileSync(path.join(root,'goldmines.js'),'utf8'):'';
 if(!goldminesPage.includes('goldmines.css?v=4')||!goldminesPage.includes('goldmines.js?v=9'))errors.push('Goldmines page asset versions are not current');
