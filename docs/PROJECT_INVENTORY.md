@@ -293,3 +293,11 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - Live tile loader uses HTTPS, strict JSON schema and destination allow-list validation, bounded response size, last-valid-feed cache and built-in fallback. It is refresh-based, not push/instant delivery.
 - Root `app-update.json` must remain on the last verified release until v3.7.0 is signed, published and checked. Old APK assets and backups remain immutable.
 - Physical phone and TV checks remain required; see `docs/REBEL_V3_7_PREMIUM_NATIVE_UI.md`.
+
+
+## 2026-12-07 — Android v3.7.0 released and in-app update enabled
+
+- Published immutable GitHub release `app-v3.7.0` with `REBEL-OFFICIAL.apk`.
+- Release workflow completed successfully: permanent production signing configuration, APK build, signer identity verification against the configured permanent key, immutable tag guard, and release publication all passed.
+- Updated root `app-update.json` to versionCode 21 / versionName 3.7.0, using the verified v3.7.0 APK URL and in-place update mode. Existing v3.6.2 and older releases remain unchanged.
+- Site/Pages deployment for the live tile feed and app-update manifest is now the final verification step. Physical Android phone and Android TV testing remains outstanding.
