@@ -1,3 +1,11 @@
+## Android v3.3.2 corrective release candidate (2026-12-07)
+
+- Branch: fix/v3.3.2-immersive-streaming-shell; Android versionCode 11 / versionName 3.3.2.
+- Corrects the native mobile shell: legacy toolbar and bottom navigation are hidden on the streaming home, restored for web destinations; immersive system bars are reapplied on home return.
+- Existing mobile home content, WebView browser, player, favourites, settings and TV launcher behavior are retained.
+- Updater and both Mobile/Android TV download cards point to app-v3.3.2; v3.3.0 and v3.3.1 releases are immutable and unchanged.
+- Status: implementation branch; PR, CI, release publication and physical device tests pending. Fresh install expected until permanent signing is configured.
+
 ## Android v3.3.1 release candidate (2026-12-07)
 
 - Release branch: `release/v3.3.1-borderless-ui`.
