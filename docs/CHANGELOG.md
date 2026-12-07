@@ -1,3 +1,13 @@
+## 2026-12-07 — REBEL CONNECT backend foundation (development)
+
+- Owner approved backend architecture. Added Cloudflare Workers + D1 + private R2 + SQLite-backed Durable Objects zero-cost-first plan, free-tier quotas, threat model, privacy model and staged release gates.
+- Added initial D1 schema for users, WebAuthn passkeys, hashed sessions, devices, conversations, memberships, opaque encrypted-message envelopes, receipts, reactions, blocks, reports, media metadata, statuses and push subscriptions.
+- Added isolated Cloudflare Worker project with passkey registration/login options and verification, single-use five-minute Durable Object challenges, IP-based attempt throttles, hashed bearer sessions, session introspection and logout.
+- Discoverable passkey authentication verifies the WebAuthn user handle; challenges are one-time, expiry-bound and bound to the requesting IP. Session tokens are memory-only in the client; no localStorage/IndexedDB token persistence or third-party cookies.
+- Added backend validation workflow for strict TypeScript checks and local D1 migration application. Existing PeerJS client and root static-site Wrangler config remain unchanged.
+- No production credentials, account IDs, or secrets committed. Backend is not deployed or connected to live REBEL CONNECT. API routes do not yet implement messaging/media/E2EE. Persistent message routes must remain disabled until a reviewed E2EE protocol and security tests are integrated.
+- Status: development branch; backend validation run 47855091109 passed (production dependency audit, Wrangler-generated types, strict TypeScript, SQLite schema/constraints, local D1 migration and Worker API smoke tests). Remote deployment, real passkey ceremony, Android WebView testing and independent security review remain pending.
+
 ## 2026-12-07 — REBEL CONNECT WhatsApp-inspired UI refresh (development)\n\n- Reworks the Connect screen into a responsive two-pane messenger workspace with a mobile full-screen conversation, compact contact list, account drawer and call controls.\n- Adds session-only timestamps, emoji picker, contact last-message preview, and per-message Reply / Copy / Delete-for-me actions. Reply is sent as quoted text; Delete-for-me removes only the local in-memory item and cannot recall the peer's copy.\n- Bumps Connect assets and PWA shell cache to v73.\n- Preserves the existing privacy architecture: PeerJS/WebRTC, one-to-one only, no OTP/custom backend, no permanent chat history, no offline delivery, no cloud backup.\n- Status: development PR; CI, responsive visual checks and two-device Android chat/call tests required.\n\n## 2026-12-07 — REBEL CONNECT session inbox UX
 
 - Fixes a usability gap where incoming messages from a contact were discarded whenever a different conversation was open.
@@ -757,3 +767,28 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - A pending incoming call is closed before a new one is presented, avoiding multiple overlapping incoming-call prompts.
 - This allowlist is not authentication: public phone-number PeerJS IDs can still be impersonated. OTP/ownership verification and an audited cryptographic identity protocol remain out of scope.
 - Updated service-worker cache version and connect.js asset version. Two-device functional testing remains required.
+
+
+## 2026-12-07 — REBEL CONNECT account/device security phase (development)
+- Added D1 migration 0002 linking passkey credentials to device records.
+- Added authenticated passkey listing, additional passkey registration, safe passkey removal (last passkey protected).
+- Added ten one-time recovery codes with hashed storage and atomic single-use recovery flow.
+- Added device and session listing/revocation; passkey removal revokes linked device sessions.
+- Device labels are coarse platform labels; raw User-Agent values are not persisted.
+- Added migration and Worker smoke-test coverage for the new account/device routes.
+- No production deployment, UI cutover or APK changes. Real device ceremonies and full security tests remain pending.
+
+
+### Account-security implementation follow-up
+- Added session-bound, IP-bound five-minute passkey step-up authentication for sensitive account changes.
+- Bound initial registration challenges to the originating IP; add-passkey challenges are bound to the active user session and IP.
+- Added migration 0003 for session reauthentication timestamps.
+- Expanded automated schema checks for migration 0003, one-time recovery-code consumption/replay rejection and last-passkey protection.
+- Latest completed backend CI on the preceding source revision passed production dependency audit, strict typecheck, all three local D1 migrations and Worker smoke tests; final small challenge-binding hardening is queued for its own CI run.
+
+
+## 2026-12-07 — REBEL CONNECT usability pass
+- Added one-tap copy of the active Connect ID and Android/browser native share-sheet support.
+- Added a manual PeerJS signalling reconnect action alongside the existing automatic reconnect.
+- Added responsive account action controls and an explicit phone-number identity sharing warning.
+- Bumped connect CSS/JS cache versions. Existing PeerJS messaging and calling protocol remain unchanged.
