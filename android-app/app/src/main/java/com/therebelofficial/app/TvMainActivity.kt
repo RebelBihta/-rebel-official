@@ -79,7 +79,8 @@ class TvMainActivity : Activity() {
         }
         hero.addView(copy,LinearLayout.LayoutParams(0,-2,1f))
         hero.addView(tvButton("EXPLORE NOW   ›") { open("explore.html") },LinearLayout.LayoutParams(dp(210),dp(62)))
-        page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(28))
+        page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(24))
+        posterRail(page)
         rail(page,"DISCOVER","Choose a destination", listOf(
             Card("🎬","REBEL CINEMA","Movies & collections","movies.html"),Card("♫","MUSIC","Listen & discover","music.html"),
             Card("🎮","GAMING","Games & worlds","gaming.html"),Card("▣","ARCADE","Play instantly","arcade.html"),
@@ -94,6 +95,71 @@ class TvMainActivity : Activity() {
             Card("⚙","ABOUT","Project details","about.html")))
         page.addView(label("REMOTE:  ▲ ▼ ◀ ▶ Navigate    •    OK Select    •    BACK Return    •    MENU Shortcuts",12,0xff888d98.toInt(),false))
         return scroll
+    }
+
+    private data class TvPoster(val title:String,val image:String,val url:String)
+
+    private fun posterRail(page:LinearLayout) {
+        page.addView(label("LIVE POSTERS  •  FEATURED PICKS",19,Color.WHITE,true))
+        page.addView(gap(5))
+        page.addView(label("Real catalogue artwork • Select a poster to explore",11,palette.muted,false))
+        page.addView(gap(12))
+        val posters = listOf(
+            TvPoster("AVENGERS: DOOMSDAY","https://image.tmdb.org/t/p/w500/rObL4of4eFA8yWaN9pRFo9aOVNi.jpg","movies.html"),
+            TvPoster("THE ODYSSEY","https://image.tmdb.org/t/p/w500/c7btGYblBnfAaw713WvFM0Kimc7.jpg","movies.html"),
+            TvPoster("SUNRISE ON THE REAPING","https://image.tmdb.org/t/p/w500/aqFZcr2dxSZ2UwWSo1WC6C0rwDf.jpg","movies.html"),
+            TvPoster("SPIDER-MAN: BRAND NEW DAY","https://image.tmdb.org/t/p/w500/7iwUUcKURMT7aKfCwMy6YnGtchD.jpg","movies.html"),
+            TvPoster("DUNE: PART THREE","https://image.tmdb.org/t/p/w500/i5E9H7Ik0u61ylDDTbmUpTL3Yw.jpg","trailers.html")
+        )
+        val row=LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+        posters.forEach { item ->
+            val card=LinearLayout(this).apply {
+                orientation=LinearLayout.VERTICAL
+                setPadding(dp(8),dp(8),dp(8),dp(10))
+                background=focusBg(false)
+                isFocusable=true
+                isFocusableInTouchMode=true
+                elevation=dp(4).toFloat()
+                cameraDistance=dp(1100).toFloat()
+                val artwork=ImageView(this@TvMainActivity).apply {
+                    scaleType=ImageView.ScaleType.CENTER_CROP
+                    layoutParams=LinearLayout.LayoutParams(-1,dp(132))
+                    loadTvPoster(item.image,this)
+                }
+                addView(artwork)
+                addView(gap(8))
+                addView(label(item.title,11,Color.WHITE,true))
+                setOnFocusChangeListener { v,focused ->
+                    v.background=focusBg(focused)
+                    v.scaleX=if(focused)1.07f else 1f
+                    v.scaleY=if(focused)1.07f else 1f
+                    v.elevation=if(focused)dp(20).toFloat() else dp(4).toFloat()
+                    v.rotationY=if(focused)-1.5f else 0f
+                }
+                setOnClickListener { open(item.url) }
+            }
+            row.addView(card,LinearLayout.LayoutParams(dp(174),dp(190)).apply { rightMargin=dp(14) })
+        }
+        page.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled=false
+            clipToPadding=false
+            overScrollMode=View.OVER_SCROLL_NEVER
+            addView(row)
+        })
+        page.addView(gap(28))
+    }
+
+    private fun loadTvPoster(url:String,target:ImageView) {
+        Thread {
+            try {
+                val connection=java.net.URL(url).openConnection()
+                connection.connectTimeout=7000
+                connection.readTimeout=7000
+                connection.setRequestProperty("User-Agent","REBELAndroidTV/3.4.0")
+                val bitmap=connection.getInputStream().use { android.graphics.BitmapFactory.decodeStream(it) }
+                if(bitmap!=null) target.post { target.setImageBitmap(bitmap) }
+            } catch (_:Exception) { }
+        }.start()
     }
 
     private data class Card(val icon:String,val title:String,val sub:String,val url:String)
