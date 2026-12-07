@@ -39,7 +39,7 @@ This repository is the canonical source of truth for the website and its compani
 
 ## REBEL v3.6.0 — remote featured catalogue (published)
 
-- Android versionCode 18 / versionName 3.6.0, published: ${apk}. SHA-256: `${digest}`.
+- Android versionCode 18 / versionName 3.6.0, published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk. SHA-256: `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
 - Shared remote-curated poster/trailer metadata in `content/featured-posters.json` feeds Android mobile, Android TV and Trailer Studio; native apps retain a cached offline catalogue and built-in fallback cards.
 - Plan and release gates: [REBEL v3.6 Remote Featured Catalogue](docs/REBEL_V3_6_REMOTE_FEATURED_CATALOGUE.md). PR #153 and main Android/site CI passed; Pages deployment passed. Physical phone/TV verification remains pending.
 
