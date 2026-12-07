@@ -96,3 +96,5 @@ body{background:#080c11;color:#f3f6fa}
 }
 @media(min-width:761px){.workspace.chat-open .conversation{display:flex}}
 @media(prefers-reduced-motion:no-preference){.contact-item,.call-actions button,.account-toggle{transition:background .16s ease,border-color .16s ease}.message-bubble{animation:rebelMessageIn .18s ease-out}@keyframes rebelMessageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+
+.workspace.chat-open .welcome-card,.workspace.chat-open .setup-notice{display:none!important}
