@@ -2,22 +2,22 @@
 
 Status: **PeerJS client implementation added on development branch; provider availability and physical-device testing remain pending. Not production-ready.** Updated 2026-12-07.
 
-## Locked product decisions
+## Current product decisions (supersedes the original no-backend plan)
 - Product: REBEL CONNECT.
 - Platforms: website and Android phone app only. Android TV is excluded.
-- Identity: user enters a mobile number in international format; the number is used in the PeerJS ID with a fixed \`wapp-\` prefix.
-- No OTP, Firebase, Supabase, custom application backend, message database or offline delivery.
-- No chat history. Message bodies are held in memory/DOM only; contact names/numbers may be stored locally on the device.
-- One-to-one chat, voice calls and video calls.
+- Backend: owner-approved Cloudflare Workers + D1 + private R2 + SQLite-backed Durable Objects. Architecture and quota details are in docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md.
+- Identity: WebAuthn passkeys are the approved primary account authentication. Phone numbers are optional and are not verified by the current backend foundation.
+- Persistent message storage is allowed only for opaque encrypted payload envelopes after a reviewed end-to-end encryption protocol is integrated. Do not store plaintext messages.
+- Legacy PeerJS remains the currently deployed client and fallback until the new Worker authentication, data, crypto and device tests pass.
+- Initial call scope remains one-to-one WebRTC. Group calling/SFU and guaranteed TURN relay are deferred unless a sustainable free/approved budget is available.
+- No paid SMS OTP, Firebase, Supabase, paid VPS, paid TURN/SFU or other paid provider is assumed. Do not enable paid overages or attach a billing plan without owner approval.
 
-## Architecture
-- PeerJS 1.5.4 browser client loaded from a public CDN.
-- PeerJS cloud signalling coordinates peer discovery and WebRTC negotiation. Therefore this is **no custom backend**, not literally server-free.
-- Text uses PeerJS data connections (WebRTC DataChannel); voice/video use PeerJS media calls (WebRTC).
-- The phone number is public in the PeerJS ID and is visible to the signalling provider and the peer. There is no number ownership verification; impersonation is possible.
-- No message content is intentionally persisted or sent to an application database. Contacts are stored in localStorage only.
-- No offline queue. Both users must be online.
-- PeerJS 1.5.4 supplies default public STUN and shared TURN endpoints. TURN may relay encrypted traffic and expose connection metadata to the relay operator; service availability and restrictive-network connectivity are not guaranteed. No separately managed TURN service is configured.
+## Current deployed architecture during migration
+- The live website currently uses PeerJS 1.5.4 for signalling and WebRTC for one-to-one chat/calls.
+- Legacy identity uses a phone number in a public PeerJS ID. There is no phone ownership verification; impersonation is possible.
+- Legacy contacts may be stored locally. Message bodies are in memory only and disappear on reload/close or disconnect.
+- The new backend foundation is in development only. The live website is not yet connected to it.
+- Do not claim persistent history, offline delivery, secure verified accounts or end-to-end encryption until those capabilities are implemented and independently tested.
 
 ## Implemented client behavior
 - Activate own number, detect PeerJS ID collision, add/search contacts, best-effort online pings, direct connect, temporary chat, generic notifications, incoming/outgoing voice/video call, accept/reject/end, and stop local media tracks on teardown.
