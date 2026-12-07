@@ -99,13 +99,25 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Android TV / Google TV: D-pad up/down/left/right, Enter, Back/Escape, focus visibility, remote scroll, text readability and media fullscreen.
 - [ ] Test at least one actual TV model and record model, OS, browser and results. Emulator/source checks do not prove physical remote compatibility.
 - Automated workflow evidence: pending for this branch.
-\n\n## 2026-12-07 — crash patch CI evidence\n\n- [x] Android PR build run 47790584341 passed for PR #145 head d7b21921e7ce6a4def714976c534300b3a6f0275; fresh-install APK build and artifact upload succeeded. Permanent signing and public release publishing were skipped.\n- [x] Site-quality run 47790583966 passed for the same PR head.\n- [x] Confirm main-branch v3.5.1 release asset `app-v3.5.1` exists; APK digest `sha256:d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.\n- [ ] Reproduce reported crash on user's Android device and capture Logcat; source hardening/CI alone does not establish root cause.\n- [ ] Test all seven themes on Android phone and TV, including launcher icon/banner changes.\n\n## REBEL Trailer Studio v2 — integrated branch
+
+
+## 2026-12-07 — crash patch CI evidence
+
+- [x] Android PR build run 47790584341 passed for PR #145 head d7b21921e7ce6a4def714976c534300b3a6f0275; fresh-install APK build and artifact upload succeeded. Permanent signing and public release publishing were skipped.
+- [x] Site-quality run 47790583966 passed for the same PR head.
+- [x] Confirm main-branch v3.5.1 release asset `app-v3.5.1` exists; APK digest `sha256:d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
+- [ ] Reproduce reported crash on user's Android device and capture Logcat; source hardening/CI alone does not establish root cause.
+- [ ] Test all seven themes on Android phone and TV, including launcher icon/banner changes.
+
+## REBEL Trailer Studio v2 — integrated branch
 
 - [x] Removes duplicate trailer search submit handler.
 - [x] Adds poster grid, category filters, title/category/year search and official YouTube trailer routing.
 - [x] Adds image-failure fallback, keyboard focus and reduced-motion handling.
 - [x] Adds theme-aware poster/filter styling and PWA shell precache entry.
-- [x] Site-quality CI run 47793931808 passed for integrated branch head `ff490a4c937d7f27898f69392654b296ca2a5253`.\n- [ ] Pages deployment after merge and production URL verification.\n- [ ] Browser-level visual and navigation checks on real browsers.
+- [x] Site-quality CI run 47793931808 passed for integrated branch head `ff490a4c937d7f27898f69392654b296ca2a5253`.
+- [ ] Pages deployment after merge and production URL verification.
+- [ ] Browser-level visual and navigation checks on real browsers.
 - [ ] Verify every remote poster URL on phone and desktop; unavailable images should show the fallback.
 
 
