@@ -290,21 +290,21 @@ class MainActivity : Activity() {
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest?): Boolean {
                 val uri = request?.url ?: return false
-                // Embedded video providers stay inside WebView; top-level external links open externally.
-                if (request.isForMainFrame == false) return false
-                val host = uri.host?.lowercase().orEmpty()
-                val trustedMediaHost = host == "bingr.st" || host.endsWith(".bingr.st") ||
-                    host == "h5.inmoviebox.com" || host.endsWith(".inmoviebox.com")
-                if (uri.scheme == "https" && (host == siteHost || trustedMediaHost)) return false
-                if (uri.scheme == "http" || uri.scheme == "https") {
-                    try {
-                        startActivity(Intent(Intent.ACTION_VIEW, uri))
-                    } catch (_: Exception) {
-                        Toast.makeText(this@MainActivity, "No app can open this link", Toast.LENGTH_SHORT).show()
+                // Keep HTTPS custom links and their complete redirect chains inside REBEL.
+                if (!request.isForMainFrame) return false
+                when (uri.scheme?.lowercase()) {
+                    "https" -> return false
+                    "http" -> {
+                        Toast.makeText(this@MainActivity, "Blocked insecure HTTP page. Use its HTTPS link.", Toast.LENGTH_LONG).show()
+                        return true
                     }
-                    return true
+                    "tel", "mailto", "sms", "geo" -> {
+                        try { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
+                        catch (_: Exception) { Toast.makeText(this@MainActivity, "No compatible app found", Toast.LENGTH_SHORT).show() }
+                        return true
+                    }
+                    else -> return true
                 }
-                return true
             }
 
             override fun onPageFinished(view: WebView?, url: String?) {
