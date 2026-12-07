@@ -1,48 +1,54 @@
-# REBEL Admin Backend (Cloudflare Worker)
+# REBEL Admin Backend — GitHub OAuth (Cloudflare Workers)
 
-This backend lets the private Admin Console publish `movie-sources.json` and lets Creator Studio publish `content/rebel-content.json` to the GitHub Pages repository. GitHub credentials stay in Cloudflare Worker secrets, never in browser JavaScript.
+This Worker protects Admin Console, Movie Source publishing and Creator Studio publishing with GitHub OAuth. Only the GitHub login named in `ALLOWED_GITHUB_LOGIN` can obtain a short-lived session. The Worker signs a four-hour bearer session; the token stays in page memory and is not written to localStorage. Every protected API checks the session, exact site Origin and a custom request header.
 
-## 1. Create the Worker
+## 1. Create the Worker (no custom domain required)
 
-1. Open the Cloudflare dashboard → **Workers & Pages** → **Create** → **Create Worker**.
-2. Name it `rebel-admin`.
-3. Open **Edit code**, replace the starter code with `cloudflare-worker/rebel-admin.js`, and deploy.
+1. In Cloudflare Dashboard open **Workers & Pages → Create → Worker**.
+2. Name it `rebel-admin`, open **Edit code**, replace the starter source with `cloudflare-worker/rebel-admin.js`, and deploy.
+3. In Worker **Settings → Domains & Routes**, enable the free `workers.dev` subdomain if Cloudflare asks. Your Worker URL will look like `https://rebel-admin.YOUR-SUBDOMAIN.workers.dev`.
 
-## 2. Configure Worker variables and secrets
+## 2. Create a GitHub OAuth App
 
-In Worker → Settings → Variables and Secrets, add:
+While signed into the GitHub account that owns this repository:
+1. Open GitHub **Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. Application name: `REBEL Official Admin`.
+3. Homepage URL: `https://rebelbihta.github.io/-rebel-official/`.
+4. Authorization callback URL: `https://YOUR-WORKER-HOST.workers.dev/auth/callback` (replace with the exact Worker URL from step 1).
+5. Register the app. Copy its Client ID and generate a Client Secret. Never put the secret in website files or chat.
 
-**Secrets** (mark as Secret):
-- `ADMIN_PASSWORD`: choose a long unique password (at least 20 characters).
-- `GITHUB_TOKEN`: a fine-grained GitHub personal access token restricted to repository `RebelBihta/-rebel-official`, with **Contents: Read and write** only. Do not paste it into this repository, this website, or chat.
+## 3. Add Worker variables and secrets
 
-**Variables**:
-- `SITE_ORIGIN` = `https://rebelbihta.github.io` (the origin, no trailing slash)
-- `GITHUB_OWNER` = `RebelBihta`
-- `GITHUB_REPO` = `-rebel-official`
-- `GITHUB_BRANCH` = `main` (change only if your default branch differs)
+In Worker **Settings → Variables and Secrets**, add these variables:
 
-Save and redeploy after changing settings.
+| Variable | Value |
+|---|---|
+| `SITE_ORIGIN` | `https://rebelbihta.github.io` |
+| `GITHUB_OWNER` | `RebelBihta` |
+| `GITHUB_REPO` | `-rebel-official` |
+| `GITHUB_BRANCH` | `main` |
+| `GITHUB_CLIENT_ID` | Client ID from the OAuth App |
+| `ALLOWED_GITHUB_LOGIN` | `RebelBihta` |
 
-## 3. Use the Admin Console
+Add these as **Secrets** (not plain variables):
 
-Open `https://rebelbihta.github.io/-rebel-official/admin.html`.
-Enter your Worker URL (for example `https://rebel-admin.YOUR-SUBDOMAIN.workers.dev`) and your private admin password. Use **Load Live Manifest**, edit/import JSON, then **Publish to Website**.
+- `GITHUB_CLIENT_SECRET`: OAuth App client secret.
+- `GITHUB_TOKEN`: fine-grained GitHub PAT restricted to repository `RebelBihta/-rebel-official`, with **Contents: Read and write** only.
+- `SESSION_SECRET`: a new random secret of at least 32 random bytes. Generate it in a password manager; do not reuse the GitHub token or OAuth secret.
 
-The Worker checks the request origin, validates direct HTTPS MP4/HLS URLs and VTT subtitles, reads the current manifest, creates a timestamped backup under `.rebel-backups/`, then commits the new `movie-sources.json`. GitHub Pages deployment can take a few minutes.
+Save and deploy after adding all settings. Do not send any of these values to ChatGPT or commit them to GitHub.
 
-## 4. Publish Creator Studio content
+## 4. Use the Admin Console
 
-Open `https://rebelbihta.github.io/-rebel-official/creator-studio.html`. In **Secure Live Publish**, enter the same Worker base URL and the private `ADMIN_PASSWORD`, then choose **PUBLISH APPROVED CONTENT**. The page sends only items marked `published` to `POST /api/content/publish`. The Worker validates the `rebel-content-v1` schema, creates a timestamped backup under `.rebel-backups/`, and updates `content/rebel-content.json`. The password is not saved by Creator Studio. The public feed is read from GitHub Pages; deployment may take a few minutes.
+Open `https://rebelbihta.github.io/-rebel-official/admin.html`. Enter the public Worker base URL and choose **Sign in with GitHub**. GitHub will authenticate the account; the Worker accepts only `ALLOWED_GITHUB_LOGIN`. The callback returns to the website with a four-hour signed bearer session. The page strips the session from the URL and holds it in memory only; refreshing the page requires signing in again.
 
-If the Worker has not been deployed or its secrets/variables are missing, secure publishing will fail safely; local drafts, JSON export and backup remain available.
+Creator Studio uses the same login flow from `creator-studio.html`. The Worker validates the content feed, creates a timestamped backup under `.rebel-backups/`, and updates `content/rebel-content.json`. Admin Console does the same for `movie-sources.json`.
 
-## Security notes
+## Security and deployment boundaries
 
-- Never put the GitHub token in HTML, JavaScript, a public repository file, or a phone app.
-- The password is sent only to your HTTPS Worker and is not persisted by the Admin Console or Creator Studio.
-- Restrict the GitHub token to this repository and Contents read/write.
-- This is a single-admin password gate, not multi-user account management. Rotate the Worker password/token if exposed.
-- Configure Cloudflare rate limiting/WAF for the Worker if the endpoint becomes publicly used.
-- The backend does not host video files. Add only media you own or are explicitly licensed/authorized to stream.
-- No Worker can be live until you create/deploy it and add the two secrets in your Cloudflare account.
+- The static `admin.html` URL itself remains publicly reachable on GitHub Pages. It contains no secret or private data; all sensitive reads and publishing actions are blocked server-side until a valid GitHub session is supplied.
+- Every protected API requires the exact configured site Origin, the `x-rebel-request: 1` header, and a valid signed session. OAuth state is checked during login. Sessions expire after four hours.
+- The GitHub OAuth App secret, GitHub PAT and session signing key exist only as Cloudflare Worker secrets.
+- The Worker is not live until you create it, enable its `workers.dev` URL, create the OAuth App, add all variables/secrets and deploy. The repository change alone does not deploy Cloudflare.
+- GitHub Pages remains on the free project URL; no custom domain or paid service is required.
+- Backups are timestamped and never overwrite previous backup files. Keep regular offline exports as an additional precaution.
