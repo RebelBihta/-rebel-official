@@ -67,7 +67,7 @@
   btn.type='button';btn.className='rs-btn';btn.setAttribute('data-tv-filter-toggle','');
   btn.setAttribute('aria-expanded','false');btn.textContent='SEARCH & FILTERS';
   btn.style.cssText='min-height:48px;white-space:nowrap;cursor:pointer';
-  bar.querySelector('.rs-wrap')?.prepend(btn);
+  var wrap=bar.querySelector('.rs-wrap');if(wrap)wrap.prepend(btn);else bar.prepend(btn);
   controls.forEach(function(el){el.setAttribute('data-tv-advanced-control','');el.tabIndex=-1;});
   seriesToggle=btn;
   btn.addEventListener('click',function(){
