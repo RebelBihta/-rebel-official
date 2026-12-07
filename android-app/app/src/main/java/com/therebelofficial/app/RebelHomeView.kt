@@ -134,13 +134,26 @@ class RebelHomeView(
         }
         page.addView(space(22))
 
-        page.addView(sectionTitle("PLAY YOUR WAY", "Games, music and live experiences"))
-        posterRail(listOf(
-            Poster("GAMING", "Play beyond limits", "gaming.html", 0xff183d35.toInt()),
-            Poster("ARCADE", "Instant play", "arcade.html", 0xff423019.toInt()),
-            Poster("MUSIC", "Sound on. World off.", "music.html", 0xff392047.toInt()),
-            Poster("REBEL LIVE", "Live destinations", "live.html", 0xff1d3446.toInt())
-        )).also { page.addView(it) }
+        val fallbackTiles = listOf(
+            RebelLiveTiles.Entry("GAMING", "Games, worlds and discoveries", "gaming.html", "🎮", ""),
+            RebelLiveTiles.Entry("ARCADE", "Quick games. Instant play.", "arcade.html", "▦", ""),
+            RebelLiveTiles.Entry("MUSIC", "Listen, search and discover", "music.html", "♫", ""),
+            RebelLiveTiles.Entry("REBEL LIVE", "Live experiences and destinations", "live.html", "◉", "")
+        )
+        page.addView(sectionTitle("PLAY YOUR WAY", "Live destinations — updated without an APK release"))
+        val liveTilesHost = FrameLayout(context).apply {
+            addView(posterRail(fallbackTiles.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", it.icon) }))
+        }
+        page.addView(liveTilesHost)
+        RebelLiveTiles.load(context, fallbackTiles) { entries ->
+            val cards = entries.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", it.icon) }
+            liveTilesHost.post {
+                if (liveTilesHost.isAttachedToWindow) {
+                    liveTilesHost.removeAllViews()
+                    liveTilesHost.addView(posterRail(cards))
+                }
+            }
+        }
         page.addView(space(22))
 
         page.addView(sectionTitle("THE REBEL UNIVERSE", "More to discover"))
@@ -169,7 +182,7 @@ class RebelHomeView(
         })
     }
 
-    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int, val imageUrl: String? = null, val trailerQuery: String? = null, val category: String = "FEATURED", val year: String = "")
+    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int, val imageUrl: String? = null, val trailerQuery: String? = null, val category: String = "FEATURED", val year: String = "", val icon: String = "✦")
 
     private fun posterRail(items: List<Poster>): View {
         val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
@@ -186,13 +199,13 @@ class RebelHomeView(
                 cameraDistance = dp(900).toFloat()
                 val artwork = android.widget.ImageView(context).apply {
                     scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
-                    layoutParams = LinearLayout.LayoutParams(-1, dp(68))
+                    layoutParams = LinearLayout.LayoutParams(-1, dp(104))
                     setBackgroundColor(item.color)
                     contentDescription = item.title + " poster"
                     item.imageUrl?.let { RebelPosterLoader.load(it, this) }
                 }
                 addView(artwork)
-                addView(label("✦", 18, red, true))
+                addView(label(item.icon, 19, red, true))
                 addView(space(4))
                 addView(label(item.title, 13, white, true))
                 addView(label(item.subtitle, 9, 0xffd0d1d6.toInt(), false).apply { setPadding(0, dp(4), 0, 0) })
@@ -205,7 +218,7 @@ class RebelHomeView(
                 }
                 setOnClickListener { onNavigate(if (item.url == "trailers.html" && !item.trailerQuery.isNullOrBlank()) "trailers.html?q=" + Uri.encode(item.trailerQuery) else item.url) }
             }
-            row.addView(poster, LinearLayout.LayoutParams(dp(132), dp(164)).apply { rightMargin = dp(10) })
+            row.addView(poster, LinearLayout.LayoutParams(dp(142), dp(196)).apply { rightMargin = dp(10) })
         }
         return HorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
