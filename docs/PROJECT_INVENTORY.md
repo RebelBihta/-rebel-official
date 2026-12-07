@@ -65,7 +65,7 @@
 # Project Inventory
 
 Repository: https://github.com/RebelBihta/-rebel-official
-Baseline inspected: `main` (2026-12-06); active development branch: `release/big-update-v4`
+Baseline inspected: `main` (2026-12-07); active integrated development branch: `release/rebel-movie-hub-v4.0-unified`
 Inspection date: 2026-12-06
 Git tree entries: 219 (recursive tree response, not truncated).
 
@@ -122,7 +122,7 @@ See [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md) for the full evidence, chec
 
 Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; it omits `.git` and `.github/workflows/`. The complete editable repository remains GitHub main. The binary ZIP is not yet uploaded to a permanent GitHub Release.
 
-## Follow-up audit
+## 2026-12-07 integrated Movie Hub upgrade\n\n- Crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android PR CI build and site validation passed. Device-level crash verification remains not run.\n- New integrated branch: `release/rebel-movie-hub-v4.0-unified`. Trailer Studio v2 adds curated poster rails, category/search filters, official trailer search routing, theme-aware controls and PWA cache integration.\n- The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge directly.\n\n## Follow-up audit
 
 - [x] Inspect latest GitHub Actions workflow run results: V11 Android build and site-quality checks passed; Pages deployment passed.
 - [x] Verify GitHub Pages deployment status for V11: successful Pages workflow run `47749259082`.
