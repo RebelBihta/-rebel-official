@@ -127,7 +127,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     });
     const challengeId = crypto.randomUUID();
     await saveChallenge(env, challengeId, {
-      challenge: options.challenge, flow: "registration", userId, username, displayName, webauthnUserId,
+      challenge: options.challenge, flow: "registration", userId, username, displayName, webauthnUserId, ip: getIp(request),
       expiresAt: Date.now() + 5 * 60 * 1000,
     });
     return json({ challengeId, options }, 200, origin);
@@ -138,7 +138,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const body = await parseBody(request);
     if (typeof body?.challengeId !== "string" || !body.response || typeof body.response !== "object") return json({ error: "Invalid request." }, 400, origin);
     const saved = await takeChallenge(env, body.challengeId);
-    if (!saved || saved.flow !== "registration" || typeof saved.challenge !== "string" || typeof saved.userId !== "string" || typeof saved.username !== "string" || typeof saved.displayName !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
+    if (!saved || saved.flow !== "registration" || saved.ip !== getIp(request) || typeof saved.challenge !== "string" || typeof saved.userId !== "string" || typeof saved.username !== "string" || typeof saved.displayName !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
     try {
       const verification = await verifyRegistrationResponse({
         response: body.response as never,
@@ -167,7 +167,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     if (!(await consumeRate(env, getIp(request), "login", 12, 15 * 60 * 1000))) return json({ error: "Too many attempts. Try again later." }, 429, origin);
     const options = await generateAuthenticationOptions({ rpID: env.RP_ID, userVerification: "required" });
     const challengeId = crypto.randomUUID();
-    await saveChallenge(env, challengeId, { challenge: options.challenge, flow: "authentication", expiresAt: Date.now() + 5 * 60 * 1000 });
+    await saveChallenge(env, challengeId, { challenge: options.challenge, flow: "authentication", ip: getIp(request), expiresAt: Date.now() + 5 * 60 * 1000 });
     return json({ challengeId, options }, 200, origin);
   }
 
@@ -176,12 +176,15 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const body = await parseBody(request);
     if (typeof body?.challengeId !== "string" || !body.response || typeof body.response !== "object" || typeof (body.response as Record<string, unknown>).id !== "string") return json({ error: "Invalid request." }, 400, origin);
     const saved = await takeChallenge(env, body.challengeId);
-    if (!saved || saved.flow !== "authentication" || typeof saved.challenge !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
+    if (!saved || saved.flow !== "authentication" || saved.ip !== getIp(request) || typeof saved.challenge !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
     const credentialId = (body.response as Record<string, unknown>).id as string;
     const record = await env.DB.prepare(
       "SELECT c.credential_id,c.user_id,c.webauthn_user_id,c.public_key,c.sign_count,c.transports_json,u.username,u.display_name FROM passkey_credentials c JOIN users u ON u.id=c.user_id WHERE c.credential_id=? AND u.disabled_at IS NULL LIMIT 1"
     ).bind(credentialId).first<Record<string, unknown>>();
     if (!record) return json({ error: "Passkey not recognized." }, 401, origin);
+    const assertion = body.response as Record<string, unknown>;
+    const assertionData = assertion.response as Record<string, unknown> | undefined;
+    if (typeof assertionData?.userHandle !== "string" || assertionData.userHandle !== record.webauthn_user_id) return json({ error: "Passkey account handle mismatch." }, 401, origin);
     try {
       const verification = await verifyAuthenticationResponse({
         response: body.response as never,
