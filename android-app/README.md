@@ -1,10 +1,10 @@
-## Android signing and release safety — v3.6.2 transition (2026-12-07)
+## Android signing and release safety — v3.7.0 candidate (2026-12-07)
 
 - Production releases require the four existing GitHub Actions secrets documented in `docs/BUILD_AND_RELEASE.md`.
 - The workflow validates and uses the supplied keystore; it never generates a replacement or temporary production signing key.
 - If signing secrets are incomplete, CI produces only a debug test APK artifact. No public GitHub Release or APK asset is created.
 - CI checks every release APK's SHA-256 signing-certificate digest against the configured permanent keystore alias.
-- v3.6.2 / versionCode 20 is the one-time transition from v3.6.1's different certificate. Keep it in fresh-install mode; users must back up data, uninstall v3.6.1 and install v3.6.2.
+- v3.7.0 / versionCode 21 is the one-time transition from v3.6.1's different certificate. Keep it in fresh-install mode; users must back up data, uninstall v3.6.1 and install v3.6.2.
 - Preserve the exact permanent keystore and GitHub Actions secrets for every future release. Releases after v3.6.2 can use in-place updates from v3.6.2 installations when signed with the same certificate.
 - Existing release tags and APK assets must remain immutable.
 - See `docs/ANDROID_SIGNING_SAFETY.md` and `docs/BUILD_AND_RELEASE.md`.
@@ -30,6 +30,13 @@
 - Build/release publication is pending; prior release assets are not overwritten.
 
 # THE REBEL OFFICIAL — Android App
+
+## V3.7.0 premium native UI + live content (release candidate)
+- Refines native mobile poster rails with larger artwork surfaces, improved card proportions and theme-aware presentation.
+- Adds a remotely managed home-destination tile feed shared by Android phone and Android TV. The feed is fetched over HTTPS, schema-checked, destination-allow-listed and cached in app preferences for offline fallback.
+- The existing `content/featured-posters.json` remains the source for curated live poster metadata. Updating posters or tiles does not require a new APK; a new APK is required only for native-code/layout changes.
+- Live feed failure falls back to the last valid cached feed and then built-in cards. Updates are fetched on home creation; this is not guaranteed push delivery.
+- Version candidate: 3.7.0 / versionCode 21. `app-update.json` must remain on the last verified public release until a signed v3.7.0 APK is actually published. Physical phone/TV checks remain required.
 
 Premium Android shell for the official REBEL website.
 

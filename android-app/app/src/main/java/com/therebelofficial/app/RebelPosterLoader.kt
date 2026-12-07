@@ -54,7 +54,7 @@ object RebelPosterLoader {
             connection.readTimeout = 8000
             connection.instanceFollowRedirects = true
             connection.useCaches = true
-            connection.setRequestProperty("User-Agent", "REBELOfficial/3.5.3 Android")
+            connection.setRequestProperty("User-Agent", "REBELOfficial/3.7 Android")
             connection.setRequestProperty("Accept", "image/avif,image/webp,image/png,image/jpeg,*/*;q=0.5")
 
             val status = connection.responseCode

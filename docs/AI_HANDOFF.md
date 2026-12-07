@@ -560,3 +560,14 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - `connect.js` rejects inbound data channels and incoming calls unless the caller's normalized phone number is already present in the recipient's local contacts. Add both users to each other's contacts before testing inbound communication.
 - The allowlist reduces unsolicited contacts but is not authentication; number-based PeerJS IDs can be impersonated. Do not claim verified identity or secure-messenger status.
 - Asset version is `connect.js?v=6`; service worker shell cache is v69. Manual two-device chat/call tests and independent security review remain pending.
+
+
+## 2026-12-07 — Android v3.7.0 premium native UI + live tiles candidate
+
+- Branch: `feature/rebel-nexus-ui-live-content-v3.7.0`.
+- Source target: versionName 3.7.0 / versionCode 21; current published update manifest is intentionally unchanged until a verified signed release exists.
+- Added `RebelLiveTiles.kt` and `content/live-tiles.json` for HTTPS remote home-destination metadata, strict schema/destination validation, bounded downloads, last-valid-feed cache and built-in fallback.
+- Android phone and Android TV home dashboards now consume the same live tile feed. Existing `content/featured-posters.json` remains the remote curated poster feed; mobile artwork surfaces were enlarged.
+- Updated WebView user-agent to retain `REBELAndroidApp/` and append `RebelApp/3.7.0`.
+- Added site validator checks for the live tile schema and both native integrations. Android CI/site CI and physical device testing are pending; do not claim release or deployment until workflows succeed.
+- Full implementation notes: `docs/REBEL_V3_7_PREMIUM_NATIVE_UI.md`.

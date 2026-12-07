@@ -250,7 +250,7 @@ class MainActivity : Activity() {
         webView.settings.setSupportZoom(true)
         webView.settings.builtInZoomControls = false
         webView.settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
-        webView.settings.userAgentString = webView.settings.userAgentString + " REBELAndroidApp/2.0"
+        webView.settings.userAgentString = webView.settings.userAgentString + " REBELAndroidApp/2.0 RebelApp/" + BuildConfig.VERSION_NAME
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest?) {
