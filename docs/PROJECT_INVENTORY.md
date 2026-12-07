@@ -262,3 +262,24 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - The existing `.github/workflows/android-app.yml` already builds APKs and, on pushes to `main`, publishes a uniquely versioned immutable `app-v<versionName>` release and marks it latest. Therefore the stable website URL automatically serves the newest published APK; historical versioned releases remain available and are not overwritten.
 - Current latest published release at implementation time: `app-v3.6.0`. The v3.6.1 build from PR #155 is only a CI artifact at this point, not a published main-branch release; it must not be presented as the public website download until merged and released.
 - Website source commit: `b203eb398faf07f0bce8e2612742d96ae342dcde`. Live GitHub Pages propagation still needs verification. The latest-release link and version metadata will follow future published releases automatically.
+
+## REBEL CONNECT — current PeerJS implementation (2026-12-07 development)
+
+- Current architecture: PeerJS 1.5.4 cloud signalling + WebRTC data/media, with no Firebase, Supabase, OTP, custom application backend or message database.
+- Platforms: website + Android phone app only; Android TV excluded.
+- Mobile number is public in the PeerJS ID (`wapp-` + digits). No ownership verification; impersonation and number exposure are documented risks.
+- Contacts may be stored locally; message bodies are memory-only. No offline delivery or chat archive.
+- Features in the development client: contacts/search, best-effort presence, one-to-one chat, incoming/outgoing voice/video calls, generic notifications and cleanup.
+- Android MainActivity restricts WebView camera/microphone grants to the trusted HTTPS origin; versionCode 19 / versionName 3.6.1 is a development bump only.
+- PeerJS signalling availability and NAT traversal are external dependencies; PeerJS default public STUN/TURN is used; some NATs may still fail. CI, APK build and physical two-device tests remain pending.
+- See `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md` and `REBEL_CONNECT_PRIVACY.html`.
+
+## Superseded REBEL CONNECT prototype notes
+
+- Earlier Firebase OTP + Supabase invite/signalling and session-metadata prototype entries below have been superseded by the PeerJS-only architecture. The obsolete Connect Edge Function, SQL migration and `connect-config.js` were removed from this branch.
+- Historical release/change records are retained for audit context; do not use them as current setup instructions.
+
+## REBEL CONNECT inbound allowlist hardening (development)
+- Incoming data connections and calls require the caller's number to be manually present in the local contact list; unknown callers are rejected.
+- This is an abuse-reduction control only, not proof of phone-number ownership. Public PeerJS IDs remain spoofable without a trusted verification mechanism.
+- `connect.js?v=6`; PWA shell cache `rebel-official-v69-rebel-connect-inbound-allowlist`. Physical two-device verification is pending.

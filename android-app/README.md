@@ -53,3 +53,10 @@ A debug APK is for direct installation. A signed release APK requires a private 
 - Added a dedicated BROWSER button to the TV dashboard and a Browser / Open URL item in the remote MENU.
 - The URL dialog supports D-pad navigation, remote text entry, HTTPS normalization for bare domains, Open and Reload actions. Browsing and HTTPS redirects remain inside the TV app WebView.
 - Back follows page history and returns to TV Home when history is exhausted. Physical remote/keyboard verification remains pending.
+
+
+## REBEL CONNECT WebRTC permissions (development)
+
+- REBEL CONNECT is available only through the website page loaded in the Android phone app WebView; Android TV is not in scope.
+- The manifest declares optional camera and microphone capabilities. `MainActivity` grants WebView capture only for HTTPS `rebelbihta.github.io` and requests Android runtime CAMERA / RECORD_AUDIO permissions when the browser requests them.
+- PeerJS cloud signalling is external. No custom app backend, OTP, chat database or offline message delivery is used. Physical-device call testing is still required.

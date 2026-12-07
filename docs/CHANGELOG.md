@@ -685,3 +685,17 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - The existing `.github/workflows/android-app.yml` already builds APKs and, on pushes to `main`, publishes a uniquely versioned immutable `app-v<versionName>` release and marks it latest. Therefore the stable website URL automatically serves the newest published APK; historical versioned releases remain available and are not overwritten.
 - Current latest published release at implementation time: `app-v3.6.0`. The v3.6.1 build from PR #155 is only a CI artifact at this point, not a published main-branch release; it must not be presented as the public website download until merged and released.
 - Website source commit: `b203eb398faf07f0bce8e2612742d96ae342dcde`. Live GitHub Pages propagation still needs verification. The latest-release link and version metadata will follow future published releases automatically.
+
+## 2026-12-07 — REBEL CONNECT PeerJS rebuild (development)
+
+- Replaced the Firebase OTP + Supabase prototype with PeerJS 1.5.4 cloud signalling and WebRTC peer connections.
+- Added public mobile-number PeerJS identity, contacts/search, local contact storage, best-effort presence, temporary text chat, voice/video calling, incoming-call accept/reject, generic notifications and media cleanup.
+- No OTP, Firebase, Supabase, custom application backend, message database, chat archive or offline delivery. Phone number is visible in the public PeerJS ID; ownership is not verified and impersonation is possible.
+- Website + Android phone app only; Android TV excluded. Android WebView camera/mic permissions are limited to the trusted HTTPS website origin.
+- PWA cache advanced to v68. PeerJS default public STUN/TURN is used; restrictive NATs may still fail. CI, APK build and two-device tests remain pending.
+
+## REBEL CONNECT — inbound abuse-reduction hardening (development)
+- Incoming PeerJS data channels and voice/video calls are accepted only from numbers already saved in the recipient's local contacts; unknown callers are rejected and are no longer silently added.
+- A pending incoming call is closed before a new one is presented, avoiding multiple overlapping incoming-call prompts.
+- This allowlist is not authentication: public phone-number PeerJS IDs can still be impersonated. OTP/ownership verification and an audited cryptographic identity protocol remain out of scope.
+- Updated service-worker cache version and connect.js asset version. Two-device functional testing remains required.

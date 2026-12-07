@@ -337,3 +337,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - **ZORYVA STREAM** is an independent standalone shelf, separate from Movie Box, linking to zoryva.me.
 - Provider cards open through the site's REBEL inbuilt browser using the validated `rebel-browser.html?url=` redirect route.
 - These are navigation shortcuts only. Provider content, playback, ads, access, sign-in and iframe support are controlled by each external website.
+
+
+## REBEL CONNECT foundation
+
+- `connect.html` provides the responsive REBEL CONNECT entry page; `connect.css` supplies its dark cinematic interface and `connect.js` keeps unconfigured controls fail-closed.
+- `REBEL_CONNECT_PRIVACY.html` explains intended retention boundaries; `docs/REBEL_CONNECT_PLAN.md` is the implementation/security source of truth.
+- The page is linked from main navigation, listed in `sitemap.xml` and included in the PWA static shell.
+- This is not yet a working messenger: OTP, chat and calling remain disabled until providers are provisioned and security acceptance tests pass.

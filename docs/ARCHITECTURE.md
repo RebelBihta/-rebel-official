@@ -62,3 +62,32 @@ Do not assume that a configured integration is deployed, provisioned or working.
 - **Native APK updates:** `app-update.json` includes `installMode`. `fresh-install` is the safe current mode; `in-place` is permitted only after permanent signing continuity is verified. Android CI blocks public release when permanent signing secrets are absent.
 
 These V4 additions are on `release/big-update-v4` / PR #86 and are not yet deployed to production.
+
+
+## REBEL CONNECT foundation (2026-12-07)
+
+- Website entry: `connect.html`, with `connect.css` and fail-closed `connect.js`; privacy model: `REBEL_CONNECT_PRIVACY.html`.
+- Detailed design and launch gates: `docs/REBEL_CONNECT_PLAN.md`.
+- Locked choices: phone OTP with limited free quota, no chat history, no offline delivery.
+- The current page is an interface scaffold only. OTP, chat, calls and presence are deliberately disabled. No provider credentials or backend are committed.
+- Proposed future backend: Firebase Phone Auth; server-verified identity and scoped Supabase Realtime private Broadcast/Presence; reviewed E2EE; WebRTC 1:1 calling with budget-capped TURN.
+- Do not add persistent message storage, logs containing message bodies, public realtime channels or service-role secrets to clients.
+
+
+## REBEL CONNECT backend bootstrap (development)
+
+- Firebase Phone Auth runs in the browser with in-memory auth persistence; `connect-config.js` contains public client identifiers only.
+- `supabase/functions/connect-auth/index.ts` validates Firebase ID tokens using Google's secure-token JWKS and signs short-lived Realtime JWTs server-side. Service-role key and Supabase JWT secret remain Edge Function secrets.
+- `supabase/migrations/202612070001_rebel_connect_ephemeral.sql` stores only invite hashes and two-party session metadata; invites expire in 5 minutes and sessions in 12 hours. No messages table or persistent chat body is used.
+- Private Realtime Broadcast policies authorize only the two Firebase UIDs in the active session. The browser refreshes the scoped Realtime JWT in memory.
+- Setup: `docs/REBEL_CONNECT_SETUP.md`. Current implementation stops at OTP/invite/private-session bootstrap; peer message transport, WebRTC calls and TURN remain pending.
+
+- The client uses a WebRTC DataChannel for temporary chat text and WebRTC audio/video transceivers for 1:1 calls. DTLS/DTLS-SRTP protect peer traffic; a short fingerprint safety code must be compared out-of-band by both users before controls unlock. No chat content is persisted.
+- The Edge Function can mint short-lived coturn REST credentials when TURN secrets are configured. STUN-only fallback is best-effort.
+
+## REBEL CONNECT (development)
+
+- `connect.html` / `connect.js` implement a PeerJS 1.5.4 browser client for the website and Android WebView.
+- PeerJS cloud is the third-party signalling service; WebRTC carries direct text/audio/video when network conditions permit. No custom application backend, auth provider or message database is used.
+- Phone number is public in the PeerJS identity. Contacts are device-local; message content is memory-only. See `docs/REBEL_CONNECT_PLAN.md` and `REBEL_CONNECT_PRIVACY.html`.
+- Android camera/microphone WebView grants are restricted to the trusted HTTPS site origin in `MainActivity`; Android TV is not a REBEL CONNECT target.
