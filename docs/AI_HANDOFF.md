@@ -617,3 +617,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Release workflow completed successfully: permanent production signing configuration, APK build, signer identity verification against the configured permanent key, immutable tag guard, and release publication all passed.
 - Updated root `app-update.json` to versionCode 21 / versionName 3.7.0, using the verified v3.7.0 APK URL and in-place update mode. Existing v3.6.2 and older releases remain unchanged.
 - Site/Pages deployment for the live tile feed and app-update manifest is now the final verification step. Physical Android phone and Android TV testing remains outstanding.
+
+
+## V14 all-page audit work (2026-12-07)
+- Added `scripts/audit-pages.mjs` to scan every HTML page for document titles, responsive viewport metadata, description/canonical metadata, duplicate CSS/JS includes, missing image alt attributes, and broken local references.
+- Added the audit to Site Quality CI. Missing titles, viewport metadata, or local targets fail CI; description/canonical gaps, duplicate assets, and missing alt attributes are reported as warnings for targeted remediation.
+- Fixed a validator ordering defect so the REBEL TV player recovery/Back-handling guard is evaluated before the final error gate.
+- Scope: static source audit only; no claim of visual browser testing, PageSpeed/Lighthouse measurement, or physical Android testing.
