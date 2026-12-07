@@ -232,3 +232,13 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Episode 6's official video title and channel playlist identify it as Episode 6; its description text appears to contain a copy/paste reference to Episode 5. Retain the official title/playlist identification and flag this metadata inconsistency for manual review.
 - Official channel source: https://www.youtube.com/@MXbyPrimeVideo (featured Battleground Season 2 full-episode playlist). Individual sources: https://www.youtube.com/watch?v=mM6WH6Xrt4I ; https://www.youtube.com/watch?v=U6UW8MScaiA ; https://www.youtube.com/watch?v=Kf6u7lFPVFQ ; https://www.youtube.com/watch?v=oAmpl9RfWew ; https://www.youtube.com/watch?v=2wsCHS6bmvc ; https://www.youtube.com/watch?v=Mnh53O__4rg.
 - The website now offers twelve in-page episode selections (all Episodes 1–12 are present); playback remains subject to YouTube embed settings, ads and regional availability.
+
+
+## 2026-12-07 — Kota Factory Season 1 official in-page player
+
+- Added all five Season 1 full episodes to the in-page official YouTube player in REBEL SERIES ZONE.
+- Verified TVF uploads: E1 `JWbnEt3xuos`; E2 `zW-fcAGzEew`; E3 `gIwgSpEg6ZY`; E4 `SaCgKXQiXGE`; E5 `923ks1pc0LQ`.
+- The five titles and episode order match the Season 1 episode list; the uploads are attributed to The Viral Fever, the series' official producer/channel.
+- Updated the player title to use the current series card name rather than a Battleground-specific hardcoded label, and changed the old hardcoded five-episode warning to a generic verified-episodes note.
+- Official channel: https://www.youtube.com/@TheViralFever. Video sources: https://www.youtube.com/watch?v=JWbnEt3xuos ; https://www.youtube.com/watch?v=zW-fcAGzEew ; https://www.youtube.com/watch?v=gIwgSpEg6ZY ; https://www.youtube.com/watch?v=SaCgKXQiXGE ; https://www.youtube.com/watch?v=923ks1pc0LQ.
+- Playback remains subject to YouTube embed settings, regional availability and ads. No unofficial streams or mirrors were added.
