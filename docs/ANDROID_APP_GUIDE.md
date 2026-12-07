@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-06.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.1.0` (versionCode 7)
+- Version in `android-app/app/build.gradle`: `3.5.1` (versionCode 15; merged PR #145)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,7 +32,7 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Manifest currently declares versionCode 7 / versionName 3.1.0.
+- Manifest currently targets versionCode 15 / versionName 3.5.1 and the versioned `app-v3.5.1` release asset. Confirm the release asset exists before installation.
 - Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
 - GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
 - GitHub reports APK size 720,805 bytes and digest `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`.
@@ -47,7 +47,7 @@ The CI workflow supports permanent signing only when all four GitHub Actions sec
 
 Never commit a keystore or signing password to Git. Preserve the permanent keystore securely outside the public repository. Do not change package ID or signing identity casually.
 
-## Build
+## Latest crash-resilience patch — 2026-12-07\n\n- PR #145 merged to main: launcher alias updates are best-effort and isolated for phone/TV; package-manager/OEM failures are logged rather than allowed to interrupt Activity startup.\n- Android CI fresh-install release APK build passed on PR head. Permanent signing remained skipped because production signing secrets were not configured.\n- This is a defensive crash-resilience patch, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required.\n\n## Build
 
 From the repository root:
 ```sh
