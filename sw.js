@@ -1,6 +1,6 @@
 /* REBEL OFFICIAL V12 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v76-home-browser';
+const CACHE='rebel-official-v77-mobile-loading';
 const SHELL=[
  './','./index.html','./rebel-browser.html','./rebel-browser-bridge.js?v=2','./rebel-v11-home.css?v=1','./tv-home.html','./tv-home.css?v=1','./tv-home.js?v=1','./entertainment.html','./series.html','./entertainment-home.css?v=1','./entertainment-home.js?v=1','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./moviebox-inspired.css?v=1','./rebel-moviebox-redirect.js?v=2','./rebel-hindi-movies.js?v=2','./trailers.html','./source-studio.html','./music.html','./quotes.html',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./connect.html','./REBEL_CONNECT_PRIVACY.html','./rebel-stream.html','./rebel-player.html','./tv-player-controls.css?v=2','./tv-player-controls.js?v=2','./live.html',

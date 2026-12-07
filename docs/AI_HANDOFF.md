@@ -1,12 +1,21 @@
+## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (implementation branch)
 
-## 2026-12-07 — REBEL V11 homepage and global in-site browser (development)
+- Branch: `perf/rebel-homepage-mobile-performance-v12`, based on the deployed V11 main branch.
+- Shared `app.js` now resolves device optimization assets from the GitHub Pages repository root, preventing relative-path failures on nested pages.
+- Theme Studio fallback loading waits until the document has parsed and checks for existing stylesheet/script tags first, avoiding duplicate Theme Studio instances on pages that already include them.
+- Shared fallback versions are aligned to device optimization JS v3, Theme Studio CSS v9 and JS v10.
+- Homepage duplicate stale Browser bridge v1 include removed; the shared v2 loader remains.
+- Scope is website-only; no REBEL CONNECT or Android native source changes. CI and deployment pending; physical device/browser verification remains separate.
 
-- Branch: `feature/rebel-v11-homepage-browser-unification`.
+
+## 2026-12-07 — REBEL V11 homepage and global in-site browser (merged + deployed)
+
+- PR #169 merged to `main` at `a11876878eefcbb425c9c8fdcc1499c48f6ecf09`; main Site Quality and Pages deployment passed.
 - Homepage includes a visible 22-destination directory linking to existing pages; no duplicate catalogues or page migrations.
 - `rebel-v11-home.css?v=1` provides the responsive homepage destination grid.
 - `rebel-browser-bridge.js?v=2` routes external HTTP(S) anchors through `rebel-browser.html?url=...` on pages loading the shared `app.js` shell. Same-origin links, downloads and native protocol links are excluded. Explicit opt-out: `data-no-rebel-browser` or `data-rebel-browser="off"`.
-- PWA cache key: `rebel-official-v76-home-browser`; external providers may refuse iframe embedding and require the Browser OPEN fallback.
-- Scope excludes REBEL CONNECT and Android native source. Automated checks and deployment pending; physical device checks remain unverified.
+- PWA cache key after V12: `rebel-official-v77-mobile-loading`; external providers may refuse iframe embedding and require the Browser OPEN fallback.
+- Scope excludes REBEL CONNECT and Android native source. Automated checks and Pages deployment passed; physical device/browser checks remain unverified.
 
 
 ## 2026-12-07 — Android native auto-update v3.7.1 development

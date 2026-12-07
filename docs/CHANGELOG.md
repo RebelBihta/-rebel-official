@@ -1,10 +1,19 @@
-## 2026-12-07 — REBEL V11 homepage and global in-site browser (development)
+## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (implementation branch)
+
+- Fixes shared asset paths in `app.js` to resolve from the GitHub Pages repository root on nested pages.
+- Bumps the PWA shell cache to `rebel-official-v77-mobile-loading` so the updated shared loader is fetched by installed PWAs.
+- Prevents duplicate Theme Studio CSS/JS loading by checking for explicit page includes after document parsing; fallback assets use current CSS v9 / JS v10.
+- Removes the homepage's duplicate stale Browser bridge v1 include; shared Browser bridge v2 remains authoritative.
+- Updates site validation to guard the shared asset paths, current versions and duplicate-load prevention.
+- Status: implementation branch; CI, merge and Pages deployment pending. No native Android or REBEL CONNECT source changes.
+
+## 2026-12-07 — REBEL V11 homepage and global in-site browser (merged + deployed)
 
 - Adds a visible homepage directory for major destinations: Entertainment, Movies, TV, Gaming, Arcade, REALMS, AAA, Music, Reels, Quotes, Photography, Bike, Travel, Creator Studio, Journal, Community, Social, Search, Browser, App Download, About and Contact.
 - Adds a responsive premium black/crimson card system; existing pages and their content remain the destinations, avoiding duplicate catalogues.
 - Extends the existing Browser bridge to route external HTTP(S) links through `rebel-browser.html?url=...` on shared app-shell pages. Same-origin navigation, downloads, mail, phone, SMS, UPI and intent links are not intercepted. Providers may block iframe embedding; Browser OPEN remains the fallback.
 - Refreshes PWA cache and precaches the Browser page, redirect bridge and homepage CSS. No REBEL CONNECT or Android native source changes.
-- Status: development branch; automated validation, deployment and physical-device/browser checks pending.
+- PR #169 merged at `a11876878eefcbb425c9c8fdcc1499c48f6ecf09`; main Site Quality and Pages deployment passed. Physical-device/browser checks remain pending.
 
 ## 2026-12-07 — Android v3.7.1 automatic mandatory updater (development)
 
