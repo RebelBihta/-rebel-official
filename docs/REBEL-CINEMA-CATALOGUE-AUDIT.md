@@ -242,3 +242,12 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Updated the player title to use the current series card name rather than a Battleground-specific hardcoded label, and changed the old hardcoded five-episode warning to a generic verified-episodes note.
 - Official channel: https://www.youtube.com/@TheViralFever. Video sources: https://www.youtube.com/watch?v=JWbnEt3xuos ; https://www.youtube.com/watch?v=zW-fcAGzEew ; https://www.youtube.com/watch?v=gIwgSpEg6ZY ; https://www.youtube.com/watch?v=SaCgKXQiXGE ; https://www.youtube.com/watch?v=923ks1pc0LQ.
 - Playback remains subject to YouTube embed settings, regional availability and ads. No unofficial streams or mirrors were added.
+
+
+## 2026-12-07 — Aspirants Season 1 official in-page player
+
+- Added all five Season 1 full episodes to the in-page official YouTube player in REBEL SERIES ZONE.
+- Verified TVF uploads: E1 `0Kl1ucZuSZ8`; E2 `7xdt3z85hu4`; E3 `WeWXC_ivl5s`; E4 `MYQB8SNy8Gc`; E5 `5H8xQF0PwvA`.
+- Episode titles, order and Season 1 episode count match the official The Viral Fever uploads and season listings.
+- Official channel: https://www.youtube.com/@TheViralFever. Individual video sources: https://www.youtube.com/watch?v=0Kl1ucZuSZ8 ; https://www.youtube.com/watch?v=7xdt3z85hu4 ; https://www.youtube.com/watch?v=WeWXC_ivl5s ; https://www.youtube.com/watch?v=MYQB8SNy8Gc ; https://www.youtube.com/watch?v=5H8xQF0PwvA.
+- Playback remains subject to YouTube embed settings, regional availability and ads. No unofficial streams or mirrors were added.
