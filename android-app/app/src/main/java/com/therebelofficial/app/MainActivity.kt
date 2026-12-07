@@ -1,5 +1,7 @@
 package com.therebelofficial.app
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.app.Activity
 import android.app.AlertDialog
 import android.app.DownloadManager
@@ -27,6 +29,7 @@ import android.webkit.CookieManager
 import android.webkit.DownloadListener
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.PermissionRequest
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -53,6 +56,8 @@ class MainActivity : Activity() {
     private var activePalette = RebelThemePalette.from("rebel-red")
     private lateinit var favoriteButton: Button
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
+    private var pendingWebPermission: PermissionRequest? = null
+    private val webPermissionRequestCode = 4207
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
     private var orientationBeforeVideoFullscreen: Int? = null
@@ -248,6 +253,37 @@ class MainActivity : Activity() {
         webView.settings.userAgentString = webView.settings.userAgentString + " REBELAndroidApp/2.0"
 
         webView.webChromeClient = object : WebChromeClient() {
+            override fun onPermissionRequest(request: PermissionRequest?) {
+                val permissionRequest = request ?: return
+                val origin = permissionRequest.origin
+                val allowedOrigin = origin.scheme == "https" && origin.host == siteHost
+                val requested = permissionRequest.resources.toSet()
+                val allowedResources = setOf(
+                    PermissionRequest.RESOURCE_AUDIO_CAPTURE,
+                    PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                )
+                if (!allowedOrigin || requested.isEmpty() || !allowedResources.containsAll(requested)) {
+                    permissionRequest.deny()
+                    return
+                }
+                val androidPermissions = mutableListOf<String>()
+                if (PermissionRequest.RESOURCE_AUDIO_CAPTURE in requested) androidPermissions.add(Manifest.permission.RECORD_AUDIO)
+                if (PermissionRequest.RESOURCE_VIDEO_CAPTURE in requested) androidPermissions.add(Manifest.permission.CAMERA)
+                val missing = androidPermissions.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+                if (missing.isEmpty()) {
+                    permissionRequest.grant(requested.toTypedArray())
+                } else {
+                    pendingWebPermission?.deny()
+                    pendingWebPermission = permissionRequest
+                    requestPermissions(missing.toTypedArray(), webPermissionRequestCode)
+                }
+            }
+
+            override fun onPermissionRequestCanceled(request: PermissionRequest?) {
+                if (pendingWebPermission == request) pendingWebPermission = null
+                request?.deny()
+            }
+
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 progress.progress = newProgress
                 progress.visibility = if (newProgress >= 100) View.GONE else View.VISIBLE
@@ -849,6 +885,20 @@ class MainActivity : Activity() {
         handleBack()
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != webPermissionRequestCode) return
+        val request = pendingWebPermission
+        pendingWebPermission = null
+        if (request == null) return
+        val allGranted = grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+        if (allGranted) request.grant(request.resources) else request.deny()
+    }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == chooserRequest) {
@@ -879,6 +929,8 @@ class MainActivity : Activity() {
             updateReceiverRegistered = false
         }
         uploadCallback?.onReceiveValue(null)
+        pendingWebPermission?.deny()
+        pendingWebPermission = null
         if (::webView.isInitialized) {
             webView.stopLoading()
             webView.destroy()
