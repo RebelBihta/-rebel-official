@@ -114,7 +114,7 @@
             android:enabled="true"
             android:exported="true"
             android:icon="@drawable/ic_launcher_rebel_red"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_rebel_red"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -127,7 +127,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_launcher_royal_gold"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_royal_gold"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -140,7 +140,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_launcher_cyber_neon"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_cyber_neon"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -153,7 +153,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_launcher_midnight"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_midnight"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -166,7 +166,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_launcher_pure_light"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_pure_light"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -179,7 +179,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_launcher_emerald"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_emerald"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -192,7 +192,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@drawable/ic_launcher_liquid_glass"
-            android:banner="@drawable/rebel_tv_banner"
+            android:banner="@drawable/rebel_tv_banner_liquid_glass"
             android:label="THE REBEL OFFICIAL TV">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
