@@ -130,6 +130,13 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 
 PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passed for head `ff490a4c937d7f27898f69392654b296ca2a5253`. Pages deployment runs only after merge.
 
+## REBEL Movie Hub v4.0 unified website batch — merged and deployed (2026-12-07)
+
+- PR #146 merged to main at `75dc1887f91dd1d4e7b5c8d672dea71cce596611`.
+- Site-quality validation run `47794552242` passed; GitHub Pages build/deploy run `47794551023` passed.
+- Trailer Studio v2, curated poster cards, category/search filters, official YouTube search routing, duplicate-submit fix, Movie Box/Zoryva/Hindi cinema PWA cache integration and Movie Hub markup corrections are deployed.
+- This batch changes website files only; no Android APK was generated. Physical Android/TV and browser visual/playback verification remain pending.
+
 ## Follow-up audit
 
 - [x] Inspect latest GitHub Actions workflow run results: V11 Android build and site-quality checks passed; Pages deployment passed.
