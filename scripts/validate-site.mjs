@@ -94,6 +94,20 @@ if(!goldminesPage.includes('id="gm-search"')||!goldminesPage.includes('id="gm-fi
 if(!goldminesJs.includes("search.addEventListener('input',render)")||!goldminesJs.includes('buildFilters()'))errors.push('Goldmines catalogue search or genre filtering is not wired');
 if(!sw.includes('goldmines.js?v=9')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
+const updateManifestPath=path.join(root,'app-update.json');
+if(!fs.existsSync(updateManifestPath))errors.push('Missing Android update manifest');
+else{
+ try{
+  const update=JSON.parse(fs.readFileSync(updateManifestPath,'utf8'));
+  if(update.versionCode!==19||update.versionName!=='3.6.1'||update.installMode!=='fresh-install'||!String(update.apkUrl||'').includes('/app-v3.6.1/REBEL-OFFICIAL.apk'))errors.push('Android update manifest is not synchronized to the published v3.6.1 release');
+ }catch(error){errors.push('Android update manifest JSON is invalid: '+error.message)}
+}
+const updateScript=fs.existsSync(path.join(root,'rebel-update.js'))?fs.readFileSync(path.join(root,'rebel-update.js'),'utf8'):'';
+if(!updateScript.includes("fetch(META + '?ts='")||!updateScript.includes('download.html#android-mobile')||!updateScript.includes('rebel-app-update-dismissed-v1:')||!updateScript.includes('REBELAndroidApp'))errors.push('Website Android update prompt is missing version polling, dismissal, download routing or native-app duplicate suppression');
+const coreApp=fs.existsSync(path.join(root,'app.js'))?fs.readFileSync(path.join(root,'app.js'),'utf8'):'';
+if(!coreApp.includes('rebel-update.js?v=1'))errors.push('Website core shell does not load the Android update prompt');
+if(!sw.includes('rebel-official-v70-dual-update-notifier')||!sw.includes('rebel-update.js?v=1')||!sw.includes("url.pathname.endsWith('/app-update.json')"))errors.push('PWA cache or no-store updater manifest handling is incomplete');
+
 const connectPage=fs.existsSync(path.join(root,'connect.html'))?fs.readFileSync(path.join(root,'connect.html'),'utf8'):'';
 const connectScript=fs.existsSync(path.join(root,'connect.js'))?fs.readFileSync(path.join(root,'connect.js'),'utf8'):'';
 const connectCss=fs.existsSync(path.join(root,'connect.css'))?fs.readFileSync(path.join(root,'connect.css'),'utf8'):'';
