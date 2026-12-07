@@ -47,6 +47,16 @@ try {
   const unauthenticated = await request("/v1/me");
   if (unauthenticated.status !== 401) throw new Error("Private profile endpoint did not require authentication.");
 
+  const devicesUnauth = await request("/v1/devices");
+  if (devicesUnauth.status !== 401) throw new Error("Device listing did not require authentication.");
+  const recoveryUnauth = await request("/v1/account/recovery-codes", { method: "POST" });
+  if (recoveryUnauth.status !== 401) throw new Error("Recovery code generation did not require authentication.");
+  const invalidRecovery = await request("/v1/auth/recovery/verify", {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ username: "bad", code: "invalid" }),
+  });
+  if (invalidRecovery.status !== 400) throw new Error("Recovery input validation failed.");
+
   const invalidRegistration = await request("/v1/auth/passkey/register/options", {
     method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ username: "x", displayName: "x" }),
@@ -70,7 +80,7 @@ try {
   const loginBody = await login.json();
   if (!loginBody.challengeId || !loginBody.options?.challenge) throw new Error("Passkey login options are incomplete.");
 
-  console.log("REBEL CONNECT Worker smoke tests passed: origin policy, private route auth, input validation, passkey registration/login option generation.");
+  console.log("REBEL CONNECT Worker smoke tests passed: origin policy, private route auth, account/device/recovery route protection, recovery input validation and passkey registration/login option generation.");
 } finally {
   if (child.pid) {
     try { process.kill(-child.pid, "SIGTERM"); } catch {}
