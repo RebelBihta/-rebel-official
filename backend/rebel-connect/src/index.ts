@@ -49,7 +49,7 @@ const consumeRate = async (env: Env, ip: string, key: string, limit: number, win
     method: "POST", body: JSON.stringify({ key, limit, windowMs }),
   });
   if (!response.ok) return false;
-  const result = await response.json<{ allowed: boolean }>();
+  const result = await response.json() as { allowed: boolean };
   return result.allowed === true;
 };
 const saveChallenge = async (env: Env, id: string, record: Record<string, unknown>) => {
