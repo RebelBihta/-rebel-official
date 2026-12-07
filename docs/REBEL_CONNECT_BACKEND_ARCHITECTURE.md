@@ -76,19 +76,20 @@ The initial D1 migration is in backend/rebel-connect/migrations/0001_core.sql. I
 
 ## 8. Delivery and feature phases
 
-### Phase 0 — foundation (current)
+### Phase 0 — foundation (implemented in development branch)
 1. Architecture, quota and threat model documentation.
-2. D1 schema migration with strict constraints and indexes.
+2. D1 schema migrations 0001–0002 with strict constraints and indexes.
 3. Worker/API contract and environment template.
 4. Local migration validation and CI checks.
 5. No production secrets, account data or live service deployment.
 
-### Phase 1 — secure identity and sessions
-1. Worker project and D1 binding.
-2. WebAuthn registration/login challenge endpoints.
-3. Hashed opaque sessions, CSRF/origin protections, rate limits.
-4. Profile, device list, logout/revoke and recovery codes.
-5. Security tests for replay, wrong origin/RP ID, expired challenge, session theft and authorization bypass.
+### Phase 1 — secure identity and sessions (partially implemented; not release-ready)
+1. Worker project and D1 binding, passkey registration/login challenge endpoints.
+2. Hashed opaque sessions, strict origin checks, rate limits and private profile route.
+3. Multiple passkey listing/addition/removal; last passkey cannot be removed.
+4. Ten one-time recovery codes with hashed storage, atomic one-use consumption and recovery rate limits.
+5. Device and session listing/revocation; linked sessions are revoked when a passkey is removed.
+6. Remaining gates: real WebAuthn ceremony, wrong-origin/RP ID, replay, expiry, recovery-code replay, session theft, authorization bypass and two-device browser/WebView tests.
 
 ### Phase 2 — private 1-to-1 messaging
 1. Integrate reviewed E2EE protocol and device identity/key lifecycle first.
@@ -120,8 +121,13 @@ The initial D1 migration is in backend/rebel-connect/migrations/0001_core.sql. I
 - POST /v1/auth/passkey/register/verify
 - POST /v1/auth/passkey/login/options
 - POST /v1/auth/passkey/login/verify
+- POST /v1/auth/recovery/verify
 - POST /v1/auth/logout
-- GET /v1/me, GET /v1/devices, DELETE /v1/devices/:id
+- GET /v1/me
+- GET /v1/account/passkeys, POST /v1/account/passkeys/register/options, POST /v1/account/passkeys/register/verify, DELETE /v1/account/passkeys/:credentialId
+- POST /v1/account/recovery-codes
+- GET /v1/devices, DELETE /v1/devices/:id
+- GET /v1/sessions, DELETE /v1/sessions/:id
 - GET/POST /v1/conversations, GET /v1/conversations/:id/messages
 - POST /v1/conversations/:id/messages (opaque encrypted envelope only)
 - POST /v1/media/upload-authorizations, GET /v1/media/:id
