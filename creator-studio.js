@@ -35,7 +35,7 @@ function saveWorker(){const base=workerBase();localStorage.setItem('rebel_creato
 async function adminCall(path,method='GET',body){if(!adminSession)throw new Error('Sign in with the authorised GitHub account first.');const response=await fetch(workerBase()+path,{method,headers:{authorization:'Bearer '+adminSession,'x-rebel-request':'1',...(body?{'content-type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,cache:'no-store'});const result=await response.json().catch(()=>({error:'The Worker returned an unreadable response.'}));if(!response.ok)throw new Error(result.error||'Request failed ('+response.status+').');return result}
 $('creator-github-login').addEventListener('click',()=>{try{location.href=saveWorker()+'/auth/login?return_to=creator-studio.html'}catch(e){publishFeedback.textContent=e.message}});
 $('creator-session-check').addEventListener('click',async()=>{try{const d=await adminCall('/api/auth/me');publishFeedback.textContent='Signed in as @'+d.login+'. Session is valid.'}catch(e){adminSession='';publishFeedback.textContent=e.message}});
-$('creator-signout').addEventListener('click',()=>{adminSession='';publishFeedback.textContent='Signed out. Sign in again to publish.'});
+$('creator-signout').addEventListener('click',async()=>{try{if(adminSession)await adminCall('/api/logout','POST',{});}catch(e){publishFeedback.textContent='Server sign-out could not be confirmed: '+e.message}finally{adminSession='';publishFeedback.textContent='Signed out. Sign in again to publish.'}});
 publishButton.addEventListener('click',async()=>{
   let base;try{base=saveWorker()}catch(e){publishFeedback.textContent=e.message;return}
   const published=entries.filter(e=>e.status==='published');
