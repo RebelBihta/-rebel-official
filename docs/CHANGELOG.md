@@ -491,3 +491,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - **Status:** development branch only. Automated validation and physical Android TV / Google TV remote testing are pending; no merge or deployment is claimed.
 \n\n## 2026-12-07 — REBEL TV Player Controls (development)\n- Added TV-only remote-control overlays to the standalone REBEL Media Player and REBEL Movies native video player.\n- Remote mode offers play/pause, ±10-second seek, volume down/up, mute, fullscreen and return to native controls.\n- Controls activate explicitly; non-TV browser/player behavior is unchanged. Escape/Back exits remote-control mode before the page-level Back handler can close the player.\n- Added high-visibility focus styling and PWA precache entries.\n- **Status:** development branch; automated checks pending and physical TV hardware testing required.\n
 - PWA cache advanced to `rebel-official-v64-tv-player-controls` so updated TV player assets are picked up by installed site users.
+
+
+## 2026-12-07 — REBEL TV Player reliability pass (development)
+- Hardened fullscreen requests and exits for browsers that do not return a Promise or do not support the Fullscreen API; fullscreen button label follows fullscreen state.
+- Back now exits fullscreen first, then restores native player controls on the next Back press. Focus returns to the remote-controls launcher.
+- Added hardware media-key support where exposed by the browser, clearer stalled/error states, safer seek bounds and larger touch/remote targets.
+- Updated Movies and standalone Player asset versions, PWA cache to `rebel-official-v65-tv-player-robustness`, and automated source validation.
+- **Status:** code-level development update only; real Android TV / Google TV remote and browser testing remains pending.
