@@ -24,11 +24,12 @@ export class AuthState implements DurableObject {
     if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
 
     if (url.pathname === "/challenge/put") {
-      const record = await request.json<ChallengeRecord>();
+      const record = await request.json() as ChallengeRecord;
       if (!record.challenge || !record.flow || !record.expiresAt || record.expiresAt <= Date.now()) {
         return Response.json({ error: "Invalid challenge" }, { status: 400 });
       }
       await this.state.storage.put("challenge", record);
+      await this.state.storage.setAlarm(record.expiresAt);
       return Response.json({ ok: true });
     }
 
@@ -58,5 +59,9 @@ export class AuthState implements DurableObject {
     }
 
     return new Response("Not found", { status: 404 });
+  }
+
+  async alarm(): Promise<void> {
+    await this.state.storage.delete("challenge");
   }
 }
