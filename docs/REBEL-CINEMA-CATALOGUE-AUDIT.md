@@ -267,3 +267,17 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Official channel: https://www.youtube.com/@TheViralFever. Individual official uploads: https://www.youtube.com/watch?v=0oMsVpLvI7I ; https://www.youtube.com/watch?v=3BBiu82oZ1k ; https://www.youtube.com/watch?v=k2lHbMcTSb0 ; https://www.youtube.com/watch?v=wZQYtO4Ud60 ; https://www.youtube.com/watch?v=mmg2CGH8TKc.
 - Episode titles and runtimes are corroborated by the official TVF channel listing and Apple TV season guide. The latter is used only for metadata cross-checking; playback is via TVF's official YouTube uploads.
 - Playback remains subject to YouTube embedding, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
+
+
+## 2026-12-07 — Family Kirana Store Season 3 official in-page player
+
+- Added **Family Kirana Store Season 3** with four official full episodes in the in-page player:
+  - Episode 1 — Bohni: `NTfbAIAoc7Y`
+  - Episode 2 — Mohalle Mein Gundagardi: `p-7tRYYXZeI`
+  - Episode 3 — Naya Grahak: `YtYjP63tLTc`
+  - Episode 4 — Dukaan mein CCTV: `3r_5BpDiDIA`
+- All four uploads are attributed to The Viral Fever's verified official channel. Episode 4's official upload is dated 4 December 2026; the season continues to receive new weekly episodes, so this is a four-episode current snapshot rather than a claimed completed season.
+- Improved catalogue wording: only exact verified video IDs appear as in-page playable choices; generic episode discovery links are explicitly marked **SEARCH OFFICIAL**, not **FIND** or **PLAY**.
+- Official channel: https://www.youtube.com/@TheViralFever. Individual uploads: https://www.youtube.com/watch?v=NTfbAIAoc7Y ; https://www.youtube.com/watch?v=p-7tRYYXZeI ; https://www.youtube.com/watch?v=YtYjP63tLTc ; https://www.youtube.com/watch?v=3r_5BpDiDIA.
+- Sources: official TVF channel listings and upload descriptions, corroborated by indexed video records: https://subsrank.com/video/NTfbAIAoc7Y ; https://subsrank.com/video/p-7tRYYXZeI ; https://subsrank.com/video/YtYjP63tLTc ; https://zolotube.com/watch?v=3r_5BpDiDIA.
+- Playback remains subject to YouTube embedding, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
