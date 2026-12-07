@@ -94,6 +94,13 @@ if(!goldminesPage.includes('id="gm-search"')||!goldminesPage.includes('id="gm-fi
 if(!goldminesJs.includes("search.addEventListener('input',render)")||!goldminesJs.includes('buildFilters()'))errors.push('Goldmines catalogue search or genre filtering is not wired');
 if(!sw.includes('goldmines.js?v=9')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
+const connectPage=fs.existsSync(path.join(root,'connect.html'))?fs.readFileSync(path.join(root,'connect.html'),'utf8'):'';
+const connectScript=fs.existsSync(path.join(root,'connect.js'))?fs.readFileSync(path.join(root,'connect.js'),'utf8'):'';
+const connectCss=fs.existsSync(path.join(root,'connect.css'))?fs.readFileSync(path.join(root,'connect.css'),'utf8'):'';
+const connectPrivacy=fs.existsSync(path.join(root,'REBEL_CONNECT_PRIVACY.html'))?fs.readFileSync(path.join(root,'REBEL_CONNECT_PRIVACY.html'),'utf8'):'';
+if(!connectPage.includes('connect.css?v=3')||!connectPage.includes('connect.js?v=5')||!connectPage.includes('peerjs@1.5.4')||!connectPage.includes('id="own-phone"')||!connectPage.includes('id="inc"'))errors.push('REBEL CONNECT PeerJS page or incoming-call UI is incomplete');
+if(!connectScript.includes('new Peer(')||!connectScript.includes('peer.connect(')||!connectScript.includes('peer.call(')||!connectScript.includes('getUserMedia')||!connectScript.includes('rebel-connect-contacts-v1')||connectScript.includes('signInWithPhoneNumber')||connectScript.includes('supabase'))errors.push('REBEL CONNECT must use PeerJS only and keep chat history out of persistent storage');
+if(!connectPrivacy.includes('public PeerJS ID')||!connectPrivacy.includes('No OTP')||!connectPrivacy.includes('Android TV is explicitly excluded')||!connectCss.includes('.incoming-overlay')||!sw.includes('connect.html')||!sw.includes('connect.css?v=3')||!sw.includes('connect.js?v=5')||sw.includes('connect-config.js'))errors.push('REBEL CONNECT privacy, incoming call styles or PWA assets are incomplete');
 function walk(dir){
   const out=[];
   for(const item of fs.readdirSync(dir,{withFileTypes:true})){
