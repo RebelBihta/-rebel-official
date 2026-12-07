@@ -35,7 +35,7 @@ Seven native theme labels listed by the app README:
 - The development branch manifest targets versionCode 18 / versionName 3.6.0. The last published release remains versionCode 17 / versionName 3.5.3.
 - Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk
 - GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0
-- GitHub reports APK size Last published v3.5.3 APK: 746,429 bytes; digest `sha256:147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`..
+- Last published v3.5.3 APK size: 746,429 bytes; digest `sha256:147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
