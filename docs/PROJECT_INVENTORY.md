@@ -27,13 +27,13 @@ The three root archives were inspected and passed ZIP integrity checks. Exact SH
 ## Android configuration found
 
 - Application ID / namespace: `com.therebelofficial.app`
-- Version: `3.1.0`, versionCode `7`
+- Proposed V11 release version: `3.3.0`, versionCode `9` (release branch `release/v11-finalize-v3.3.0`; publication occurs after merge and successful main-branch CI).
 - minSdk 26, targetSdk 34, compileSdk 35
 - AGP 8.7.3, Kotlin plugin 2.0.21
 - CI uses JDK 17 and Gradle 8.9
 - Source files include `MainActivity.kt` and `RebelHomeView.kt`.
 
-## Current Android GitHub Release inspected
+## Historical Android GitHub Release inspected
 
 - Release tag: `app-latest`
 - Release page: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
@@ -60,10 +60,10 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 
 ## Follow-up audit
 
-- [ ] Inspect latest GitHub Actions workflow run results.
-- [ ] Verify GitHub Pages and Cloudflare deployment configuration.
-- [ ] Verify external Supabase/Cloudflare deployments.
-- [ ] Run Android build from the canonical source tree.
+- [x] Inspect latest GitHub Actions workflow run results: V11 Android build and site-quality checks passed; Pages deployment passed.
+- [x] Verify GitHub Pages deployment status for V11: successful Pages workflow run `47749259082`.
+- [ ] Verify external Supabase integrations only if those features are activated; no Cloudflare deployment is required for V11.
+- [x] Run Android build from the canonical source tree via GitHub Actions; physical install/testing remains pending.
 - [ ] Test website and APK on real devices.
 - [ ] Verify permanent Android signing-key continuity before future in-place update releases.
 
@@ -116,3 +116,15 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - Added BROWSER home shortcut and Browser / Open URL remote-menu action to TvMainActivity.
 - Address dialog supports remote text entry, HTTPS normalization/validation, Open and Reload; destinations remain in the built-in WebView.
 - Native D-pad focus is used; physical Android TV/Google TV remote testing is still required.
+
+
+## V11 release and verification status — 2026-12-07
+
+- V11 implementation merged to main via PR #133, merge commit `5df3b97838b180e8ebb33fe26fe3e7749b0cfd99`.
+- Android build run `47749104155`: success. Artifact `REBEL-OFFICIAL-Android-APK`, ID `16028663208`, size 721,487 bytes, ZIP SHA-256 `8564989511c64207bcda063200060a4433345490a59cfebe545e1fca0acbe904`, expires 2027-01-06T04:26:08Z. This is a temporary Actions artifact, not the permanent release asset.
+- Site quality run `47749104184`: success. GitHub Pages deployment run `47749259082`: success for main commit `d8700abb18d848c0fd8f8578e5b05c09b63272cd`.
+- V11 browser: existing native WebView keeps supported HTTPS destinations and redirect chains inside the app on mobile and Android TV. TV adds a BROWSER home shortcut and remote-menu Browser / Open URL action with D-pad address entry. HTTP and unsupported schemes remain blocked; provider DRM and embedding restrictions are not bypassed.
+- V11 release finalization branch `release/v11-finalize-v3.3.0` bumps app version to 3.3.0 / versionCode 9, fixes the updater to use a GitHub Releases asset URL, and changes the Android workflow to publish a unique immutable `app-v3.3.0` release. The old `app-latest` release is retained. Publication is pending PR merge and main CI.
+- Permanent signing secrets were not available in the V11 build. The release uses a one-run signing key and requires uninstalling an older app before installation. Future in-place updates require the same permanent keystore on every release.
+- Physical Android phone and Android TV/Google TV remote testing: NOT RUN. Automated CI does not certify physical remote behavior.
+- The dated full-source ZIP has not yet been regenerated for V11. GitHub main remains the canonical complete source; historical ZIPs are unchanged.
