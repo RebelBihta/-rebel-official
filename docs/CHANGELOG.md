@@ -1,3 +1,11 @@
+## 2026-12-07 — Android v3.4.0 published
+
+- Published immutable GitHub Release app-v3.4.0 (versionCode 13) after the merged Android build and site quality checks succeeded.
+- Includes coordinated mobile/TV cinematic poster rails, native 3D touch/focus surfaces and shared seven-theme palette with persisted Theme Studio selection.
+- Android TV Theme Studio is accessible from the remote MENU; Mobile and TV share the same saved theme preference.
+- APK uses a one-release signing key because permanent production signing secrets are not configured. Fresh install required; previous installation may need uninstall before installing v3.4.0. Existing releases are unchanged.
+- Physical Android phone and TV/remote playback tests remain pending; successful CI confirms build, not device certification.
+
 ## 2026-12-07 — REBEL Android + Android TV cinematic 3D / live-poster / unified theme batch (development)
 
 - Added a shared native palette for all seven themes; Mobile and TV read/write the same saved rebel_theme preference.
