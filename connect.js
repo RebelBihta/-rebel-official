@@ -11,6 +11,7 @@
   let contacts = [], connections = Object.create(null), online = Object.create(null), unread = Object.create(null);
   let pingTimer = null, ringTimer = null, destroyed = false;
   const liveMessages = Object.create(null);
+  let replyDraft = '';
 
   const cleanNumber = value => {
     const raw = String(value || '').trim();
@@ -66,7 +67,7 @@
       avatar.textContent = (contact.name || '+').trim().charAt(0).toUpperCase();
       const info = document.createElement('span'); info.className = 'contact-info';
       const name = document.createElement('b'); name.textContent = contact.name;
-      const sub = document.createElement('small'); sub.textContent = online[contact.num] ? 'ONLINE' : displayNumber(contact.num);
+      const sub = document.createElement('small'); const last=(liveMessages[contact.num]||[]).slice(-1)[0]; sub.textContent = last ? last.message.slice(0,42) : (online[contact.num] ? 'ONLINE' : displayNumber(contact.num));
       info.append(name, sub);
       const dot = document.createElement('i'); dot.className = 'contact-dot' + (online[contact.num] ? ' online' : '');
       const badge = document.createElement('span'); badge.className = 'unread-badge';
@@ -91,18 +92,31 @@
     setButton('video-call', !connected);
     setButton('disconnect-peer', !connected);
   }
+  function renderMessage(item, index) {
+    const bubble = document.createElement('div');
+    bubble.className = 'message-bubble ' + (item.outgoing ? 'outgoing' : 'incoming');
+    const body = document.createElement('div'); body.className = 'message-body'; body.textContent = item.message;
+    const meta = document.createElement('span'); meta.className = 'message-time';
+    meta.textContent = new Date(item.createdAt || Date.now()).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+    const tools = document.createElement('div'); tools.className = 'message-tools';
+    const reply = document.createElement('button'); reply.type='button'; reply.textContent='Reply';
+    reply.addEventListener('click',()=>{replyDraft=item.message.slice(0,180);$('reply-preview-text').textContent='Replying to: '+replyDraft;$('reply-preview').hidden=false;$('message-text').focus();});
+    const copy = document.createElement('button'); copy.type='button'; copy.textContent='Copy';
+    copy.addEventListener('click',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(item.message).catch(()=>status('Copy is unavailable in this browser.',true));else status('Copy is unavailable in this browser.',true);});
+    const remove = document.createElement('button'); remove.type='button'; remove.textContent='Delete for me';
+    remove.addEventListener('click',()=>{const rows=liveMessages[activeNumber]||[];rows.splice(index,1);renderActiveMessages();});
+    tools.append(reply,copy,remove); bubble.append(body,meta,tools); return bubble;
+  }
+  function renderActiveMessages() {
+    const list=$('chat-messages'); if(!list)return; list.replaceChildren();
+    (liveMessages[activeNumber]||[]).forEach((item,index)=>list.appendChild(renderMessage(item,index)));
+    list.scrollTop=list.scrollHeight;
+  }
   function appendMessage(message, outgoing) {
     if (!liveMessages[activeNumber]) liveMessages[activeNumber] = [];
-    liveMessages[activeNumber].push({ message, outgoing });
+    liveMessages[activeNumber].push({ message, outgoing, createdAt:Date.now() });
     if (liveMessages[activeNumber].length > 120) liveMessages[activeNumber].shift();
-    const list = $('chat-messages');
-    if (!list) return;
-    const bubble = document.createElement('div');
-    bubble.className = 'message-bubble ' + (outgoing ? 'outgoing' : 'incoming');
-    bubble.textContent = message;
-    list.appendChild(bubble);
-    while (list.children.length > 120) list.removeChild(list.firstChild);
-    list.scrollTop = list.scrollHeight;
+    renderActiveMessages();
   }
   function clearChat() {
     if ($('chat-messages')) $('chat-messages').replaceChildren();
@@ -117,10 +131,8 @@
     if ($('conversation-avatar')) $('conversation-avatar').textContent = safeName(number).charAt(0).toUpperCase();
     showScreen('s-chat');
     clearChat();
-    (liveMessages[number] || []).forEach(item => {
-      const bubble = document.createElement('div'); bubble.className = 'message-bubble ' + (item.outgoing ? 'outgoing' : 'incoming'); bubble.textContent = item.message; $('chat-messages').appendChild(bubble);
-    });
-    if ($('chat-messages')) $('chat-messages').scrollTop = $('chat-messages').scrollHeight;
+    renderActiveMessages();
+    $('workspace')?.classList.add('chat-open');
     updateChatControls(!!connections[number]?.open);
   }
   function openConnection(connection) {
@@ -148,7 +160,7 @@
         // Keep messages only in this page session so switching contacts does not lose them.
         // This is not offline delivery: the recipient must be online and the page must remain open.
         if (!liveMessages[number]) liveMessages[number] = [];
-        liveMessages[number].push({ message: data, outgoing: false });
+        liveMessages[number].push({ message: data, outgoing: false, createdAt:Date.now() });
         if (liveMessages[number].length > 120) liveMessages[number].shift();
         unread[number] = Math.min(999, (unread[number] || 0) + 1);
         renderContacts();
@@ -206,13 +218,14 @@
   }
   function sendMessage() {
     const input = $('message-text');
-    const message = (input?.value || '').trim();
+    let message = (input?.value || '').trim();
+    if(replyDraft){message='↪ '+replyDraft+'\n'+message;}
     const connection = connections[activeNumber];
     if (!message || message.length > MAX_MESSAGE || !connection?.open) return;
     try {
       connection.send(message);
       appendMessage(message, true);
-      input.value = '';
+      input.value = ''; replyDraft=''; if($('reply-preview'))$('reply-preview').hidden=true;
     } catch (_) { status('Message could not be sent. Reconnect and try again.', true); }
   }
   function notify(title, body) {
@@ -413,6 +426,10 @@
   });
   $('add-contact-form')?.addEventListener('submit', event => { event.preventDefault(); addContact(); });
   $('contact-search')?.addEventListener('input', renderContacts);
+  $('account-toggle')?.addEventListener('click',()=>{const panel=$('account-panel');const open=!panel.classList.contains('open');panel.classList.toggle('open',open);$('account-toggle').setAttribute('aria-expanded',String(open));});
+  $('emoji-toggle')?.addEventListener('click',()=>{$('emoji-panel').hidden=!$('emoji-panel').hidden;});
+  $('emoji-panel')?.addEventListener('click',event=>{const button=event.target.closest('button');if(!button)return;const input=$('message-text');if(input&&!input.disabled){input.value+=button.textContent;input.focus();}$('emoji-panel').hidden=true;});
+  $('cancel-reply')?.addEventListener('click',()=>{replyDraft='';$('reply-preview').hidden=true;});
   $('send-message')?.addEventListener('click', sendMessage);
   $('message-text')?.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
   $('voice-call')?.addEventListener('click', () => startCall(false));
@@ -424,8 +441,9 @@
     if (activeNumber && connections[activeNumber]) connections[activeNumber].close();
     delete connections[activeNumber]; updateChatControls(false); status('Disconnected from contact.');
   });
-  $('back')?.addEventListener('click', () => { activeNumber = ''; updateChatControls(false); $('contact-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('back')?.addEventListener('click', () => { activeNumber = ''; updateChatControls(false); $('workspace')?.classList.remove('chat-open'); });
   $('logout')?.addEventListener('click', disconnect);
+  $('workspace')?.setAttribute('id','workspace');
   window.addEventListener('pagehide', () => {
     destroyed = true;
     if (pingTimer) window.clearInterval(pingTimer);
