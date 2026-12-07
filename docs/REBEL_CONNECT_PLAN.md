@@ -42,3 +42,10 @@ Never label this implementation production-ready or independently audited until 
 - Incoming data channels and calls are now restricted to numbers explicitly saved in the recipient's local contacts; unknown callers are rejected rather than silently added.
 - This is an abuse-reduction allowlist only. It does not verify phone-number ownership or prevent a malicious peer from spoofing a saved number.
 - Re-test inbound chat/call behavior on two devices after adding each other's numbers to contacts. Keep the public-number identity warning visible.
+
+
+## Session inbox UX improvement (development)
+- Incoming messages from a saved contact are retained in a bounded, in-memory per-contact session list when the user is viewing another conversation.
+- Contact rows show a session-only unread count; opening that contact clears its unread count and displays the received messages.
+- This does not add offline delivery, localStorage/IndexedDB persistence, a chat archive, or a server database. Messages are lost on page reload/close, explicit logout, or that peer connection closing.
+- Validate on two physical devices: receive a message while another contact is selected, switch to the sender, confirm message and unread badge, then reload and confirm the session inbox is cleared.
