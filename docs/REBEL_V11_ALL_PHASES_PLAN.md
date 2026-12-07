@@ -2,9 +2,9 @@
 
 Date: 2026-12-07
 Repository: `RebelBihta/-rebel-official`
-Base: `main` at `a74c71a792b51124cec77f140335a384495c67c6`
-Working branch: `feature/rebel-v11-all-phases`
-Status: In progress — planning baseline committed first; implementation and validation remain pending.
+Base: `main` at V11 merge lineage; current main after APK publication: `d8700abb18d848c0fd8f8578e5b05c09b63272cd`
+Implementation branch: `feature/rebel-v11-all-phases` (merged via PR #133)
+Status: V11 implementation merged and deployed; automated CI passed. Physical device checks remain pending. Release finalization is tracked in `release/v11-finalize-v3.3.0`.
 
 ## Goal
 
@@ -109,6 +109,16 @@ All workstreams start in this branch. Implementation can proceed in parallel, th
 - Confirmation that the paused series branch/PR #132 was not changed.
 - Manual Android phone/desktop/TV checks must be reported as NOT RUN until physically performed.
 - Deployment is complete only after a successful Pages deployment run; do not infer deployment from a successful PR check.
+
+## Verified implementation and release status
+
+- V11 implementation merged to `main` via PR #133; merge commit `5df3b97838b180e8ebb33fe26fe3e7749b0cfd99`.
+- Android build run `47749104155`: PASSED; fresh-install APK artifact `16028663208` (721,487 bytes, SHA-256 `8564989511c64207bcda063200060a4433345490a59cfebe545e1fca0acbe904`, expires 2027-01-06T04:26:08Z).
+- Site quality run `47749104184`: PASSED. GitHub Pages deployment run `47749259082`: PASSED for main commit `d8700abb18d848c0fd8f8578e5b05c09b63272cd`.
+- V11 adds native in-app HTTPS WebView navigation on Android mobile and TV; TV has a BROWSER shortcut and Browser / Open URL remote-menu action with HTTPS validation and D-pad address entry. The Android TV player remote controls and section-first focus navigation are included.
+- Current app updater only presents a release when `versionCode` is greater and `apkUrl` uses a GitHub Releases download URL. Release finalization therefore bumps the app to 3.3.0 / versionCode 9 and publishes an immutable `app-v3.3.0` asset; existing releases are not overwritten.
+- Permanent signing secrets were absent in the V11 build: the signed-release path was skipped and a one-run fresh-install key was generated. The V3.3.0 APK requires uninstalling the previous app before install. Do not promise in-place updates until the same permanent keystore is configured and preserved.
+- Physical Android phone and Android TV/Google TV remote tests remain NOT RUN.
 
 ## Current audit notes
 
