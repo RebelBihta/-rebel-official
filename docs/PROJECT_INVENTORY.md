@@ -1,3 +1,19 @@
+## REBEL CONNECT — current PeerJS implementation (2026-12-07 development)
+
+- Current architecture: PeerJS 1.5.4 cloud signalling + WebRTC data/media, with no Firebase, Supabase, OTP, custom application backend or message database.
+- Platforms: website + Android phone app only; Android TV excluded.
+- Mobile number is public in the PeerJS ID (`wapp-` + digits). No ownership verification; impersonation and number exposure are documented risks.
+- Contacts may be stored locally; message bodies are memory-only. No offline delivery or chat archive.
+- Features in the development client: contacts/search, best-effort presence, one-to-one chat, incoming/outgoing voice/video calls, generic notifications and cleanup.
+- Android MainActivity restricts WebView camera/microphone grants to the trusted HTTPS origin; versionCode 19 / versionName 3.5.5 is a development bump only.
+- PeerJS signalling availability and NAT traversal are external dependencies; TURN is not configured. CI, APK build and physical two-device tests remain pending.
+- See `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md` and `REBEL_CONNECT_PRIVACY.html`.
+
+## Superseded REBEL CONNECT prototype notes
+
+- Earlier Firebase OTP + Supabase invite/signalling and session-metadata prototype entries below have been superseded by the PeerJS-only architecture. The obsolete Connect Edge Function, SQL migration and `connect-config.js` were removed from this branch.
+- Historical release/change records are retained for audit context; do not use them as current setup instructions.
+
 ## REBEL v3.6.0 remote featured catalogue — published (2026-12-07)
 
 - Branch: `feature/rebel-v3.6-remote-featured-catalogue`; versionCode 18 / versionName 3.6.0.
