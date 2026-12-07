@@ -5,7 +5,8 @@
 - Adds `RebelFeaturedCatalogue.kt` with HTTPS-only fetch, validation, bounded JSON size, local destination allow-list, cached last-valid feed and fallback cards.
 - Native poster rails refresh without another APK when catalogue JSON changes; Trailer Studio supports same feed and `?q=` query prefill.
 - PWA cache v67 precaches the feed and uses network-first refresh with offline fallback.
-- PR #153 merged at `${sha}`; PR Android run 47799547736 and site run 47799547683 passed. Main Android run 47799753219, site run 47799753197 and Pages deploy 47799752703 passed.\n- Release: ${release}; APK size 751,325 bytes; SHA-256 `${digest}`. Fresh-install only; physical phone/TV checks remain pending.
+- PR #153 merged at `48be7e33e435b56fbad3d62f815f0d7593335697`; PR Android run 47799547736 and site run 47799547683 passed. Main Android run 47799753219, site run 47799753197 and Pages deploy 47799752703 passed.
+- Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0; APK size 751,325 bytes; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`. Fresh-install only; physical phone/TV checks remain pending.
 
 ## Android v3.5.3 shared poster loader — published (2026-12-07)
 
