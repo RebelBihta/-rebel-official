@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-06.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.1.0` (versionCode 7)
+- Version in `android-app/app/build.gradle`: `3.5.1` (versionCode 15; merged PR #145)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,10 +32,10 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Manifest currently declares versionCode 7 / versionName 3.1.0.
-- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
-- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
-- GitHub reports APK size 720,805 bytes and digest `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`.
+- Manifest targets versionCode 15 / versionName 3.5.1 and the published versioned `app-v3.5.1` release asset.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1
+- GitHub reports APK size 744,553 bytes and digest `sha256:d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
@@ -46,6 +46,12 @@ Seven native theme labels listed by the app README:
 The CI workflow supports permanent signing only when all four GitHub Actions secrets are configured: `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, and `REBEL_KEY_PASSWORD`. Without them, CI generates a one-run signing key. Such an APK is a fresh-install build and the previous app must be uninstalled first. A rotated signing key prevents normal in-place updates.
 
 Never commit a keystore or signing password to Git. Preserve the permanent keystore securely outside the public repository. Do not change package ID or signing identity casually.
+
+## Latest crash-resilience patch — 2026-12-07
+
+- PR #145 merged to main; launcher alias updates are best-effort and isolated for phone/TV. Package-manager/OEM failures are logged rather than allowed to interrupt Activity startup.
+- Main-branch Android CI published v3.5.1. The release uses a one-release key; permanent signing remains unavailable.
+- This is defensive hardening, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required.
 
 ## Build
 
@@ -65,7 +71,7 @@ Expected debug output:
 2. Confirm permanent signing secrets are configured and refer to the same production keystore, or explicitly label the release as fresh-install only.
 3. Build and inspect the APK.
 4. Test install/update on a real Android device.
-5. Publish the APK as the `app-latest` GitHub Release asset.
+5. Publish the APK under a new immutable, versioned GitHub Release tag (for example, `app-v3.5.2`); never overwrite an older release asset.
 6. Update root `app-update.json` to exactly match the published APK version and URL.
 7. Record checksum, release URL, commit SHA, test results and rollback notes in release documentation.
 8. Never claim an update is live until manifest and release asset have been checked.

@@ -1,10 +1,10 @@
-## Android v3.5.1 crash-resilience candidate — development
+## Android v3.5.1 crash-resilience release — published (2026-12-07)
 
-- Branch: `fix/rebel-v3.5-launcher-startup-crash-audit`.
-- VersionCode 15 / versionName 3.5.1; immutable v3.5.0 remains unchanged.
-- Launcher alias refresh is now best-effort and isolated per platform group; OEM/PackageManager errors are logged rather than crashing Activity startup.
-- `app-update.json` now targets the future immutable `app-v3.5.1` release asset.
-- Status: CI and static audit pending; physical phone/TV crash reproduction and Logcat verification still required. A passing build alone is not proof that the reported crash is fixed.
+- PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`.
+- Android main-branch workflow run 47792121341 and site-quality run 47792121403 passed.
+- VersionCode 15 / versionName 3.5.1. APK release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1
+- APK size 744,553 bytes; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
+- Fresh-install only because permanent signing secrets are not configured. Physical phone/TV crash reproduction and Logcat root-cause verification remain pending.
 
 ## Android v3.4.0 release — published (2026-12-07)
 
@@ -65,8 +65,8 @@
 # Project Inventory
 
 Repository: https://github.com/RebelBihta/-rebel-official
-Baseline inspected: `main` (2026-12-06); active development branch: `release/big-update-v4`
-Inspection date: 2026-12-06
+Baseline inspected: `main` (2026-12-07); active integrated development branch: `release/rebel-movie-hub-v4.0-unified`
+Inspection date: 2026-12-07
 Git tree entries: 219 (recursive tree response, not truncated).
 
 ## Tracked source areas
@@ -121,6 +121,14 @@ See [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md) for the full evidence, chec
 - `node scripts/validate-site.mjs` passed: 51 JS files, 5 JSON files, local references in 68 HTML pages.
 
 Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; it omits `.git` and `.github/workflows/`. The complete editable repository remains GitHub main. The binary ZIP is not yet uploaded to a permanent GitHub Release.
+
+## 2026-12-07 integrated Movie Hub upgrade
+
+- Crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android PR CI build and site validation passed. Device-level crash verification remains not run.
+- New integrated branch: `release/rebel-movie-hub-v4.0-unified`. Trailer Studio v2 adds curated poster rails, category/search filters, official trailer search routing, theme-aware controls and PWA cache integration.
+- The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge directly.
+
+PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passed for head `ff490a4c937d7f27898f69392654b296ca2a5253`. Pages deployment runs only after merge.
 
 ## Follow-up audit
 

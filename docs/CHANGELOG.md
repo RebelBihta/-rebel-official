@@ -1,8 +1,19 @@
-## 2026-12-07 — Android v3.5.1 crash-resilience candidate
+## 2026-12-07 — REBEL MOVIE HUB unified v4.0 batch (development)
+
+- Created isolated branch `release/rebel-movie-hub-v4.0-unified` from the latest main after merging the v3.5.1 crash-resilience patch.
+- Added REBEL Trailer Studio v2: curated remote poster catalogue, category filters, instant title/category search, accessible focus states, reduced-motion support and official YouTube trailer discovery.
+- Fixed duplicate trailer-search submission: the previous inline page handler and discovery script could both open separate YouTube destinations. The page now has one submit owner and routes through the REBEL inbuilt browser bridge when available.
+- Fixed literal escaped-newline text in the Movie Hub page head/player controls. Added the existing Movie Box/Zoryva and Hindi cinema scripts to the PWA precache, with validator coverage. Movie Box remains the four user-supplied domains and Zoryva stays a separate destination, both opening through the REBEL browser page.
+- Added poster-load failure fallback, theme-aware trailer controls/cards and the new script/page to the PWA shell cache (v66).
+- Updated the site validator's PWA cache expectation from v65 to v66; the previous hard-coded assertion rejected the intentional cache version bump and produced misleading missing-assets errors.
+- Poster records are curated metadata with remote TMDB image URLs; this is not a live TMDB API feed. Trailer actions open official YouTube search results; no third-party video is rehosted or falsely labelled as embedded/live playback.
+- Status: implementation on branch; site-quality CI passed (run 47793931808). Pages deployment is pending merge; Android source was not changed in this PR. Browser and physical-device checks remain pending. Existing release assets remain unchanged.
+
+## 2026-12-07 — Android v3.5.1 crash-resilience patch merged
 
 - Bumps Android versionCode to 15 / versionName 3.5.1; v3.5.0 and earlier release assets remain immutable.
 - Hardens dynamic phone and Android TV launcher-alias updates: package-manager/OEM launcher failures are logged and isolated instead of propagating into Activity startup or theme selection.
-- Updates the app updater metadata to the versioned app-v3.5.1 release URL; release is pending CI and crash-log validation.
+- Updates app updater metadata and Mobile/TV download links to the versioned app-v3.5.1 release URL. PR #145 merged as `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android fresh-install build and site-quality checks passed on the PR head. Main-branch release published as `app-v3.5.1` (744,553-byte APK; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`).
 - Physical-device verification is still required. If the app continues to crash, capture the Android crash screen or Logcat stack trace to identify any unrelated startup fault.
 
 ## 2026-12-07 — Android v3.4.0 published

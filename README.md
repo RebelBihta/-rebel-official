@@ -18,7 +18,7 @@ This repository is the canonical source of truth for the website and its compani
 7. [Deployment](docs/DEPLOYMENT.md) and [Testing](docs/TESTING.md).
 8. [Backup Manifest](docs/BACKUP_MANIFEST_2026-12-06.md) — verified ZIP checksums and snapshot evidence.
 9. [Changelog](docs/CHANGELOG.md) and [Backup Policy](backups/README.md).
-10. [V4 Big Update Master Plan](docs/BIG_UPDATE_V4_MASTER_PLAN.md) — website, Android, music, arcade, Creator Studio, shared backend and release gates.
+10. [REBEL Movie Hub V4 Unified Plan](docs/REBEL_MOVIE_HUB_V4_UNIFIED_PLAN.md) — Android, Android TV, website, cinematic discovery, themes, browser and release gates.
 
 ## REBEL Cinema — Goldmines Edition
 
@@ -41,13 +41,19 @@ This repository is the canonical source of truth for the website and its compani
 
 - Static multi-page website source and supporting CSS/JS are present at repository root.
 - Android project exists under `android-app/`.
-- Android package: `com.therebelofficial.app`; source Gradle version: `3.1.0` / versionCode `7`.
+- Android package: `com.therebelofficial.app`; source Gradle version: `3.5.1` / versionCode `15`.
 - Three historical ZIPs are tracked at repository root, inspected and SHA-256 checksummed.
 - Android update manifest: `app-update.json`.
 - GitHub Actions includes website validation and Android build workflows.
 - A fresh 2026-12-06 deployment/source snapshot was created and verified locally; see the backup manifest for scope and checksum. The ZIP itself is not yet stored as a GitHub Release asset.
 
 See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outstanding verification tasks.
+
+## Latest batch integration — 2026-12-07
+
+- Android crash-resilience PR #145 merged at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; PR Android build and website validation passed. Physical device crash diagnosis is still pending.
+- Active combined upgrade branch: `release/rebel-movie-hub-v4.0-unified`; its master plan is `docs/REBEL_MOVIE_HUB_V4_UNIFIED_PLAN.md`.
+- REBEL Trailer Studio v2 is implemented on that branch with curated poster discovery, category filters, title search, internal browser routing and PWA cache integration. Site-quality CI passed (run 47793931808); Pages deployment is pending merge.
 
 ## Latest batch integration — 2026-12-06
 
