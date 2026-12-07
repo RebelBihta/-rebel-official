@@ -7,7 +7,7 @@
 - Added poster-load failure fallback, theme-aware trailer controls/cards and the new script/page to the PWA shell cache (v66).
 - Updated the site validator's PWA cache expectation from v65 to v66; the previous hard-coded assertion rejected the intentional cache version bump and produced misleading missing-assets errors.
 - Poster records are curated metadata with remote TMDB image URLs; this is not a live TMDB API feed. Trailer actions open official YouTube search results; no third-party video is rehosted or falsely labelled as embedded/live playback.
-- Status: implementation on branch; site-quality CI passed (run 47793931808). Pages deployment is pending merge; Android source was not changed in this PR. Browser and physical-device checks remain pending. Existing release assets remain unchanged.
+- Status: merged to main as PR #146 at `75dc1887f91dd1d4e7b5c8d672dea71cce596611`. Site-quality run `47794552242` and GitHub Pages build/deploy run `47794551023` passed. Android source and APK releases were not changed in this PR. Physical-device and browser playback checks remain pending. Existing release assets remain unchanged.
 
 ## 2026-12-07 — Android v3.5.1 crash-resilience patch merged
 
