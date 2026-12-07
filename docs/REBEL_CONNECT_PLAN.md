@@ -15,7 +15,7 @@ Status: **PeerJS client implementation added on development branch; provider ava
 ## Current deployed architecture during migration
 - The live website currently uses PeerJS 1.5.4 for signalling and WebRTC for one-to-one chat/calls.
 - Legacy identity uses a phone number in a public PeerJS ID. There is no phone ownership verification; impersonation is possible.
-- Legacy contacts may be stored locally. Message bodies are in memory only and disappear on reload/close or disconnect.
+- Legacy contacts and chat history are stored locally in this browser on this device (bounded to 100 messages per contact and an approximate total storage cap). History is not synced, backed up, or delivered offline.
 - The new backend foundation is in development only. The live website is not yet connected to it.
 - Do not claim persistent history, offline delivery, secure verified accounts or end-to-end encryption until those capabilities are implemented and independently tested.
 
@@ -25,7 +25,7 @@ Status: **PeerJS client implementation added on development branch; provider ava
 - Android app must grant WebView microphone/camera capture only on the trusted HTTPS website origin and request Android runtime permissions at call time.
 
 ## Not yet implemented in the live client (planned backend phases)
-- The current PeerJS client does not yet provide passkey accounts, persistent history, offline delivery, group chat, attachments, push delivery or E2EE. These are planned backend phases; do not enable them or make security claims before implementation and testing. Android TV remains excluded.
+- The current PeerJS client does not yet provide passkey accounts, cloud-synced history, offline delivery, group chat, attachments, push delivery or E2EE. Local on-device chat history is available. These are planned backend phases; do not enable them or make security claims before implementation and testing. Android TV remains excluded.
 
 ## Release gates
 1. Check PeerJS library availability and signalling server terms/availability.
@@ -47,7 +47,7 @@ Never label this implementation production-ready or independently audited until 
 ## Session inbox UX improvement (development)
 - Incoming messages from a saved contact are retained in a bounded, in-memory per-contact session list when the user is viewing another conversation.
 - Contact rows show a session-only unread count; opening that contact clears its unread count and displays the received messages.
-- This does not add offline delivery, localStorage/IndexedDB persistence, a chat archive, or a server database. Messages are lost on page reload/close, explicit logout, or that peer connection closing.
+- This does not add offline delivery, localStorage/IndexedDB persistence, a chat archive, or a server database. Messages remain in this browser across reloads and page closes. Users can clear a conversation locally; clearing browser/site data removes the stored history.
 - Validate on two physical devices: receive a message while another contact is selected, switch to the sender, confirm message and unread badge, then reload and confirm the session inbox is cleared.
 
 
