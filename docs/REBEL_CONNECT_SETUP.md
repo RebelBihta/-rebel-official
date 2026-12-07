@@ -33,3 +33,8 @@ Do not add Firebase/Supabase credentials or claim verified phone ownership.
 
 ## Incoming contact allowlist
 Before testing incoming chats or calls, each device must manually add the other person's full international phone number to its local contacts. Unknown incoming numbers are rejected. This is a local spam-reduction measure, not identity verification; confirm identity out-of-band before sharing private information.
+
+
+## Backend migration status
+
+The existing live PeerJS client remains the active implementation while the Cloudflare backend is built and tested. The approved architecture and free-tier/security limits are documented in docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md. Do not enter production credentials into the repository, do not switch the live client to an unconfigured API, and do not treat schema creation as a deployed backend. Passkey authentication, authorization tests and a reviewed E2EE protocol are mandatory before persistent messages are enabled.
