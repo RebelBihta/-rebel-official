@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL V17 homepage live showcase (merged + deployed)
+
+- Adds feed-driven homepage Live Tiles and featured poster artwork using the existing JSON catalogues.
+- Adds responsive visual hierarchy, lazy-loaded poster images, safe local destination allowlists and fallback rendering.
+- Service worker advances to `rebel-official-v81-live-showcase`; new CSS/JS are precached and both JSON feeds refresh network-first.
+- PR #176 merged at `1a1ef058e5eff8d1c6ea77196e2a88c066576b1a`; Site Quality and all-page audit passed in run 47881131277; Pages deployment passed in run 47881130395.
+- V17 source artifact uploaded as `THE-REBEL-OFFICIAL-V17-source-2026-12-07` (ID `16088555479`). Website-only; physical Android visual QA not claimed.
+
 ## 2026-12-07 — REBEL V17 homepage live showcase (development)
 
 - Adds feed-driven homepage Live Tiles and featured poster artwork using the existing JSON catalogues.

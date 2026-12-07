@@ -1,3 +1,13 @@
+## 2026-12-07 — REBEL V17 homepage live showcase (merged + deployed)
+
+- PR #176 merged to `main` at `1a1ef058e5eff8d1c6ea77196e2a88c066576b1a`.
+- Adds a homepage Live Tiles section backed by `content/live-tiles.json`; updating the feed changes visible destinations without editing homepage markup.
+- Converts the featured poster rail to render curated entries from `content/featured-posters.json`, using HTTPS artwork and existing local Movies / Anime / Trailers / Series destinations.
+- Includes safe destination allowlists, DOM text rendering, lazy-loaded poster images and visual fallbacks if a remote artwork host fails. Static fallback cards remain if JavaScript or feeds fail.
+- Site Quality and all-page audit passed in run 47881131277; Pages build and deployment passed in run 47881130395.
+- Versioned source artifact: `THE-REBEL-OFFICIAL-V17-source-2026-12-07` (artifact ID `16088555479`).
+- Website-only; no native app, SEO metadata, Browser, or REBEL CONNECT changes. Physical Android visual QA is still pending.
+
 ## 2026-12-07 — REBEL V17 homepage live showcase (development)
 
 - Adds a homepage Live Tiles section backed by `content/live-tiles.json`; updating the feed changes the visible destinations without editing homepage markup.

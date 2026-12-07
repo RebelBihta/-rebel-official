@@ -1,3 +1,12 @@
+## REBEL V17 homepage live showcase (deployed)
+
+- `content/live-tiles.json` controls the homepage Live Tiles destinations; edit its `items` array to change title, subtitle, destination and icon.
+- `content/featured-posters.json` controls the featured poster rail; each item uses an HTTPS `posterUrl`, a supported local destination and a trailer query field.
+- `home-live-showcase.js` renders the feeds safely and leaves existing static fallback content in place if a feed cannot load.
+- `home-live-showcase.css` owns responsive premium tile and poster presentation.
+- Service-worker cache key is `rebel-official-v81-live-showcase`; feed JSON requests are network-first so published updates can appear without waiting for a cache-version change.
+- PR #176 merged at `1a1ef058e5eff8d1c6ea77196e2a88c066576b1a`; Site Quality / all-page audit and Pages deployment passed. Physical Android visual checks remain pending.
+
 ## REBEL V17 homepage live showcase
 
 - `content/live-tiles.json` controls the homepage Live Tiles destinations; edit its `items` array to change title, subtitle, destination and icon.
