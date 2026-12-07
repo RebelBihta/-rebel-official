@@ -1,0 +1,1 @@
+(function(){'use strict';var y=document.getElementById('tv-year');if(y)y.textContent=new Date().getFullYear();document.querySelectorAll('.tv-card,.tv-action,.tv-footer-rail a').forEach(function(el){el.addEventListener('click',function(){try{sessionStorage.setItem('rebel-tv-last-destination',el.getAttribute('href')||'')}catch(_){}})});})();
