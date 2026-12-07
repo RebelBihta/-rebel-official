@@ -538,3 +538,9 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Validate mobile two-column Movie Box cards, separate Zoryva styling, anchor navigation and redirect routing before merge.
 - External-site restrictions are not bypassed; no scraping/proxying/rehosting is part of these launch cards.
 - Current status: development branch; CI, merge, GitHub Pages deployment and physical Android checks pending.
+
+
+## REBEL CONNECT security update (development branch)
+- `connect.js` rejects inbound data channels and incoming calls unless the caller's normalized phone number is already present in the recipient's local contacts. Add both users to each other's contacts before testing inbound communication.
+- The allowlist reduces unsolicited contacts but is not authentication; number-based PeerJS IDs can be impersonated. Do not claim verified identity or secure-messenger status.
+- Asset version is `connect.js?v=6`; service worker shell cache is v69. Manual two-device chat/call tests and independent security review remain pending.
