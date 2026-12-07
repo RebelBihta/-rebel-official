@@ -1,4 +1,4 @@
-## 2026-12-07 — REBEL CONNECT session inbox UX
+## 2026-12-07 — REBEL CONNECT WhatsApp-inspired UI refresh (development)\n\n- Reworks the Connect screen into a responsive two-pane messenger workspace with a mobile full-screen conversation, compact contact list, account drawer and call controls.\n- Adds session-only timestamps, emoji picker, contact last-message preview, and per-message Reply / Copy / Delete-for-me actions. Reply is sent as quoted text; Delete-for-me removes only the local in-memory item and cannot recall the peer's copy.\n- Bumps Connect assets and PWA shell cache to v73.\n- Preserves the existing privacy architecture: PeerJS/WebRTC, one-to-one only, no OTP/custom backend, no permanent chat history, no offline delivery, no cloud backup.\n- Status: development PR; CI, responsive visual checks and two-device Android chat/call tests required.\n\n## 2026-12-07 — REBEL CONNECT session inbox UX
 
 - Fixes a usability gap where incoming messages from a contact were discarded whenever a different conversation was open.
 - Adds a bounded per-contact, memory-only session inbox and unread badges; opening the contact clears its unread count.
