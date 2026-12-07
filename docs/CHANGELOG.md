@@ -555,3 +555,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Exiting video fullscreen or using the app Back action restores the exact previous requested orientation and the app's immersive system UI.
 - Scope is the mobile built-in browser only; Android TV's dedicated landscape activity is unchanged. Sites that do not expose HTML5/WebView fullscreen controls cannot trigger this behavior.
 - Version candidate: Android versionCode 12 / versionName 3.3.3. CI and physical-device verification are pending; no release is published by this change alone.
+
+
+## 2026-12-07 — Website REBEL Browser v2 (development)
+- REBEL Browser accepts a validated `?url=` destination so custom URLs and redirect links can open inside the site's inbuilt browser.
+- Added a shared bridge: use `data-rebel-browser`, `data-rebel-redirect`, or `target="_rebel_browser"` on a link; scripts can call `REBEL.openInBrowser(url)` or `REBEL.browserUrl(url)`.
+- Main Browser and embedded Music mini-browser controls are compact and translucent to preserve viewing space.
+- Fullscreen attempts landscape orientation lock and restores the prior orientation on exit where the browser/device supports the Screen Orientation API. Cross-origin embedded pages may restrict fullscreen/orientation events.
+- Embedding restrictions, DRM, login walls and provider policies are not bypassed. External fallback remains available.
+- **Status:** implementation branch; automated checks, deployment and real-device validation pending.

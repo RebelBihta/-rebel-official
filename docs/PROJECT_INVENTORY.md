@@ -1,3 +1,10 @@
+## Website REBEL Browser v2 — development (2026-12-07)
+- Added validated custom/redirect URL routing through `rebel-browser.html?url=<encoded-https-url>`.
+- Shared bridge file: `rebel-browser-bridge.js`; links can opt in with `data-rebel-browser`, `data-rebel-redirect`, or `target="_rebel_browser"`. JavaScript API: `REBEL.openInBrowser(url)` / `REBEL.browserUrl(url)`.
+- Main browser and Music mini-browser controls are smaller and translucent.
+- Fullscreen orientation lock is best-effort using the Screen Orientation API; browser/device support and cross-origin iframe behavior vary. Existing external fallback remains.
+- Status: development branch only; automated validation, Pages deployment and physical phone/TV testing pending.
+
 ## Android v3.3.3 built-in browser video landscape candidate (2026-12-07)
 
 - Branch: `fix/v3.3.3-webview-video-landscape`; versionCode 12 / versionName 3.3.3.
