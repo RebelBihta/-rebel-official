@@ -10,7 +10,7 @@ Last repository inspection/update: 2026-12-07.
 - Published Android v3.5.1 fresh-install APK: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`. Permanent signing is not configured; uninstall may be required after backing up data.
 - The launcher alias patch is defensive hardening, not confirmed root-cause proof for the reported crash. Physical crash reproduction and Logcat remain pending.
 - Active integrated Movie Hub upgrade branch: `release/rebel-movie-hub-v4.0-unified`. The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge it directly.
-- Trailer Studio v2 is implemented on the integrated branch; PR #146 site-quality validation and Pages deployment remain pending.
+- Trailer Studio v2 is implemented on the integrated branch; PR #146 site-quality validation passed (run 47793931808). Pages deployment will run after merge; no production deployment claim before that succeeds.
 
 ## 1. Identity and constraints
 
@@ -40,7 +40,7 @@ Maintain a premium creator website and companion Android app covering creator id
 - CI workflows: `.github/workflows/site-quality.yml` and `.github/workflows/android-app.yml`.
 - Android source is present under `android-app/`.
 - Three historical ZIP archives are tracked at repository root. All passed ZIP integrity tests; SHA-256 checksums are recorded in `docs/BACKUP_MANIFEST_2026-12-06.md`.
-- Public Android release `app-latest` contains `REBEL-OFFICIAL.apk`; its GitHub SHA-256 is recorded in the backup manifest. The release requires fresh installation due to signing-key rotation.
+- Public Android release `app-v3.5.1` contains `REBEL-OFFICIAL.apk`; SHA-256 is `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`. The release requires fresh installation due to signing-key rotation.
 
 ## 4. Website and feature requirements
 
@@ -68,7 +68,7 @@ Maintain a premium creator website and companion Android app covering creator id
 
 - Project: `android-app/`
 - Package/application ID and namespace: `com.therebelofficial.app`
-- Version: `3.5.1`, versionCode `15` (PR #145 merged; main-branch release publication pending verification).
+- Version: `3.5.1`, versionCode `15` (PR #145 merged; v3.5.1 release published and verified).
 - minSdk 26, targetSdk 34, compileSdk 35
 - AGP 8.7.3; Kotlin Android plugin 2.0.21
 - CI uses Java 17 and Gradle 8.9
@@ -76,7 +76,7 @@ Maintain a premium creator website and companion Android app covering creator id
 - App README describes native dashboard/navigation, themes, favourites, recent activity, Continue Watching, WebView, HTML5 media, fullscreen, file chooser, downloads and offline cache. Treat these as documented features; physical-device tests remain separate.
 
 ### Update system
-- Website manifest: `app-update.json`; currently targets versionCode 15 / versionName 3.5.1 and the versioned `app-v3.5.1` asset; verify the main workflow/release before telling users to install.
+- Website manifest: `app-update.json`; currently targets versionCode 15 / versionName 3.5.1 and the published versioned `app-v3.5.1` asset.
 - APK URL in manifest points to the versioned `app-v3.5.1/REBEL-OFFICIAL.apk` asset.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - Android requires user confirmation to install; do not promise silent installation.
