@@ -110,3 +110,9 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - Back follows WebView history before returning to the native home surface.
 - HTTP and unsupported schemes are blocked; telephone/email/SMS/map intents may hand off to Android apps.
 - Implementation is on feature/rebel-v11-all-phases; no APK release or production deployment is implied.
+
+
+## REBEL TV browser UI — development update (2026-12-07)
+- Added BROWSER home shortcut and Browser / Open URL remote-menu action to TvMainActivity.
+- Address dialog supports remote text entry, HTTPS normalization/validation, Open and Reload; destinations remain in the built-in WebView.
+- Native D-pad focus is used; physical Android TV/Google TV remote testing is still required.
