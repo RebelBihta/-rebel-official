@@ -1,3 +1,7 @@
+## V3.4.0 — published
+- VersionCode 13 / versionName 3.4.0. Includes cinematic poster rails for Mobile and Android TV, animated 3D touch/focus surfaces and unified seven-theme native Theme Studio.
+- Android TV Theme Studio is available from remote MENU. Mobile and TV persist the same theme selection.
+- Published APK uses a one-release key; fresh installation is required until permanent production signing is configured.
 ## V3.4.0 — cinematic 3D surfaces and unified native themes (development)
 - Mobile and Android TV share one persisted seven-theme palette.
 - Theme selection updates native home, app chrome, controls, system bars and in-app website theme integration.
