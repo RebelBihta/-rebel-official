@@ -49,6 +49,7 @@ class MainActivity : Activity() {
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
     private var customView: View? = null
     private var customViewCallback: WebChromeClient.CustomViewCallback? = null
+    private var orientationBeforeVideoFullscreen: Int? = null
     private val homeUrl = "https://rebelbihta.github.io/-rebel-official/index.html"
     private val baseUrl = "https://rebelbihta.github.io/-rebel-official/"
     private val siteHost = "rebelbihta.github.io"
@@ -279,6 +280,10 @@ class MainActivity : Activity() {
                 }
                 customView = view
                 customViewCallback = callback
+                if (orientationBeforeVideoFullscreen == null) {
+                    orientationBeforeVideoFullscreen = requestedOrientation
+                }
+                requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 (window.decorView as ViewGroup).addView(
                     view,
                     ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
@@ -296,7 +301,8 @@ class MainActivity : Activity() {
                 customViewCallback?.onCustomViewHidden()
                 customViewCallback = null
                 root.visibility = View.VISIBLE
-                window.decorView.systemUiVisibility = 0
+                restoreOrientationAfterVideoFullscreen()
+                window.decorView.systemUiVisibility = immersiveFlags()
             }
         }
 
@@ -795,6 +801,12 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun restoreOrientationAfterVideoFullscreen() {
+        val previous = orientationBeforeVideoFullscreen ?: return
+        orientationBeforeVideoFullscreen = null
+        requestedOrientation = previous
+    }
+
     private fun exitCustomView() {
         val view = customView ?: return
         (window.decorView as ViewGroup).removeView(view)
@@ -802,7 +814,8 @@ class MainActivity : Activity() {
         customViewCallback?.onCustomViewHidden()
         customViewCallback = null
         root.visibility = View.VISIBLE
-        window.decorView.systemUiVisibility = 0
+        restoreOrientationAfterVideoFullscreen()
+        window.decorView.systemUiVisibility = immersiveFlags()
     }
 
     @Deprecated("Deprecated Android callback retained for broad device compatibility")
