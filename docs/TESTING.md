@@ -105,7 +105,7 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [x] Adds poster grid, category filters, title/category/year search and official YouTube trailer routing.
 - [x] Adds image-failure fallback, keyboard focus and reduced-motion handling.
 - [x] Adds theme-aware poster/filter styling and PWA shell precache entry.
-- [ ] Site-quality CI, browser tests and Pages deployment for the integrated branch.
+- [x] Site-quality CI run 47793931808 passed for integrated branch head `ff490a4c937d7f27898f69392654b296ca2a5253`.\n- [ ] Pages deployment after merge and production URL verification.\n- [ ] Browser-level visual and navigation checks on real browsers.
 - [ ] Verify every remote poster URL on phone and desktop; unavailable images should show the fallback.
 
 
