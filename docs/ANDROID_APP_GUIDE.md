@@ -2,11 +2,22 @@
 
 Last repository inspection: 2026-12-07.
 
+## Current verified state — v3.6.1 and signing safety
+
+- Current source version: `3.6.1` / versionCode `19`; package: `com.therebelofficial.app`.
+- Current published release: [app-v3.6.1](https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.1); APK: [REBEL-OFFICIAL.apk](https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk).
+- The v3.6.1 release notes identify that APK as signed with a one-release key and requiring a fresh install.
+- The main-branch CI has since validated the configured permanent keystore and completed a signed APK build, but the immutable-tag guard correctly prevented publishing because `app-v3.6.1` already exists.
+- **Certificate continuity is not verified:** the configured permanent key has not been proven to match the certificate on the published/installed v3.6.1 APK. Do not change `app-update.json` to `in-place` or promise an install-over update until SHA-256 signing-certificate fingerprints are compared.
+- CI now retains the signed APK as a 30-day workflow artifact before checking the release tag. An existing tag causes release publication to be skipped, not the artifact build to be discarded.
+- Physical Android phone/TV installation, update popup and installer behavior remain unverified on the user's devices.
+
+
 ## Verified project configuration
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.6.0` (versionCode 18; published)
+- Version in `android-app/app/build.gradle`: `3.6.1` (versionCode 19; published)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,18 +43,17 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Current published release: versionCode 18 / versionName 3.6.0.
-- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk
-- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0
-- v3.6.0 APK size: 751,325 bytes; digest `sha256:f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
-- Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
+- Current published release: versionCode 19 / versionName 3.6.1.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.1
+- Release notes explicitly state fresh-install only because v3.6.1 used a one-release signing key.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
 - Android requires user confirmation to install; do not promise silent installation.
 
 ### Signing continuity is critical
 
-The CI workflow supports permanent signing only when all four GitHub Actions secrets are configured: `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, and `REBEL_KEY_PASSWORD`. Without them, CI generates a one-run signing key. Such an APK is a fresh-install build and the previous app must be uninstalled first. A rotated signing key prevents normal in-place updates.
+The CI workflow uses the existing permanent keystore only when all four GitHub Actions secrets are configured: `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, and `REBEL_KEY_PASSWORD`. If any are missing, CI builds a debug-only test APK; it does not generate a temporary production key or publish a release. The v3.6.1 public APK was signed with a one-release key, so the configured permanent key must not be assumed compatible with it.
 
 Never commit a keystore or signing password to Git. Preserve the permanent keystore securely outside the public repository. Do not change package ID or signing identity casually.
 
