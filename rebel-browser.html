@@ -41,13 +41,13 @@ document.getElementById('forward').addEventListener('click',()=>{if(index<histor
 document.getElementById('reload').addEventListener('click',()=>{try{frame.contentWindow.location.reload()}catch{frame.src=historyList[index]}state.textContent='RELOADING…'});
 document.getElementById('open-tab').addEventListener('click',()=>window.open(historyList[index],'_blank','noopener,noreferrer'));
 async function lockLandscape(){try{if(screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape')}catch(e){state.textContent='FULLSCREEN · ROTATION NOT SUPPORTED BY THIS BROWSER'}}
-async function restoreOrientation(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock();if(previousOrientation&&screen.orientation&&screen.orientation.lock){const type=previousOrientation.startsWith('portrait')?'portrait':'landscape';await screen.orientation.lock(type)}}catch(e){}}
+async function restoreOrientation(){try{if(screen.orientation&&screen.orientation.unlock)screen.orientation.unlock()}catch(e){}}
 document.getElementById('fullscreen').addEventListener('click',async()=>{const target=document.getElementById('viewport');if(document.fullscreenElement){await document.exitFullscreen?.();restoreOrientation()}else{previousOrientation=screen.orientation?.type||'';try{await target.requestFullscreen?.();await lockLandscape()}catch(e){state.textContent='FULLSCREEN UNAVAILABLE'}}});
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){if(!previousOrientation)previousOrientation=screen.orientation?.type||'';lockLandscape()}else restoreOrientation()});
 
 document.querySelectorAll('.shortcuts button').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.url)));
 frame.addEventListener('load',()=>{state.textContent='FRAME RESPONSE · '+new URL(historyList[index]).hostname.toUpperCase();hint.textContent='If the page is blank or shows a refusal message, the site may block embedding. Use OPEN to continue externally.'});
-const initial=new URLSearchParams(location.search).get('url');if(initial)navigate(initial,false);
+const initial=new URLSearchParams(location.search).get('url');if(initial){const safeInitial=valid(initial);if(safeInitial){historyList=[safeInitial];index=0;navigate(safeInitial,false)}else state.textContent='INVALID REDIRECT URL';}
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
