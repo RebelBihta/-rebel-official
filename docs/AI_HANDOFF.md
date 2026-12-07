@@ -571,3 +571,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Updated WebView user-agent to retain `REBELAndroidApp/` and append `RebelApp/3.7.0`.
 - Added site validator checks for the live tile schema and both native integrations. Android CI/site CI and physical device testing are pending; do not claim release or deployment until workflows succeed.
 - Full implementation notes: `docs/REBEL_V3_7_PREMIUM_NATIVE_UI.md`.
+
+
+## 2026-12-07 — Android v3.7.0 released and in-app update enabled
+
+- Published immutable GitHub release `app-v3.7.0` with `REBEL-OFFICIAL.apk`.
+- Release workflow completed successfully: permanent production signing configuration, APK build, signer identity verification against the configured permanent key, immutable tag guard, and release publication all passed.
+- Updated root `app-update.json` to versionCode 21 / versionName 3.7.0, using the verified v3.7.0 APK URL and in-place update mode. Existing v3.6.2 and older releases remain unchanged.
+- Site/Pages deployment for the live tile feed and app-update manifest is now the final verification step. Physical Android phone and Android TV testing remains outstanding.
