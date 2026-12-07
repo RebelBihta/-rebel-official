@@ -1,174 +1,31 @@
 /**
- * REBEL Admin API — Cloudflare Worker
- * Secrets: ADMIN_PASSWORD, GITHUB_TOKEN
- * Vars: SITE_ORIGIN, GITHUB_OWNER, GITHUB_REPO, GITHUB_BRANCH
+ * REBEL Admin API — GitHub OAuth + short-lived signed bearer sessions.
+ * Required Worker secrets: GITHUB_TOKEN, GITHUB_CLIENT_SECRET, SESSION_SECRET
+ * Required vars: SITE_ORIGIN, GITHUB_OWNER, GITHUB_REPO, GITHUB_BRANCH,
+ * GITHUB_CLIENT_ID, ALLOWED_GITHUB_LOGIN
  */
-const API = "https://api.github.com";
-const MANIFEST_PATH = "movie-sources.json";
-const CONTENT_PATH = "content/rebel-content.json";
+const API="https://api.github.com";
+const MANIFEST_PATH="movie-sources.json";
+const CONTENT_PATH="content/rebel-content.json";
+const SESSION_TTL=4*60*60;
+const RETURN_PATHS=new Set(["admin.html","creator-studio.html"]);
 
-function json(data, status = 200, origin = "*") {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store",
-      "access-control-allow-origin": origin,
-      "access-control-allow-methods": "GET, POST, OPTIONS",
-      "access-control-allow-headers": "content-type, x-rebel-admin-password",
-      "vary": "Origin"
-    }
-  });
-}
-function safeEqual(a, b) {
-  a = String(a || ""); b = String(b || "");
-  let diff = a.length ^ b.length;
-  const n = Math.max(a.length, b.length);
-  for (let i = 0; i < n; i++) diff |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
-  return diff === 0;
-}
-function validContent(feed) {
-  if (!feed || typeof feed !== "object" || Array.isArray(feed) || feed.schema !== "rebel-content-v1" || !Array.isArray(feed.items)) return "Content feed schema is invalid.";
-  if (feed.items.length > 500) return "Too many content items (maximum 500).";
-  for (const item of feed.items) {
-    if (!item || typeof item !== "object" || Array.isArray(item)) return "Each content item must be an object.";
-    if (!["quote", "shayari", "music"].includes(item.type)) return "Unsupported content type.";
-    if (typeof item.title !== "string" || !item.title.trim() || item.title.length > 90) return "Each item needs a title of at most 90 characters.";
-    if (typeof item.body !== "string" || !item.body.trim() || item.body.length > 1200) return "Each item needs text of at most 1200 characters.";
-    if (item.status !== "published") return "Only published items may be sent to the live feed.";
-    if (item.image !== undefined && item.image !== "") {
-      const image = String(item.image);
-      const dataImage = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(image) && image.length <= 260000;
-      let imageUrl = false;
-      try { imageUrl = new URL(image).protocol === "https:"; } catch {}
-      if (!dataImage && !imageUrl) return "Images must be HTTPS URLs or small supported image data URLs.";
-    }
-    if (item.link) { try { if (new URL(item.link).protocol !== "https:") return "Music links must use HTTPS."; } catch { return "A music link is invalid."; } }
-    if (item.tags !== undefined && (!Array.isArray(item.tags) || item.tags.length > 12 || item.tags.some(tag => typeof tag !== "string" || tag.length > 40))) return "Invalid tags list.";
-    if (item.artist !== undefined && (typeof item.artist !== "string" || item.artist.length > 90)) return "Invalid artist field.";
-  }
-  return null;
-}
-function validManifest(m) {
-  if (!m || typeof m !== "object" || Array.isArray(m) || !m.movies || typeof m.movies !== "object" || Array.isArray(m.movies)) return "Manifest must contain a movies object.";
-  if (Object.keys(m.movies).length > 5000) return "Too many movie IDs.";
-  for (const [id, sources] of Object.entries(m.movies)) {
-    if (!/^\d{1,12}$/.test(id) || !Array.isArray(sources) || sources.length > 20) return "Invalid movie ID or source list.";
-    for (const s of sources) {
-      if (!s || typeof s !== "object" || !["mp4", "hls"].includes(s.type)) return "Each source must be MP4 or HLS.";
-      let u;
-      try { u = new URL(s.url); } catch { return "A source URL is invalid."; }
-      if (u.protocol !== "https:" || !(s.type === "mp4" ? /\.mp4$/i : /\.m3u8$/i).test(u.pathname)) return "Source URLs must be HTTPS direct .mp4 or .m3u8 files.";
-      if (s.subtitles !== undefined) {
-        if (!Array.isArray(s.subtitles) || s.subtitles.length > 20) return "Invalid subtitle list.";
-        for (const sub of s.subtitles) {
-          let su; try { su = new URL(sub.url); } catch { return "Invalid subtitle URL."; }
-          if (su.protocol !== "https:" || !/\.vtt$/i.test(su.pathname)) return "Subtitle URLs must be HTTPS .vtt files.";
-        }
-      }
-    }
-  }
-  return null;
-}
-async function github(path, env, options = {}) {
-  return fetch(API + "/repos/" + env.GITHUB_OWNER + "/" + env.GITHUB_REPO + "/contents/" + path, {
-    ...options,
-    headers: {
-      "accept": "application/vnd.github+json",
-      "authorization": "Bearer " + env.GITHUB_TOKEN,
-      "x-github-api-version": "2022-11-28",
-      "user-agent": "REBEL-Admin-Worker",
-      ...(options.headers || {})
-    }
-  });
-}
-async function getFileAt(path, env) {
-  const r = await github(path, env);
-  if (!r.ok) throw new Error("GitHub manifest read failed (" + r.status + ").");
-  const d = await r.json();
-  const binary = atob(d.content.replace(/\n/g, ""));
-  const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-  return { sha: d.sha, text: new TextDecoder().decode(bytes) };
-}
-async function getFile(env) { return getFileAt(MANIFEST_PATH, env); }
-async function getContentFile(env) { return getFileAt(CONTENT_PATH, env); }
-export default {
-  async fetch(request, env) {
-    const origin = request.headers.get("Origin") || "";
-    const allowed = env.SITE_ORIGIN || "";
-    const corsOrigin = allowed && origin === allowed ? origin : (allowed ? "null" : "*");
-    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: {
-      "access-control-allow-origin": corsOrigin,
-      "access-control-allow-methods": "GET, POST, OPTIONS",
-      "access-control-allow-headers": "content-type, x-rebel-admin-password",
-      "access-control-max-age": "86400", "vary": "Origin"
-    }});
-    const url = new URL(request.url);
-    if (url.pathname === "/api/health" && request.method === "GET") return json({ ok: true, service: "REBEL Admin API" }, 200, corsOrigin);
-    if (!["/api/manifest", "/api/publish", "/api/content/publish"].includes(url.pathname)) return json({ error: "Not found" }, 404, corsOrigin);
-    if (!allowed || origin !== allowed) return json({ error: "Origin not allowed." }, 403, corsOrigin);
-    const supplied = request.headers.get("x-rebel-admin-password");
-    if (!env.ADMIN_PASSWORD || !env.GITHUB_TOKEN || !safeEqual(supplied, env.ADMIN_PASSWORD)) return json({ error: "Authentication failed." }, 401, corsOrigin);
-    if (url.pathname === "/api/content/publish" && request.method === "POST") {
-      try {
-        const raw = await request.text();
-        if (raw.length > 2_000_000) return json({ error: "Content feed is too large." }, 413, corsOrigin);
-        const feed = JSON.parse(raw);
-        const issue = validContent(feed);
-        if (issue) return json({ error: issue }, 400, corsOrigin);
-        const current = await getContentFile(env);
-        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-        const backupPath = ".rebel-backups/rebel-content-" + stamp + ".json";
-        const encode = value => btoa(unescape(encodeURIComponent(value)));
-        const backup = await github(backupPath, env, { method: "PUT", body: JSON.stringify({
-          message: "backup: creator content before publish",
-          content: encode(current.text),
-          branch: env.GITHUB_BRANCH || "main"
-        }), headers: { "content-type": "application/json" } });
-        if (!backup.ok) return json({ error: "Content backup failed; publish stopped (" + backup.status + ")." }, 502, corsOrigin);
-        const updated = await github(CONTENT_PATH, env, { method: "PUT", body: JSON.stringify({
-          message: "creator studio: publish content feed",
-          content: encode(JSON.stringify(feed, null, 2) + "\n"),
-          sha: current.sha,
-          branch: env.GITHUB_BRANCH || "main"
-        }), headers: { "content-type": "application/json" } });
-        if (!updated.ok) return json({ error: "Backup created, but content publish failed (" + updated.status + ")." }, 502, corsOrigin);
-        const result = await updated.json();
-        return json({ ok: true, message: "Content published. Website deployment may take a few minutes.", commit: result.commit?.sha || null, backup: backupPath, published: feed.items.length }, 200, corsOrigin);
-      } catch (e) { return json({ error: e.message || "Content publish failed." }, 500, corsOrigin); }
-    }
-    if (url.pathname === "/api/manifest" && request.method === "GET") {
-      try { const f = await getFile(env); return new Response(f.text, { headers: { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": corsOrigin, "vary": "Origin" } }); }
-      catch (e) { return json({ error: e.message }, 502, corsOrigin); }
-    }
-    if (url.pathname === "/api/publish" && request.method === "POST") {
-      try {
-        const raw = await request.text();
-        if (raw.length > 2_000_000) return json({ error: "Manifest is too large." }, 413, corsOrigin);
-        const manifest = JSON.parse(raw);
-        const issue = validManifest(manifest);
-        if (issue) return json({ error: issue }, 400, corsOrigin);
-        const current = await getFile(env);
-        const stamp = new Date().toISOString().replace(/[:.]/g, "-");
-        const backupPath = ".rebel-backups/movie-sources-" + stamp + ".json";
-        const encode = s => btoa(unescape(encodeURIComponent(s)));
-        const backup = await github(backupPath, env, { method: "PUT", body: JSON.stringify({
-          message: "backup: movie sources before admin publish",
-          content: encode(current.text),
-          branch: env.GITHUB_BRANCH || "main"
-        }), headers: { "content-type": "application/json" } });
-        if (!backup.ok) return json({ error: "Backup failed; publish stopped (" + backup.status + ")." }, 502, corsOrigin);
-        const updated = await github(MANIFEST_PATH, env, { method: "PUT", body: JSON.stringify({
-          message: "admin: publish authorized movie sources",
-          content: encode(JSON.stringify(manifest, null, 2) + "\n"),
-          sha: current.sha,
-          branch: env.GITHUB_BRANCH || "main"
-        }), headers: { "content-type": "application/json" } });
-        if (!updated.ok) return json({ error: "Backup created, but manifest update failed (" + updated.status + ")." }, 502, corsOrigin);
-        const result = await updated.json();
-        return json({ ok: true, message: "Manifest published. GitHub Pages deployment may take a few minutes.", commit: result.commit?.sha || null, backup: backupPath }, 200, corsOrigin);
-      } catch (e) { return json({ error: e.message || "Publish failed." }, 500, corsOrigin); }
-    }
-    return json({ error: "Method not allowed." }, 405, corsOrigin);
-  }
-};
+function b64u(bytes){let s="";for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function unb64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const raw=atob(s);return Uint8Array.from(raw,c=>c.charCodeAt(0));}
+function enc(s){return b64u(new TextEncoder().encode(s));}
+function dec(s){return new TextDecoder().decode(unb64u(s));}
+function json(data,status=200,origin=""){const h={"content-type":"application/json; charset=utf-8","cache-control":"no-store","vary":"Origin"};if(origin){h["access-control-allow-origin"]=origin;h["access-control-allow-headers"]="content-type, authorization, x-rebel-request";h["access-control-allow-methods"]="GET, POST, OPTIONS";}return new Response(JSON.stringify(data),{status,headers:h});}
+function cookie(name,value,options={}){return name+"="+value+"; Path="+(options.path||"/")+"; Secure; HttpOnly; SameSite=Lax; Max-Age="+(options.maxAge??600);}
+function getCookie(request,name){const raw=request.headers.get("Cookie")||"";for(const part of raw.split(";")){const i=part.indexOf("=");if(i>0&&part.slice(0,i).trim()===name)return part.slice(i+1).trim();}return "";}
+async function hmac(value,secret){const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign","verify"]);return new Uint8Array(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(value)));}
+async function makeSession(login,env){const payload=enc(JSON.stringify({login,exp:Math.floor(Date.now()/1000)+SESSION_TTL,nonce:enc(crypto.getRandomValues(new Uint8Array(16)))}));const sig=b64u(await hmac(payload,env.SESSION_SECRET));return payload+"."+sig;}
+async function verifySession(request,env){const header=request.headers.get("Authorization")||"";const token=header.startsWith("Bearer ")?header.slice(7):"";const parts=token.split(".");if(parts.length!==2||!env.SESSION_SECRET)return null;try{const expected=b64u(await hmac(parts[0],env.SESSION_SECRET));if(!safeEqual(expected,parts[1]))return null;const p=JSON.parse(dec(parts[0]));if(p.exp<Math.floor(Date.now()/1000)||p.login!==env.ALLOWED_GITHUB_LOGIN)return null;return p.login;}catch{return null;}}
+function safeEqual(a,b){a=String(a||"");b=String(b||"");let d=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)d|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return d===0;}
+function validContent(feed){if(!feed||typeof feed!=="object"||Array.isArray(feed)||feed.schema!=="rebel-content-v1"||!Array.isArray(feed.items))return "Content feed schema is invalid.";if(feed.items.length>500)return "Too many content items (maximum 500).";for(const item of feed.items){if(!item||typeof item!=="object"||Array.isArray(item))return "Each content item must be an object.";if(!["quote","shayari","music"].includes(item.type))return "Unsupported content type.";if(typeof item.title!=="string"||!item.title.trim()||item.title.length>90)return "Each item needs a title of at most 90 characters.";if(typeof item.body!=="string"||!item.body.trim()||item.body.length>1200)return "Each item needs text of at most 1200 characters.";if(item.status!=="published")return "Only published items may be sent to the live feed.";if(item.image!==undefined&&item.image!==""){const image=String(item.image);const dataImage=/^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(image)&&image.length<=260000;let imageUrl=false;try{imageUrl=new URL(image).protocol==="https:";}catch{}if(!dataImage&&!imageUrl)return "Images must be HTTPS URLs or small supported image data URLs.";}if(item.link){try{if(new URL(item.link).protocol!=="https:")return "Music links must use HTTPS.";}catch{return "A music link is invalid.";}}if(item.tags!==undefined&&(!Array.isArray(item.tags)||item.tags.length>12||item.tags.some(tag=>typeof tag!=="string"||tag.length>40)))return "Invalid tags list.";if(item.artist!==undefined&&(typeof item.artist!=="string"||item.artist.length>90))return "Invalid artist field."; }return null;}
+function validManifest(m){if(!m||typeof m!=="object"||Array.isArray(m)||!m.movies||typeof m.movies!=="object"||Array.isArray(m.movies))return "Manifest must contain a movies object.";if(Object.keys(m.movies).length>5000)return "Too many movie IDs.";for(const[id,sources]of Object.entries(m.movies)){if(!/^\d{1,12}$/.test(id)||!Array.isArray(sources)||sources.length>20)return "Invalid movie ID or source list.";for(const s of sources){if(!s||typeof s!=="object"||!["mp4","hls"].includes(s.type))return "Each source must be MP4 or HLS.";let u;try{u=new URL(s.url);}catch{return "A source URL is invalid.";}if(u.protocol!=="https:"||!(s.type==="mp4"?/\.mp4$/i:/\.m3u8$/i).test(u.pathname))return "Source URLs must be HTTPS direct .mp4 or .m3u8 files.";if(s.subtitles!==undefined){if(!Array.isArray(s.subtitles)||s.subtitles.length>20)return "Invalid subtitle list.";for(const sub of s.subtitles){let su;try{su=new URL(sub.url);}catch{return "Invalid subtitle URL.";}if(su.protocol!=="https:"||!/\.vtt$/i.test(su.pathname))return "Subtitle URLs must be HTTPS .vtt files.";}}}}return null;}
+async function github(path,env,options={}){return fetch(API+"/repos/"+env.GITHUB_OWNER+"/"+env.GITHUB_REPO+"/contents/"+path,{...options,headers:{"accept":"application/vnd.github+json","authorization":"Bearer "+env.GITHUB_TOKEN,"x-github-api-version":"2022-11-28","user-agent":"REBEL-Admin-Worker",...(options.headers||{})}});}
+async function getFileAt(path,env){const r=await github(path,env);if(!r.ok)throw new Error("GitHub read failed ("+r.status+").");const d=await r.json();const binary=atob(d.content.replace(/\n/g,""));const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return{sha:d.sha,text:new TextDecoder().decode(bytes)};}
+async function putBackupAndFile(path,current,textValue,env,message){const stamp=new Date().toISOString().replace(/[:.]/g,"-");const backupPath=".rebel-backups/"+path.replaceAll("/","-")+"-"+stamp+".json";const encode=value=>btoa(unescape(encodeURIComponent(value)));const backup=await github(backupPath,env,{method:"PUT",body:JSON.stringify({message:"backup: "+path+" before publish",content:encode(current.text),branch:env.GITHUB_BRANCH||"main"}),headers:{"content-type":"application/json"}});if(!backup.ok)throw new Error("Backup failed; publish stopped ("+backup.status+").");const updated=await github(path,env,{method:"PUT",body:JSON.stringify({message,content:encode(textValue),sha:current.sha,branch:env.GITHUB_BRANCH||"main"}),headers:{"content-type":"application/json"}});if(!updated.ok)throw new Error("Backup created, but publish failed ("+updated.status+").");const result=await updated.json();return{commit:result.commit?.sha||null,backup:backupPath};}
+async function handleLogin(request,env){if(!env.GITHUB_CLIENT_ID||!env.GITHUB_CLIENT_SECRET||!env.SESSION_SECRET||!env.ALLOWED_GITHUB_LOGIN)return new Response("OAuth Worker configuration is incomplete.",{status:503});const url=new URL(request.url);const requested=url.searchParams.get("return_to")||"admin.html";const returnTo=RETURN_PATHS.has(requested)?requested:"admin.html";const state=b64u(crypto.getRandomValues(new Uint8Array(32)));const stateData=enc(JSON.stringify({state,returnTo}));const redirect=new URL("https://github.com/login/oauth/authorize");redirect.searchParams.set("client_id",env.GITHUB_CLIENT_ID);redirect.searchParams.set("redirect_uri",new URL("/auth/callback",url.origin).href);redirect.searchParams.set("scope","read:user");redirect.searchParams.set("state",state);return new Response(null,{status:302,headers:{location:redirect.href,"set-cookie":cookie("rebel_oauth_state",stateData,{path:"/auth/callback",maxAge:600}),"cache-control":"no-store"}});}
+async function handleCallback(request,env){const url=new URL(request.url);const stored=getCookie(request,"rebel_oauth_state");const clear=cookie("rebel_oauth_state","",{path:"/auth/callback",maxAge:0});let stateData;try{stateData=JSON.parse(dec(stored));}catch{return new Response("OAuth state missing or expired. Return to the Admin page and sign in again.",{status:400,headers:{"set-cookie":clear}});}if(!stored||!safeEqual(stateData.state,url.searchParams.get("state")||""))return new Response("OAuth state check failed.",{status:403,headers:{"set-cookie":clear}});if(url.searchParams.has("error"))return new Response("GitHub sign-in was cancelled. You can close this tab.",{status:400,headers:{"set-cookie":clear}});try{const tokenResponse=await fetch("https://github.com/login/oauth/access_token",{method:"POST",headers:{"accept":"application/json","content-type":"application/json"},body:JSON.stringify({client_id:env.GITHUB_CLIENT_ID,client_secret:env.GITHUB_CLIENT_SECRET,code:url.searchParams.get("code"),redirect_uri:new URL("/auth/callback",url.origin).href})});const tokenData=await tokenResponse.json();if(!tokenResponse.ok||!tokenData.access_token)throw new Error("GitHub OAuth token exchange failed.");const userResponse=await fetch("https://api.github.com/user",{headers:{authorization:"Bearer "+tokenData.access_token,accept:"application/vnd.github+json","user-agent":"REBEL-Admin-Worker"}});const user=await userResponse.json();if(!userResponse.ok||user.login!==env.ALLOWED_GITHUB_LOGIN)throw new Error("This GitHub account is not authorised for REBEL Admin.");const session=await makeSession(user.login,env);const returnTo=RETURN_PATHS.has(stateData.returnTo)?stateData.returnTo:"admin.html";return new Response(null,{status:302,headers:{location:env.SITE_ORIGIN+"/"+returnTo+"#rebel_session="+encodeURIComponent(session),"set-cookie":clear,"cache-control":"no-store","referrer-policy":"no-referrer"}});}catch(e){return new Response("Sign-in failed: "+(e.message||"Unknown error")+". Return to the Admin page and try again.",{status:401,headers:{"set-cookie":clear,"cache-control":"no-store"}});}}
+export default{async fetch(request,env){const url=new URL(request.url);const origin=request.headers.get("Origin")||"";const allowed=env.SITE_ORIGIN||"";const corsOrigin=origin===allowed?origin:"";if(url.pathname==="/auth/login"&&request.method==="GET")return handleLogin(request,env);if(url.pathname==="/auth/callback"&&request.method==="GET")return handleCallback(request,env);if(request.method==="OPTIONS"){if(!corsOrigin)return new Response(null,{status:403});return new Response(null,{status:204,headers:{"access-control-allow-origin":corsOrigin,"access-control-allow-headers":"content-type, authorization, x-rebel-request","access-control-allow-methods":"GET, POST, OPTIONS","access-control-max-age":"600","vary":"Origin"}});}if(url.pathname==="/api/health"&&request.method==="GET")return json({ok:true,service:"REBEL Admin API · GitHub OAuth"},200,corsOrigin);if(!["/api/auth/me","/api/logout","/api/manifest","/api/publish","/api/content/publish"].includes(url.pathname))return json({error:"Not found"},404,corsOrigin);if(!allowed||origin!==allowed||request.headers.get("x-rebel-request")!=="1")return json({error:"Origin or request validation failed."},403,corsOrigin);if(url.pathname==="/api/logout"&&request.method==="POST")return json({ok:true,message:"Signed out. Close this page to clear the in-memory session."},200,corsOrigin);const login=await verifySession(request,env);if(!login)return json({error:"Your session is missing or expired. Sign in with the authorised GitHub account."},401,corsOrigin);if(url.pathname==="/api/auth/me"&&request.method==="GET")return json({ok:true,login,expiresIn:SESSION_TTL},200,corsOrigin);if(url.pathname==="/api/manifest"&&request.method==="GET"){try{const f=await getFileAt(MANIFEST_PATH,env);return new Response(f.text,{headers:{"content-type":"application/json","cache-control":"no-store","access-control-allow-origin":corsOrigin,"vary":"Origin"}});}catch(e){return json({error:e.message},502,corsOrigin);}}if(request.method!=="POST")return json({error:"Method not allowed."},405,corsOrigin);try{const raw=await request.text();if(raw.length>2_000_000)return json({error:"Payload is too large."},413,corsOrigin);const data=JSON.parse(raw);if(url.pathname==="/api/content/publish"){const issue=validContent(data);if(issue)return json({error:issue},400,corsOrigin);const current=await getFileAt(CONTENT_PATH,env);const result=await putBackupAndFile(CONTENT_PATH,current,JSON.stringify(data,null,2)+"\n",env,"creator studio: publish content feed");return json({ok:true,message:"Content published. Website deployment may take a few minutes.",...result,published:data.items.length},200,corsOrigin);}if(url.pathname==="/api/publish"){const issue=validManifest(data);if(issue)return json({error:issue},400,corsOrigin);const current=await getFileAt(MANIFEST_PATH,env);const result=await putBackupAndFile(MANIFEST_PATH,current,JSON.stringify(data,null,2)+"\n",env,"admin: publish authorized movie sources");return json({ok:true,message:"Manifest published. GitHub Pages deployment may take a few minutes.",...result},200,corsOrigin);}}catch(e){return json({error:e.message||"Publish failed."},500,corsOrigin);}return json({error:"Not found"},404,corsOrigin);}};
