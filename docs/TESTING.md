@@ -110,3 +110,13 @@ Do not mark a test as passed based only on source code or a successful CI config
 
 
 - [x] Updated `scripts/validate-site.mjs` to expect the deliberate PWA shell cache v66 instead of stale v65; the prior hard-coded cache string caused several false "missing PWA assets" failures even though the assets were present.
+
+
+## Movie Box / Zoryva regression checks — integrated branch
+
+- [x] Confirmed the existing Movie Hub script builds four Movie Box cards for movibox.net, movieboxhd.net, themoviebox.xyz and movieboxonline.net.
+- [x] Confirmed Zoryva is a separate card for zoryva.me and not listed as a Movie Box provider.
+- [x] Confirmed cards route to rebel-browser.html?url= with encoded HTTPS destinations.
+- [x] Fixed literal escaped newline markup in movies.html and added Movie Box/Zoryva plus Hindi cinema scripts to the PWA shell cache.
+- [x] Added validator checks for the Movie Hub script and PWA precache entries.
+- [ ] Verify external providers on physical Android/TV devices; iframe support and provider access remain external-site controlled.
