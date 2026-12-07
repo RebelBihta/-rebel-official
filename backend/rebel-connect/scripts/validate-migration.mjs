@@ -32,6 +32,7 @@ const foreignKeyErrors = db.prepare("PRAGMA foreign_key_check").all();
 if (foreignKeyErrors.length) throw new Error("Foreign key violations detected");
 const messageCount = db.prepare("SELECT count(*) AS count FROM messages").get().count;
 if (messageCount !== 1) throw new Error("Message schema smoke test failed");
+db.prepare("DELETE FROM conversations WHERE id=?").run("conversation-test-1");
 db.prepare("DELETE FROM users WHERE id=?").run("user-test-1");
 const cascaded = db.prepare("SELECT count(*) AS count FROM passkey_credentials").get().count;
 if (cascaded !== 0) throw new Error("User deletion did not cascade to passkeys");
