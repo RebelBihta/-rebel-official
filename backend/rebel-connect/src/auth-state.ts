@@ -10,6 +10,8 @@ type ChallengeRecord = {
   displayName?: string;
   webauthnUserId?: string;
   expiresAt: number;
+  sessionId?: string;
+  ip?: string;
 };
 
 export class AuthState implements DurableObject {
