@@ -1,8 +1,10 @@
 (function () {
   'use strict';
-  var META = 'app-update.json';
+  var scriptUrl = document.currentScript && document.currentScript.src;
+  var baseUrl = scriptUrl ? new URL('.', scriptUrl) : new URL('.', location.href);
+  var META = new URL('app-update.json', baseUrl).href;
   var DISMISSED = 'rebel-app-update-dismissed-v1:';
-  var DOWNLOAD = 'download.html#android-mobile';
+  var DOWNLOAD = new URL('download.html#android-mobile', baseUrl).href;
   var checked = false;
   function isNativeRebelApp() { return /REBELAndroidApp\//i.test(navigator.userAgent || ''); }
   function wasDismissed(code) { try { return localStorage.getItem(DISMISSED + code) === '1'; } catch (_) { return false; } }
