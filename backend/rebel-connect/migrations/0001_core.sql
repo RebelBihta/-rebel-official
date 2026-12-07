@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS passkey_credentials (
   credential_id TEXT PRIMARY KEY NOT NULL,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  webauthn_user_id TEXT NOT NULL,
   public_key BLOB NOT NULL,
   sign_count INTEGER NOT NULL DEFAULT 0 CHECK(sign_count >= 0),
   transports_json TEXT NOT NULL DEFAULT '[]',
@@ -31,6 +32,7 @@ CREATE TABLE IF NOT EXISTS passkey_credentials (
   UNIQUE(user_id, credential_id)
 );
 CREATE INDEX IF NOT EXISTS passkey_credentials_user_idx ON passkey_credentials(user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS passkey_credentials_webauthn_user_idx ON passkey_credentials(webauthn_user_id, credential_id);
 
 CREATE TABLE IF NOT EXISTS recovery_codes (
   id TEXT PRIMARY KEY NOT NULL,
