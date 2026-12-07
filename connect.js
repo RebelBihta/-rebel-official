@@ -124,6 +124,7 @@
       connection.on('open', () => { online[number] = true; renderContacts(); connection.close(); });
       return;
     }
+    if (connections[number]?.open) { connection.close(); return; }
     ensureContact(number);
     connections[number] = connection;
     online[number] = true;
@@ -342,7 +343,10 @@
     });
     instance.on('connection', openConnection);
     instance.on('call', onIncomingCall);
-    instance.on('disconnected', () => status('Signalling disconnected · reconnecting…', true));
+    instance.on('disconnected', () => {
+      status('Signalling disconnected · reconnecting…', true);
+      window.setTimeout(() => { if (peer === instance && !destroyed && !instance.destroyed) { try { instance.reconnect(); } catch (_) {} } }, 1500);
+    });
     instance.on('close', () => { if (peer === instance) status('Peer connection closed.', true); });
     instance.on('error', error => {
       if (peer !== instance) return;
@@ -360,6 +364,7 @@
     const number = cleanNumber($('own-phone')?.value);
     if (!number) return status('Enter a valid international number, e.g. +91 9876543210.', true);
     if (number.length < 8) return status('Number is too short.', true);
+    if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
     activate(number);
   }
   function disconnect() {
@@ -399,7 +404,7 @@
     if (activeNumber && connections[activeNumber]) connections[activeNumber].close();
     delete connections[activeNumber]; updateChatControls(false); status('Disconnected from contact.');
   });
-  $('back')?.addEventListener('click', () => { showScreen('s-list'); activeNumber = ''; });
+  $('back')?.addEventListener('click', () => { activeNumber = ''; updateChatControls(false); $('contact-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('logout')?.addEventListener('click', disconnect);
   window.addEventListener('pagehide', () => {
     destroyed = true;
