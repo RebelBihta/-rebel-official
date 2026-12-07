@@ -18,6 +18,12 @@
 <aside id="account-panel" class="account-panel" aria-label="Account and connection settings"><span class="section-kicker">YOUR PEER ID</span><h2>Connect directly</h2><p class="muted">Use your mobile number in international format. Example: +91 9876543210.</p>
 <form id="identity-form"><label for="own-phone">Your mobile number</label><div class="phone-field"><input id="own-phone" name="own-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" maxlength="18" required></div><button class="primary" id="activate-peer" type="submit">ACTIVATE MY NUMBER</button></form>
 <div id="account-state" class="account-state" role="status">PeerJS will connect when you activate your number.</div>
+<div class="account-actions" aria-label="Connect identity actions">
+<button id="copy-my-id" class="secondary" type="button" disabled> COPY MY CONNECT ID </button>
+<button id="share-my-id" class="secondary" type="button" disabled> SHARE MY ID </button>
+<button id="reconnect-peer" class="secondary" type="button" disabled> RECONNECT SIGNAL </button>
+</div>
+<p class="account-hint">Your Connect ID is your phone number. Share it only with people you trust. Copy/share works only after you are online.</p>
 <form id="connect-form" class="invite-tools"><label for="peer-phone">Friend’s mobile number</label><input id="peer-phone" class="invite-input" type="tel" inputmode="tel" placeholder="+91 98765 43210" maxlength="18" required><button class="secondary" id="connect-peer" type="submit">CONNECT TO NUMBER</button></form>
 <button id="disconnect-peer" class="secondary" type="button" disabled>DISCONNECT CHAT</button><button id="logout" class="secondary" type="button">DISCONNECT MY ID</button>
 <div class="account-note"><span class="shield">!</span><div><strong>Public number identity</strong><p>Peer ID uses your phone number. No OTP, password, or proof of ownership exists. Use only if you accept impersonation and number-discovery risks.</p></div></div>
