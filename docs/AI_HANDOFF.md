@@ -535,3 +535,19 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - The existing `.github/workflows/android-app.yml` already builds APKs and, on pushes to `main`, publishes a uniquely versioned immutable `app-v<versionName>` release and marks it latest. Therefore the stable website URL automatically serves the newest published APK; historical versioned releases remain available and are not overwritten.
 - Current latest published release at implementation time: `app-v3.6.0`. The v3.6.1 build from PR #155 is only a CI artifact at this point, not a published main-branch release; it must not be presented as the public website download until merged and released.
 - Website source commit: `b203eb398faf07f0bce8e2612742d96ae342dcde`. Live GitHub Pages propagation still needs verification. The latest-release link and version metadata will follow future published releases automatically.
+
+## Latest development handoff — REBEL CONNECT PeerJS (2026-12-07)
+
+- Current branch: `feature/rebel-connect-peerjs-v1`; PR #155 is open against latest main.
+- The user confirmed a backend-free PeerJS-style model and explicitly accepted using the mobile number as the public PeerJS identity.
+- Current implementation replaces Firebase/Supabase OTP and custom signalling with PeerJS 1.5.4 cloud signalling + WebRTC data/media connections. This is no custom app backend, not server-free.
+- Scope is Website + Android phone app only; Android TV excluded.
+- Message bodies are memory-only; contacts may be stored locally. No offline delivery or chat archive.
+- Phone number is exposed in the PeerJS ID and not verified. Impersonation is possible. PeerJS default public STUN/TURN is used; some NATs may still fail.
+- Android MainActivity already contains trusted-origin camera/microphone WebView permission handling; manifest declares optional camera/mic hardware and permissions. Android dev version bumped to 3.6.1 / code 19; no APK built or released yet.
+- Do not merge or call production-ready until CI, two-device chat/call tests, Android build and permission tests pass. Review `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md`, `REBEL_CONNECT_PRIVACY.html`.
+
+## REBEL CONNECT security update (development branch)
+- `connect.js` rejects inbound data channels and incoming calls unless the caller's normalized phone number is already present in the recipient's local contacts. Add both users to each other's contacts before testing inbound communication.
+- The allowlist reduces unsolicited contacts but is not authentication; number-based PeerJS IDs can be impersonated. Do not claim verified identity or secure-messenger status.
+- Asset version is `connect.js?v=6`; service worker shell cache is v69. Manual two-device chat/call tests and independent security review remain pending.

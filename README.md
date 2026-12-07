@@ -7,6 +7,16 @@
 
 This repository is the canonical source of truth for the website and its companion Android app. It is also the long-term, AI-readable project knowledge base. A new AI assistant or developer should be able to understand the project from these files without relying on private chat history.
 
+## REBEL CONNECT — PeerJS (development)
+
+- Website page: `connect.html`; responsive interface: `connect.css`; PeerJS client: `connect.js`.
+- Scope: website + Android phone app only; Android TV excluded.
+- PeerJS 1.5.4 cloud signalling + WebRTC data/media connections; no Firebase, Supabase, OTP, custom application backend or message database.
+- Phone number is the public PeerJS identity (prefixed `wapp-` for PeerJS ID compatibility). No phone ownership verification; number exposure and impersonation risks are documented in `REBEL_CONNECT_PRIVACY.html`.
+- Contacts may persist locally; message bodies stay in memory only. No chat archive or offline delivery.
+- Android MainActivity has restricted HTTPS-origin WebView camera/microphone permission handling; development target is version 3.6.1 / code 19. Real-device testing and build validation remain pending; this is not production-ready.
+- Architecture, test steps and release gates: `docs/REBEL_CONNECT_PLAN.md` and `docs/REBEL_CONNECT_SETUP.md`.
+
 ## Start here — required reading
 
 1. [AI Handoff](docs/AI_HANDOFF.md) — project mission, history, rules and current status.
