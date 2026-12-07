@@ -122,7 +122,15 @@ See [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md) for the full evidence, chec
 
 Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; it omits `.git` and `.github/workflows/`. The complete editable repository remains GitHub main. The binary ZIP is not yet uploaded to a permanent GitHub Release.
 
-## 2026-12-07 integrated Movie Hub upgrade\n\n- Crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android PR CI build and site validation passed. Device-level crash verification remains not run.\n- New integrated branch: `release/rebel-movie-hub-v4.0-unified`. Trailer Studio v2 adds curated poster rails, category/search filters, official trailer search routing, theme-aware controls and PWA cache integration.\n- The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge directly.\n\nPR #146 current status (2026-12-07): site-quality workflow run 47793931808 passed for head `ff490a4c937d7f27898f69392654b296ca2a5253`. Pages deployment runs only after merge.\n\n## Follow-up audit
+## 2026-12-07 integrated Movie Hub upgrade
+
+- Crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; Android PR CI build and site validation passed. Device-level crash verification remains not run.
+- New integrated branch: `release/rebel-movie-hub-v4.0-unified`. Trailer Studio v2 adds curated poster rails, category/search filters, official trailer search routing, theme-aware controls and PWA cache integration.
+- The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge directly.
+
+PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passed for head `ff490a4c937d7f27898f69392654b296ca2a5253`. Pages deployment runs only after merge.
+
+## Follow-up audit
 
 - [x] Inspect latest GitHub Actions workflow run results: V11 Android build and site-quality checks passed; Pages deployment passed.
 - [x] Verify GitHub Pages deployment status for V11: successful Pages workflow run `47749259082`.
