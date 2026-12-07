@@ -14,7 +14,7 @@
   let sessionId = null;
   let channel = null;
   let recaptcha = null;
-  let supabase = null;
+  let supabase = null;\n  let tokenRefreshTimer = null;
 
   const status = (message, bad = false) => {
     const el = $('account-state');
@@ -79,7 +79,7 @@
       realtime: { params: { eventsPerSecond: 5 } }
     });
     if ($('send-otp')) $('send-otp').disabled = false;
-    status('Ready · phone verification configured');
+    status('Ready · phone verification configured');\n    const setupTag = document.querySelector('.setup-tag');\n    if (setupTag) setupTag.textContent = 'PROVIDERS CONFIGURED · CHAT/CALL TRANSPORT PENDING';
     $('otp-form')?.addEventListener('submit', async event => {
       event.preventDefault();
       const phone = $('phone').value.trim().replace(/[\s()-]/g, '');
