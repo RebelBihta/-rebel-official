@@ -149,10 +149,15 @@
     };
     pc.ontrack = event => {
       remoteStream.addTrack(event.track);
+      $('remote-video').muted = true;
       $('remote-video').srcObject = remoteStream;
       $('remote-audio').srcObject = remoteStream;
+      $('remote-audio').play().catch(() => status('Tap the screen once to enable incoming audio'));
       $('media-stage').hidden = false;
-      $('remote-video').hidden = !remoteStream.getVideoTracks().some(t => t.readyState === 'live' && !t.muted);
+      const syncRemoteVideo = () => { $('remote-video').hidden = !remoteStream.getVideoTracks().some(t => t.readyState === 'live' && !t.muted); };
+      event.track.onunmute = syncRemoteVideo;
+      event.track.onmute = syncRemoteVideo;
+      syncRemoteVideo();
       updateUnlockState();
     };
     pc.ondatachannel = event => setupDataChannel(event.channel);
