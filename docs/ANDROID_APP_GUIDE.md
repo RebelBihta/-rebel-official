@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-07.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.5.2` (versionCode 16; development branch pending CI/merge)
+- Version in `android-app/app/build.gradle`: `3.5.3` (versionCode 17; development branch pending CI/merge)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,10 +32,10 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Manifest targets versionCode 15 / versionName 3.5.1 and the published versioned `app-v3.5.1` release asset.
-- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk
-- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1
-- GitHub reports APK size 744,553 bytes and digest `sha256:d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
+- Manifest targets versionCode 17 / versionName 3.5.3 on the current development branch; the last published release is v3.5.2.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.2/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2
+- GitHub reports APK size 745,097 bytes and digest `sha256:253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
@@ -53,14 +53,13 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 - Main-branch Android CI published v3.5.1. The release uses a one-release key; permanent signing remains unavailable.
 - This is defensive hardening, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required. Movie Hub website PR #146 is now merged and deployed; it did not modify Android source.
 
-## v3.5.2 native theme palette correction — development
+## v3.5.2 native theme palette correction — published
 
 - Fixes the hard-coded red selected state in the mobile bottom navigation. The toolbar brand mark/text, toolbar buttons and selected navigation surface now derive from the selected `RebelThemePalette`.
 - The launcher, status/navigation bars, progress indicator, favourites control, home palette and WebView theme integration remain connected to the same theme preference.
-- Release publication is pending Android CI and merge. Fresh-install only while permanent signing is unavailable.
+- Published as `app-v3.5.2`; versionCode 16. APK digest: `sha256:253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`. Fresh-install only while permanent signing is unavailable.
 
-## Build
-
+## v3.5.3 shared poster loader — development\n\n- Adds `RebelPosterLoader.kt`, shared by mobile and TV dashboards. It restricts remote artwork to HTTPS, uses a bounded three-thread executor, 10% memory LRU cache, sampled RGB_565 decoding, response/content-type/size checks, timeouts and safe themed placeholders on failure.\n- Replaces one-thread-per-poster downloads in `RebelHomeView` and `TvMainActivity`; versionCode 17 / versionName 3.5.3.\n- CI and physical device validation are pending.\n\n## Build\n
 From the repository root:
 ```sh
 cd android-app
