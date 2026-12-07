@@ -7,18 +7,18 @@ Last repository inspection/update: 2026-12-07.
 ## Latest verified update — 2026-12-07
 
 - Android crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; main Android CI and site quality passed (runs 47792121341 and 47792121403).
-- Android v3.5.1 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`. Permanent signing is not configured; back up data before uninstalling an older build.
+- Android v3.5.2 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.2/REBEL-OFFICIAL.apk; SHA-256 `253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e` (745,097 bytes). Permanent signing is not configured; back up data before uninstalling an older build.
 - PR #146 merged as `75dc1887f91dd1d4e7b5c8d672dea71cce596611`. Site-quality validation run 47794552242 and GitHub Pages build/deploy run 47794551023 both passed.
 - Deployed Movie Hub batch includes Trailer Studio v2, curated poster catalogue, category/search filters, official YouTube trailer discovery, internal browser bridge routing, duplicate-search fix, Movie Box/Zoryva/Hindi cinema PWA cache integration and escaped-newline markup corrections.
 - Poster data is curated static metadata, not a live TMDB API. Trailer buttons route to official YouTube search results, not an embedded guaranteed player. Real-device visual/playback verification remains pending.
 - The launcher alias patch is defensive hardening, not confirmed root-cause proof for the user's reported crash. Physical crash reproduction and Logcat remain pending.
 - The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge it directly.
 
-## Android v3.5.2 candidate — 2026-12-07
+## Android v3.5.2 complete native theme palette — published 2026-12-07
 
-- Development branch: `fix/rebel-v3.5.2-complete-native-theme-palette`; versionCode 16 / versionName 3.5.2.
+- PR #149 merged at `37583bb0aea7291262aba9246316872d2885c7da`; versionCode 16 / versionName 3.5.2. Main Android workflow 47795897575 and site-quality workflow 47795897519 passed. Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2.
 - Fixes hard-coded REBEL red selected state in mobile bottom navigation and makes toolbar brand/title/subtitle/action buttons plus selected navigation use `RebelThemePalette`.
-- `app-update.json` and `download.html` point to the future immutable `app-v3.5.2` release. Do not tell the user it is published until Android CI and main-branch release publication pass.
+- `app-update.json` and `download.html` point to the immutable published `app-v3.5.2` release. SHA-256: `253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`.
 - Physical phone/TV visual verification remains pending; this patch addresses a confirmed source-level theme inconsistency but does not certify all seven themes on hardware.
 
 ## Latest Android release and next candidate — 2026-12-07
@@ -27,6 +27,13 @@ Last repository inspection/update: 2026-12-07.
 - Main Android workflow run 47795897575 and site-quality run 47795897519 passed for v3.5.2 main commit `37583bb0aea7291262aba9246316872d2885c7da`.
 - v3.5.3 candidate branch `perf/rebel-v3.5.3-shared-poster-cache`, versionCode 17, introduces a shared HTTPS-only cached poster loader for mobile and TV. CI and device verification pending.
 - Do not claim device-level crash is fixed without physical reproduction and Logcat.
+
+## Android v3.5.3 shared poster loader — development
+
+- Branch: `perf/rebel-v3.5.3-shared-poster-cache`; versionCode 17 / versionName 3.5.3.
+- Adds shared HTTPS-only poster loading for mobile and TV with a bounded three-thread executor, LRU bitmap cache, sampled RGB_565 decode, timeouts, response/MIME/size checks and themed fallback surfaces.
+- Replaces one-thread-per-image downloads in `RebelHomeView.kt` and `TvMainActivity.kt`.
+- CI, merge and physical phone/TV verification pending. v3.5.2 remains the current published release.
 
 ## 1. Identity and constraints
 
