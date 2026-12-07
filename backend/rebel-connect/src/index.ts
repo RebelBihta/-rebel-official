@@ -283,6 +283,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const challengeId = crypto.randomUUID();
     await saveChallenge(env, challengeId, {
       challenge: options.challenge, flow: "add-passkey", userId: String(user.id),
+      sessionId: String(session.session_id), ip: getIp(request),
       username: String(user.username), displayName: String(user.display_name),
       webauthnUserId: stored.webauthn_user_id, expiresAt: Date.now() + 5 * 60 * 1000,
     });
@@ -297,7 +298,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const body = await parseBody(request);
     if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object") return json({ error: "Invalid request." }, 400, origin);
     const saved = await takeChallenge(env, body.challengeId);
-    if (!saved || saved.flow !== "add-passkey" || saved.userId !== session.user_id || typeof saved.challenge !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
+    if (!saved || saved.flow !== "add-passkey" || saved.userId !== session.user_id || saved.sessionId !== session.session_id || saved.ip !== getIp(request) || typeof saved.challenge !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
     try {
       const verification = await verifyRegistrationResponse({
         response: body.response as never,
@@ -379,9 +380,9 @@ async function handle(request: Request, env: Env): Promise<Response> {
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
     const rows = await env.DB.prepare(
-      "SELECT d.id,d.label,d.platform,d.created_at,d.last_seen_at,s.id AS session_id,s.expires_at FROM devices d LEFT JOIN sessions s ON s.device_id=d.id AND s.revoked_at IS NULL AND s.expires_at>? WHERE d.user_id=? AND d.revoked_at IS NULL ORDER BY d.last_seen_at DESC"
+      "SELECT d.id,d.label,d.platform,d.created_at,d.last_seen_at,EXISTS(SELECT 1 FROM sessions s WHERE s.device_id=d.id AND s.revoked_at IS NULL AND s.expires_at>?) AS active_session FROM devices d WHERE d.user_id=? AND d.revoked_at IS NULL ORDER BY d.last_seen_at DESC"
     ).bind(Math.floor(Date.now() / 1000), session.user_id).all<Record<string, unknown>>();
-    return json({ devices: rows.results.map((row) => ({ id: row.id, label: row.label, platform: row.platform, createdAt: row.created_at, lastSeenAt: row.last_seen_at, activeSession: Boolean(row.session_id), current: row.id === session.device_id })) }, 200, origin);
+    return json({ devices: rows.results.map((row) => ({ id: row.id, label: row.label, platform: row.platform, createdAt: row.created_at, lastSeenAt: row.last_seen_at, activeSession: Boolean(row.active_session), current: row.id === session.device_id })) }, 200, origin);
   }
 
   if (url.pathname.startsWith("/v1/devices/") && request.method === "DELETE") {
