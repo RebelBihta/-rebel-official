@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "3.3.3",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.3.3/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.3.3: mobile built-in browser now rotates to landscape during website video fullscreen and restores the previous orientation on exit; browser toolbar, search and bottom navigation are more compact and translucent for a larger webpage viewport. Fresh install required because the production signing key is not configured.",
+  "versionCode": 13,
+  "versionName": "3.4.0",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.4.0/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.4.0: cinematic 3D poster rails for Android Mobile and Android TV, live catalogue artwork, unified seven-theme native Theme Studio, TV remote focus depth and synchronized in-app website theme. Fresh install required because the production signing key is not configured.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.3.3"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.4.0"
 }
