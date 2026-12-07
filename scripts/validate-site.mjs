@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const root=process.cwd();
 const ignored=new Set(['.git','node_modules']);
-const required=['index.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html'];
+const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html'];
 const errors=[];
 
 for(const file of ['device-optimization.css','device-optimization.js'])if(!fs.existsSync(path.join(root,file)))errors.push('Missing device optimization asset: '+file);
@@ -12,6 +12,11 @@ const appSource=fs.existsSync(path.join(root,'app.js'))?fs.readFileSync(path.joi
 if(!appSource.includes('device-optimization.css?v=1')||!appSource.includes('device-optimization.js?v=3'))errors.push('Shared device optimization is not loaded by the core app shell');
 const deviceJs=fs.existsSync(path.join(root,'device-optimization.js'))?fs.readFileSync(path.join(root,'device-optimization.js'),'utf8'):'';
 if(!deviceJs.includes('rebel-tv')||!deviceJs.includes('ArrowRight')||!deviceJs.includes('ArrowLeft'))errors.push('Android TV remote navigation support is incomplete');
+const tvHome=fs.existsSync(path.join(root,'tv-home.html'))?fs.readFileSync(path.join(root,'tv-home.html'),'utf8'):'';
+const tvCss=fs.existsSync(path.join(root,'tv-home.css'))?fs.readFileSync(path.join(root,'tv-home.css'),'utf8'):'';
+if(!tvHome.includes('tv-home.css?v=1')||!tvHome.includes('tv-home.js?v=1')||!tvHome.includes('device-optimization.css?v=1'))errors.push('REBEL TV Home page is missing its required assets');
+for(const target of ['movies.html','goldmines.html','anime.html','my-list.html','arcade.html','realms.html','gaming.html','music.html','live.html','creator-studio.html'])if(!tvHome.includes('href="'+target+'"'))errors.push('REBEL TV Home shortcut missing: '+target);
+if(!tvCss.includes('prefers-reduced-motion')||!tvCss.includes('rebel-tv'))errors.push('REBEL TV Home remote focus or reduced-motion styles are missing');
 const adsenseLoader=fs.existsSync(path.join(root,'adsense.js'))?fs.readFileSync(path.join(root,'adsense.js'),'utf8'):'';
 const siteConfig=fs.existsSync(path.join(root,'config.js'))?fs.readFileSync(path.join(root,'config.js'),'utf8'):'';
 if(!adsenseLoader.includes('adsbygoogle.js')||!adsenseLoader.includes('adsenseClientId'))errors.push('Guarded AdSense loader is missing or incomplete');
