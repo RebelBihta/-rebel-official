@@ -21,19 +21,19 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Audit every HTML page for responsive metadata and duplicate assets
         run: node scripts/audit-pages.mjs
-      - name: Create versioned V17 source snapshot
+      - name: Create versioned V18 source snapshot
         run: |
-          ARCHIVE="THE-REBEL-OFFICIAL-V17-source-2026-12-07.zip"
+          ARCHIVE="THE-REBEL-OFFICIAL-V18-source-2026-12-07.zip"
           zip -qr "$ARCHIVE" . -x ".git/*" "node_modules/*" "**/node_modules/*" "android-app/.gradle/*" "**/.DS_Store"
           sha256sum "$ARCHIVE" | tee "$ARCHIVE.sha256"
           echo "Created $ARCHIVE" >> "$GITHUB_STEP_SUMMARY"
           cat "$ARCHIVE.sha256" >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload V17 source snapshot
+      - name: Upload V18 source snapshot
         uses: actions/upload-artifact@v4
         with:
-          name: THE-REBEL-OFFICIAL-V17-source-2026-12-07
+          name: THE-REBEL-OFFICIAL-V18-source-2026-12-07
           path: |
-            THE-REBEL-OFFICIAL-V17-source-2026-12-07.zip
-            THE-REBEL-OFFICIAL-V17-source-2026-12-07.zip.sha256
+            THE-REBEL-OFFICIAL-V18-source-2026-12-07.zip
+            THE-REBEL-OFFICIAL-V18-source-2026-12-07.zip.sha256
           if-no-files-found: error
           retention-days: 30
