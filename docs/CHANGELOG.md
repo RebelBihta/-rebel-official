@@ -564,3 +564,21 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Fullscreen attempts landscape orientation lock and restores the prior orientation on exit where the browser/device supports the Screen Orientation API. Cross-origin embedded pages may restrict fullscreen/orientation events.
 - Embedding restrictions, DRM, login walls and provider policies are not bypassed. External fallback remains available.
 - **Status:** implementation branch; automated checks, deployment and real-device validation pending.
+
+
+## 2026-12-07 — Movie Box provider shortcut: Zoryva (development)
+- Added `https://zoryva.me/` as a fifth provider card in the existing Movie Box shelf on `movies.html`.
+- Selecting ZORYVA routes through `rebel-browser.html?url=...`, opening the destination in the website's REBEL inbuilt browser rather than a separate tab.
+- Preserved all four existing Movie Box provider links and the existing redirect/browser flow. Updated the script cache version to v2.
+- This is a navigation shortcut only; Zoryva controls its own content, playback, availability, login, ads and embedding restrictions. No scraping, proxying or access-control bypass was added.
+- **Status:** source change on a development branch; automated validation, PR review, merge and live deployment remain pending.
+
+
+## 2026-12-07 — REBEL MOVIE HUB branding and independent Zoryva section (development)
+- Standardized the Movies landing page title and social metadata to **REBEL MOVIE HUB**.
+- Movie Box now contains exactly the four user-provided Movie Box domains; Zoryva is not listed as a Movie Box provider.
+- Added a separately branded **ZORYVA STREAM** section linking to `https://zoryva.me/`.
+- Both Movie Box and Zoryva shortcuts use the existing `rebel-browser.html?url=` route to open in the REBEL inbuilt browser.
+- Kept existing movie, series, anime, trailers, Goldmines, Hindi cinema, library and other catalogue features intact.
+- External providers retain control over playback, content availability, ads, login and embed policies.
+- **Status:** development branch only; source-level review complete, automated CI and live deployment/device validation pending.

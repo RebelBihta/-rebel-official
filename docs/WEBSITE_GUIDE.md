@@ -321,3 +321,19 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - Episode actions open publisher-channel search pages rather than hosting, scraping or re-uploading media. The catalogue must not imply that a search result is a direct episode URL or that every season is free.
 - Free availability, regional access, account requirements and playlist contents can change. Verify official provider pages before expanding or refreshing counts. Never link pirated copies or bypass paid access.
 - The initial data is static and does not require an API key, paid service or backend. Automated live catalogue synchronization is not implemented.
+
+
+## 2026-12-07 — Movie Box provider shortcut: Zoryva (development)
+- Added `https://zoryva.me/` as a fifth provider card in the existing Movie Box shelf on `movies.html`.
+- Selecting ZORYVA routes through `rebel-browser.html?url=...`, opening the destination in the website's REBEL inbuilt browser rather than a separate tab.
+- Preserved all four existing Movie Box provider links and the existing redirect/browser flow. Updated the script cache version to v2.
+- This is a navigation shortcut only; Zoryva controls its own content, playback, availability, login, ads and embedding restrictions. No scraping, proxying or access-control bypass was added.
+- **Status:** source change on a development branch; automated validation, PR review, merge and live deployment remain pending.
+
+
+## REBEL MOVIE HUB — external provider shortcuts (2026-12-07)
+- Movies page brand: **REBEL MOVIE HUB**.
+- **Movie Box** shelf has exactly four links supplied by the owner: movibox.net, movieboxhd.net, themoviebox.xyz and movieboxonline.net.
+- **ZORYVA STREAM** is an independent standalone shelf, separate from Movie Box, linking to zoryva.me.
+- Provider cards open through the site's REBEL inbuilt browser using the validated `rebel-browser.html?url=` redirect route.
+- These are navigation shortcuts only. Provider content, playback, ads, access, sign-in and iframe support are controlled by each external website.
