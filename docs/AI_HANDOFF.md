@@ -527,3 +527,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Validate mobile two-column Movie Box cards, separate Zoryva styling, anchor navigation and redirect routing before merge.
 - External-site restrictions are not bypassed; no scraping/proxying/rehosting is part of these launch cards.
 - Current status: development branch; CI, merge, GitHub Pages deployment and physical Android checks pending.
+
+
+## 2026-12-07 — Always-latest Android APK website delivery
+- Updated `download.html` on `main` so both Android Mobile and Android TV buttons use the stable GitHub Releases URL `https://github.com/RebelBihta/-rebel-official/releases/latest/download/REBEL-OFFICIAL.apk` instead of a hard-coded version tag.
+- The download page reads the latest published GitHub release metadata and displays its version on both download cards. It also derives the install/update warning from the release notes, distinguishing one-release fresh-install signing from permanent signing.
+- The existing `.github/workflows/android-app.yml` already builds APKs and, on pushes to `main`, publishes a uniquely versioned immutable `app-v<versionName>` release and marks it latest. Therefore the stable website URL automatically serves the newest published APK; historical versioned releases remain available and are not overwritten.
+- Current latest published release at implementation time: `app-v3.6.0`. The v3.6.1 build from PR #155 is only a CI artifact at this point, not a published main-branch release; it must not be presented as the public website download until merged and released.
+- Website source commit: `b203eb398faf07f0bce8e2612742d96ae342dcde`. Live GitHub Pages propagation still needs verification. The latest-release link and version metadata will follow future published releases automatically.
