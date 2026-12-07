@@ -1,6 +1,6 @@
 # REBEL CONNECT — setup and testing
 
-This version needs **no Firebase, Supabase, OTP, database or custom application backend**. It uses PeerJS 1.5.4 from a public CDN and the PeerJS cloud signalling service.
+The currently deployed version uses PeerJS 1.5.4 from a public CDN and the PeerJS cloud signalling service. The owner-approved Cloudflare backend is under development in backend/rebel-connect and is not live or connected to the website yet.
 
 ## Use
 1. Open the website over HTTPS: \`https://rebelbihta.github.io/-rebel-official/connect.html\`.
