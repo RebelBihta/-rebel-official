@@ -1,0 +1,107 @@
+{
+  "schema": "rebel-featured-catalogue-v1",
+  "site": "THE REBEL OFFICIAL",
+  "updatedAt": "2026-12-07",
+  "note": "Curated REBEL poster and official trailer discovery metadata. Artwork is remote; trailer links route to official YouTube search results.",
+  "items": [
+    {
+      "title": "Dune: Part Two",
+      "category": "SCI-FI",
+      "year": "2024",
+      "subtitle": "The desert calls. Return to Arrakis.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+      "destination": "trailers.html",
+      "trailerQuery": "Dune Part Two official trailer Warner Bros"
+    },
+    {
+      "title": "Deadpool & Wolverine",
+      "category": "ACTION",
+      "year": "2024",
+      "subtitle": "Maximum chaos. Maximum attitude.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+      "destination": "trailers.html",
+      "trailerQuery": "Deadpool and Wolverine official trailer Marvel"
+    },
+    {
+      "title": "Solo Leveling",
+      "category": "ANIME",
+      "year": "2024",
+      "subtitle": "The hunter who rises above all.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtjuEWJt6dJ1.jpg",
+      "destination": "anime.html",
+      "trailerQuery": "Solo Leveling official anime trailer Aniplex"
+    },
+    {
+      "title": "Demon Slayer",
+      "category": "ANIME",
+      "year": "2024",
+      "subtitle": "A breathtaking journey of swords and courage.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6awsKxL.jpg",
+      "destination": "trailers.html",
+      "trailerQuery": "Demon Slayer official trailer Aniplex"
+    },
+    {
+      "title": "Avatar: The Way of Water",
+      "category": "SCI-FI",
+      "year": "2022",
+      "subtitle": "Return to the world of Pandora.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",
+      "destination": "movies.html",
+      "trailerQuery": "Avatar The Way of Water official trailer 20th Century Studios"
+    },
+    {
+      "title": "Stranger Things",
+      "category": "SERIES",
+      "year": "2025",
+      "subtitle": "A mystery that pulls you into the unknown.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/49WJfeN0moxb9IPfGn8AIqMGskD.jpg",
+      "destination": "trailers.html",
+      "trailerQuery": "Stranger Things official trailer Netflix"
+    },
+    {
+      "title": "John Wick: Chapter 4",
+      "category": "ACTION",
+      "year": "2023",
+      "subtitle": "One man. One impossible path.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/fZPSd91yGE9fCcCe6OoQs8xS3iZ.jpg",
+      "destination": "movies.html",
+      "trailerQuery": "John Wick Chapter 4 official trailer Lionsgate"
+    },
+    {
+      "title": "Oppenheimer",
+      "category": "DRAMA",
+      "year": "2023",
+      "subtitle": "The story behind a world-changing moment.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJ9pMsa8f8e6x.jpg",
+      "destination": "movies.html",
+      "trailerQuery": "Oppenheimer official trailer Universal Pictures"
+    },
+    {
+      "title": "The Batman",
+      "category": "ACTION",
+      "year": "2022",
+      "subtitle": "Unmask the truth in Gotham City.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+      "destination": "movies.html",
+      "trailerQuery": "The Batman official trailer Warner Bros"
+    },
+    {
+      "title": "Wednesday",
+      "category": "SERIES",
+      "year": "2022",
+      "subtitle": "Dark humour. Stranger mysteries.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/jeGtaMwGxPmQN5xM4ClnwPQcNQz.jpg",
+      "destination": "trailers.html",
+      "trailerQuery": "Wednesday official trailer Netflix"
+    },
+    {
+      "title": "Spider-Man: Across the Spider-Verse",
+      "category": "ANIMATION",
+      "year": "2023",
+      "subtitle": "Miles Morales swings beyond every universe.",
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+      "destination": "movies.html",
+      "trailerQuery": "Spider Man Across the Spider Verse official trailer Sony Pictures"
+    }
+  ]
+}
