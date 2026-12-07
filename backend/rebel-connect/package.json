@@ -7,7 +7,8 @@
     "dev": "wrangler dev",
     "deploy": "node -e \"console.error('Deployment blocked: configure Cloudflare account, production RP/origin, quotas and complete release gates first.'); process.exit(1)\"",
     "db:migrate:local": "wrangler d1 migrations apply rebel-connect --local",
-    "typecheck": "wrangler types && tsc --noEmit"
+    "typecheck": "wrangler types && tsc --noEmit",
+    "validate:migration": "node --experimental-sqlite scripts/validate-migration.mjs"
   },
   "dependencies": {
     "@simplewebauthn/server": "14.1.0"
