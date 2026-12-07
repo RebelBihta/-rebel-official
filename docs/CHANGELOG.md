@@ -1,3 +1,11 @@
+## 2026-12-07 — Android v3.3.1 release candidate
+
+- Prepared immutable release candidate `app-v3.3.1` with Android versionCode 10 / versionName 3.3.1; existing v3.3.0 release remains untouched.
+- Includes the merged full-screen, borderless Netflix-inspired mobile home and matching cinematic Android TV dashboard from PR #135, plus previously released V11 browser and TV remote features.
+- Updated `app-update.json` and both mobile/TV download cards to the new versioned GitHub Release asset URL.
+- Release is not published yet. Main-branch Android CI must pass and the unique release tag must be available before publication.
+- Permanent signing secrets remain unconfigured; expected install mode is fresh-install, requiring uninstall of an older signed build. Physical mobile/TV testing remains pending.
+
 ## 2026-12-07 — Android app Netflix-inspired borderless UI redesign
 
 - Replaced the mobile native home screen's boxed dashboard with an edge-to-edge, dark cinematic streaming-style experience: large gradient hero, clear primary actions, horizontal poster rails and minimal utility navigation.
