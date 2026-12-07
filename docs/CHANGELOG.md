@@ -3,11 +3,11 @@
 - Arcade library search now matches game names case-insensitively, including mixed-case catalogue metadata.
 - Confirmed the Arcade 3D pointer layer retains its existing reduced-motion guard; added a shared reduced-motion baseline across themed pages.
 - Music favourites/recent-history reads now recover safely from malformed local storage, and the shuffle preference persists on the device.
-- Refreshed Arcade/Music script versions, shared layout CSS version and PWA shell cache to V60.
+- Refreshed Arcade/Music script versions, updated the shared layout accessibility baseline and advanced the PWA shell cache to V60.
 - Created `docs/REBEL_V11_ALL_PHASES_PLAN.md` as the integrated scope and acceptance checklist for Entertainment, Gaming, Music and Premium UI.
 - Started branch `feature/rebel-v11-all-phases` from current `main`; all workstreams are coordinated in one batch.
 - Fixed Search's published Creator Studio feed integration: published quotes/Shayari/music are now indexed from `content/rebel-content.json`; missing or malformed feed remains non-fatal.
-- Bumped Search asset version and PWA shell cache to V58 so installed PWAs can receive the updated script.
+- Bumped the Search asset version as part of the V60 PWA shell refresh so installed PWAs can receive the updated script.
 - **Status:** Batch in progress. Remaining Arcade, Music, cross-theme accessibility/responsive audit, automated validation, PR review and deployment are pending. No manual device tests claimed.
 
 ## 2026-12-07 — REBEL Series Zone v1 (development branch)
