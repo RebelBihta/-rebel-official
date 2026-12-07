@@ -124,3 +124,9 @@ html[data-rebel-layout="glass"] header,html[data-rebel-layout="glass"] .cinema-h
 html[data-rebel-layout="glass"] main>section,html[data-rebel-layout="glass"] body>section{padding-block:clamp(46px,6vw,92px)}
 html[data-rebel-layout="glass"] .btn,html[data-rebel-layout="glass"] button{border-radius:999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 html[data-rebel-layout="glass"] .cinema-hero{border-radius:0 0 34px 34px;overflow:hidden}
+
+/* REBEL V11 accessibility baseline: honor the visitor's motion preference site-wide. */
+@media(prefers-reduced-motion:reduce){
+ html:focus-within{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
