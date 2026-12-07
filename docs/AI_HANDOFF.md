@@ -427,3 +427,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Episode buttons perform a search within the official publisher's YouTube channel; they are not hardcoded direct video links. The page explicitly discloses this limitation and provider-controlled availability.
 - Official provider links include Prime Video Free with Ads, MX Player by Prime Video, TVF, TVF Play and Prasar Bharati WAVES.
 - Page must be validated, reviewed, and merged before being called live. Physical Android/PC/TV playback QA remains pending.
+
+
+## 2026-12-07 — REBEL TV Home development
+- Branch: `feature/rebel-v11-all-phases`; PR #133 remains draft and unmerged.
+- Added `tv-home.html`, `tv-home.css` and `tv-home.js` as a standalone remote-friendly big-screen hub.
+- Home shelves link to existing Movies, Goldmines Cinema, Anime Zone, My Library, Arcade, Realms, Gaming, Music, Live TV and Creator Studio pages. No new streaming sources or copied media are introduced.
+- Added the TV Home entry to the homepage navigation and quick links; PWA shell cache advanced to v63.
+- The page loads the shared `app.js` device optimization layer. TV user-agent detection and D-pad support are best-effort; verify on physical Android TV / Google TV hardware before merging.
+- Web Series implementation remains paused. CI, review, merge, Pages deployment and physical remote testing remain pending.
