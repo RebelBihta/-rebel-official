@@ -103,3 +103,10 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - Site quality checks and GitHub Pages deployment passed. Manual phone/desktop review remains pending.
 - Final V10 source artifact ID `15989416186`; see [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md).
 
+
+
+## Built-in browser navigation — development branch update (2026-12-07)
+- Native Android phone/tablet and TV shells use the existing Android WebView as an in-app browser for HTTPS links and redirect chains.
+- Back follows WebView history before returning to the native home surface.
+- HTTP and unsupported schemes are blocked; telephone/email/SMS/map intents may hand off to Android apps.
+- Implementation is on feature/rebel-v11-all-phases; no APK release or production deployment is implied.
