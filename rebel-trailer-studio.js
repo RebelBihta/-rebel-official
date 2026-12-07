@@ -1,7 +1,7 @@
 /* REBEL TRAILER STUDIO v2 — curated poster discovery and official trailer routing */
 (function () {
   'use strict';
-  const items = [
+  let items = [
     {title:'Dune: Part Two',kind:'SCI-FI',year:'2024',copy:'The desert calls. Return to Arrakis.',poster:'https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg',query:'Dune Part Two official trailer Warner Bros'},
     {title:'Deadpool & Wolverine',kind:'ACTION',year:'2024',copy:'Maximum chaos. Maximum attitude.',poster:'https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg',query:'Deadpool and Wolverine official trailer Marvel'},
     {title:'Solo Leveling',kind:'ANIME',year:'2024',copy:'The hunter who rises above all.',poster:'https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtjuEWJt6dJ1.jpg',query:'Solo Leveling official anime trailer Aniplex'},
@@ -52,6 +52,8 @@
   const categories = ['ALL','ACTION','SCI-FI','SERIES','ANIME','DRAMA','ANIMATION'];
   let active = 'ALL';
   const searchInput = document.getElementById('query');
+  const initialQuery = new URLSearchParams(location.search).get('q');
+  if (searchInput && initialQuery) searchInput.value = initialQuery.slice(0, 120);
   function openTrailer(query) {
     const target = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(query);
     if (window.REBEL && typeof window.REBEL.openInBrowser === 'function') {
@@ -126,5 +128,28 @@
   });
   render();
   const status = document.querySelector('.kicker');
-  if (status) status.textContent = 'REBEL CINEMA  ·  CURATED POSTER DISCOVERY';
+  if (status) status.textContent = 'REBEL CINEMA  ·  REMOTE CURATED CATALOGUE';
+
+  fetch('content/featured-posters.json', { cache: 'no-store' })
+    .then(response => { if (!response.ok) throw new Error('Featured catalogue unavailable'); return response.json(); })
+    .then(data => {
+      if (!data || data.schema !== 'rebel-featured-catalogue-v1' || !Array.isArray(data.items)) return;
+      const remote = data.items.slice(0, 16).map(item => ({
+        title: String(item.title || '').trim(),
+        kind: String(item.category || 'FEATURED').trim().toUpperCase(),
+        year: String(item.year || '').trim(),
+        copy: String(item.subtitle || '').trim(),
+        poster: String(item.posterUrl || '').trim(),
+        query: String(item.trailerQuery || item.title || '').trim()
+      })).filter(item => item.title && item.title.length <= 70 &&
+        /^https:\/\//i.test(item.poster) && item.query && item.query.length <= 120 &&
+        categories.includes(item.kind));
+      if (!remote.length) return;
+      items = remote;
+      render();
+      if (status) status.textContent = 'REBEL CINEMA  ·  CATALOGUE UPDATED ' + String(data.updatedAt || '').slice(0, 10);
+    })
+    .catch(() => {
+      if (status) status.textContent = 'REBEL CINEMA  ·  CURATED OFFLINE PICKS';
+    });
 })();

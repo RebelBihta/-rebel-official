@@ -185,3 +185,16 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [x] Immutable release `app-v3.5.3` published; APK size 746,429 bytes; SHA-256 `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`.
 - [ ] Physical Android phone/TV cold poster load, warm cache, offline fallback, scrolling and memory checks.
 - [ ] Reproduce original reported crash and capture Logcat; CI does not prove a device crash root cause is fixed.
+
+
+## REBEL v3.6.0 remote featured catalogue — development
+
+- [x] Added shared `content/featured-posters.json` with schema `rebel-featured-catalogue-v1` and 11 curated entries.
+- [x] Added Android parser/fetcher with HTTPS-only feed, schema/field/destination validation, bounded response size and cached offline fallback.
+- [x] Wired mobile and Android TV poster rails to render fallback cards immediately and refresh from the shared catalogue.
+- [x] Wired Trailer Studio to load the same catalogue, preserve search/category filters and prefill title searches from `?q=`.
+- [x] Added PWA v67 precache entry and network-first refresh for the catalogue with offline cache fallback.
+- [ ] Site-quality validator and Android release CI for v3.6.0.
+- [ ] Verify remote refresh, invalid-feed rejection and offline cache on real Android phone/TV.
+- [ ] Verify trailer query prefill, filters, image fallback, themes and D-pad focus on devices.
+- [ ] Original APK crash reproduction/Logcat remains NOT RUN.

@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "3.5.3",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.3/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.5.3: adds a shared HTTPS-only poster image loader for Android mobile and TV dashboards. Uses a bounded three-thread worker pool, in-memory thumbnail cache, sampled RGB_565 decoding, redirect/status/content-type/size checks, request timeouts, and themed fallback surfaces. This reduces duplicate downloads and protects the UI thread. Fresh install required while permanent signing key is unavailable.",
+  "versionCode": 18,
+  "versionName": "3.6.0",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.6.0: adds one shared remote featured-poster catalogue for Android mobile, Android TV and REBEL Trailer Studio. Update curated titles, poster artwork, categories, destinations and official trailer searches by publishing content/featured-posters.json without requiring another APK update. Native apps cache the last valid catalogue and retain built-in fallback cards offline. The website PWA uses network-first catalogue refresh with offline cache fallback. Fresh install required while permanent signing key is unavailable.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.3"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0"
 }

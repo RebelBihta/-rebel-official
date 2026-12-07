@@ -1,3 +1,13 @@
+## REBEL v3.6.0 remote featured catalogue — development (2026-12-07)
+
+- Branch: `feature/rebel-v3.6-remote-featured-catalogue`; Android versionCode 18 / versionName 3.6.0.
+- Shared source of truth: `content/featured-posters.json` (schema `rebel-featured-catalogue-v1`).
+- Android parser/fetcher: `RebelFeaturedCatalogue.kt`; validates HTTPS feed, JSON schema, fields, poster URLs and allow-listed local destinations; caches last valid feed and keeps fallback cards.
+- Mobile and Android TV dashboards refresh the shared catalogue; Trailer Studio loads the same JSON, supports query prefill and official YouTube search routing.
+- PWA cache v67 includes the JSON and uses network-first refresh with offline cached fallback.
+- Status: development only; site/Android CI, merge, release and physical device verification pending. v3.5.3 remains current published release.
+- This is remote-curated metadata, not live TMDB API integration or guaranteed trailer playback.
+
 # AI Handoff — THE REBEL OFFICIAL
 
 > **Mandatory:** Read this file, `README.md`, `docs/PROJECT_INVENTORY.md` and the relevant technical guide before making changes. This document is the cross-AI continuity record.
