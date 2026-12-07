@@ -10,7 +10,7 @@ This repository is the canonical source of truth for the website and its compani
 ## REBEL CONNECT (foundation)
 
 - `connect.html` is the responsive REBEL CONNECT interface foundation; `connect.css` and `connect.js` provide the UI shell.
-- `docs/REBEL_CONNECT_PLAN.md` records the locked OTP/no-history decisions, proposed Firebase + authenticated Supabase Realtime + WebRTC architecture, security gates and acceptance tests.
+- `docs/REBEL_CONNECT_PLAN.md` and `docs/REBEL_CONNECT_SETUP.md` record the OTP/no-history decisions, Firebase/Supabase backend bootstrap, deployment steps and security gates.\n- Firebase OTP + one-time invite/session bootstrap are implemented as code; real project credentials and deployment are still required. Peer chat and WebRTC calling are not yet implemented; controls remain disabled.
 - `REBEL_CONNECT_PRIVACY.html` explains intended retention exceptions. Backend is not provisioned; OTP, chat and calls remain disabled. Do not describe this as a working messenger until provider setup, E2EE review and real-device tests pass.
 
 ## Start here — required reading
