@@ -1,3 +1,19 @@
+## Android v3.5.3 shared poster loader — development (2026-12-07)
+
+- Branch: `perf/rebel-v3.5.3-shared-poster-cache`; versionCode 17 / versionName 3.5.3.
+- Adds shared HTTPS-only `RebelPosterLoader.kt` for Android mobile and TV dashboards.
+- Bounded three-thread executor, LRU bitmap cache, sampled RGB_565 decode, timeout/status/MIME/size checks, safe fallback surfaces and poster content descriptions.
+- Replaces one-thread-per-image code in `RebelHomeView.kt` and `TvMainActivity.kt`.
+- CI, merge, release and physical phone/TV verification pending. Published v3.5.2 and older assets remain immutable.
+
+## Android v3.5.2 complete native theme palette — published (2026-12-07)
+
+- PR #149 merged to main at `37583bb0aea7291262aba9246316872d2885c7da`.
+- Android main workflow run 47795897575 and site-quality run 47795897519 passed.
+- VersionCode 16 / versionName 3.5.2. Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2
+- APK size 745,097 bytes; SHA-256 `253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`.
+- Fresh-install only; physical phone/TV theme and crash checks remain pending.
+
 ## Android v3.5.2 complete native theme palette — development (2026-12-07)
 
 - Branch: `fix/rebel-v3.5.2-complete-native-theme-palette`.
