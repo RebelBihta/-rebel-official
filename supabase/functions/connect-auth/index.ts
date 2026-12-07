@@ -68,10 +68,9 @@ Deno.serve(async req => {
     } else if (action === "refresh_token") {
       sessionId = String(body.session_id ?? "");
       if (!/^[0-9a-f-]{36}$/i.test(sessionId)) return json({ error: "Invalid session" }, 400);
-      const { data, error } = await admin.from("connect_sessions").select("id")
-        .eq("id", sessionId).or(`user_a.eq.${uid},user_b.eq.${uid}`)
-        .gt("expires_at", new Date().toISOString()).maybeSingle();
-      if (error || !data) return json({ error: "Session not active" }, 403);
+      const { data, error } = await admin.from("connect_sessions").select("id,user_a,user_b")
+        .eq("id", sessionId).gt("expires_at", new Date().toISOString()).maybeSingle();
+      if (error || !data || (data.user_a !== uid && data.user_b !== uid)) return json({ error: "Session not active" }, 403);
     } else {
       return json({ error: "Unknown action" }, 400);
     }
