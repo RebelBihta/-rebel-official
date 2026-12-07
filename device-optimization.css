@@ -49,3 +49,10 @@ html.rebel-tv .hero-actions a{padding:16px 26px;font-size:.9rem}
 html.rebel-tv .shelf-arrows button{width:54px;height:54px;font-size:32px}
 html.rebel-tv .cinema-header a:focus,html.rebel-tv .quick-links a:focus{background:#ffffff18;border-radius:8px}
 @media(prefers-reduced-motion:reduce){html.rebel-tv *,html.rebel-tv *:before,html.rebel-tv *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Android TV v3: clear section-level focus and explicit secondary controls. */
+html.rebel-tv :focus-visible{outline:4px solid #ff5265!important;outline-offset:5px!important;box-shadow:0 0 0 8px #ff526533,0 0 28px #ff526588!important}
+html.rebel-tv [data-tv-filter-toggle]{min-width:220px;padding:12px 20px;background:linear-gradient(120deg,#8e1422,#d9273b);border:1px solid #ff5265;color:#fff;font-weight:900;letter-spacing:.08em;border-radius:7px}
+html.rebel-tv .rs-toolbar .rs-tools{gap:14px}
+html.rebel-tv .rs-toolbar input,html.rebel-tv .rs-toolbar select{min-height:58px;font-size:1rem}
+html.rebel-tv .rebel-tv-focused{scroll-margin-block:110px}
