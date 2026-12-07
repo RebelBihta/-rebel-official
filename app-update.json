@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "3.6.1",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.6.1: introduces REBEL CONNECT for one-to-one chat and voice/video calling on the website and Android mobile app, saved-contact inbound controls, and Android WebView media permission handling. Includes the latest mobile and Android TV experience. This release uses a one-release signing key: fresh installation is required; back up important local data before uninstalling the previous app.",
+  "versionCode": 20,
+  "versionName": "3.6.2",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.2/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.6.2: permanent-signing transition release. This APK is signed with the configured permanent production key. A one-time fresh installation is required when moving from v3.6.1 because that release used a different signing certificate. Back up important local data before uninstalling the older app. Future releases signed with this same permanent key can use Android in-place updates.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.1"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.2"
 }
