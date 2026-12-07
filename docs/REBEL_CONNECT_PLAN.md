@@ -2,30 +2,30 @@
 
 Status: **PeerJS client implementation added on development branch; provider availability and physical-device testing remain pending. Not production-ready.** Updated 2026-12-07.
 
-## Locked product decisions
+## Current product decisions (supersedes the original no-backend plan)
 - Product: REBEL CONNECT.
 - Platforms: website and Android phone app only. Android TV is excluded.
-- Identity: user enters a mobile number in international format; the number is used in the PeerJS ID with a fixed \`wapp-\` prefix.
-- No OTP, Firebase, Supabase, custom application backend, message database or offline delivery.
-- No chat history. Message bodies are held in memory/DOM only; contact names/numbers may be stored locally on the device.
-- One-to-one chat, voice calls and video calls.
+- Backend: owner-approved Cloudflare Workers + D1 + private R2 + SQLite-backed Durable Objects. Architecture and quota details are in docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md.
+- Identity: WebAuthn passkeys are the approved primary account authentication. Phone numbers are optional and are not verified by the current backend foundation.
+- Persistent message storage is allowed only for opaque encrypted payload envelopes after a reviewed end-to-end encryption protocol is integrated. Do not store plaintext messages.
+- Legacy PeerJS remains the currently deployed client and fallback until the new Worker authentication, data, crypto and device tests pass.
+- Initial call scope remains one-to-one WebRTC. Group calling/SFU and guaranteed TURN relay are deferred unless a sustainable free/approved budget is available.
+- No paid SMS OTP, Firebase, Supabase, paid VPS, paid TURN/SFU or other paid provider is assumed. Do not enable paid overages or attach a billing plan without owner approval.
 
-## Architecture
-- PeerJS 1.5.4 browser client loaded from a public CDN.
-- PeerJS cloud signalling coordinates peer discovery and WebRTC negotiation. Therefore this is **no custom backend**, not literally server-free.
-- Text uses PeerJS data connections (WebRTC DataChannel); voice/video use PeerJS media calls (WebRTC).
-- The phone number is public in the PeerJS ID and is visible to the signalling provider and the peer. There is no number ownership verification; impersonation is possible.
-- No message content is intentionally persisted or sent to an application database. Contacts are stored in localStorage only.
-- No offline queue. Both users must be online.
-- PeerJS 1.5.4 supplies default public STUN and shared TURN endpoints. TURN may relay encrypted traffic and expose connection metadata to the relay operator; service availability and restrictive-network connectivity are not guaranteed. No separately managed TURN service is configured.
+## Current deployed architecture during migration
+- The live website currently uses PeerJS 1.5.4 for signalling and WebRTC for one-to-one chat/calls.
+- Legacy identity uses a phone number in a public PeerJS ID. There is no phone ownership verification; impersonation is possible.
+- Legacy contacts may be stored locally. Message bodies are in memory only and disappear on reload/close or disconnect.
+- The new backend foundation is in development only. The live website is not yet connected to it.
+- Do not claim persistent history, offline delivery, secure verified accounts or end-to-end encryption until those capabilities are implemented and independently tested.
 
 ## Implemented client behavior
 - Activate own number, detect PeerJS ID collision, add/search contacts, best-effort online pings, direct connect, temporary chat, generic notifications, incoming/outgoing voice/video call, accept/reject/end, and stop local media tracks on teardown.
 - Message rendering uses textContent; payload size is limited; current DOM list is capped.
 - Android app must grant WebView microphone/camera capture only on the trusted HTTPS website origin and request Android runtime permissions at call time.
 
-## Explicit non-goals
-- OTP or verified accounts, cloud sync, offline delivery, persistent chat history, group chat/calls, attachments, recording/transcription, push delivery, Android TV, custom backend, and Signal Protocol claims.
+## Not yet implemented in the live client (planned backend phases)
+- The current PeerJS client does not yet provide passkey accounts, persistent history, offline delivery, group chat, attachments, push delivery or E2EE. These are planned backend phases; do not enable them or make security claims before implementation and testing. Android TV remains excluded.
 
 ## Release gates
 1. Check PeerJS library availability and signalling server terms/availability.
@@ -55,5 +55,14 @@ Never label this implementation production-ready or independently audited until 
 - Reworks REBEL CONNECT into a compact two-pane messenger workspace with responsive mobile chat navigation, contact search/list, account drawer, call controls and a chat composer.
 - Adds session-only message timestamps and per-message Reply, Copy and Delete-for-me controls. Reply is sent as a visible quoted-text prefix; delete affects only the local in-memory view and cannot delete the other peer's copy.
 - Adds an emoji picker and session-only last-message preview in the contact list.
-- Keeps all message bodies in memory only. No persistent chat history, offline delivery, cloud sync, attachment storage, groups, OTP or custom backend is introduced.
+- Keeps all message bodies in memory only. No persistent chat history, offline delivery, cloud sync, attachment storage, groups or account system is introduced by this UI-only release. The separately approved Cloudflare backend is now being developed.
 - UI and browser behavior still require visual and two-device testing on Android Chrome and the installed Android WebView.
+
+
+## Backend architecture approval — 2026-12-07
+
+- Owner approved a full backend architecture upgrade. Selected Cloudflare Workers + D1 + private R2 + SQLite-backed Durable Objects as the zero-cost-first architecture; the existing PeerJS client remains a legacy fallback until backend release gates pass.
+- Added docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md with current free-tier quotas, security/threat model, passkey identity, ciphertext-only persistence invariant, media controls, phased delivery, API contract and deployment boundary.
+- Added backend/rebel-connect/migrations/0001_core.sql and backend/rebel-connect/README.md as the initial schema/foundation. This is not deployed and is not production-ready.
+- Explicitly deferred group calls/SFU and TURN guarantees because a dependable hosted relay is not assumed free. SMS OTP and paid services are excluded by default.
+- Added Worker + WebAuthn/session APIs, local D1 schema validation and Worker smoke-test coverage. The backend remains undeployed and disconnected from the live UI. Next: finish Worker runtime smoke tests, add device/account management and authorization tests, then integrate a reviewed E2EE protocol before any persistent messaging. No live credentials or secrets are committed.

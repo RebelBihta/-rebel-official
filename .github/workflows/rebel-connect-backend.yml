@@ -1,0 +1,42 @@
+name: REBEL CONNECT backend validation
+
+on:
+  pull_request:
+    paths:
+      - "backend/rebel-connect/**"
+      - "docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md"
+  push:
+    branches: [main]
+    paths:
+      - "backend/rebel-connect/**"
+      - "docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/rebel-connect
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/rebel-connect/package.json
+      - name: Install pinned dependencies
+        run: npm install --no-audit --no-fund
+      - name: Audit production dependencies
+        run: npm audit --omit=dev
+      - name: Generate Cloudflare runtime types and typecheck
+        run: npm run typecheck
+      - name: Validate D1 schema, constraints and relationships in SQLite
+        run: npm run validate:migration
+      - name: Apply D1 migration to local Cloudflare SQLite
+        run: npm run db:migrate:local
+      - name: Run Worker API smoke tests
+        run: npm run test:smoke
