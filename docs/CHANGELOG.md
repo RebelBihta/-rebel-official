@@ -850,3 +850,9 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added a manual PeerJS signalling reconnect action alongside the existing automatic reconnect.
 - Added responsive account action controls and an explicit phone-number identity sharing warning.
 - Bumped connect CSS/JS cache versions. Existing PeerJS messaging and calling protocol remain unchanged.
+
+
+## V14 — all-page structural audit (2026-12-07)
+- Added an all-HTML-page audit to Site Quality CI for responsive metadata, SEO metadata, duplicate CSS/JS includes, image alt attributes, and local references.
+- Moved the REBEL TV player recovery/Back-handling validation before the validator's final pass/fail gate so failures are enforced.
+- No website feature, native Android source, REBEL CONNECT behavior, or historical release backup was intentionally changed.
