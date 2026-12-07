@@ -220,7 +220,7 @@ class MainActivity : Activity() {
         } else {
             showHome()
         }
-        checkForAppUpdate()
+        checkForAppUpdate(force = true)
     }
 
     private fun immersiveFlags(): Int =
@@ -438,6 +438,7 @@ class MainActivity : Activity() {
                 val latestName = metadata.optString("versionName", "")
                 val apkUrl = metadata.optString("apkUrl", "")
                 val notes = metadata.optString("releaseNotes", "Performance improvements and fixes.")
+                val forceUpdate = metadata.optBoolean("forceUpdate", false)
                 val installMode = metadata.optString("installMode", "fresh-install")
                     .takeIf { it == "in-place" || it == "fresh-install" } ?: "fresh-install"
                 if (latestCode > BuildConfig.VERSION_CODE &&
@@ -446,7 +447,7 @@ class MainActivity : Activity() {
                     apkUrl.endsWith(".apk")
                 ) {
                     runOnUiThread {
-                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl, installMode)
+                        if (!isFinishing && !isDestroyed) showAppUpdateDialog(latestName, notes, apkUrl, installMode, forceUpdate)
                     }
                 }
             } catch (_: Exception) {
@@ -455,7 +456,7 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String, installMode: String) {
+    private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String, installMode: String, forceUpdate: Boolean) {
         val installNotice = if (installMode == "in-place") {
             "After download, REBEL will open Android's installer. Confirm the update to keep your app data. Android may ask you to allow installs from this app."
         } else {
@@ -464,9 +465,9 @@ class MainActivity : Activity() {
         AlertDialog.Builder(this)
             .setTitle("NEW REBEL VERSION  $versionName")
             .setMessage("A new REBEL app update is available!\n\n$notes\n\n$installNotice")
-            .setPositiveButton("DOWNLOAD APK") { _, _ -> queueUpdateApk(apkUrl, versionName, installMode) }
-            .setNegativeButton("LATER", null)
-            .setCancelable(true)
+            .setPositiveButton(if (forceUpdate) "UPDATE NOW" else "DOWNLOAD APK") { _, _ -> queueUpdateApk(apkUrl, versionName, installMode) }
+            .setCancelable(!forceUpdate)
+            .apply { if (!forceUpdate) setNegativeButton("LATER", null) }
             .show()
     }
 
