@@ -194,7 +194,7 @@ if(!homePage.includes('id="all-rebel-sections"')||!homePage.includes('rebel-v11-
 for(const destination of ['entertainment.html','movies.html','tv-home.html','gaming.html','arcade.html','realms.html','aaa/universe.html','music.html','reels.html','quotes.html','photography.html','bike.html','travel.html','creator-studio.html','rebel-journal.html','community.html','social.html','search.html','rebel-browser.html','download.html','about.html','contact.html'])if(!homePage.includes('href="'+destination+'"'))errors.push('Homepage destination card missing: '+destination);
 if(!homeCss.includes('.rui-grid')||!homeCss.includes('@media(max-width:620px)')||!homeCss.includes('prefers-reduced-motion'))errors.push('REBEL V11 homepage responsive/accessibility styles are incomplete');
 if(!browserBridge.includes('rebel-browser.html')||!browserBridge.includes('mailto:')||!browserBridge.includes('data-no-rebel-browser'))errors.push('REBEL global browser redirect safety and protocol exclusions are missing');
-if(!appSource.includes('rebel-browser-bridge.js?v=2')&&!themeJs.includes('rebel-browser-bridge.js?v=2'))errors.push('Global REBEL Browser bridge is not loaded by shared site scripts');
+if(!appSource.includes('/-rebel-official/rebel-browser-bridge.js?v=2')&&!themeJs.includes('rebel-browser-bridge.js?v=2'))errors.push('Global REBEL Browser bridge is not loaded by shared site scripts');
 
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
