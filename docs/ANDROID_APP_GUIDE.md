@@ -32,7 +32,7 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Manifest currently targets versionCode 15 / versionName 3.5.1 and the versioned `app-v3.5.1` release asset. Confirm the release asset exists before installation.
+- Manifest targets versionCode 15 / versionName 3.5.1 and the published versioned `app-v3.5.1` release asset.
 - Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk
 - GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1
 - GitHub reports APK size 744,553 bytes and digest `sha256:d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
@@ -71,7 +71,7 @@ Expected debug output:
 2. Confirm permanent signing secrets are configured and refer to the same production keystore, or explicitly label the release as fresh-install only.
 3. Build and inspect the APK.
 4. Test install/update on a real Android device.
-5. Publish the APK as the `app-latest` GitHub Release asset.
+5. Publish the APK under a new immutable, versioned GitHub Release tag (for example, `app-v3.5.2`); never overwrite an older release asset.
 6. Update root `app-update.json` to exactly match the published APK version and URL.
 7. Record checksum, release URL, commit SHA, test results and rollback notes in release documentation.
 8. Never claim an update is live until manifest and release asset have been checked.
