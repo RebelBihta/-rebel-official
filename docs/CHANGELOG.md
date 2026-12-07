@@ -1,3 +1,12 @@
+## 2026-12-07 — Android TV section-first navigation v3
+
+- Upgraded TV remote navigation to v3 with D-pad movement prioritising the current semantic region and crossing to another page section only when no same-region target exists in the requested direction.
+- Added explicit Search & Filters entry on REBEL SERIES ZONE. Search, platform, genre, language and category controls are removed from normal remote focus until the user opens this control; Back closes the filter panel and returns focus to its toggle.
+- Theme Studio floating launcher/panel remain excluded from ordinary page navigation; the panel is reachable only through its explicit launcher when selected by the user.
+- Enter activates the focused link/button; Back/Escape closes the top active layer before page navigation. Form-field arrow keys retain native editing/selection behavior.
+- Updated shared TV focus styling, app-shell asset URL and PWA shell cache to `rebel-official-v62-tv-section-navigation`.
+- Automated validation and physical Android TV testing remain pending. Remote key mapping varies by TV vendor/browser; do not claim hardware certification until tested.
+
 ## 2026-12-07 — Android TV remote navigation v2
 
 - Replaced the global spatial focus scan with section/landmark-scoped D-pad navigation; it prefers controls in the current section and only moves to another section when no same-section target exists in that direction.
