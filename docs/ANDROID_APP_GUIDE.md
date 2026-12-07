@@ -59,7 +59,14 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 - The launcher, status/navigation bars, progress indicator, favourites control, home palette and WebView theme integration remain connected to the same theme preference.
 - Published as `app-v3.5.2`; versionCode 16. APK digest: `sha256:253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`. Fresh-install only while permanent signing is unavailable.
 
-## v3.5.3 shared poster loader — development\n\n- Adds `RebelPosterLoader.kt`, shared by mobile and TV dashboards. It restricts remote artwork to HTTPS, uses a bounded three-thread executor, 10% memory LRU cache, sampled RGB_565 decoding, response/content-type/size checks, timeouts and safe themed placeholders on failure.\n- Replaces one-thread-per-poster downloads in `RebelHomeView` and `TvMainActivity`; versionCode 17 / versionName 3.5.3.\n- CI and physical device validation are pending.\n\n## Build\n
+## v3.5.3 shared poster loader — development
+
+- Adds `RebelPosterLoader.kt`, shared by mobile and TV dashboards. It restricts remote artwork to HTTPS, uses a bounded three-thread executor, 10% memory LRU cache, sampled RGB_565 decoding, response/content-type/size checks, timeouts and safe themed placeholders on failure.
+- Replaces one-thread-per-poster downloads in `RebelHomeView` and `TvMainActivity`; versionCode 17 / versionName 3.5.3.
+- CI and physical device validation are pending.
+
+## Build
+
 From the repository root:
 ```sh
 cd android-app
