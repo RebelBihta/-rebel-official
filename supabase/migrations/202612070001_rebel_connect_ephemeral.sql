@@ -54,17 +54,15 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
-  select exists (
-    select 1 from public.connect_sessions s
-    where s.id::text = p_session_id
-      and s.expires_at > now()
-      and (
-        s.user_a = (select auth.jwt() ->> 'firebase_uid')
-        or s.user_b = (select auth.jwt() ->> 'firebase_uid')
-      )
-  );
-$;
+as 'select exists (
+  select 1 from public.connect_sessions s
+  where s.id::text = p_session_id
+    and s.expires_at > now()
+    and (
+      s.user_a = (select auth.jwt() ->> ''firebase_uid'')
+      or s.user_b = (select auth.jwt() ->> ''firebase_uid'')
+    )
+)';
 revoke all on function public.connect_session_member(text) from public, anon;
 grant execute on function public.connect_session_member(text) to authenticated;
 
