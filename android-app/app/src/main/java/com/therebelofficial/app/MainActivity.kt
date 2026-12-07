@@ -70,7 +70,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.statusBarColor = dark
         window.navigationBarColor = dark
-        window.decorView.systemUiVisibility = 0
+        window.decorView.systemUiVisibility = immersiveFlags()
 
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -79,8 +79,8 @@ class MainActivity : Activity() {
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16), dp(9), dp(14), dp(9))
-            setBackgroundColor(Color.rgb(10, 11, 14))
+            setPadding(dp(18), dp(6), dp(14), dp(6))
+            setBackgroundColor(dark)
         }
         val brandMark = TextView(this).apply {
             text = "R"
@@ -142,8 +142,8 @@ class MainActivity : Activity() {
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(dp(8), dp(7), dp(8), dp(7))
-            setBackgroundColor(Color.rgb(10, 11, 14))
+            setPadding(dp(8), dp(4), dp(8), dp(4))
+            setBackgroundColor(dark)
             elevation = dp(12).toFloat()
         }
         val navItems = listOf(
@@ -211,6 +211,19 @@ class MainActivity : Activity() {
             showHome()
         }
         checkForAppUpdate()
+    }
+
+    private fun immersiveFlags(): Int =
+        View.SYSTEM_UI_FLAG_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+        View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or
+        View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+        View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+        View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && customView == null) window.decorView.systemUiVisibility = immersiveFlags()
     }
 
     private fun configureWebView() {

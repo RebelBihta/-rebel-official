@@ -1,3 +1,10 @@
+## Latest Android UI work in progress (2026-12-07)
+
+- Mobile native home redesigned as a full-screen, borderless, Netflix-inspired streaming interface: immersive system bars, cinematic hero, horizontal poster rails and minimal utility navigation.
+- Android TV dashboard shares the cinematic visual direction while retaining visible D-pad focus states.
+- Implementation branch: `feature/netflix-inspired-borderless-ui`. Not yet merged or included in published v3.3.0; CI and physical device checks remain pending.
+- Preserve existing navigation destinations and app features. Do not overwrite the immutable `app-v3.3.0` release asset.
+
 # Project Inventory
 
 Repository: https://github.com/RebelBihta/-rebel-official

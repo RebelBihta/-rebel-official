@@ -1,3 +1,12 @@
+## 2026-12-07 — Android app Netflix-inspired borderless UI redesign
+
+- Replaced the mobile native home screen's boxed dashboard with an edge-to-edge, dark cinematic streaming-style experience: large gradient hero, clear primary actions, horizontal poster rails and minimal utility navigation.
+- Removed decorative borders/outlines from home content cards; poster tiles use full-bleed color treatments and restrained corner radii.
+- Enabled immersive mobile system-bar hiding while keeping the app's own navigation controls accessible. Fullscreen media behavior remains handled by the existing WebChromeClient path.
+- Updated Android TV dashboard spacing and hero treatment to match the same cinematic direction; D-pad focus uses a filled contrast highlight rather than a permanent outline, retaining visible focus for remote users.
+- Existing destinations, browser, player, favourites, settings and navigation callbacks are preserved.
+- Build and device verification are pending. This change is not part of published v3.3.0; do not ask the user to reinstall until the redesigned build passes CI and is released.
+
 ## 2026-12-07 — V11 verification and immutable Android release finalization
 
 - Verified V11 merge PR #133 at commit `5df3b97838b180e8ebb33fe26fe3e7749b0cfd99`; Android build run `47749104155` and site quality run `47749104184` passed.
