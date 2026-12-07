@@ -13,7 +13,7 @@ The currently deployed version uses PeerJS 1.5.4 from a public CDN and the PeerJ
 ## Important
 - The number is part of the public PeerJS ID; the signalling provider and connected peer can see it.
 - No OTP means anyone can claim another person's number. PeerJS ID collision is not identity verification.
-- PeerJS public cloud is still a third-party signalling server. This design removes our own backend, not all servers.
+- PeerJS public cloud is still a third-party signalling server. The currently deployed PeerJS client has no custom application backend, but the separate Cloudflare backend is being built.
 - PeerJS applies its default public STUN/TURN ICE configuration. Some restrictive carrier/Wi-Fi NATs may still fail. TURN relays can see connection metadata and carry encrypted traffic; do not promise universal connectivity.
 - Contacts may persist locally; message bodies do not. No offline delivery.
 - Serve only over HTTPS or localhost; browsers require secure context for microphone/camera.
@@ -26,7 +26,7 @@ Run \`node scripts/validate-site.mjs\` and the Android CI/build workflow. Then t
 - \`unavailable-id\`: the same PeerJS ID is already active. Disconnect the other session or use a different identity.
 - \`peer-unavailable\`: the other device is offline, has not activated its ID, or cannot be reached.
 - No audio/video: verify browser and Android app permissions; test with another network.
-- Some networks require TURN. This zero-custom-backend build has no TURN credentials, so failure on those networks is expected.
+- Some networks require TURN. The currently deployed PeerJS client has no separately managed TURN credentials, so failure on those networks is expected.
 - PeerJS CDN/signalling outage: the app cannot connect until the external service is available.
 
 Do not add Firebase/Supabase credentials or claim verified phone ownership.
