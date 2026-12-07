@@ -47,7 +47,7 @@ Never label this implementation production-ready or independently audited until 
 ## Session inbox UX improvement (development)
 - Incoming messages from a saved contact are retained in a bounded, in-memory per-contact session list when the user is viewing another conversation.
 - Contact rows show a session-only unread count; opening that contact clears its unread count and displays the received messages.
-- This does not add offline delivery, localStorage/IndexedDB persistence, a chat archive, or a server database. Messages are lost on page reload/close, explicit logout, or that peer connection closing.
+- This does not add offline delivery, localStorage/IndexedDB persistence, a chat archive, or a server database. Messages remain in this browser across reloads and page closes. Users can clear a conversation locally; clearing browser/site data removes the stored history.
 - Validate on two physical devices: receive a message while another contact is selected, switch to the sender, confirm message and unread badge, then reload and confirm the session inbox is cleared.
 
 
