@@ -39,7 +39,7 @@ for(const file of pages){
 
   for(const tag of ['link','script']){
     const attr=tag==='link'?'href':'src';
-    const re=new RegExp('<'+tag+'\\b[^>]*\\b'+attr+'=["\\']([^"\\']+)["\\'][^>]*>','gi');
+    const re=new RegExp("<"+tag+"\\b[^>]*\\b"+attr+"=[\"']([^\"']+)[\"'][^>]*>","gi");
     const seen=new Set();
     for(const m of html.matchAll(re)){
       const raw=m[1];
