@@ -1,10 +1,11 @@
-## REBEL V13 homepage rendering notes (implementation branch)
+## REBEL V13 homepage rendering notes (merged)
 
 - The homepage no longer downloads the unused Three.js CDN bundle: the current homepage contains no `#hero3d` canvas, and the old loader returned immediately without using the library.
 - The duplicate generic reveal script is not loaded on the homepage; the existing V17 reveal system remains.
 - `banner.jpg` is preloaded as the hero background.
 - `home-performance.css` applies native offscreen rendering to below-fold sections and reduces expensive transforms/backdrop effects on touch-sized screens while respecting reduced-motion preferences.
 - PWA shell cache: `rebel-official-v78-home-rendering`.
+- PR #171 is merged to `main` and Site Quality validation passed. Live Pages deployment and physical device performance remain to be verified.
 
 ## REBEL V12 shared asset loading notes (merged)
 
