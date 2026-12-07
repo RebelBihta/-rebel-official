@@ -739,34 +739,24 @@ class MainActivity : Activity() {
     }
 
     private fun applyNativeTheme(theme: String) {
-        val bg = when (theme) {
-            "royal-gold" -> Color.rgb(12, 11, 9)
-            "cyber-neon" -> Color.rgb(9, 8, 23)
-            "midnight" -> Color.rgb(16, 18, 22)
-            "pure-light" -> Color.rgb(244, 245, 247)
-            "emerald" -> Color.rgb(7, 18, 15)
-            "liquid-glass" -> Color.rgb(8, 11, 18)
-            else -> Color.rgb(9, 9, 11)
+        val palette = RebelThemePalette.from(theme)
+        window.statusBarColor = palette.background
+        window.navigationBarColor = palette.background
+        window.decorView.systemUiVisibility = if (theme == "pure-light") View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else immersiveFlags()
+        root.setBackgroundColor(palette.background)
+        toolbarView?.setBackgroundColor(Color.argb(218, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
+        bottomBarView?.setBackgroundColor(Color.argb(226, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
+        progress.progressTintList = android.content.res.ColorStateList.valueOf(palette.accent)
+        favoriteButton.setTextColor(palette.foreground)
+        if (::homeView.isInitialized) {
+            homeView.setBackgroundColor(palette.background)
+            homeView.invalidate()
         }
-        val accent = when (theme) {
-            "royal-gold" -> Color.rgb(199, 154, 59)
-            "cyber-neon" -> Color.rgb(139, 92, 246)
-            "midnight" -> Color.rgb(174, 184, 197)
-            "pure-light" -> Color.rgb(213, 31, 53)
-            "emerald" -> Color.rgb(16, 166, 106)
-            "liquid-glass" -> Color.rgb(169, 216, 255)
-            else -> Color.rgb(225, 29, 42)
+        if (::webView.isInitialized) {
+            val safeTheme = theme.replace(Regex("[^a-z-]"), "")
+            val js = "try{localStorage.setItem('rebelThemeChoiceV1','$safeTheme');document.documentElement.setAttribute('data-rebel-theme','$safeTheme');if(window.RebelTheme)window.RebelTheme.apply('$safeTheme',localStorage.getItem('rebelGlassAccentV1')||'red');}catch(e){}"
+            webView.evaluateJavascript(js, null)
         }
-        val foreground = if (theme == "pure-light") Color.rgb(25, 27, 32) else Color.WHITE
-        window.statusBarColor = bg
-        window.navigationBarColor = bg
-        window.decorView.systemUiVisibility = if (theme == "pure-light") View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else 0
-        root.setBackgroundColor(bg)
-        toolbarView?.setBackgroundColor(bg)
-        bottomBarView?.setBackgroundColor(bg)
-        progress.progressTintList = android.content.res.ColorStateList.valueOf(accent)
-        favoriteButton.setTextColor(foreground)
-        if (::homeView.isInitialized) homeView.setBackgroundColor(bg)
     }
 
     private fun showMore() {
