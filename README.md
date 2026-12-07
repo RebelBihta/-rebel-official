@@ -37,17 +37,17 @@ This repository is the canonical source of truth for the website and its compani
 - Every accepted change must update the relevant docs and changelog.
 - Prefer free solutions; get explicit approval before introducing paid services.
 
-## REBEL v3.6.0 — remote featured catalogue (development)
+## REBEL v3.6.0 — remote featured catalogue (published)
 
-- Candidate branch `feature/rebel-v3.6-remote-featured-catalogue`; Android versionCode 18 / versionName 3.6.0.
+- Android versionCode 18 / versionName 3.6.0, published: ${apk}. SHA-256: `${digest}`.
 - Shared remote-curated poster/trailer metadata in `content/featured-posters.json` feeds Android mobile, Android TV and Trailer Studio; native apps retain a cached offline catalogue and built-in fallback cards.
-- Plan and release gates: [REBEL v3.6 Remote Featured Catalogue](docs/REBEL_V3_6_REMOTE_FEATURED_CATALOGUE.md). CI and device verification pending; v3.5.3 remains the current published APK.
+- Plan and release gates: [REBEL v3.6 Remote Featured Catalogue](docs/REBEL_V3_6_REMOTE_FEATURED_CATALOGUE.md). PR #153 and main Android/site CI passed; Pages deployment passed. Physical phone/TV verification remains pending.
 
 ## Current verified repository snapshot
 
 - Static multi-page website source and supporting CSS/JS are present at repository root.
 - Android project exists under `android-app/`.
-- Android package: `com.therebelofficial.app`; source Gradle version: `3.5.1` / versionCode `15`.
+- Android package: `com.therebelofficial.app`; source Gradle version: `3.6.0` / versionCode `18`.
 - Three historical ZIPs are tracked at repository root, inspected and SHA-256 checksummed.
 - Android update manifest: `app-update.json`.
 - GitHub Actions includes website validation and Android build workflows.
