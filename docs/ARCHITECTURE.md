@@ -84,3 +84,10 @@ These V4 additions are on `release/big-update-v4` / PR #86 and are not yet deplo
 
 - The client uses a WebRTC DataChannel for temporary chat text and WebRTC audio/video transceivers for 1:1 calls. DTLS/DTLS-SRTP protect peer traffic; a short fingerprint safety code must be compared out-of-band by both users before controls unlock. No chat content is persisted.
 - The Edge Function can mint short-lived coturn REST credentials when TURN secrets are configured. STUN-only fallback is best-effort.
+
+## REBEL CONNECT (development)
+
+- `connect.html` / `connect.js` implement a PeerJS 1.5.4 browser client for the website and Android WebView.
+- PeerJS cloud is the third-party signalling service; WebRTC carries direct text/audio/video when network conditions permit. No custom application backend, auth provider or message database is used.
+- Phone number is public in the PeerJS identity. Contacts are device-local; message content is memory-only. See `docs/REBEL_CONNECT_PLAN.md` and `REBEL_CONNECT_PRIVACY.html`.
+- Android camera/microphone WebView grants are restricted to the trusted HTTPS site origin in `MainActivity`; Android TV is not a REBEL CONNECT target.
