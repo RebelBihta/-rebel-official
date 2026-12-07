@@ -54,7 +54,7 @@ jobs:
         if: steps.signing.outputs.ready == 'true'
         working-directory: android-app
         env:
-          REBEL_KEYSTORE_PATH: ${{ env.REBEL_KEYSTORE_PATH }}
+          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-existing-production.jks
           REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
           REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
           REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
