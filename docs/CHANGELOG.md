@@ -767,3 +767,13 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - A pending incoming call is closed before a new one is presented, avoiding multiple overlapping incoming-call prompts.
 - This allowlist is not authentication: public phone-number PeerJS IDs can still be impersonated. OTP/ownership verification and an audited cryptographic identity protocol remain out of scope.
 - Updated service-worker cache version and connect.js asset version. Two-device functional testing remains required.
+
+
+## 2026-12-07 — REBEL CONNECT account/device security phase (development)
+- Added D1 migration 0002 linking passkey credentials to device records.
+- Added authenticated passkey listing, additional passkey registration, safe passkey removal (last passkey protected).
+- Added ten one-time recovery codes with hashed storage and atomic single-use recovery flow.
+- Added device and session listing/revocation; passkey removal revokes linked device sessions.
+- Device labels are coarse platform labels; raw User-Agent values are not persisted.
+- Added migration and Worker smoke-test coverage for the new account/device routes.
+- No production deployment, UI cutover or APK changes. Real device ceremonies and full security tests remain pending.
