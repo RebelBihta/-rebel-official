@@ -49,3 +49,11 @@ Never label this implementation production-ready or independently audited until 
 - Contact rows show a session-only unread count; opening that contact clears its unread count and displays the received messages.
 - This does not add offline delivery, localStorage/IndexedDB persistence, a chat archive, or a server database. Messages are lost on page reload/close, explicit logout, or that peer connection closing.
 - Validate on two physical devices: receive a message while another contact is selected, switch to the sender, confirm message and unread badge, then reload and confirm the session inbox is cleared.
+
+
+## WhatsApp-inspired interface refresh (development)
+- Reworks REBEL CONNECT into a compact two-pane messenger workspace with responsive mobile chat navigation, contact search/list, account drawer, call controls and a chat composer.
+- Adds session-only message timestamps and per-message Reply, Copy and Delete-for-me controls. Reply is sent as a visible quoted-text prefix; delete affects only the local in-memory view and cannot delete the other peer's copy.
+- Adds an emoji picker and session-only last-message preview in the contact list.
+- Keeps all message bodies in memory only. No persistent chat history, offline delivery, cloud sync, attachment storage, groups, OTP or custom backend is introduced.
+- UI and browser behavior still require visual and two-device testing on Android Chrome and the installed Android WebView.
