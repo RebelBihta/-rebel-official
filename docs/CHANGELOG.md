@@ -1,3 +1,33 @@
+## 2026-12-07 — Android TV section-first navigation v3
+
+- Upgraded TV remote navigation to v3 with D-pad movement prioritising the current semantic region and crossing to another page section only when no same-region target exists in the requested direction.
+- Added explicit Search & Filters entry on REBEL SERIES ZONE. Search, platform, genre, language and category controls are removed from normal remote focus until the user opens this control; Back closes the filter panel and returns focus to its toggle.
+- Theme Studio floating launcher/panel remain excluded from ordinary page navigation; the panel is reachable only through its explicit launcher when selected by the user.
+- Enter activates the focused link/button; Back/Escape closes the top active layer before page navigation. Form-field arrow keys retain native editing/selection behavior.
+- Updated shared TV focus styling, app-shell asset URL and PWA shell cache to `rebel-official-v62-tv-section-navigation`.
+- Automated validation and physical Android TV testing remain pending. Remote key mapping varies by TV vendor/browser; do not claim hardware certification until tested.
+
+## 2026-12-07 — Android TV remote navigation v2
+
+- Replaced the global spatial focus scan with section/landmark-scoped D-pad navigation; it prefers controls in the current section and only moves to another section when no same-section target exists in that direction.
+- Excluded floating Theme Studio launcher and hidden theme panel from normal remote navigation. Theme controls become navigable only while the Theme panel is explicitly opened.
+- Removed the load-time focus jump into the page body; initial focus is limited to the header navigation. Search fields, filters and genre controls are never auto-activated.
+- Added explicit focus visibility/scroll tracking and Back/Escape handling for the topmost open layer.
+- Bumped the PWA shell to `rebel-official-v61-tv-focus-navigation` and refreshed the cached remote-navigation script.
+- Physical Android TV testing remains NOT RUN; browser/vendor key mapping and real remote behavior must be verified on a TV before claiming full compatibility.
+
+## 2026-12-07 — REBEL V11 all-phases batch started
+
+- Arcade library search now matches game names case-insensitively, including mixed-case catalogue metadata.
+- Confirmed the Arcade 3D pointer layer retains its existing reduced-motion guard; added a shared reduced-motion baseline across themed pages.
+- Music favourites/recent-history reads now recover safely from malformed local storage, and the shuffle preference persists on the device.
+- Refreshed Arcade/Music script versions, updated the shared layout accessibility baseline and advanced the PWA shell cache to V60.
+- Created `docs/REBEL_V11_ALL_PHASES_PLAN.md` as the integrated scope and acceptance checklist for Entertainment, Gaming, Music and Premium UI.
+- Started branch `feature/rebel-v11-all-phases` from current `main`; all workstreams are coordinated in one batch.
+- Fixed Search's published Creator Studio feed integration: published quotes/Shayari/music are now indexed from `content/rebel-content.json`; missing or malformed feed remains non-fatal.
+- Bumped the Search asset version as part of the V60 PWA shell refresh so installed PWAs can receive the updated script.
+- **Status:** Batch in progress. Remaining Arcade, Music, cross-theme accessibility/responsive audit, automated validation, PR review and deployment are pending. No manual device tests claimed.
+
 ## 2026-12-07 — REBEL Series Zone v1 (development branch)
 
 - Added a dedicated free/legal web-series discovery page with search, platform and genre filters.
@@ -451,3 +481,34 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added the new assets to the PWA shell cache and bumped its cache key to `rebel-official-v54-device-optimization`.
 - Restored the guarded AdSense loader script reference on the homepage after config.js; updated the loader to avoid duplicate loading when the verification snippet is already present.
 - Existing pages, content and features are preserved. Automated checks and real-device visual testing are pending; Android TV hardware/browser compatibility must be verified on a physical TV.
+
+
+## 2026-12-07 — REBEL TV Home (development)
+- Added a dedicated `tv-home.html` big-screen hub with remote-friendly shelves for Entertainment, Gaming Worlds, Music & Live, plus My Library and Creator Studio shortcuts.
+- Added clear focusable cards and a large-screen layout; the shared Android TV D-pad layer remains responsible for directional focus and OK/Enter activation.
+- Added TV Home to the main navigation and homepage quick strip, included its assets in the PWA shell and advanced the cache key to `rebel-official-v63-rebel-tv-home`.
+- Scope excludes Web Series content changes; the existing Web Series work remains paused.
+- **Status:** development branch only. Automated validation and physical Android TV / Google TV remote testing are pending; no merge or deployment is claimed.
+\n\n## 2026-12-07 — REBEL TV Player Controls (development)\n- Added TV-only remote-control overlays to the standalone REBEL Media Player and REBEL Movies native video player.\n- Remote mode offers play/pause, ±10-second seek, volume down/up, mute, fullscreen and return to native controls.\n- Controls activate explicitly; non-TV browser/player behavior is unchanged. Escape/Back exits remote-control mode before the page-level Back handler can close the player.\n- Added high-visibility focus styling and PWA precache entries.\n- **Status:** development branch; automated checks pending and physical TV hardware testing required.\n
+- PWA cache advanced to `rebel-official-v64-tv-player-controls` so updated TV player assets are picked up by installed site users.
+
+
+## 2026-12-07 — REBEL TV Player reliability pass (development)
+- Hardened fullscreen requests and exits for browsers that do not return a Promise or do not support the Fullscreen API; fullscreen button label follows fullscreen state.
+- Back now exits fullscreen first, then restores native player controls on the next Back press. Focus returns to the remote-controls launcher.
+- Added hardware media-key support where exposed by the browser, clearer stalled/error states, safer seek bounds and larger touch/remote targets.
+- Updated Movies and standalone Player asset versions, PWA cache to `rebel-official-v65-tv-player-robustness`, and automated source validation.
+- **Status:** code-level development update only; real Android TV / Google TV remote and browser testing remains pending.
+
+
+## 2026-12-07 — REBEL Android built-in browser navigation (development)
+- Updated Android phone/tablet and Android TV WebView navigation so all top-level HTTPS destinations, including custom links and redirect chains, stay inside the app.
+- Back navigation uses the existing WebView history and returns to REBEL Home when history is exhausted.
+- HTTP destinations are blocked for transport security; tel/mailto/sms/geo links can open their matching Android apps. Unsupported schemes remain blocked.
+- Updated Android README/handoff/inventory. No production APK or release was published; Android CI and physical-device testing are pending.
+
+
+## 2026-12-07 — REBEL TV built-in browser UI
+- Added a visible BROWSER shortcut on the Android TV home dashboard and a Browser / Open URL option in the TV remote MENU.
+- URL entry dialog supports remote text input, accepts bare domains by adding HTTPS, validates the HTTPS host, and provides Open/Reload actions. The existing WebView handles the page and redirect chain in-app.
+- D-pad behavior relies on native Android focus/dialog controls; test on physical Android TV / Google TV remotes before release.

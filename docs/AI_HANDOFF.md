@@ -427,3 +427,33 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Episode buttons perform a search within the official publisher's YouTube channel; they are not hardcoded direct video links. The page explicitly discloses this limitation and provider-controlled availability.
 - Official provider links include Prime Video Free with Ads, MX Player by Prime Video, TVF, TVF Play and Prasar Bharati WAVES.
 - Page must be validated, reviewed, and merged before being called live. Physical Android/PC/TV playback QA remains pending.
+
+
+## 2026-12-07 — REBEL TV Home development
+- Branch: `feature/rebel-v11-all-phases`; PR #133 remains draft and unmerged.
+- Added `tv-home.html`, `tv-home.css` and `tv-home.js` as a standalone remote-friendly big-screen hub.
+- Home shelves link to existing Movies, Goldmines Cinema, Anime Zone, My Library, Arcade, Realms, Gaming, Music, Live TV and Creator Studio pages. No new streaming sources or copied media are introduced.
+- Added the TV Home entry to the homepage navigation and quick links; PWA shell cache advanced to v63.
+- The page loads the shared `app.js` device optimization layer. TV user-agent detection and D-pad support are best-effort; verify on physical Android TV / Google TV hardware before merging.
+- Web Series implementation remains paused. CI, review, merge, Pages deployment and physical remote testing remain pending.
+\n\n## 2026-12-07 — REBEL TV Player Controls\n- Added `tv-player-controls.js` and `tv-player-controls.css` for TV user agents only.\n- Integrated on `movies.html` (native REBEL Movies video) and `rebel-player.html` (standalone local/URL media player).\n- Remote mode is explicitly enabled and provides Play/Pause, ±10s, volume ±, Mute, Fullscreen and return to native controls. Escape/Back exits the overlay first.\n- PWA shell updated to precache TV player assets. Automated validation pending; confirm D-pad focus and actual remote keys on Android/Google TV before merge.\n
+
+## 2026-12-07 — TV player reliability pass
+- `tv-player-controls.js` / `.css` are now v2 on `movies.html` and `rebel-player.html`.
+- Fullscreen API handling tolerates missing APIs and non-Promise browser implementations; Back exits fullscreen before leaving remote mode; focus restores to the enable-controls launcher.
+- Media keys are handled when the browser exposes them; status reports buffering, stalled streams and playback errors.
+- PWA shell cache: `rebel-official-v65-tv-player-robustness`.
+- Automated CI is the next verification step; no physical TV test or production deployment is claimed.
+
+
+## 2026-12-07 — Built-in browser navigation
+- Android MainActivity.kt and TvMainActivity.kt now keep all top-level HTTPS navigation and HTTPS redirect chains inside the app's existing WebView.
+- The app's Back action walks browsing history before returning to native home. Non-web intents (tel/mailto/sms/geo) may open their matching Android apps; HTTP and unsupported schemes are blocked.
+- No extra browser engine or paid dependency was added. Websites can still refuse WebView embedding or require provider sign-in; this does not bypass DRM or site restrictions.
+- Android CI and physical-device verification are pending.
+
+
+## 2026-12-07 — REBEL TV browser controls
+- Android TV now exposes a dedicated BROWSER launcher on the dashboard and in the MENU shortcut list.
+- Remote-friendly URL dialog accepts a domain or full HTTPS URL, normalizes bare domains to HTTPS, validates the host and opens in the embedded WebView. Reload is available from the dialog.
+- Existing Back behavior traverses WebView history then returns to TV Home. Real remote testing remains pending; do not claim vendor-wide compatibility before testing.

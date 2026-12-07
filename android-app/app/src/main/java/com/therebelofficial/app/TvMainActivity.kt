@@ -59,7 +59,9 @@ class TvMainActivity : Activity() {
             addView(label("YOUR WORLD. YOUR RULES.   •   ANDROID TV",11,0xffa6a9b3.toInt(),true))
         }
         header.addView(title,LinearLayout.LayoutParams(0,-2,1f))
-        header.addView(tvButton("⌕  SEARCH", { search() }),LinearLayout.LayoutParams(dp(160),dp(58)))
+        header.addView(tvButton("⌕  SEARCH", { search() }),LinearLayout.LayoutParams(dp(150),dp(58)))
+        header.addView(gap(10))
+        header.addView(tvButton("🌐  BROWSER", { browser() }),LinearLayout.LayoutParams(dp(170),dp(58)))
         page.addView(header); page.addView(gap(26))
         val hero = LinearLayout(this).apply {
             orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(28),dp(24),dp(28),dp(24))
@@ -128,10 +130,13 @@ class TvMainActivity : Activity() {
             override fun shouldOverrideUrlLoading(view:WebView?,request:WebResourceRequest?):Boolean {
                 val uri=request?.url?:return false
                 if(!request.isForMainFrame)return false
-                val host=uri.host?.lowercase().orEmpty()
-                if(uri.scheme=="https" && (host=="rebelbihta.github.io" || host.endsWith(".rebelbihta.github.io")))return false
-                if(uri.scheme=="https" || uri.scheme=="http") { try{startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){}; return true }
-                return true
+                // Keep HTTPS custom links and redirect chains inside the REBEL TV app.
+                when(uri.scheme?.lowercase()) {
+                    "https" -> return false
+                    "http" -> { Toast.makeText(this@TvMainActivity,"Blocked insecure HTTP page. Use HTTPS.",Toast.LENGTH_LONG).show(); return true }
+                    "tel","mailto","sms","geo" -> { try{startActivity(Intent(Intent.ACTION_VIEW,uri))}catch(_:Exception){Toast.makeText(this@TvMainActivity,"No compatible app found",Toast.LENGTH_SHORT).show()}; return true }
+                    else -> return true
+                }
             }
             override fun onPageFinished(view:WebView?,url:String?) { inWeb=true; web.requestFocus() }
         }
@@ -143,13 +148,37 @@ class TvMainActivity : Activity() {
     private fun firstFocusable(v:View):View? { if(v.isFocusable && v.visibility==View.VISIBLE)return v; if(v is ViewGroup)for(i in 0 until v.childCount){val f=firstFocusable(v.getChildAt(i));if(f!=null)return f};return null }
 
     private fun search() {
-        val input=EditText(this).apply { hint="Search REBEL"; textSize=18f; setSingleLine(true) }
+        val input=EditText(this).apply { hint="Search REBEL"; textSize=18f; setSingleLine(true); imeOptions=android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH }
         AlertDialog.Builder(this).setTitle("SEARCH THE REBEL OFFICIAL").setView(input)
             .setNegativeButton("CANCEL",null).setPositiveButton("SEARCH"){_,_->val q=input.text.toString().trim();if(q.isNotEmpty())open("search.html?q="+Uri.encode(q))}.show()
     }
+    private fun browser() {
+        val input=EditText(this).apply {
+            hint="Enter website address (example.com)"; textSize=18f; setSingleLine(true)
+            imeOptions=android.view.inputmethod.EditorInfo.IME_ACTION_GO
+            setText(if(inWeb && web.url?.startsWith("https://")==true) web.url else "")
+            selectAll()
+        }
+        val dialog=AlertDialog.Builder(this).setTitle("REBEL TV BROWSER")
+            .setMessage("Open a website securely inside REBEL. Use the remote to enter a URL.")
+            .setView(input)
+            .setNegativeButton("CANCEL",null)
+            .setNeutralButton("RELOAD"){_,_->if(inWeb)web.reload()}
+            .setPositiveButton("OPEN"){_,_->
+                val raw=input.text.toString().trim()
+                if(raw.isNotEmpty()) {
+                    val address=if(raw.contains("://"))raw else "https://"+raw
+                    val uri=try{Uri.parse(address)}catch(_:Exception){null}
+                    if(uri!=null && uri.scheme=="https" && !uri.host.isNullOrBlank()) open(address)
+                    else Toast.makeText(this,"Please enter a valid HTTPS website address",Toast.LENGTH_LONG).show()
+                }
+            }.create()
+        dialog.setOnShowListener { input.requestFocus() }
+        dialog.show()
+    }
     private fun menu() {
-        AlertDialog.Builder(this).setTitle("REBEL TV MENU").setItems(arrayOf("Home","Search","Movies","Music","Gaming","Arcade","Anime","Exit")){_,i->
-            when(i){0->showHome();1->search();2->open("movies.html");3->open("music.html");4->open("gaming.html");5->open("arcade.html");6->open("anime.html");7->finish()}
+        AlertDialog.Builder(this).setTitle("REBEL TV MENU").setItems(arrayOf("Home","Browser / Open URL","Search","Movies","Music","Gaming","Arcade","Anime","Exit")){_,i->
+            when(i){0->showHome();1->browser();2->search();3->open("movies.html");4->open("music.html");5->open("gaming.html");6->open("arcade.html");7->open("anime.html");8->finish()}
         }.show()
     }
     private fun mediaToggle() {

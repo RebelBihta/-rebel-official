@@ -1,0 +1,11 @@
+/* REBEL TV Player Controls v2 */
+html.rebel-tv-player .tv-player-controls{display:flex;flex-direction:column;gap:12px;margin:12px 0;padding:14px;border:1px solid #5b2c35;border-radius:10px;background:linear-gradient(145deg,#191216,#090b10);color:#fff}
+html.rebel-tv-player .tv-player-controls[hidden],html.rebel-tv-player .tv-player-actions[hidden]{display:none!important}
+html.rebel-tv-player .tv-player-enable,html.rebel-tv-player .tv-player-btn{min-height:58px;min-width:112px;padding:10px 17px;border:1px solid #59343d;border-radius:7px;background:#21151a;color:#fff;font-size:clamp(13px,.9vw,18px);font-weight:900;letter-spacing:.06em;cursor:pointer}
+html.rebel-tv-player .tv-player-enable{background:linear-gradient(120deg,#8e1422,#d9273b);border-color:#ff5265;align-self:flex-start}
+html.rebel-tv-player .tv-player-actions{display:flex;flex-wrap:wrap;gap:10px}
+html.rebel-tv-player .tv-player-btn:focus-visible,html.rebel-tv-player .tv-player-enable:focus-visible{outline:4px solid #ff5265!important;outline-offset:4px!important;background:#8e1422;transform:scale(1.04)}
+html.rebel-tv-player .tv-player-status{font-size:11px;color:#ff9ba4;font-weight:900;letter-spacing:.13em}
+html.rebel-tv-player video:focus{outline:4px solid #ff5265;outline-offset:4px}
+@media(max-width:700px){html.rebel-tv-player .tv-player-actions{gap:7px}html.rebel-tv-player .tv-player-btn{flex:1 1 110px;min-height:48px}}
+@media(prefers-reduced-motion:reduce){html.rebel-tv-player .tv-player-controls *{transition:none!important;transform:none!important}}
