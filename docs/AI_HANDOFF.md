@@ -624,3 +624,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Added the audit to Site Quality CI. Missing titles, viewport metadata, or local targets fail CI; description/canonical gaps, duplicate assets, and missing alt attributes are reported as warnings for targeted remediation.
 - Fixed a validator ordering defect so the REBEL TV player recovery/Back-handling guard is evaluated before the final error gate.
 - Scope: static source audit only; no claim of visual browser testing, PageSpeed/Lighthouse measurement, or physical Android testing.
+
+
+## 2026-12-07 — REBEL V15 premium mobile experience (merged pending)
+
+- Extends the shared device optimization layer with scrollable, safe-area-aware mobile navigation for long menus and horizontal navigation rails.
+- Improves touch ergonomics for arcade navigation and the fixed REBEL dock; adds safe-area-aware bottom spacing so page content is not hidden behind the dock on supported mobile browsers.
+- Tightens narrow-screen Movie Hub and Series toolbar sizing without replacing page-specific layouts.
+- Bumps the shared device CSS URL and PWA shell cache to `rebel-official-v79-mobile-premium`; keeps Android TV focus/navigation behavior and reduced-motion preferences intact.
+- Static CI validation is updated for the new CSS and cache versions. Visual browser and physical Android checks are still required.
