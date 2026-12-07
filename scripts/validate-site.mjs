@@ -199,7 +199,7 @@ if(!appSource.includes('/-rebel-official/device-optimization.css?v=1')||!appSour
 if(!appSource.includes('DOMContentLoaded')||!appSource.includes('script[src*="theme-studio.js"]')||appSource.includes('theme-studio.js?v=6'))errors.push('Shared Theme Studio loader must avoid duplicate page includes and use the current asset version');
 if(homePage.includes('rebel-browser-bridge.js?v=1'))errors.push('Homepage must not load a second stale Browser bridge script');
 const homePerformance=fs.existsSync(path.join(root,'home-performance.css'))?fs.readFileSync(path.join(root,'home-performance.css'),'utf8'):'';
-if(!homePage.includes('home-performance.css?v=1')||!homePerformance.includes('content-visibility:auto')||!homePerformance.includes('@media(max-width:760px)')||!homePerformance.includes('prefers-reduced-motion'))errors.push('Homepage rendering and mobile performance layer is missing or incomplete');
+if(!homePage.includes('home-performance.css?v=1')||!homePerformance.includes('content-visibility:auto')||!homePerformance.includes('@media (max-width: 760px)')||!homePerformance.includes('prefers-reduced-motion'))errors.push('Homepage rendering and mobile performance layer is missing or incomplete');
 if(homePage.includes('three.min.js')||homePage.includes('hero3d.js')||homePage.includes('home-future.js'))errors.push('Homepage must not download unused 3D or duplicate reveal scripts');
 if(!homePage.includes('rel="preload" as="image" href="banner.jpg"'))errors.push('Homepage hero artwork preload is missing');
 if(!sw.includes('home-performance.css?v=1'))errors.push('PWA shell is missing homepage performance CSS');
