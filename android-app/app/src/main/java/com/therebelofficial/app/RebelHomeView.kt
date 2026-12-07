@@ -131,7 +131,8 @@ class RebelHomeView(
             Poster("REALMS", "Gaming worlds", "realms.html", 0xff3a1d25.toInt()),
             Poster("REELS", "Short-form video", "reels.html", 0xff25344b.toInt()),
             Poster("CREATOR", "Create and connect", "community.html", 0xff343024.toInt()),
-            Poster("PHOTOS", "Visual stories", "photography.html", 0xff1d3b39.toInt())
+            Poster("PHOTOS", "Visual stories", "photography.html", 0xff1d3b39.toInt()),
+            Poster("CONNECT", "Private chat & calls", "connect.html", 0xff3b1c2a.toInt())
         )).also { page.addView(it) }
         page.addView(space(22))
 
