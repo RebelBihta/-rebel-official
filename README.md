@@ -7,6 +7,12 @@
 
 This repository is the canonical source of truth for the website and its companion Android app. It is also the long-term, AI-readable project knowledge base. A new AI assistant or developer should be able to understand the project from these files without relying on private chat history.
 
+## REBEL CONNECT (foundation)
+
+- `connect.html` is the responsive REBEL CONNECT interface foundation; `connect.css` and `connect.js` provide the UI shell.
+- `docs/REBEL_CONNECT_PLAN.md` records the locked OTP/no-history decisions, proposed Firebase + authenticated Supabase Realtime + WebRTC architecture, security gates and acceptance tests.
+- `REBEL_CONNECT_PRIVACY.html` explains intended retention exceptions. Backend is not provisioned; OTP, chat and calls remain disabled. Do not describe this as a working messenger until provider setup, E2EE review and real-device tests pass.
+
 ## Start here — required reading
 
 1. [AI Handoff](docs/AI_HANDOFF.md) — project mission, history, rules and current status.
