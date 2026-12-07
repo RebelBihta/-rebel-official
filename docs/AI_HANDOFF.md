@@ -1,3 +1,13 @@
+
+
+## 2026-12-07 — Android native auto-update v3.7.1 development
+
+- Branch: `fix/native-auto-mandatory-updates-v3-7-1`.
+- Native app cold-start update check now bypasses the six-hour throttle; resume checks remain throttled. This ensures each fresh launch checks the live `app-update.json` manifest.
+- Manifest supports optional boolean `forceUpdate`. True displays a non-cancelable Update Now dialog; false/absent keeps the existing Download APK / Later prompt.
+- Source version is 3.7.1 / versionCode 22; manifest points to the future immutable `app-v3.7.1` asset and sets `forceUpdate: true`, `installMode: in-place`.
+- Bootstrap caveat: an installed v3.7.0 binary cannot acquire the changed native startup logic from a website edit. It must receive one manual Check for Updates and install v3.7.1. Thereafter, cold launches check automatically and a mandatory manifest release can block dismissal.
+- Do not claim completion until Android CI passes, the APK signer matches the existing permanent production certificate, release publication succeeds, and GitHub Pages serves the new manifest. Physical device testing remains separate.
 ## REBEL dual update notification system — implementation branch (2026-12-07)
 
 - Branch: `feature/rebel-dual-update-notifier-v1`.

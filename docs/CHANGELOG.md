@@ -1,3 +1,11 @@
+## 2026-12-07 — Android v3.7.1 automatic mandatory updater (development)
+
+- Changes native Android startup update check to bypass the six-hour throttle on each cold app launch; the resume path retains its throttle to avoid repeated requests while returning to the app.
+- Adds optional `forceUpdate` manifest metadata. When true, the native app displays a non-cancelable Update Now dialog without a Later action; when false or absent, the normal dismissible update prompt remains.
+- Bumps Android source to versionName 3.7.1 / versionCode 22 and points the manifest to the immutable future `app-v3.7.1` release, marked mandatory and in-place.
+- Important bootstrap limitation: already-installed v3.7.0 cannot gain this new launch-check behaviour remotely. Users must perform one manual Check for Updates to install v3.7.1; after that, future manifest releases are checked automatically on every cold launch.
+- Status: development branch. Android CI, permanent signer continuity verification, release publication and Pages deployment are pending. No device test is claimed.
+
 
 
 ## 2026-12-07 — Android v3.7.0 released and in-app update enabled

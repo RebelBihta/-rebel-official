@@ -1,8 +1,9 @@
 {
-  "versionCode": 21,
-  "versionName": "3.7.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.7.0/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.7.0: premium native home UI with larger cinematic poster cards, remotely managed live destination tiles for Android phone and Android TV, cached live content fallback, and existing seven-theme support. Signed with the same verified permanent production key as v3.6.2. Android in-place update supported.",
+  "versionCode": 22,
+  "versionName": "3.7.1",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.7.1/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.7.1: checks for updates automatically on every app launch. Mandatory releases show a blocking Update Now prompt; normal releases remain dismissible. Preserves the existing permanent signing identity and in-place update support.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.7.0"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.7.1",
+  "forceUpdate": true
 }
