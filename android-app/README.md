@@ -1,17 +1,19 @@
-## Android signing and release safety (2026-12-07)
+## Android signing and release safety — v3.6.2 transition (2026-12-07)
 
 - Production releases require the four existing GitHub Actions secrets documented in `docs/BUILD_AND_RELEASE.md`.
 - The workflow validates and uses the supplied keystore; it never generates a replacement or temporary production signing key.
 - If signing secrets are incomplete, CI produces only a debug test APK artifact. No public GitHub Release or APK asset is created.
-- A production APK may be labelled as an in-place update only after its signing certificate SHA-256 fingerprint is verified against the currently distributed app.
+- CI checks every release APK's SHA-256 signing-certificate digest against the configured permanent keystore alias.
+- v3.6.2 / versionCode 20 is the one-time transition from v3.6.1's different certificate. Keep it in fresh-install mode; users must back up data, uninstall v3.6.1 and install v3.6.2.
+- Preserve the exact permanent keystore and GitHub Actions secrets for every future release. Releases after v3.6.2 can use in-place updates from v3.6.2 installations when signed with the same certificate.
 - Existing release tags and APK assets must remain immutable.
 - See `docs/ANDROID_SIGNING_SAFETY.md` and `docs/BUILD_AND_RELEASE.md`.
 
-## REBEL native update checker — current release
+## REBEL native update checker — v3.6.2 transition
 
 - The native app reads the shared root `app-update.json` manifest (not a second version file), compares `versionCode` with the installed APK and checks on Activity creation/resume, throttled to once every six hours.
-- Current manifest target: v3.6.1 / versionCode 19. The published APK uses a one-release signing key, so the correct install mode is `fresh-install`; back up important local data and uninstall the older app before installing.
-- Future `in-place` updates are permitted only after configuring and using the original permanent production signing certificate. Never mark a release in-place based only on version numbers.
+- Manifest target: v3.6.2 / versionCode 20. It uses the permanent signing key but remains `fresh-install` because v3.6.1 used a different certificate; back up important local data and uninstall the older app before installing.
+- From an installed v3.6.2 onward, future releases may use `in-place` only when the same permanent production signing certificate is reused. Never rotate the keystore or its GitHub secrets.
 - See `docs/REBEL_UPDATE_SYSTEM.md` for the website browser prompt, shared metadata contract and release checklist.
 
 
@@ -51,7 +53,7 @@ Premium Android shell for the official REBEL website.
 - Updated the top app bar and retained search, favourites, back navigation, themes, media playback and update handling.
 
 ## In-app updates
-The app checks `app-update.json` on the REBEL website when opened/resumed (at most once every six hours). When a newer `versionCode` is published, it shows an in-app update popup with a direct DOWNLOAD APK action. Android Download Manager downloads the official APK and then offers an OPEN DOWNLOADS action. This repository currently publishes fresh-install APKs with a rotated signing key, so the user must uninstall the old app before installing the downloaded APK. Android controls the final installation confirmation.
+The app checks `app-update.json` on the REBEL website when opened/resumed (at most once every six hours). When a newer `versionCode` is published, it shows an in-app update popup with a direct DOWNLOAD APK action. Android Download Manager downloads the official APK and then offers an OPEN DOWNLOADS action. v3.6.2 is the one-time fresh-install transition from v3.6.1 to the permanent production certificate. From v3.6.2 onward, keep using the exact same permanent key so later releases can install in-place. Android controls the final installation confirmation.
 
 ## Build and test
 GitHub Actions workflow: **Build REBEL Android App**. A push affecting `android-app/**` runs a Java 17 / Gradle 8.9 debug build. Download artifact **REBEL-OFFICIAL-Android-APK** after the workflow succeeds.
