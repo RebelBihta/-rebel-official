@@ -44,7 +44,7 @@ Verified against Cloudflare documentation on 2026-12-07; limits and terms can ch
 - Use a cryptographically random opaque user ID. Phone number is optional profile/contact data and is never treated as proof of identity unless separately verified in a future explicitly approved flow.
 - Username changes are rate-limited. Enforce uniqueness server-side.
 - Add per-IP and per-account rate limits, signup throttling, abuse reporting, blocking, device/session listing and revocation.
-- Recovery must use user-held one-time recovery codes (store only salted hashes) or an already authenticated device. No insecure support/admin password reset.
+- Recovery uses user-held one-time codes with 128 bits of random entropy; store only cryptographic hashes, consume atomically once, and rate-limit attempts, or use an already authenticated device. No insecure support/admin password reset.
 
 ## 5. Message privacy and cryptography
 
