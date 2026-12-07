@@ -1,3 +1,13 @@
+## 2026-12-07 — V11 verification and immutable Android release finalization
+
+- Verified V11 merge PR #133 at commit `5df3b97838b180e8ebb33fe26fe3e7749b0cfd99`; Android build run `47749104155` and site quality run `47749104184` passed.
+- Verified GitHub Pages deployment run `47749259082` passed for main commit `d8700abb18d848c0fd8f8578e5b05c09b63272cd`.
+- Confirmed that physical Android phone and Android TV/Google TV remote tests remain pending; CI results are not device certification.
+- Found that the updater requires a greater versionCode and a GitHub Releases download URL. Prepared V11 release finalization as app version 3.3.0 / versionCode 9, with updater metadata pointing to the versioned release asset.
+- Updated the Android workflow to publish a unique `app-vX.Y.Z` release per version and refuse reuse of an existing tag; existing releases/assets are no longer overwritten by the fresh-install path.
+- Release branch: `release/v11-finalize-v3.3.0`. The permanent v3.3.0 APK release is pending PR merge and successful main-branch workflow.
+- Permanent signing secrets remain unconfigured; this release is fresh-install-only and requires uninstalling an older build. Do not claim seamless in-place updates until the same production keystore is preserved.
+
 ## 2026-12-07 — Android TV section-first navigation v3
 
 - Upgraded TV remote navigation to v3 with D-pad movement prioritising the current semantic region and crossing to another page section only when no same-region target exists in the requested direction.
