@@ -55,7 +55,7 @@ Deno.serve(async req => {
         expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString()
       });
       if (error) throw error;
-      return json({ invite_code: inviteCode, expires_in_seconds: 300 });
+      return json({ invite_code: inviteCode, session_id: id, expires_in_seconds: 300 });
     }
     if (action === "accept_invite") {
       const code = String(body.invite_code ?? "").trim().toLowerCase();
