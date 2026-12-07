@@ -444,3 +444,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Media keys are handled when the browser exposes them; status reports buffering, stalled streams and playback errors.
 - PWA shell cache: `rebel-official-v65-tv-player-robustness`.
 - Automated CI is the next verification step; no physical TV test or production deployment is claimed.
+
+
+## 2026-12-07 — Built-in browser navigation
+- Android MainActivity.kt and TvMainActivity.kt now keep all top-level HTTPS navigation and HTTPS redirect chains inside the app's existing WebView.
+- The app's Back action walks browsing history before returning to native home. Non-web intents (tel/mailto/sms/geo) may open their matching Android apps; HTTP and unsupported schemes are blocked.
+- No extra browser engine or paid dependency was added. Websites can still refuse WebView embedding or require provider sign-in; this does not bypass DRM or site restrictions.
+- Android CI and physical-device verification are pending.
