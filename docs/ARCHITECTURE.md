@@ -72,3 +72,12 @@ These V4 additions are on `release/big-update-v4` / PR #86 and are not yet deplo
 - The current page is an interface scaffold only. OTP, chat, calls and presence are deliberately disabled. No provider credentials or backend are committed.
 - Proposed future backend: Firebase Phone Auth; server-verified identity and scoped Supabase Realtime private Broadcast/Presence; reviewed E2EE; WebRTC 1:1 calling with budget-capped TURN.
 - Do not add persistent message storage, logs containing message bodies, public realtime channels or service-role secrets to clients.
+
+
+## REBEL CONNECT backend bootstrap (development)
+
+- Firebase Phone Auth runs in the browser with in-memory auth persistence; `connect-config.js` contains public client identifiers only.
+- `supabase/functions/connect-auth/index.ts` validates Firebase ID tokens using Google's secure-token JWKS and signs short-lived Realtime JWTs server-side. Service-role key and Supabase JWT secret remain Edge Function secrets.
+- `supabase/migrations/202612070001_rebel_connect_ephemeral.sql` stores only invite hashes and two-party session metadata; invites expire in 5 minutes and sessions in 12 hours. No messages table or persistent chat body is used.
+- Private Realtime Broadcast policies authorize only the two Firebase UIDs in the active session. The browser refreshes the scoped Realtime JWT in memory.
+- Setup: `docs/REBEL_CONNECT_SETUP.md`. Current implementation stops at OTP/invite/private-session bootstrap; peer message transport, WebRTC calls and TURN remain pending.
