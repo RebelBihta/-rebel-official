@@ -1,6 +1,6 @@
 # Android App Guide — THE REBEL OFFICIAL
 
-Last repository inspection: 2026-12-06.
+Last repository inspection: 2026-12-07.
 
 ## Verified project configuration
 
@@ -51,7 +51,7 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 
 - PR #145 merged to main; launcher alias updates are best-effort and isolated for phone/TV. Package-manager/OEM failures are logged rather than allowed to interrupt Activity startup.
 - Main-branch Android CI published v3.5.1. The release uses a one-release key; permanent signing remains unavailable.
-- This is defensive hardening, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required.
+- This is defensive hardening, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required. Movie Hub website PR #146 is now merged and deployed; it did not modify Android source.
 
 ## Build
 
