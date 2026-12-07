@@ -1,0 +1,39 @@
+# REBEL CONNECT — PeerJS implementation plan
+
+Status: **PeerJS client implementation added on development branch; provider availability and physical-device testing remain pending. Not production-ready.** Updated 2026-12-07.
+
+## Locked product decisions
+- Product: REBEL CONNECT.
+- Platforms: website and Android phone app only. Android TV is excluded.
+- Identity: user enters a mobile number in international format; the number is used in the PeerJS ID with a fixed \`wapp-\` prefix.
+- No OTP, Firebase, Supabase, custom application backend, message database or offline delivery.
+- No chat history. Message bodies are held in memory/DOM only; contact names/numbers may be stored locally on the device.
+- One-to-one chat, voice calls and video calls.
+
+## Architecture
+- PeerJS 1.5.4 browser client loaded from a public CDN.
+- PeerJS cloud signalling coordinates peer discovery and WebRTC negotiation. Therefore this is **no custom backend**, not literally server-free.
+- Text uses PeerJS data connections (WebRTC DataChannel); voice/video use PeerJS media calls (WebRTC).
+- The phone number is public in the PeerJS ID and is visible to the signalling provider and the peer. There is no number ownership verification; impersonation is possible.
+- No message content is intentionally persisted or sent to an application database. Contacts are stored in localStorage only.
+- No offline queue. Both users must be online.
+- TURN is not configured. Some NAT/firewall combinations may fail; adding a TURN service later would introduce a relay and possible cost/metadata processing.
+
+## Implemented client behavior
+- Activate own number, detect PeerJS ID collision, add/search contacts, best-effort online pings, direct connect, temporary chat, generic notifications, incoming/outgoing voice/video call, accept/reject/end, and stop local media tracks on teardown.
+- Message rendering uses textContent; payload size is limited; current DOM list is capped.
+- Android app must grant WebView microphone/camera capture only on the trusted HTTPS website origin and request Android runtime permissions at call time.
+
+## Explicit non-goals
+- OTP or verified accounts, cloud sync, offline delivery, persistent chat history, group chat/calls, attachments, recording/transcription, push delivery, Android TV, custom backend, and Signal Protocol claims.
+
+## Release gates
+1. Check PeerJS library availability and signalling server terms/availability.
+2. Verify two distinct numbers can connect from two devices and reject self-connect.
+3. Test chat, incoming/outgoing voice/video, permission denial, hangup, tab close, reconnect, duplicate Peer ID and network changes.
+4. Test restrictive NATs; document TURN failure and optional relay plan.
+5. Audit number exposure, notification behavior and local contact storage.
+6. Run repository CI, Android CI/build and manual WebView permission tests.
+7. Obtain an independent security/privacy review before inviting public users.
+
+Never label this implementation production-ready or independently audited until those gates pass.
