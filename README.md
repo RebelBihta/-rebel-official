@@ -47,17 +47,20 @@ This repository is the canonical source of truth for the website and its compani
 - Every accepted change must update the relevant docs and changelog.
 - Prefer free solutions; get explicit approval before introducing paid services.
 
-## REBEL v3.6.1 — CONNECT and update-system release (published)
+## REBEL v3.6.1 — CONNECT and update-system release (historical)
+
+- Android versionCode 19 / versionName 3.6.1 remains an immutable historical release. It used a one-release signing key and cannot be updated in-place by the new permanent-key APK.
 
 - Android versionCode 19 / versionName 3.6.1, published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk. Release notes specify fresh-install mode because this APK used a one-release signing key.
 - Adds REBEL CONNECT website + Android mobile integration and saved-contact inbound controls; includes the shared remote-curated featured catalogue from v3.6.0.
-- The permanent signing key is now configured in CI and a signed build has succeeded, but its certificate has not been proven to match v3.6.1. Keep updater mode at `fresh-install` until fingerprints are compared. Physical phone/TV verification remains pending.
+- The next version, v3.6.2 / code 20, is the one-time fresh-install transition to the configured permanent production key. Users must back up local data, uninstall v3.6.1 and install v3.6.2.
+- CI now verifies the APK signing certificate digest against the configured permanent keystore alias. Keep the exact keystore and signing secrets unchanged for every future release; later updates from v3.6.2 can use Android in-place installation.
 
 ## Current verified repository snapshot
 
 - Static multi-page website source and supporting CSS/JS are present at repository root.
 - Android project exists under `android-app/`.
-- Android package: `com.therebelofficial.app`; source Gradle version: `3.6.1` / versionCode `19`.
+- Android package: `com.therebelofficial.app`; transition source Gradle version: `3.6.2` / versionCode `20`.
 - Three historical ZIPs are tracked at repository root, inspected and SHA-256 checksummed.
 - Android update manifest: `app-update.json`.
 - GitHub Actions includes website validation and Android build workflows.
@@ -65,6 +68,14 @@ This repository is the canonical source of truth for the website and its compani
 - Android CI validates the existing permanent signing key, uploads build artifacts before the immutable-tag guard, and safely skips release publication if a version tag already exists. See `docs/BUILD_AND_RELEASE.md`.
 
 See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outstanding verification tasks.
+
+## Android v3.6.2 permanent-signing transition — preparation
+
+- Bumps Android versionCode to 20 / versionName 3.6.2.
+- Uses the existing permanent production keystore; no keystore is generated or replaced.
+- CI verifies the signed APK certificate against the configured permanent keystore alias.
+- Keeps updater mode at `fresh-install` for the v3.6.1 to v3.6.2 transition. Future releases from the v3.6.2 installation can use `in-place` if the exact same permanent certificate is preserved.
+- Website `download.html` automatically resolves the latest immutable GitHub Release and displays fresh-install instructions based on the release notes.
 
 ## Latest batch integration — 2026-12-07
 
@@ -80,7 +91,7 @@ See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outst
 ## Android v3.5.3 shared poster loader — historical release
 
 - Replaced per-poster download threads on Android phone/TV with a shared HTTPS-only loader, bounded concurrency, LRU cache and sampled thumbnail decoding.
-- Published historically as versionCode 17 / versionName 3.5.3; v3.6.1 is the current published release.
+- Published historically as versionCode 17 / versionName 3.5.3; v3.6.1 is the previous immutable release; v3.6.2 is the permanent-signing transition target.
 
 ## Latest batch integration — 2026-12-06
 
