@@ -132,4 +132,15 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [x] Fixed literal escaped newline markup in movies.html and added Movie Box/Zoryva plus Hindi cinema scripts to the PWA shell cache.
 - [x] Added validator checks for the Movie Hub script and PWA precache entries.
 - [ ] Verify external providers on physical Android/TV devices; iframe support and provider access remain external-site controlled.
-\n\n## REBEL Movie Hub v4.0 deployment evidence — 2026-12-07\n\n- [x] PR #146 merged to main: `75dc1887f91dd1d4e7b5c8d672dea71cce596611`.\n- [x] Site-quality workflow passed: [run 47794552242](https://github.com/RebelBihta/-rebel-official/actions/runs/47794552242).\n- [x] GitHub Pages build and deploy passed: [run 47794551023](https://github.com/RebelBihta/-rebel-official/actions/runs/47794551023).\n- [x] PWA cache v66 and local Movie Hub asset references passed repository validation.\n- [ ] Independently open production Movies/Trailers pages in Android Chrome and desktop browser; browser-based external verification was unavailable during this run.\n- [ ] Verify remote poster image availability and trailer routing on a physical phone.\n- [ ] Verify Android app inbuilt browser bridge and Android TV D-pad/remote behavior on devices.\n- [ ] Reproduce original APK crash and capture Logcat if it persists; CI is not a physical crash test.\n
+
+
+## REBEL Movie Hub v4.0 deployment evidence — 2026-12-07
+
+- [x] PR #146 merged to main: `75dc1887f91dd1d4e7b5c8d672dea71cce596611`.
+- [x] Site-quality workflow passed: [run 47794552242](https://github.com/RebelBihta/-rebel-official/actions/runs/47794552242).
+- [x] GitHub Pages build and deploy passed: [run 47794551023](https://github.com/RebelBihta/-rebel-official/actions/runs/47794551023).
+- [x] PWA cache v66 and local Movie Hub asset references passed repository validation.
+- [ ] Independently open production Movies/Trailers pages in Android Chrome and desktop browser; browser-based external verification was unavailable during this run.
+- [ ] Verify remote poster image availability and trailer routing on a physical phone.
+- [ ] Verify Android app inbuilt browser bridge and Android TV D-pad/remote behavior on devices.
+- [ ] Reproduce original APK crash and capture Logcat if it persists; CI is not a physical crash test.
