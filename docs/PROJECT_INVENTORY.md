@@ -3,6 +3,7 @@
 - Branch: `fix/v3.3.3-webview-video-landscape`; versionCode 12 / versionName 3.3.3.
 - Mobile built-in WebView video fullscreen requests sensor-landscape orientation; exit/Back restores the exact previous requested orientation.
 - Fullscreen immersive system UI is restored after exiting the video. Android TV's separate landscape activity is unchanged.
+- Built-in browser top toolbar, action buttons, progress strip, bottom navigation and search dialog are compacted; toolbar/nav backgrounds use translucent dark surfaces so webpage/video content gets more visible space.
 - CI, release publication and physical-device validation are pending. Existing releases remain immutable.
 
 ## Android v3.3.2 corrective release candidate (2026-12-07)
