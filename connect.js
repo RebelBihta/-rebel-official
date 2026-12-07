@@ -10,6 +10,7 @@
   let activeCall = null, localStream = null, pendingCall = null;
   let contacts = [], connections = Object.create(null), online = Object.create(null);
   let pingTimer = null, ringTimer = null, destroyed = false;
+  const liveMessages = Object.create(null);
 
   const cleanNumber = value => {
     const raw = String(value || '').trim();
@@ -23,7 +24,7 @@
     if ($('account-state')) { $('account-state').textContent = message; $('account-state').classList.toggle('error', error); }
     if ($('connection-state')) $('connection-state').textContent = message;
   };
-  const showScreen = id => document.querySelectorAll('.scr').forEach(el => el.classList.toggle('on', el.id === id));
+  const showScreen = () => {}; // Single responsive workspace.
   const safeName = number => (contacts.find(item => item.num === number) || {}).name || displayNumber(number);
   const setButton = (id, disabled) => { if ($(id)) $(id).disabled = !!disabled; };
 
@@ -88,6 +89,9 @@
     setButton('disconnect-peer', !connected);
   }
   function appendMessage(message, outgoing) {
+    if (!liveMessages[activeNumber]) liveMessages[activeNumber] = [];
+    liveMessages[activeNumber].push({ message, outgoing });
+    if (liveMessages[activeNumber].length > 120) liveMessages[activeNumber].shift();
     const list = $('chat-messages');
     if (!list) return;
     const bubble = document.createElement('div');
@@ -108,6 +112,9 @@
     if ($('conversation-avatar')) $('conversation-avatar').textContent = safeName(number).charAt(0).toUpperCase();
     showScreen('s-chat');
     clearChat();
+    (liveMessages[number] || []).forEach(item => {
+      const bubble = document.createElement('div'); bubble.className = 'message-bubble ' + (item.outgoing ? 'outgoing' : 'incoming'); bubble.textContent = item.message; $('chat-messages').appendChild(bubble);
+    });
     updateChatControls(!!connections[number]?.open);
   }
   function openConnection(connection) {
@@ -137,6 +144,7 @@
     });
     connection.on('close', () => {
       if (connections[number] === connection) delete connections[number];
+      delete liveMessages[number];
       online[number] = false;
       if (activeNumber === number) updateChatControls(false);
       renderContacts();
@@ -321,7 +329,7 @@
     peer = instance;
     instance.on('open', id => {
       if (peer !== instance || destroyed) return;
-      $('me').textContent = displayNumber(number);
+      if ($('me')) $('me').textContent = displayNumber(number);
       $('account-state').textContent = 'Online · Peer ID: ' + id;
       $('account-state').classList.remove('error');
       $('setup-status').textContent = 'PEERJS CONNECTED';
@@ -363,7 +371,7 @@
     connections = Object.create(null); online = Object.create(null);
     if (peer) { try { peer.destroy(); } catch (_) {} }
     peer = null; myNumber = ''; activeNumber = '';
-    clearChat(); showScreen('s-login');
+    clearChat(); Object.keys(liveMessages).forEach(key => delete liveMessages[key]); showScreen('s-login');
     $('setup-status').textContent = 'DISCONNECTED';
     $('setup-status').classList.remove('ready');
     status('Disconnected. Your in-memory messages have been cleared.');
@@ -379,7 +387,6 @@
     connectTo(number, true);
   });
   $('add-contact-form')?.addEventListener('submit', event => { event.preventDefault(); addContact(); });
-  $('add-contact')?.addEventListener('click', addContact);
   $('contact-search')?.addEventListener('input', renderContacts);
   $('send-message')?.addEventListener('click', sendMessage);
   $('message-text')?.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
