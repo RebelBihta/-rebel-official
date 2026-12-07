@@ -312,3 +312,12 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - Release workflow completed successfully: permanent production signing configuration, APK build, signer identity verification against the configured permanent key, immutable tag guard, and release publication all passed.
 - Updated root `app-update.json` to versionCode 21 / versionName 3.7.0, using the verified v3.7.0 APK URL and in-place update mode. Existing v3.6.2 and older releases remain unchanged.
 - Site/Pages deployment for the live tile feed and app-update manifest is now the final verification step. Physical Android phone and Android TV testing remains outstanding.
+
+## REALMS cinematic upgrade V20 (2026-12-08)
+
+- Branch: `feature/realms-cinematic-v2` (isolated from production until review/merge).
+- Added `realms-v20.css`: distinct lightweight CSS art for all six realm portals, premium depth/lighting, stronger hierarchy, focus-visible states, touch feedback, mobile safe-area spacing and reduced-motion handling. No external image assets or paid dependencies.
+- Added `realms-v20.js`: hub cards now hydrate from the existing `window.REBEL_REALMS` registry used by detail routing; names, descriptions, routes, accessible labels and per-realm game counts derive from that shared catalogue.
+- Hub headline count is clarified as 24 total experiences: 20 core catalogue games plus Neon Drift and three Realm Ops experiences. Existing per-realm game route strings and localStorage score keys are unchanged.
+- Loaded V20 assets on both `realms.html` and `realm.html`; all prior scripts remain in place.
+- Validation pending: source syntax, link/route checks, CI and real-device visual/gameplay QA. No production deployment until checks pass.
