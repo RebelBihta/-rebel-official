@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL CONNECT on-device chat history
+
+- Adds bounded per-contact chat history stored in the current browser's localStorage, surviving page reloads on the same device/browser.
+- Adds a per-conversation CLEAR action; deletion affects only this device and does not recall the other participant's copy.
+- Limits history to 100 messages per contact and applies an approximate total serialized-size cap to reduce browser storage pressure.
+- Clarifies that this is local-only history: no cloud sync, cross-device restore, offline delivery, or server archive.
+- Bumps Connect asset versions so the website/PWA refreshes the updated client.
+
 ## 2026-12-07 — REBEL CONNECT backend foundation (development)
 
 - Owner approved backend architecture. Added Cloudflare Workers + D1 + private R2 + SQLite-backed Durable Objects zero-cost-first plan, free-tier quotas, threat model, privacy model and staged release gates.
