@@ -506,3 +506,9 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Back navigation uses the existing WebView history and returns to REBEL Home when history is exhausted.
 - HTTP destinations are blocked for transport security; tel/mailto/sms/geo links can open their matching Android apps. Unsupported schemes remain blocked.
 - Updated Android README/handoff/inventory. No production APK or release was published; Android CI and physical-device testing are pending.
+
+
+## 2026-12-07 — REBEL TV built-in browser UI
+- Added a visible BROWSER shortcut on the Android TV home dashboard and a Browser / Open URL option in the TV remote MENU.
+- URL entry dialog supports remote text input, accepts bare domains by adding HTTPS, validates the HTTPS host, and provides Open/Reload actions. The existing WebView handles the page and redirect chain in-app.
+- D-pad behavior relies on native Android focus/dialog controls; test on physical Android TV / Google TV remotes before release.
