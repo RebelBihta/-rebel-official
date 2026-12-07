@@ -64,6 +64,9 @@ if(musicPage.includes(escapedNewline))errors.push('Music page contains escaped n
 if(!musicLibrary.includes("rebel:music-search"))errors.push('Song rows are missing in-page YouTube Music search actions');
 if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is missing its music-search event handler');
 if(!sw.includes('rebel-mini-browser.js?v=2')||!sw.includes('music-library.js?v=7'))errors.push('PWA shell is missing current V11 music assets');
+const movieHubPage=fs.existsSync(path.join(root,'movies.html'))?fs.readFileSync(path.join(root,'movies.html'),'utf8'):'';
+if(!movieHubPage.includes('moviebox-inspired.css?v=1')||!movieHubPage.includes('rebel-moviebox-redirect.js?v=2')||!movieHubPage.includes('rebel-hindi-movies.js?v=2'))errors.push('Movie Hub is missing Movie Box/Zoryva or Hindi cinema integration');
+if(!sw.includes('rebel-moviebox-redirect.js?v=2')||!sw.includes('rebel-hindi-movies.js?v=2'))errors.push('PWA shell is missing Movie Box/Zoryva and Hindi cinema assets');
 const goldminesPage=fs.existsSync(path.join(root,'goldmines.html'))?fs.readFileSync(path.join(root,'goldmines.html'),'utf8'):'';
 const goldminesJs=fs.existsSync(path.join(root,'goldmines.js'))?fs.readFileSync(path.join(root,'goldmines.js'),'utf8'):'';
 if(!goldminesPage.includes('goldmines.css?v=4')||!goldminesPage.includes('goldmines.js?v=9'))errors.push('Goldmines page asset versions are not current');
