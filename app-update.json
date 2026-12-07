@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "3.5.2",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.2/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.5.2: completes the Android native theme palette across the toolbar brand, action buttons, bottom navigation selected state, system bars, progress indicator, home dashboard and launcher icon. All seven themes now recolor the selected navigation state instead of retaining the fixed REBEL red accent. Fresh install required while permanent signing key is unavailable.",
+  "versionCode": 17,
+  "versionName": "3.5.3",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.3/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.5.3: adds a shared HTTPS-only poster image loader for Android mobile and TV dashboards. Uses a bounded three-thread worker pool, in-memory thumbnail cache, sampled RGB_565 decoding, redirect/status/content-type/size checks, request timeouts, and themed fallback surfaces. This reduces duplicate downloads and protects the UI thread. Fresh install required while permanent signing key is unavailable.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.3"
 }
