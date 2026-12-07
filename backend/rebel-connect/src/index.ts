@@ -81,10 +81,12 @@ const authenticate = async (request: Request, env: Env) => {
   if (!/^[A-Za-z0-9_-]{40,60}$/.test(token)) return null;
   const now = Math.floor(Date.now() / 1000);
   const session = await env.DB.prepare(
-    "SELECT s.id AS session_id,s.user_id,u.username,u.display_name,u.avatar_object_key FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.disabled_at IS NULL LIMIT 1"
+    "SELECT s.id AS session_id,s.user_id,s.last_seen_at,u.username,u.display_name,u.avatar_object_key FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.revoked_at IS NULL AND s.expires_at>? AND u.disabled_at IS NULL LIMIT 1"
   ).bind(await hash(token), now).first<Record<string, unknown>>();
   if (!session) return null;
-  await env.DB.prepare("UPDATE sessions SET last_seen_at=? WHERE id=?").bind(now, session.session_id).run();
+  if (now - Number(session.last_seen_at || 0) >= 300) {
+    await env.DB.prepare("UPDATE sessions SET last_seen_at=? WHERE id=?").bind(now, session.session_id).run();
+  }
   return session;
 };
 const allowedOrigin = (request: Request, env: Env) => request.headers.get("Origin") === env.SITE_ORIGIN;
@@ -211,6 +213,7 @@ async function handle(request: Request, env: Env): Promise<Response> {
   }
 
   if (url.pathname === "/v1/me" && request.method === "GET") {
+    if (!(await consumeRate(env, getIp(request), "me", 60, 60 * 1000))) return json({ error: "Too many requests." }, 429, origin);
     const session = await authenticate(request, env);
     if (!session) return json({ error: "Authentication required." }, 401, origin);
     return json({ user: { id: session.user_id, username: session.username, displayName: session.display_name, avatarObjectKey: session.avatar_object_key || null } }, 200, origin);
