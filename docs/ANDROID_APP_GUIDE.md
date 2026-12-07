@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-07.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.6.0` (versionCode 18; development branch pending CI/merge)
+- Version in `android-app/app/build.gradle`: `3.6.0` (versionCode 18; published)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,10 +32,10 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- The development branch manifest targets versionCode 18 / versionName 3.6.0. The last published release remains versionCode 17 / versionName 3.5.3.
+- Current published release: versionCode 18 / versionName 3.6.0.
 - Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk
 - GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0
-- Last published v3.5.3 APK size: 746,429 bytes; digest `sha256:147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`.
+- v3.6.0 APK size: 751,325 bytes; digest `sha256:f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
@@ -65,12 +65,12 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 - Replaces one-thread-per-poster downloads in `RebelHomeView` and `TvMainActivity`; versionCode 17 / versionName 3.5.3.
 - Main Android workflow 47797452948, site-quality workflow 47797452734 and Pages deployment 47797449970 passed for merge commit `8e9e8101e84f5a9f5accf10f11a6e8448dd9b13a`. Release `app-v3.5.3` is published; APK SHA-256: `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d`. Physical device validation remains pending.
 
-## v3.6.0 remote featured catalogue — development
+## v3.6.0 remote featured catalogue — published
 
 - Adds `content/featured-posters.json` as a remote-managed shared poster/trailer metadata feed for mobile, Android TV and Trailer Studio.
 - Native apps show fallback cards immediately, then load a validated HTTPS catalogue and cache the last valid JSON for offline use. Trailer Studio fetches the same JSON; the PWA uses network-first with cached fallback.
 - Remote updates change curated poster metadata without another APK. This is not a live TMDB API and trailer actions remain official YouTube search routing.
-- Branch CI and physical phone/TV validation are pending.
+- PR #153 merged at `48be7e33e435b56fbad3d62f815f0d7593335697`. PR Android run 47799547736 and site-quality run 47799547683 passed; main Android run 47799753219, site-quality run 47799753197 and Pages deployment run 47799752703 passed. Release `app-v3.6.0` is published. Physical phone/TV validation remains pending.
 
 ## Build
 

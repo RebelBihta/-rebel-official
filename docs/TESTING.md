@@ -187,14 +187,28 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Reproduce original reported crash and capture Logcat; CI does not prove a device crash root cause is fixed.
 
 
-## REBEL v3.6.0 remote featured catalogue — development
+## REBEL v3.6.0 remote featured catalogue — published
 
 - [x] Added shared `content/featured-posters.json` with schema `rebel-featured-catalogue-v1` and 11 curated entries.
 - [x] Added Android parser/fetcher with HTTPS-only feed, schema/field/destination validation, bounded response size and cached offline fallback.
 - [x] Wired mobile and Android TV poster rails to render fallback cards immediately and refresh from the shared catalogue.
 - [x] Wired Trailer Studio to load the same catalogue, preserve search/category filters and prefill title searches from `?q=`.
 - [x] Added PWA v67 precache entry and network-first refresh for the catalogue with offline cache fallback.
-- [ ] Site-quality validator and Android release CI for v3.6.0.
+- [x] PR Android build run 47799547736 and site-quality run 47799547683 passed; main Android build run 47799753219 and site-quality run 47799753197 passed.
 - [ ] Verify remote refresh, invalid-feed rejection and offline cache on real Android phone/TV.
 - [ ] Verify trailer query prefill, filters, image fallback, themes and D-pad focus on devices.
 - [ ] Original APK crash reproduction/Logcat remains NOT RUN.
+
+
+## REBEL v3.6.0 remote featured catalogue release evidence — 2026-12-07
+
+- [x] PR #153 Android build run 47799547736 passed.
+- [x] PR #153 site-quality run 47799547683 passed.
+- [x] PR #153 merged to main at `48be7e33e435b56fbad3d62f815f0d7593335697`.
+- [x] Main Android release build run 47799753219 passed.
+- [x] Main site-quality run 47799753197 passed.
+- [x] GitHub Pages deployment run 47799752703 passed.
+- [x] Immutable release `app-v3.6.0` published; APK size 751,325 bytes; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
+- [ ] Physical Android phone/TV remote feed refresh, cache/offline fallback, poster loading and D-pad focus tests.
+- [ ] Verify Trailer Studio query prefill and inbuilt browser routing on Android Chrome and app WebView.
+- [ ] Reproduce original reported APK crash and capture Logcat if it persists.

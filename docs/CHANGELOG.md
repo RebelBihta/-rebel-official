@@ -1,4 +1,4 @@
-## 2026-12-07 — REBEL v3.6.0 remote featured catalogue (development)
+## 2026-12-07 — REBEL v3.6.0 remote featured catalogue (published)
 
 - Adds `content/featured-posters.json` as one remote-managed curated catalogue shared by Android mobile, Android TV and Trailer Studio.
 - Adds `RebelFeaturedCatalogue.kt` with HTTPS-only fetch, schema/field/destination validation, 256 KB response limit, last-valid-feed preference cache and built-in fallback cards.
@@ -6,7 +6,7 @@
 - Trailer Studio v3 loads the same catalogue, keeps category/search filters, supports `?q=` query prefill and routes official trailer searches through the REBEL inbuilt browser bridge.
 - PWA shell cache v67 precaches the catalogue and uses network-first refresh with cached offline fallback.
 - Bumps Android versionCode 18 / versionName 3.6.0; updates updater and download links to the future immutable `app-v3.6.0` release.
-- Status: implementation branch; site validation, Android CI, merge, release and physical device tests pending. v3.5.3 and earlier releases remain immutable.
+- Status: PR #153 merged at `48be7e33e435b56fbad3d62f815f0d7593335697`; PR Android run 47799547736 and site run 47799547683 passed. Main Android run 47799753219, site run 47799753197 and Pages deploy 47799752703 passed. Release `app-v3.6.0` published; APK size 751,325 bytes; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`. Physical phone/TV verification remains pending. v3.5.3 and earlier releases remain immutable.
 
 ## 2026-12-07 — Android v3.5.3 shared poster loader (published)
 
