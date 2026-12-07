@@ -82,10 +82,7 @@ class TvMainActivity : Activity() {
         hero.addView(tvButton("EXPLORE NOW   ›") { open("explore.html") },LinearLayout.LayoutParams(dp(210),dp(62)))
         page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(24))
         posterRail(page)
-        rail(page,"DISCOVER","Choose a destination", listOf(
-            Card("🎬","REBEL CINEMA","Movies & collections","movies.html"),Card("♫","MUSIC","Listen & discover","music.html"),
-            Card("🎮","GAMING","Games & worlds","gaming.html"),Card("▣","ARCADE","Play instantly","arcade.html"),
-            Card("✦","ANIME ZONE","Explore anime","anime.html")))
+        liveTileRail(page)
         rail(page,"WATCH & EXPLORE","Entertainment on the big screen",listOf(
             Card("▶","TRAILERS","Movie previews","trailers.html"),Card("◉","REBEL LIVE","Live destination","live.html"),
             Card("▤","GOLDMINES","Film collection","goldmines.html"),Card("▧","REELS ZONE","Short videos","reels.html"),
@@ -167,6 +164,63 @@ class TvMainActivity : Activity() {
         return HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled=false
             clipToPadding=false
+            overScrollMode=View.OVER_SCROLL_NEVER
+            addView(row)
+        }
+    }
+
+    private fun liveTileRail(page: LinearLayout) {
+        page.addView(label("LIVE DESTINATIONS",18,Color.WHITE,true))
+        page.addView(gap(4))
+        page.addView(label("Categories can be refreshed remotely without an APK update",12,palette.muted,false))
+        page.addView(gap(12))
+        val fallback = listOf(
+            RebelLiveTiles.Entry("CINEMA","Movies and collections","movies.html","🎬",""),
+            RebelLiveTiles.Entry("ANIME","Anime worlds and stories","anime.html","✦",""),
+            RebelLiveTiles.Entry("GAMING","Games and worlds","gaming.html","🎮",""),
+            RebelLiveTiles.Entry("ARCADE","Quick games and instant play","arcade.html","▦",""),
+            RebelLiveTiles.Entry("MUSIC","Listen and discover","music.html","♫","")
+        )
+        val host = FrameLayout(this)
+        host.addView(buildLiveTileScroll(fallback))
+        page.addView(host,LinearLayout.LayoutParams(-1,dp(150)))
+        RebelLiveTiles.load(this,fallback) { entries ->
+            host.post {
+                if(!isFinishing && !isDestroyed) {
+                    host.removeAllViews()
+                    host.addView(buildLiveTileScroll(entries))
+                }
+            }
+        }
+        page.addView(gap(25))
+    }
+
+    private fun buildLiveTileScroll(entries: List<RebelLiveTiles.Entry>): HorizontalScrollView {
+        val row = LinearLayout(this).apply { orientation=LinearLayout.HORIZONTAL }
+        entries.forEach { item ->
+            val tile = LinearLayout(this).apply {
+                orientation=LinearLayout.VERTICAL
+                gravity=Gravity.CENTER_VERTICAL
+                setPadding(dp(18),dp(14),dp(14),dp(12))
+                background=focusBg(false)
+                isFocusable=true
+                isFocusableInTouchMode=true
+                contentDescription=item.title+". "+item.subtitle
+                addView(label(item.icon,27,palette.accent,true))
+                addView(gap(7))
+                addView(label(item.title,15,Color.WHITE,true))
+                addView(gap(4))
+                addView(label(item.subtitle,11,palette.muted,false))
+                setOnFocusChangeListener { v,f ->
+                    v.background=focusBg(f); v.scaleX=if(f)1.07f else 1f; v.scaleY=if(f)1.07f else 1f
+                    v.elevation=if(f)dp(18).toFloat() else dp(3).toFloat()
+                }
+                setOnClickListener { open(item.destination) }
+            }
+            row.addView(tile,LinearLayout.LayoutParams(dp(205),dp(126)).apply { rightMargin=dp(14) })
+        }
+        return HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled=false
             overScrollMode=View.OVER_SCROLL_NEVER
             addView(row)
         }
