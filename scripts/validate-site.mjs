@@ -99,7 +99,10 @@ if(!fs.existsSync(updateManifestPath))errors.push('Missing Android update manife
 else{
  try{
   const update=JSON.parse(fs.readFileSync(updateManifestPath,'utf8'));
-  if(update.versionCode!==19||update.versionName!=='3.6.1'||update.installMode!=='fresh-install'||!String(update.apkUrl||'').includes('/app-v3.6.1/REBEL-OFFICIAL.apk'))errors.push('Android update manifest is not synchronized to the published v3.6.1 release');
+  const versionName=String(update.versionName||'');
+  const versionParts=versionName.split('.').map(Number);
+  const releaseAsset='/app-v'+versionName+'/REBEL-OFFICIAL.apk';
+  if(!Number.isInteger(update.versionCode)||update.versionCode<19||versionParts.length!==3||versionParts.some(n=>!Number.isInteger(n)||n<0)||!['fresh-install','in-place'].includes(update.installMode)||!String(update.apkUrl||'').startsWith('https://github.com/RebelBihta/-rebel-official/releases/download/')||!String(update.apkUrl||'').endsWith(releaseAsset)||!String(update.releaseUrl||'').endsWith('/releases/tag/app-v'+versionName))errors.push('Android update manifest version, install mode or versioned GitHub Release URLs are invalid');
  }catch(error){errors.push('Android update manifest JSON is invalid: '+error.message)}
 }
 const updateScript=fs.existsSync(path.join(root,'rebel-update.js'))?fs.readFileSync(path.join(root,'rebel-update.js'),'utf8'):'';

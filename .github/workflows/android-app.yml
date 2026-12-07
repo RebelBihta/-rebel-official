@@ -71,6 +71,25 @@ jobs:
           gradle --no-daemon assembleDebug
           mkdir -p dist
           cp app/build/outputs/apk/debug/app-debug.apk dist/REBEL-OFFICIAL-DEBUG-TEST.apk
+      - name: Verify APK signer matches the configured permanent keystore
+        if: steps.signing.outputs.ready == 'true'
+        working-directory: android-app
+        env:
+          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-existing-production.jks
+          REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
+          REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          APK="dist/REBEL-OFFICIAL.apk"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          KEY_CERT=$(keytool -list -v -keystore "$REBEL_KEYSTORE_PATH" -storepass "$REBEL_KEYSTORE_PASSWORD" -alias "$REBEL_KEY_ALIAS" | awk -F': ' '/SHA256:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          APK_CERT=$("$APKSIGNER" verify --verbose --print-certs "$APK" | awk -F': ' '/Signer #1 certificate SHA-256 digest:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]')
+          test -n "$KEY_CERT" && test -n "$APK_CERT"
+          if [ "$KEY_CERT" != "$APK_CERT" ]; then
+            echo "::error::APK signer certificate does not match the configured permanent keystore alias."
+            exit 1
+          fi
+          echo "Verified APK signer certificate SHA-256: $APK_CERT"
       - name: Read Android release version
         id: version
         if: steps.signing.outputs.ready == 'true'
@@ -110,7 +129,7 @@ jobs:
           target_commitish: main
           body: |
             Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
-            Built using the configured permanent production signing key. Verify the signing certificate fingerprint matches the installed production app before distributing as an in-place update.
+            Fresh-install release for users moving from v3.6.1 because that release used a different signing certificate. This APK is signed with the configured permanent production key. Future releases signed with this same certificate can use in-place updates from v3.6.2 onward, subject to Android install confirmation.
           files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: false
           make_latest: true

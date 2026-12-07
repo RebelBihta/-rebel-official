@@ -1,6 +1,6 @@
 # Build and Release Guide
 
-Last inspected: 2026-12-07.
+Last inspected: 2026-12-07. Current transition target: Android v3.6.2 / versionCode 20.
 
 ## Website
 
@@ -40,18 +40,18 @@ The workflow `.github/workflows/android-app.yml` requires all four existing prod
 - `REBEL_KEY_ALIAS`
 - `REBEL_KEY_PASSWORD`
 
-The workflow decodes the supplied keystore only into the ephemeral GitHub Actions runner workspace, validates the file and alias, and uses it for the signed release build. It does not generate, replace, upload, or commit a keystore.
+The workflow decodes the supplied keystore only into the ephemeral GitHub Actions runner workspace, validates the file and alias, and uses it for the signed release build. After building, it compares the APK's signer SHA-256 digest with the configured keystore alias certificate and fails if they differ. It does not generate, replace, upload, or commit a keystore.
 
 If any required secret is missing, CI builds and uploads only a debug test APK. It does not create a release tag, publish a GitHub Release, or replace any public APK. Debug artifacts expire after 30 days.
 
-**Signing continuity requirement:** before publishing an update intended to install over an existing production app, compare the new APK signing certificate SHA-256 fingerprint with the certificate on the installed production APK/app. Matching package name and version progression are not sufficient. Never claim in-place update compatibility until certificate continuity is verified.
+**Signing continuity requirement:** v3.6.1 used a one-release certificate. v3.6.2 is the one-time transition to the existing permanent production certificate and must remain `fresh-install`. Users moving from v3.6.1 must back up app data, uninstall the old app and install v3.6.2. Future releases must reuse the exact same permanent keystore and alias; do not rotate the GitHub signing secrets. CI verifies each built APK against that configured keystore. After v3.6.2 is installed, later APKs signed with the same certificate can use `in-place`, subject to physical-device validation and Android's install confirmation.
 
 ## Release checklist
 
 - [ ] Increment Android versionCode for every public APK.
 - [ ] Set versionName and root `app-update.json` consistently.
 - [ ] Confirm the configured keystore is the original production key.
-- [ ] Verify the signed APK certificate fingerprint matches the currently distributed production certificate.
+- [ ] Verify the signed APK certificate fingerprint matches the configured permanent keystore alias (CI now enforces this). For a transition release, explicitly document whether existing installations need a fresh install.
 - [ ] Confirm no release tag already exists; release tags and assets are immutable.
 - [ ] Build succeeds in GitHub Actions.
 - [ ] Install and smoke-test APK on physical Android device.
@@ -73,4 +73,4 @@ Do not overwrite the historical ZIP files or existing APK release assets. Keep n
 - Missing permanent signing secrets means debug-only test output; never fall back to an ephemeral release key.
 - Only a build signed with the verified permanent production certificate may be published as a production APK.
 - Existing release tags and assets are never overwritten.
-- Keep `app-update.json` set to `installMode: in-place` only after certificate continuity is verified. Use `fresh-install` when a different certificate is intentionally used.
+- Keep v3.6.2 `app-update.json` at `installMode: fresh-install` because v3.6.1 has a different certificate. For v3.6.3 and later, use `in-place` only if the same permanent keystore remains configured and the installed baseline is v3.6.2 or newer.
