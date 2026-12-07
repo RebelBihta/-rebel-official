@@ -1,3 +1,11 @@
+## REBEL V16 shared premium surface system
+
+- rebel-v16-premium.css?v=1 is loaded by the shared app.js shell on pages that use the common app shell, including nested paths.
+- The layer refines shared cards, poster tiles, feature tiles, buttons and form controls while leaving page-specific structure and artwork intact.
+- It adds keyboard focus visibility, touch-device hover safeguards and reduced-motion handling.
+- PWA cache: rebel-official-v80-premium-surfaces; the stylesheet is precached.
+- Automated checks and live Pages deployment must pass before describing this change as released. Visual checks on real Android devices remain separate.
+
 ## REBEL V13 homepage rendering notes (merged)
 
 - The homepage no longer downloads the unused Three.js CDN bundle: the current homepage contains no `#hero3d` canvas, and the old loader returned immediately without using the library.
