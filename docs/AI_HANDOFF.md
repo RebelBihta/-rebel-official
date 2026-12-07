@@ -665,3 +665,13 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Tightens narrow-screen Movie Hub and Series toolbar sizing without replacing page-specific layouts.
 - Bumps the shared device CSS URL and PWA shell cache to `rebel-official-v79-mobile-premium`; keeps Android TV focus/navigation behavior and reduced-motion preferences intact.
 - Static CI validation is updated for the new CSS and cache versions. Visual browser and physical Android checks are still required.
+
+
+## 2026-12-07 — REBEL Admin GitHub OAuth security upgrade (candidate)
+
+- Branch: `security/rebel-admin-github-oauth`.
+- Replaces the old shared ADMIN_PASSWORD header with GitHub OAuth login, exact allowlisted GitHub login, OAuth state validation and four-hour HMAC-signed bearer sessions.
+- Session token is delivered in the OAuth redirect fragment, stripped from browser history by the page, and held in page memory only; no cross-site session cookie or persistent browser token is used.
+- Every protected API requires the exact GitHub Pages Origin, `x-rebel-request: 1`, and a valid unexpired signed session. Manifest and Creator Studio publish paths preserve schema validation and timestamped pre-publish backups.
+- Admin Console and Creator Studio now expose GitHub sign-in, session check and local sign-out controls. Public GitHub Pages still serves the static Admin HTML, but it exposes no private data/actions without authenticated Worker API access.
+- Cloudflare deployment, OAuth App registration, Worker secrets/vars, CI, PR merge and live authentication tests remain pending. No secrets are committed.
