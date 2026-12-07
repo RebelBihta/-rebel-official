@@ -4,7 +4,7 @@
 - Supabase Edge Function verifies Firebase ID tokens and issues short-lived private Realtime JWTs.
 - One-time 5-minute invite codes; invite/session metadata only, with 12-hour session expiry. Private Broadcast RLS limits each topic to two session members. No chat message table.
 - Setup: `docs/REBEL_CONNECT_SETUP.md`; architecture and acceptance gates: `docs/REBEL_CONNECT_PLAN.md`.
-- Current status: code added, but no Firebase/Supabase projects configured or deployment/device testing. Actual message transport and voice/video WebRTC are not implemented; controls remain disabled.
+- Current status: code added, but no Firebase/Supabase projects configured or deployment/device testing. 1:1 WebRTC DataChannel chat and voice/video transport are coded; controls unlock only after both peers verify the DTLS fingerprint safety code. Provider setup and physical network/device tests remain pending.
 
 ## REBEL CONNECT foundation — 2026-12-07
 
