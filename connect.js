@@ -354,6 +354,55 @@
     notify('Incoming REBEL CONNECT call', safeName(number) + ' is calling.');
     call.on('close', () => { if (pendingCall === call) rejectCall(); });
   }
+  async function copyConnectId() {
+    if (!myNumber) return status('Activate your Connect ID first.', true);
+    const value = displayNumber(myNumber);
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = value; field.setAttribute('readonly', '');
+        field.style.position = 'fixed'; field.style.opacity = '0';
+        document.body.appendChild(field); field.select();
+        const copied = document.execCommand('copy'); field.remove();
+        if (!copied) throw new Error('Copy unavailable');
+      }
+      status('Your REBEL CONNECT ID was copied.');
+    } catch (_) {
+      status('Could not copy automatically. Your ID is ' + value, true);
+    }
+  }
+  async function shareConnectId() {
+    if (!myNumber) return status('Activate your Connect ID first.', true);
+    const value = displayNumber(myNumber);
+    const payload = {
+      title: 'REBEL CONNECT',
+      text: 'Connect with me on REBEL CONNECT. My Connect ID: ' + value,
+      url: 'https://rebelbihta.github.io/-rebel-official/connect.html'
+    };
+    try {
+      if (navigator.share) await navigator.share(payload);
+      else await copyConnectId();
+    } catch (error) {
+      if (error?.name !== 'AbortError') status('Sharing is unavailable. Use Copy My Connect ID.', true);
+    }
+  }
+  function reconnectPeer() {
+    if (!myNumber) return status('Activate your Connect ID first.', true);
+    try {
+      if (peer && !peer.destroyed) {
+        if (!peer.disconnected) return status('Your signalling connection is already active.');
+        peer.reconnect();
+        status('Trying to reconnect to PeerJS signalling…');
+      } else {
+        activate(myNumber);
+      }
+    } catch (_) {
+      activate(myNumber);
+    }
+  }
+
   function activate(number) {
     if (!window.Peer) return status('PeerJS library did not load. Refresh and try again.', true);
     if (peer) { try { peer.destroy(); } catch (_) {} }
@@ -368,6 +417,7 @@
       $('account-state').classList.remove('error');
       $('setup-status').textContent = 'PEERJS CONNECTED';
       $('setup-status').classList.add('ready');
+      setButton('copy-my-id', false); setButton('share-my-id', false); setButton('reconnect-peer', true);
       showScreen('s-list');
       renderContacts(); pingAll();
       if (pingTimer) window.clearInterval(pingTimer);
@@ -377,12 +427,14 @@
     instance.on('connection', openConnection);
     instance.on('call', onIncomingCall);
     instance.on('disconnected', () => {
+      setButton('reconnect-peer', false);
       status('Signalling disconnected · reconnecting…', true);
       window.setTimeout(() => { if (peer === instance && !destroyed && !instance.destroyed) { try { instance.reconnect(); } catch (_) {} } }, 1500);
     });
-    instance.on('close', () => { if (peer === instance) status('Peer connection closed.', true); });
+    instance.on('close', () => { if (peer === instance) { setButton('reconnect-peer', false); status('Peer connection closed. Tap Reconnect Signal to retry.', true); } });
     instance.on('error', error => {
       if (peer !== instance) return;
+      if (error.type === 'network' || error.type === 'server-error') setButton('reconnect-peer', false);
       const messages = {
         'unavailable-id': 'This number is already active on another device. Close that session first.',
         'peer-unavailable': 'That number is not online. No offline message will be delivered.',
@@ -412,6 +464,7 @@
     clearChat(); Object.keys(liveMessages).forEach(key => delete liveMessages[key]); unread = Object.create(null); showScreen('s-login');
     $('setup-status').textContent = 'DISCONNECTED';
     $('setup-status').classList.remove('ready');
+    setButton('copy-my-id', true); setButton('share-my-id', true); setButton('reconnect-peer', true);
     status('Disconnected. Your in-memory messages have been cleared.');
   }
 
@@ -443,6 +496,9 @@
   });
   $('back')?.addEventListener('click', () => { activeNumber = ''; updateChatControls(false); $('workspace')?.classList.remove('chat-open'); });
   $('logout')?.addEventListener('click', disconnect);
+  $('copy-my-id')?.addEventListener('click', copyConnectId);
+  $('share-my-id')?.addEventListener('click', shareConnectId);
+  $('reconnect-peer')?.addEventListener('click', reconnectPeer);
   $('workspace')?.setAttribute('id','workspace');
   window.addEventListener('pagehide', () => {
     destroyed = true;

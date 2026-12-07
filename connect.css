@@ -98,3 +98,11 @@ body{background:#080c11;color:#f3f6fa}
 @media(prefers-reduced-motion:no-preference){.contact-item,.call-actions button,.account-toggle{transition:background .16s ease,border-color .16s ease}.message-bubble{animation:rebelMessageIn .18s ease-out}@keyframes rebelMessageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
 
 .workspace.chat-open .welcome-card,.workspace.chat-open .setup-notice{display:none!important}
+
+/* Account actions: explicit user-controlled identity sharing and manual recovery. */
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0 7px}
+.account-actions button{min-height:38px;font-size:9px;letter-spacing:.06em}
+.account-actions #reconnect-peer{grid-column:1/-1}
+.account-hint{font-size:10px;line-height:1.55;color:#9ba8b5;margin:5px 0 14px}
+.account-actions button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:760px){.account-actions{gap:8px}.account-actions button{min-height:42px;font-size:10px}}
