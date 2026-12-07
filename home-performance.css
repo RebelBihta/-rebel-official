@@ -1,0 +1,65 @@
+/* REBEL V13 — homepage rendering and mobile performance layer.
+   Keep visual identity; reduce work on content outside the viewport and touch devices. */
+@supports (content-visibility: auto) {
+  #all-rebel-sections,
+  .rebel-app-band,
+  .shelf-section,
+  .rebel-social-band {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 460px;
+  }
+  #all-rebel-sections { contain-intrinsic-size: auto 980px; }
+  .rebel-app-band { contain-intrinsic-size: auto 230px; }
+  .rebel-social-band { contain-intrinsic-size: auto 220px; }
+}
+@media (max-width: 760px) {
+  .cinema-header {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(5, 6, 9, .98);
+  }
+  .cinema-hero-bg {
+    animation: none !important;
+    transform: none;
+  }
+  .poster,
+  .feature-tile,
+  .discover-grid a,
+  .rui-card {
+    transform: none !important;
+    transform-style: flat !important;
+    transition: border-color .18s ease, background-color .18s ease !important;
+  }
+  .poster b,
+  .poster small,
+  .poster-tag,
+  .poster i,
+  .feature-tile strong {
+    transform: none !important;
+  }
+  .poster:hover,
+  .feature-tile:hover,
+  .discover-grid a:hover,
+  .rui-card:hover {
+    transform: none !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .22) !important;
+  }
+  .rv17-dock {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(8, 9, 12, .97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinema-hero-bg,
+  .poster,
+  .feature-tile,
+  .discover-grid a,
+  .rui-card,
+  .rv17-dock,
+  .rv17-top {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
