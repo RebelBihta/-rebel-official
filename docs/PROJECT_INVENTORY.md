@@ -1,3 +1,10 @@
+## REBEL CONNECT foundation — 2026-12-07
+
+- Added `connect.html`, `connect.css`, `connect.js` and `REBEL_CONNECT_PRIVACY.html`.
+- Added `docs/REBEL_CONNECT_PLAN.md` with OTP/no-history decisions, backend design, retention rules and security acceptance gates.
+- Main site navigation and PWA shell/sitemap include the new page.
+- Status: UI scaffold only; no Firebase/Supabase/TURN credentials or live backend. OTP/chat/call controls remain disabled. Not production-ready.
+
 ## Android v3.5.3 shared poster loader — published (2026-12-07)
 
 - Branch: `perf/rebel-v3.5.3-shared-poster-cache`; versionCode 17 / versionName 3.5.3.
