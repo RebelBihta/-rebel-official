@@ -1,5 +1,8 @@
 ## 2026-12-07 — REBEL V11 all-phases batch started
 
+- Arcade library search now matches game names case-insensitively, including mixed-case catalogue metadata.
+- Arcade 3D pointer tilt is disabled when the device requests reduced motion; shared theme layouts now honor reduced-motion preferences across the site.
+- Refreshed Arcade script versions, shared layout CSS version and PWA shell cache to V59.
 - Created `docs/REBEL_V11_ALL_PHASES_PLAN.md` as the integrated scope and acceptance checklist for Entertainment, Gaming, Music and Premium UI.
 - Started branch `feature/rebel-v11-all-phases` from current `main`; all workstreams are coordinated in one batch.
 - Fixed Search's published Creator Studio feed integration: published quotes/Shayari/music are now indexed from `content/rebel-content.json`; missing or malformed feed remains non-fatal.
