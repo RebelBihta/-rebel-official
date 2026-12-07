@@ -169,7 +169,9 @@ class RebelHomeView(
                 val artwork = android.widget.ImageView(context).apply {
                     scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
                     layoutParams = LinearLayout.LayoutParams(-1, dp(68))
-                    item.imageUrl?.let { loadPoster(it, this) }
+                    setBackgroundColor(item.color)
+                    contentDescription = item.title + " poster"
+                    item.imageUrl?.let { RebelPosterLoader.load(it, this) }
                 }
                 addView(artwork)
                 addView(label("✦", 18, red, true))
@@ -194,19 +196,6 @@ class RebelHomeView(
             setPadding(dp(20), 0, dp(20), 0)
             addView(row)
         }
-    }
-
-    private fun loadPoster(url: String, target: android.widget.ImageView) {
-        Thread {
-            try {
-                val connection = java.net.URL(url).openConnection()
-                connection.connectTimeout = 7000
-                connection.readTimeout = 7000
-                connection.setRequestProperty("User-Agent", "REBELAndroidApp/3.4.0")
-                val bitmap = connection.getInputStream().use { android.graphics.BitmapFactory.decodeStream(it) }
-                if (bitmap != null) post { target.setImageBitmap(bitmap) }
-            } catch (_: Exception) { }
-        }.start()
     }
 
     private fun sectionTitle(title: String, subtitle: String) = LinearLayout(context).apply {

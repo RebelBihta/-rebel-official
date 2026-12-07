@@ -60,6 +60,11 @@ See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outst
 - Candidate branch `fix/rebel-v3.5.2-complete-native-theme-palette` fixes the mobile native toolbar and bottom navigation hard-coded REBEL red states so all seven selected themes recolor the full native shell.
 - VersionCode 16 / versionName 3.5.2; CI and release are pending. Do not install or share a release URL until the main-branch workflow publishes the immutable asset.
 
+## Android v3.5.3 shared poster loader — development
+
+- Candidate branch `perf/rebel-v3.5.3-shared-poster-cache` replaces per-poster download threads on Android phone/TV with a shared HTTPS-only loader, bounded concurrency, LRU cache and sampled thumbnail decoding.
+- VersionCode 17 / versionName 3.5.3. CI and device verification pending; v3.5.2 remains the current published release.
+
 ## Latest batch integration — 2026-12-06
 
 - REBEL Cinema Goldmines catalogue is merged into `main` (17 curated entries; official YouTube embeds remain subject to owner/embed/region restrictions).

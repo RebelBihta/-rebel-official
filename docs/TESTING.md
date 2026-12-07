@@ -156,3 +156,19 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Android CI release build and manifest validation.
 - [ ] Test all seven themes on a physical Android phone; verify selected nav, toolbar, system bars, launcher icon and persistence.
 - [ ] Test all seven themes on Android TV and verify D-pad focus colors and launcher banner.
+
+
+## Android v3.5.2 release evidence — 2026-12-07
+
+- [x] Main-branch Android workflow run 47795897575 passed.
+- [x] Immutable release `app-v3.5.2` published with `REBEL-OFFICIAL.apk` (745,097 bytes).
+- [x] GitHub asset SHA-256: `253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`.
+- [x] Site-quality workflow run 47795897519 passed.
+- [ ] Physical Android phone and TV theme verification; device crash reproduction and Logcat remain NOT RUN.
+
+## Android v3.5.3 shared poster loader — development
+
+- [x] Static review: replaced independent unbounded thread-per-poster loaders with a shared three-worker HTTPS-only loader and bounded LRU bitmap cache.
+- [x] Added sampled RGB_565 decoding, response status/MIME/size checks, timeouts, safe redirect handling and themed fallback surfaces.
+- [ ] Android CI release build and website quality validation.
+- [ ] Test first-load, cache-hit, offline/failing-image fallback, scrolling and memory behavior on Android phone and Android TV.

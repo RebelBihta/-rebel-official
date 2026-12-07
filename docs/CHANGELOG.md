@@ -1,3 +1,12 @@
+## 2026-12-07 — Android v3.5.3 shared poster loader (development)
+
+- Adds shared `RebelPosterLoader.kt` for Android mobile and Android TV dashboard artwork.
+- Uses a bounded three-thread worker pool and 10% memory LRU cache to avoid one unbounded thread per poster and repeat network downloads.
+- Restricts remote images to HTTPS; follows normal redirects; checks response status, image MIME type and 12 MB response limit; applies connect/read timeouts; decodes sampled RGB_565 thumbnails.
+- Adds content descriptions and theme-colored fallback surfaces when artwork is missing or remote image requests fail.
+- Bumps versionCode 17 / versionName 3.5.3; updates updater manifest and Android download page to the future immutable `app-v3.5.3` asset.
+- Status: development branch; CI, release and physical phone/TV validation pending. v3.5.2 and earlier release assets remain immutable.
+
 ## 2026-12-07 — Android v3.5.2 complete native theme palette (development)
 
 - Fixes a confirmed theme inconsistency: the mobile bottom navigation selected state previously retained a hard-coded REBEL red color when another theme was selected.
@@ -183,7 +192,14 @@
 - Search, filters, live result count, clear action and no-results state work together; language filtering activates only when real `data-language` metadata is present.
 - Added filter CSS/JS to the PWA shell and advanced cache to v43; updated the AI-readable guide.
 
-## 2026-12-06 — NetMirror portal shortcut and embed compatibility test\n\n- Added `netmirror.html` with a normal sandboxed iframe attempt for `https://netmirror.gold/`, reload control and direct-site fallback.\n- Added shortcuts in REBEL MOVIES and Explore > Entertainment, registered the page in the sitemap and PWA shell, and advanced cache to v42.\n- Embedded video works only if the third-party provider permits framing and playback; no scraping, stream extraction, DRM bypass or re-hosting was added.\n- Updated the AI-readable website guide.\n\n## 2026-12-06 — Repair stale PWA validation expectations
+## 2026-12-06 — NetMirror portal shortcut and embed compatibility test
+
+- Added `netmirror.html` with a normal sandboxed iframe attempt for `https://netmirror.gold/`, reload control and direct-site fallback.
+- Added shortcuts in REBEL MOVIES and Explore > Entertainment, registered the page in the sitemap and PWA shell, and advanced cache to v42.
+- Embedded video works only if the third-party provider permits framing and playback; no scraping, stream extraction, DRM bypass or re-hosting was added.
+- Updated the AI-readable website guide.
+
+## 2026-12-06 — Repair stale PWA validation expectations
 
 - Updated the site validator to check the active V41 service-worker cache and current theme-layout v3 assets instead of an obsolete V36 cache identifier.
 - Kept the Goldmines asset checks focused on the current `goldmines.css?v=4` and `goldmines.js?v=9` entries already present in the PWA shell.
@@ -351,7 +367,15 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Removed Mersal promo ID from the movie catalogue because it resolves to a short promotional clip, not the complete film.
 - Kept one-tap poster/title playback in the embedded YouTube player.
 - Updated `REBEL-CINEMA-GOLDMINES.md` with sources and verification rules.
-\n\n## 2026-12-06 — REBEL MUSIC Mini Browser\n\n- Added an in-page REBEL MINI BROWSER panel targeting the official YouTube Music website, with back/forward history, reload, home, search and an official-site fallback link.\n- Navigation is restricted to HTTPS YouTube/YouTube Music hosts. Added responsive browser styling and PWA shell assets; third-party content is not cached.\n- **Compatibility note:** YouTube may block its full website from being embedded through browser security headers or app policies. The OPEN link is provided as a compliant fallback; no restriction is bypassed.\n- **Status:** Source committed to a clean branch from current main. CI, Android iframe compatibility testing and deployment remain pending.\n
+
+
+## 2026-12-06 — REBEL MUSIC Mini Browser
+
+- Added an in-page REBEL MINI BROWSER panel targeting the official YouTube Music website, with back/forward history, reload, home, search and an official-site fallback link.
+- Navigation is restricted to HTTPS YouTube/YouTube Music hosts. Added responsive browser styling and PWA shell assets; third-party content is not cached.
+- **Compatibility note:** YouTube may block its full website from being embedded through browser security headers or app policies. The OPEN link is provided as a compliant fallback; no restriction is bypassed.
+- **Status:** Source committed to a clean branch from current main. CI, Android iframe compatibility testing and deployment remain pending.
+
 
 ## 2026-12-06 — Full website theme layout profiles (development branch)
 
@@ -570,7 +594,15 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added TV Home to the main navigation and homepage quick strip, included its assets in the PWA shell and advanced the cache key to `rebel-official-v63-rebel-tv-home`.
 - Scope excludes Web Series content changes; the existing Web Series work remains paused.
 - **Status:** development branch only. Automated validation and physical Android TV / Google TV remote testing are pending; no merge or deployment is claimed.
-\n\n## 2026-12-07 — REBEL TV Player Controls (development)\n- Added TV-only remote-control overlays to the standalone REBEL Media Player and REBEL Movies native video player.\n- Remote mode offers play/pause, ±10-second seek, volume down/up, mute, fullscreen and return to native controls.\n- Controls activate explicitly; non-TV browser/player behavior is unchanged. Escape/Back exits remote-control mode before the page-level Back handler can close the player.\n- Added high-visibility focus styling and PWA precache entries.\n- **Status:** development branch; automated checks pending and physical TV hardware testing required.\n
+
+
+## 2026-12-07 — REBEL TV Player Controls (development)
+- Added TV-only remote-control overlays to the standalone REBEL Media Player and REBEL Movies native video player.
+- Remote mode offers play/pause, ±10-second seek, volume down/up, mute, fullscreen and return to native controls.
+- Controls activate explicitly; non-TV browser/player behavior is unchanged. Escape/Back exits remote-control mode before the page-level Back handler can close the player.
+- Added high-visibility focus styling and PWA precache entries.
+- **Status:** development branch; automated checks pending and physical TV hardware testing required.
+
 - PWA cache advanced to `rebel-official-v64-tv-player-controls` so updated TV player assets are picked up by installed site users.
 
 
