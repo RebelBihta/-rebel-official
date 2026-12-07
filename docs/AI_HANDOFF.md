@@ -457,3 +457,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Android TV now exposes a dedicated BROWSER launcher on the dashboard and in the MENU shortcut list.
 - Remote-friendly URL dialog accepts a domain or full HTTPS URL, normalizes bare domains to HTTPS, validates the host and opens in the embedded WebView. Reload is available from the dialog.
 - Existing Back behavior traverses WebView history then returns to TV Home. Real remote testing remains pending; do not claim vendor-wide compatibility before testing.
+
+
+## 2026-12-07 — Movie Box provider shortcut: Zoryva (development)
+- Added `https://zoryva.me/` as a fifth provider card in the existing Movie Box shelf on `movies.html`.
+- Selecting ZORYVA routes through `rebel-browser.html?url=...`, opening the destination in the website's REBEL inbuilt browser rather than a separate tab.
+- Preserved all four existing Movie Box provider links and the existing redirect/browser flow. Updated the script cache version to v2.
+- This is a navigation shortcut only; Zoryva controls its own content, playback, availability, login, ads and embedding restrictions. No scraping, proxying or access-control bypass was added.
+- **Status:** source change on a development branch; automated validation, PR review, merge and live deployment remain pending.
