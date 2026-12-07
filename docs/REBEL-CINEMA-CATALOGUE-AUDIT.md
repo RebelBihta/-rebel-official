@@ -214,3 +214,11 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - The episode selector changes the embedded player source and keeps an official watch-page fallback. Playback is still subject to YouTube's embed setting, ads and regional availability.
 - Other catalogue records remain official-source discovery links until their exact full-episode uploads and embed availability can be verified. No arbitrary stream extraction, mirrors or embed restriction bypass.
 - Source channel: MX Player by Prime Video, https://www.youtube.com/@MXbyPrimeVideo. Video references: https://www.youtube.com/watch?v=YF1sodshzpk ; https://www.youtube.com/watch?v=Oki_-U1Ucv4 ; https://www.youtube.com/watch?v=V3EPRxljdx0 ; https://www.youtube.com/watch?v=OYzakWDTOM4 ; https://www.youtube.com/watch?v=8Wub9Sg4h6E.
+
+
+## 2026-12-07 — Battleground Season 2 Episode 12 verified
+
+- Added the official MX Player by Prime Video full upload for Battleground Season 2 Episode 12 to the in-page episode selector (video ID `cDc2FIBpGag`).
+- The official channel upload is titled “Nikki vs Fukra Massive Fight | Battleground Season 2 Full Episode 12” and is described as streaming free on Amazon MX Player.
+- Battleground Season 2 now has six individually verified in-page episode choices: 1, 2, 9, 10, 11 and 12. Episodes 3–8 remain unverified and are not presented as playable.
+- Source: https://www.youtube.com/watch?v=cDc2FIBpGag (MX Player by Prime Video, published 19 May 2026).
