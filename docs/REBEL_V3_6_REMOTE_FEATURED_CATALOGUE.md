@@ -41,7 +41,7 @@ Create one remote-managed featured poster and official-trailer discovery source 
 
 - [x] Site-quality validator checks feed schema, HTTPS poster URLs, allowed destinations, trailer queries and PWA cache entries (PR run 47799547683; main run 47799753197).
 - [x] Android release build passes for phone and TV package (PR run 47799547736; main run 47799753219).
-- [x] Main-branch release workflow published immutable `app-v3.6.0` asset (751,325 bytes; SHA-256 `${digest}`).
+- [x] Main-branch release workflow published immutable `app-v3.6.0` asset (751,325 bytes; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`).
 - [x] Main-branch Pages deployment run 47799752703 passed.
 - [ ] Test remote feed refresh, invalid-feed rejection, cached/offline fallback and updated poster cards on Android phone and Android TV.
 - [ ] Test Trailer Studio query prefill, categories, search, image fallback and inbuilt browser routing.
