@@ -1,3 +1,12 @@
+## REBEL dual update notification system — implementation branch (2026-12-07)
+
+- Branch: `feature/rebel-dual-update-notifier-v1`.
+- Canonical Android updater metadata is `app-update.json`, synchronized to published v3.6.1 / versionCode 19 and the immutable app-v3.6.1 APK URL. Install mode remains `fresh-install` because the published APK uses a one-release key.
+- Website browser popup added in `rebel-update.js`, loaded by shared `app.js`; it reads the same manifest, routes to `download.html#android-mobile`, remembers dismissal per version and suppresses itself for the native REBEL Android WebView user agent.
+- Native `MainActivity` updater already existed and is retained: it compares manifest versionCode, checks on create/resume with a six-hour throttle, and uses Android Download Manager. Do not duplicate or replace it.
+- PWA cache bumped to v70 and notice script precached; updater manifest remains no-store.
+- New technical guide: `docs/REBEL_UPDATE_SYSTEM.md`. Site validator covers manifest and popup wiring.
+- Status: implementation branch only; PR, CI, Pages deploy and physical device/browser checks pending. No APK rebuild is required for the web-only popup change.
 ## REBEL v3.6.0 remote featured catalogue — published (2026-12-07)
 
 - Branch: `feature/rebel-v3.6-remote-featured-catalogue`; Android versionCode 18 / versionName 3.6.0.
