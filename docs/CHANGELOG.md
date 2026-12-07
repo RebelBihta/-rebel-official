@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL CONNECT backend bootstrap (development)
+
+- Added Firebase ID-token verification Edge Function and short-lived Supabase Realtime JWT issuance.
+- Added one-time invite creation/redemption, temporary participant/session metadata, cleanup, active-invite cap and private Broadcast RLS policies; no message table or chat history.
+- Added Firebase Phone Auth browser flow, in-memory auth persistence, private invite UI and Realtime token refresh.
+- Added provider setup guide and clarified privacy notice for five-minute invite hashes and twelve-hour session metadata.
+- Not yet live: Firebase/Supabase projects and secrets are not configured; message transport, WebRTC voice/video, TURN and device testing remain pending.
+
 ## 2026-12-07 — REBEL CONNECT foundation (development)
 
 - Added responsive dark cinematic messenger interface, privacy model and implementation/security plan.
