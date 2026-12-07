@@ -315,3 +315,22 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Official channel: https://www.youtube.com/@TheViralFever
 - Individual official uploads: https://www.youtube.com/watch?v=nnlulsmothE ; https://www.youtube.com/watch?v=jVRfc6x7Ayg ; https://www.youtube.com/watch?v=FRTxyqgk1QY ; https://www.youtube.com/watch?v=zjwVB_hXV3A ; https://www.youtube.com/watch?v=UoWUq5dhTgo.
 - YouTube playback remains subject to embedding restrictions, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
+
+
+## 2026-12-07 — Very Parivarik Season 2 complete official in-page player
+
+- Added all ten official full episodes of **Very Parivarik Season 2** to the in-page player:
+  - EP1 — The Shoot — `tWUNkqapKmk`
+  - EP2 — Flight: The Udaan — `LX4TM0EhWMw`
+  - EP3 — Tension: The Tanaav — `8vSfbRZyEVk`
+  - EP4 — Twerk: The Thumka — `BuFR-tbtaQ4`
+  - EP5 — Payment: The Paisa — `-UFaqYejd5c`
+  - EP6 — Village: The Gaon (Part 1) — `AiuLmDXHK80`
+  - EP7 — Village: The Gaon (Part 2) — `pkQNJxAkYt4`
+  - EP8 — Village: The Gaon (Part 3) — `Qf1OyJQr3lk`
+  - EP9 — Kidding: The Mazaak — `-2LFF_ybwKQ`
+  - EP10 — Present: The Vartmaan — `uIYPTsB6g8E`
+- All ten uploads are attributed to The Viral Fever's verified official YouTube channel. Season 2 is marked complete; the catalogue does not claim Season 3 exists.
+- Official channel: https://www.youtube.com/@TheViralFever
+- Individual official uploads: https://www.youtube.com/watch?v=tWUNkqapKmk ; https://www.youtube.com/watch?v=LX4TM0EhWMw ; https://www.youtube.com/watch?v=8vSfbRZyEVk ; https://www.youtube.com/watch?v=BuFR-tbtaQ4 ; https://www.youtube.com/watch?v=-UFaqYejd5c ; https://www.youtube.com/watch?v=AiuLmDXHK80 ; https://www.youtube.com/watch?v=pkQNJxAkYt4 ; https://www.youtube.com/watch?v=Qf1OyJQr3lk ; https://www.youtube.com/watch?v=-2LFF_ybwKQ ; https://www.youtube.com/watch?v=uIYPTsB6g8E.
+- Episode titles and order cross-checked against the official TVF uploads and season episode guide. Playback remains subject to YouTube embedding restrictions, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
