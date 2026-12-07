@@ -164,3 +164,11 @@ This repository change can prepare source, schema and tests. It cannot create or
 - Durable Objects limits: https://developers.cloudflare.com/durable-objects/platform/limits/
 - R2 pricing: https://developers.cloudflare.com/r2/pricing/
 - WebAuthn Level 3: https://www.w3.org/TR/webauthn-3/
+
+
+## E2EE implementation decision — 2026-12-07
+- Recorded a library evaluation in `docs/REBEL_CONNECT_E2EE_EVALUATION.md`.
+- Official Signal `libsignal` is the reference candidate but its own repository says use outside Signal is unsupported; the Node package is not a drop-in browser/WebView dependency.
+- Legacy JS Signal libraries are not selected.
+- OpenE2EE Signal Protocol SDK is a browser/Expo-capable prototype candidate only. It is not affiliated or wire-compatible with Signal Messenger. Its own browser threat model states same-origin JavaScript/XSS can access or invoke browser-stored keys; browser storage is not Android Keystore.
+- No E2EE library has been adopted and no persistent messages are enabled. The next step is a pinned, isolated two-browser prototype plus real Android WebView testing, storage/recovery threat-model review, and independent security review.
