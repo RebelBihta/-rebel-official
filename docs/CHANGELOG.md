@@ -1,11 +1,11 @@
-## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (implementation branch)
+## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (merged)
 
 - Fixes shared asset paths in `app.js` to resolve from the GitHub Pages repository root on nested pages.
 - Bumps the PWA shell cache to `rebel-official-v77-mobile-loading` so the updated shared loader is fetched by installed PWAs.
 - Prevents duplicate Theme Studio CSS/JS loading by checking for explicit page includes after document parsing; fallback assets use current CSS v9 / JS v10.
 - Removes the homepage's duplicate stale Browser bridge v1 include; shared Browser bridge v2 remains authoritative.
 - Updates site validation to guard the shared asset paths, current versions and duplicate-load prevention.
-- Status: implementation branch; CI, merge and Pages deployment pending. No native Android or REBEL CONNECT source changes.
+- PR #170 merged at `6c79d8e3448691dce8ec0cee1ab754a16c6e5acd`; Site Quality run 47874032065 passed. Pages deployment and physical device/browser verification are not independently confirmed. No native Android or REBEL CONNECT source changes.
 
 ## 2026-12-07 — REBEL V11 homepage and global in-site browser (merged + deployed)
 
