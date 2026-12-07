@@ -1,6 +1,6 @@
 # Build and Release Guide
 
-Last inspected: 2026-12-07. Current transition target: Android v3.6.2 / versionCode 20.
+Last inspected: 2026-12-07. Current source candidate: Android v3.7.0 / versionCode 21; public update manifest remains on the last verified release until a signed APK is published.
 
 ## Website
 
@@ -74,3 +74,12 @@ Do not overwrite the historical ZIP files or existing APK release assets. Keep n
 - Only a build signed with the verified permanent production certificate may be published as a production APK.
 - Existing release tags and assets are never overwritten.
 - Keep v3.6.2 `app-update.json` at `installMode: fresh-install` because v3.6.1 has a different certificate. For v3.6.3 and later, use `in-place` only if the same permanent keystore remains configured and the installed baseline is v3.6.2 or newer.
+
+
+## Android v3.7.0 — premium native UI and live home content
+
+- Native mobile poster cards receive larger artwork and improved proportions while preserving all seven themes and existing navigation.
+- Android phone and TV load `content/live-tiles.json` over HTTPS. The loader validates the feed schema, tile text, safe local destination allow-list and HTTPS-only optional artwork, then caches the last valid feed in app preferences.
+- Featured poster metadata continues to use `content/featured-posters.json`. Both feeds can be changed without a new APK. The app fetches them when the home dashboard is created; this is refresh-based, not push/instant delivery.
+- Bump source version to 3.7.0 / versionCode 21. Keep `app-update.json` unchanged until the signed release asset exists and the signing certificate has been verified.
+- Build CI does not generate replacement signing keys. If permanent signing secrets are unavailable, only a debug test artifact may be produced; do not call it a production update.
