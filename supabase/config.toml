@@ -1,0 +1,4 @@
+project_id = "rebel-connect"
+
+[functions.connect-auth]
+verify_jwt = false
