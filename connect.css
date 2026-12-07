@@ -9,3 +9,90 @@
 
 /* Session-only unread indicator */
 .unread-badge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:20px;background:#e3263a;color:#fff;font-size:9px;font-weight:900;line-height:1;flex:none}.unread-badge[hidden]{display:none}
+
+
+/* REBEL CONNECT — WhatsApp-inspired workspace refresh */
+:root{--chat-bg:#090d12;--chat-panel:#111923;--chat-line:#26313d;--chat-green:#21c879}
+html,body{min-height:100%;height:100%;overflow:hidden}
+body{background:#080c11;color:#f3f6fa}
+.topbar{height:62px;padding:0 clamp(14px,3vw,42px);background:#0d131b;border-bottom:1px solid #26313d;z-index:20}
+.topbar-actions{display:flex;align-items:center;gap:12px}
+.secure-label{font-size:9px;letter-spacing:.12em;color:#9ba9b8;display:flex;align-items:center;gap:7px}
+.secure-label i{width:7px;height:7px;border-radius:50%;background:#24d486;box-shadow:0 0 10px #24d486}
+.account-toggle{border:1px solid #354453;border-radius:9px;background:#17212c;color:#e8edf3;padding:9px 12px;font-size:9px;font-weight:800;letter-spacing:.08em}
+.connect-shell{height:calc(100svh - 62px);max-width:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hero,footer{display:none!important}
+.workspace{flex:1;min-height:0;height:100%;display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);border:0;border-radius:0;box-shadow:none;background:#0d131b;overflow:hidden}
+.sidebar{padding:18px 14px;background:#101923;border-right:1px solid #293744;min-height:0}
+.sidebar-head{margin-bottom:13px}.sidebar h2{font-size:23px;letter-spacing:-.04em;margin:5px 0 0}
+.setup-tag{font-size:8px;padding:6px 8px;border:1px solid #354453;border-radius:30px;letter-spacing:.08em}
+.search-wrap{background:#1a2632;border:1px solid #2b3a48;border-radius:10px}
+.add-contact-form{grid-template-columns:1fr 1.2fr auto;gap:6px;margin:10px 0}
+.add-contact-form input{padding:10px 8px;font-size:9px}
+.add-contact-form button{padding:8px 11px}
+.contact-list{gap:4px;margin-top:8px}
+.contact-item{padding:12px 9px;border-radius:10px;background:transparent;border-bottom:1px solid #202d38}
+.contact-item:hover,.contact-item:focus-visible{background:#1a2833;border-color:#354b5d}
+.contact-item .avatar{width:42px;height:42px;flex:none;background:linear-gradient(145deg,#e52e46,#75172c)}
+.contact-info b{font-size:12px}.contact-info small{font-size:9px;letter-spacing:0;color:#9aa8b6}
+.unread-badge{background:#21c879;color:#06150e}
+.conversation{background:#0b1118;min-height:0}
+.conversation-head{height:68px;flex:none;padding:0 20px;background:#121c26;border-bottom:1px solid #2a3743}
+.conversation-title strong{font-size:13px}.conversation-title span{font-size:10px}
+.call-actions button{width:38px;height:38px;border-radius:50%;background:#1c2a36;border-color:#354654;color:#e4edf4}
+.call-actions button:hover,.account-toggle:hover{background:#263947}
+.conversation-body{min-height:0;justify-content:flex-end;overflow:auto;padding:20px clamp(12px,4vw,54px);background-color:#0b1118;background-image:radial-gradient(#25323e 0.7px,transparent .7px);background-size:20px 20px}
+.welcome-card{background:#14212b;border:1px solid #293c49;border-radius:18px;padding:28px 24px;margin:auto;box-shadow:0 18px 50px #0004}
+.welcome-card p{font-size:12px}.welcome-card h2{font-size:clamp(24px,3vw,38px)}
+.setup-notice{max-width:720px;background:#2a2118;border-color:#5b4934}
+.setup-notice p{font-size:10px}
+.chat-messages{max-width:900px;max-height:none;flex:0 1 auto;overflow:visible;gap:8px;padding:8px 0}
+.message-bubble{position:relative;max-width:min(78%,620px);padding:10px 12px 7px;border-radius:12px;font-size:12px;box-shadow:0 2px 5px #0003}
+.message-bubble.outgoing{background:#164d3c;color:#e8fff4;border-bottom-right-radius:3px}
+.message-bubble.incoming{background:#1a2834;color:#f1f5f8;border-bottom-left-radius:3px}
+.message-time{display:block;text-align:right;margin-top:5px;font-size:8px;color:#a9c5b8;opacity:.9}
+.message-tools{display:flex;justify-content:flex-end;gap:5px;margin-top:5px;opacity:.65}
+.message-tools button{border:0;background:transparent;color:#c8d7df;font-size:9px;padding:2px 4px}
+.composer-wrap{position:relative;flex:none;background:#121c26;border-top:1px solid #2a3743}
+.composer{padding:12px clamp(10px,2vw,24px);border:0;background:transparent;gap:9px;max-width:1000px;margin:auto}
+.composer input{min-height:44px;background:#1c2a36;border:1px solid #354654;border-radius:24px;padding:0 17px;color:#fff;font-size:12px}
+.composer .send,.emoji-toggle{width:42px;height:42px;border:0;border-radius:50%;background:#e52e46;color:white;font-size:17px}
+.emoji-toggle{background:#1c2a36;border:1px solid #354654;color:#f2c66d}
+.reply-preview{max-width:1000px;margin:9px auto 0;padding:8px 14px;border-left:3px solid #e52e46;background:#1b2a35;border-radius:7px;display:flex;align-items:center;justify-content:space-between;color:#cbd7df;font-size:10px}
+.reply-preview[hidden],.emoji-panel[hidden]{display:none}
+.reply-preview button{border:0;background:transparent;color:#fff;font-size:18px}
+.emoji-panel{position:absolute;bottom:66px;left:clamp(10px,2vw,24px);z-index:10;display:grid;grid-template-columns:repeat(5,38px);gap:4px;padding:9px;background:#1a2732;border:1px solid #3b4b58;border-radius:12px;box-shadow:0 14px 40px #0009}
+.emoji-panel button{border:0;border-radius:7px;background:#253542;padding:7px;font-size:18px}
+.account-panel{position:fixed;z-index:30;top:70px;right:12px;bottom:12px;width:min(360px,calc(100vw - 24px));overflow:auto;border:1px solid #344552;border-radius:16px;background:#101923;box-shadow:0 24px 80px #000b;display:none}
+.account-panel.open{display:block}
+.account-panel h2{margin-bottom:10px}
+.account-panel .primary{font-size:10px}
+.account-panel .account-note{border-color:#2b3a46}
+.account-panel .invite-input{background:#1a2632}
+.account-panel .secondary{background:#1b2934;border-color:#394b59}
+.back-button{display:none}
+.media-stage{max-width:760px;background:#05090d;border-color:#354552}
+.incoming-overlay{z-index:60}
+@media(max-width:760px){
+ html,body{overflow:hidden}
+ .topbar{height:56px;padding:0 11px}.brand{gap:8px;font-size:12px}.brand-mark{width:34px;height:34px}.brand small{font-size:7px}
+ .secure-label{display:none}.account-toggle{padding:8px 9px;font-size:8px}.home-link{padding:8px 10px;font-size:8px}
+ .connect-shell{height:calc(100svh - 56px)}
+ .workspace{display:grid;grid-template-columns:1fr;position:relative}
+ .sidebar{grid-column:1;grid-row:1;min-height:0;height:100%;border:0;padding:14px 11px}
+ .contact-list{max-height:none;overflow:auto}
+ .conversation{display:none;grid-column:1;grid-row:1;height:100%;min-height:0}
+ .workspace.chat-open .sidebar{display:none}
+ .workspace.chat-open .conversation{display:flex}
+ .conversation-head{height:62px;padding:0 10px;gap:8px}
+ .back-button{display:block;padding:7px 9px}
+ .conversation-body{padding:12px 10px}
+ .chat-messages{width:100%;gap:7px}
+ .message-bubble{max-width:88%;font-size:12px}
+ .composer{padding:9px 10px}
+ .composer input{min-height:42px}
+ .account-panel{top:62px;bottom:8px;right:8px}
+ .add-contact-form{grid-template-columns:1fr 1.2fr auto}
+}
+@media(min-width:761px){.workspace.chat-open .conversation{display:flex}}
+@media(prefers-reduced-motion:no-preference){.contact-item,.call-actions button,.account-toggle{transition:background .16s ease,border-color .16s ease}.message-bubble{animation:rebelMessageIn .18s ease-out}@keyframes rebelMessageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
