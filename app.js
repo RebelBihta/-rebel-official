@@ -15,7 +15,7 @@
     var deviceCss = D.createElement('link');
     deviceCss.id = 'rebel-device-styles';
     deviceCss.rel = 'stylesheet';
-    deviceCss.href = '/-rebel-official/device-optimization.css?v=1';
+    deviceCss.href = '/-rebel-official/device-optimization.css?v=2';
     D.head.appendChild(deviceCss);
   }
   if (!hasAsset('script[src*="device-optimization.js"]')) {
