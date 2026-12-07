@@ -81,3 +81,6 @@ These V4 additions are on `release/big-update-v4` / PR #86 and are not yet deplo
 - `supabase/migrations/202612070001_rebel_connect_ephemeral.sql` stores only invite hashes and two-party session metadata; invites expire in 5 minutes and sessions in 12 hours. No messages table or persistent chat body is used.
 - Private Realtime Broadcast policies authorize only the two Firebase UIDs in the active session. The browser refreshes the scoped Realtime JWT in memory.
 - Setup: `docs/REBEL_CONNECT_SETUP.md`. Current implementation stops at OTP/invite/private-session bootstrap; peer message transport, WebRTC calls and TURN remain pending.
+
+- The client uses a WebRTC DataChannel for temporary chat text and WebRTC audio/video transceivers for 1:1 calls. DTLS/DTLS-SRTP protect peer traffic; a short fingerprint safety code must be compared out-of-band by both users before controls unlock. No chat content is persisted.
+- The Edge Function can mint short-lived coturn REST credentials when TURN secrets are configured. STUN-only fallback is best-effort.
