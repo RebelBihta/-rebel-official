@@ -1,6 +1,13 @@
+## REBEL V12 shared asset loading notes (implementation branch)
+
+- Shared assets injected by `app.js` use absolute GitHub Pages project paths (for example `/-rebel-official/device-optimization.js`) so nested pages do not resolve them relative to their own folders.
+- Theme Studio fallback loading runs after document parsing and first checks for page-authored CSS/JS includes. This prevents a second instance from being injected on pages such as the homepage that already load Theme Studio directly.
+- Homepage no longer loads a second stale Browser bridge script; `app.js` loads the current shared v2 bridge.
+- These changes are a targeted loading correctness cleanup, not a claim that all pages have completed visual or device-level performance QA.
+
 # Website Guide — THE REBEL OFFICIAL
 
-Last repository inspection: 2026-12-06.
+Last repository inspection: 2026-12-07.
 
 ## Production identity
 
