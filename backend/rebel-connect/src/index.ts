@@ -64,15 +64,31 @@ const takeChallenge = async (env: Env, id: string) => {
   return await response.json() as Record<string, unknown>;
 };
 const getIp = (request: Request) => request.headers.get("CF-Connecting-IP") || "unknown";
-const createSession = async (env: Env, userId: string) => {
+const createSession = async (env: Env, userId: string, credentialId?: string, request?: Request) => {
   const token = b64url(randomBytes(32));
   const now = Math.floor(Date.now() / 1000);
   const expires = now + 60 * 60 * 24 * 30;
   const sessionId = crypto.randomUUID();
+  const ua = request?.headers.get("User-Agent") || "";
+  const platform = /Android/i.test(ua) ? "android" : "web";
+  const label = credentialId
+    ? (/Android/i.test(ua) ? "Android device" : /iPhone|iPad/i.test(ua) ? "Apple device" : /Windows/i.test(ua) ? "Windows device" : /Macintosh/i.test(ua) ? "Mac device" : "Web device")
+    : "Recovery session";
+  let device = credentialId
+    ? await env.DB.prepare("SELECT id FROM devices WHERE user_id=? AND credential_id=? AND revoked_at IS NULL LIMIT 1").bind(userId, credentialId).first<{id:string}>()
+    : null;
+  if (!device) {
+    const id = crypto.randomUUID();
+    await env.DB.prepare("INSERT INTO devices (id,user_id,label,platform,credential_id,created_at,last_seen_at) VALUES (?,?,?,?,?,?,?)")
+      .bind(id, userId, label, platform, credentialId || null, now, now).run();
+    device = { id };
+  } else {
+    await env.DB.prepare("UPDATE devices SET last_seen_at=? WHERE id=?").bind(now, device.id).run();
+  }
   await env.DB.prepare(
-    "INSERT INTO sessions (id,user_id,token_hash,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?,?)"
-  ).bind(sessionId, userId, await hash(token), now, expires, now).run();
-  return { token, expiresAt: expires };
+    "INSERT INTO sessions (id,user_id,device_id,token_hash,created_at,expires_at,last_seen_at) VALUES (?,?,?,?,?,?,?)"
+  ).bind(sessionId, userId, device.id, await hash(token), now, expires, now).run();
+  return { token, expiresAt: expires, deviceId: device.id };
 };
 const authenticate = async (request: Request, env: Env) => {
   const header = request.headers.get("Authorization") || "";
@@ -158,11 +174,150 @@ async function handle(request: Request, env: Env): Promise<Response> {
         env.DB.prepare("INSERT INTO passkey_credentials (credential_id,user_id,webauthn_user_id,public_key,sign_count,transports_json,created_at,last_used_at) VALUES (?,?,?,?,?,?,?,?)")
           .bind(credential.id, saved.userId, saved.webauthnUserId, credential.publicKey, credential.counter, JSON.stringify(credential.transports || []), now, now),
       ]);
-      const session = await createSession(env, saved.userId);
+      const session = await createSession(env, saved.userId, credential.id, request);
       return json({ ok: true, user: { id: saved.userId, username: saved.username, displayName: saved.displayName }, ...session }, 201, origin);
     } catch {
       return json({ error: "Could not complete passkey registration. Try a different username or start again." }, 400, origin);
     }
+  }
+
+  if (url.pathname === "/v1/account/passkeys" && request.method === "GET") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const rows = await env.DB.prepare("SELECT credential_id,created_at,last_used_at,transports_json FROM passkey_credentials WHERE user_id=? ORDER BY created_at ASC")
+      .bind(session.user_id).all<Record<string, unknown>>();
+    return json({ passkeys: rows.results.map((row) => ({ id: row.credential_id, createdAt: row.created_at, lastUsedAt: row.last_used_at, transports: JSON.parse(String(row.transports_json || "[]")) })) }, 200, origin);
+  }
+
+  if (url.pathname === "/v1/account/passkeys/register/options" && request.method === "POST") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!(await consumeRate(env, getIp(request), "add-passkey", 8, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
+    const user = await env.DB.prepare("SELECT id,username,display_name FROM users WHERE id=? AND disabled_at IS NULL LIMIT 1").bind(session.user_id).first<Record<string, unknown>>();
+    if (!user) return json({ error: "Account unavailable." }, 404, origin);
+    const stored = await env.DB.prepare("SELECT webauthn_user_id FROM passkey_credentials WHERE user_id=? LIMIT 1").bind(session.user_id).first<{webauthn_user_id:string}>();
+    if (!stored) return json({ error: "Account has no passkey identity." }, 409, origin);
+    const existing = await env.DB.prepare("SELECT credential_id,transports_json FROM passkey_credentials WHERE user_id=?").bind(session.user_id).all<Record<string, unknown>>();
+    const options = await generateRegistrationOptions({
+      rpName: env.RP_NAME || "REBEL CONNECT",
+      rpID: env.RP_ID,
+      userName: String(user.username),
+      userDisplayName: String(user.display_name),
+      userID: fromB64url(stored.webauthn_user_id),
+      attestationType: "none",
+      authenticatorSelection: { residentKey: "required", userVerification: "required" },
+      supportedAlgorithmIDs: [-7, -257],
+      excludeCredentials: existing.results.map((row) => ({
+        id: String(row.credential_id),
+        transports: JSON.parse(String(row.transports_json || "[]")),
+      })),
+    });
+    const challengeId = crypto.randomUUID();
+    await saveChallenge(env, challengeId, {
+      challenge: options.challenge, flow: "add-passkey", userId: String(user.id),
+      username: String(user.username), displayName: String(user.display_name),
+      webauthnUserId: stored.webauthn_user_id, expiresAt: Date.now() + 5 * 60 * 1000,
+    });
+    return json({ challengeId, options }, 200, origin);
+  }
+
+  if (url.pathname === "/v1/account/passkeys/register/verify" && request.method === "POST") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    if (!(await consumeRate(env, getIp(request), "add-passkey-verify", 8, 15 * 60 * 1000))) return json({ error: "Too many attempts." }, 429, origin);
+    const body = await parseBody(request);
+    if (typeof body?.challengeId !== "string" || !/^[0-9a-f-]{36}$/i.test(body.challengeId) || !body.response || typeof body.response !== "object") return json({ error: "Invalid request." }, 400, origin);
+    const saved = await takeChallenge(env, body.challengeId);
+    if (!saved || saved.flow !== "add-passkey" || saved.userId !== session.user_id || typeof saved.challenge !== "string" || typeof saved.webauthnUserId !== "string") return json({ error: "Challenge expired or already used." }, 410, origin);
+    try {
+      const verification = await verifyRegistrationResponse({
+        response: body.response as never,
+        expectedChallenge: saved.challenge,
+        expectedOrigin: env.SITE_ORIGIN,
+        expectedRPID: env.RP_ID,
+        requireUserVerification: true,
+      });
+      if (!verification.verified || !verification.registrationInfo) return json({ error: "Passkey verification failed." }, 400, origin);
+      const credential = verification.registrationInfo.credential;
+      const now = Math.floor(Date.now() / 1000);
+      await env.DB.prepare("INSERT INTO passkey_credentials (credential_id,user_id,webauthn_user_id,public_key,sign_count,transports_json,created_at,last_used_at) VALUES (?,?,?,?,?,?,?,?)")
+        .bind(credential.id, session.user_id, saved.webauthnUserId, credential.publicKey, credential.counter, JSON.stringify(credential.transports || []), now, now).run();
+      const ua = request.headers.get("User-Agent") || "";
+      const platform = /Android/i.test(ua) ? "android" : "web";
+      const label = /Android/i.test(ua) ? "Android device" : /iPhone|iPad/i.test(ua) ? "Apple device" : /Windows/i.test(ua) ? "Windows device" : /Macintosh/i.test(ua) ? "Mac device" : "Web device";
+      await env.DB.prepare("INSERT INTO devices (id,user_id,label,platform,credential_id,created_at,last_seen_at) VALUES (?,?,?,?,?,?,?)")
+        .bind(crypto.randomUUID(), session.user_id, label, platform, credential.id, now, now).run();
+      return json({ ok: true, passkey: { id: credential.id, createdAt: now } }, 201, origin);
+    } catch {
+      return json({ error: "Could not add this passkey. Try again." }, 400, origin);
+    }
+  }
+
+  if (url.pathname.startsWith("/v1/account/passkeys/") && request.method === "DELETE") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const credentialId = decodeURIComponent(url.pathname.slice("/v1/account/passkeys/".length));
+    if (!credentialId || credentialId.length > 2048) return json({ error: "Invalid passkey id." }, 400, origin);
+    const row = await env.DB.prepare("SELECT credential_id FROM passkey_credentials WHERE credential_id=? AND user_id=?")
+      .bind(credentialId, session.user_id).first();
+    if (!row) return json({ error: "Passkey not found." }, 404, origin);
+    const count = await env.DB.prepare("SELECT count(*) AS count FROM passkey_credentials WHERE user_id=?").bind(session.user_id).first<{count:number}>();
+    if (Number(count?.count || 0) <= 1) return json({ error: "Add another passkey before removing the last one." }, 409, origin);
+    await env.DB.prepare("DELETE FROM passkey_credentials WHERE credential_id=? AND user_id=?").bind(credentialId, session.user_id).run();
+    return json({ ok: true }, 200, origin);
+  }
+
+  if (url.pathname === "/v1/account/recovery-codes" && request.method === "POST") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const now = Math.floor(Date.now() / 1000);
+    const codes = Array.from({ length: 10 }, () => b64url(randomBytes(16)));
+    const statements = [
+      env.DB.prepare("DELETE FROM recovery_codes WHERE user_id=?").bind(session.user_id),
+      ...codes.map((code) => env.DB.prepare("INSERT INTO recovery_codes (id,user_id,code_hash,created_at) VALUES (?,?,?,?)")
+        .bind(crypto.randomUUID(), session.user_id, hash(code), now)),
+    ];
+    await env.DB.batch(statements);
+    return json({ ok: true, codes, warning: "These codes are shown once. Store them offline. Generating new codes invalidates all previous codes." }, 201, origin);
+  }
+
+  if (url.pathname === "/v1/auth/recovery/verify" && request.method === "POST") {
+    if (!(await consumeRate(env, getIp(request), "recovery", 6, 15 * 60 * 1000))) return json({ error: "Too many attempts. Try again later." }, 429, origin);
+    const body = await parseBody(request);
+    const username = typeof body?.username === "string" ? body.username.trim().toLowerCase() : "";
+    const code = typeof body?.code === "string" ? body.code.trim() : "";
+    if (!/^[a-z0-9_]{3,24}$/.test(username) || !/^[A-Za-z0-9_-]{20,30}$/.test(code)) return json({ error: "Invalid username or recovery code." }, 400, origin);
+    const now = Math.floor(Date.now() / 1000);
+    const consumed = await env.DB.prepare(
+      "UPDATE recovery_codes SET used_at=? WHERE id=(SELECT rc.id FROM recovery_codes rc JOIN users u ON u.id=rc.user_id WHERE u.username=? COLLATE NOCASE AND u.disabled_at IS NULL AND rc.code_hash=? AND rc.used_at IS NULL LIMIT 1) AND used_at IS NULL RETURNING user_id"
+    ).bind(now, username, await hash(code)).first<{user_id:string}>();
+    if (!consumed?.user_id) return json({ error: "Invalid username or recovery code." }, 401, origin);
+    const session = await createSession(env, consumed.user_id, undefined, request);
+    return json({ ok: true, ...session }, 200, origin);
+  }
+
+  if (url.pathname === "/v1/devices" && request.method === "GET") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const rows = await env.DB.prepare(
+      "SELECT d.id,d.label,d.platform,d.created_at,d.last_seen_at,s.id AS session_id,s.expires_at FROM devices d LEFT JOIN sessions s ON s.device_id=d.id AND s.revoked_at IS NULL AND s.expires_at>? WHERE d.user_id=? AND d.revoked_at IS NULL ORDER BY d.last_seen_at DESC"
+    ).bind(Math.floor(Date.now() / 1000), session.user_id).all<Record<string, unknown>>();
+    return json({ devices: rows.results.map((row) => ({ id: row.id, label: row.label, platform: row.platform, createdAt: row.created_at, lastSeenAt: row.last_seen_at, activeSession: Boolean(row.session_id), current: row.id === session.device_id })) }, 200, origin);
+  }
+
+  if (url.pathname.startsWith("/v1/devices/") && request.method === "DELETE") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const deviceId = url.pathname.slice("/v1/devices/".length);
+    if (!/^[0-9a-f-]{36}$/i.test(deviceId)) return json({ error: "Invalid device id." }, 400, origin);
+    const now = Math.floor(Date.now() / 1000);
+    const device = await env.DB.prepare("SELECT id FROM devices WHERE id=? AND user_id=? AND revoked_at IS NULL").bind(deviceId, session.user_id).first();
+    if (!device) return json({ error: "Device not found." }, 404, origin);
+    await env.DB.batch([
+      env.DB.prepare("UPDATE devices SET revoked_at=? WHERE id=? AND user_id=?").bind(now, deviceId, session.user_id),
+      env.DB.prepare("UPDATE sessions SET revoked_at=? WHERE device_id=? AND user_id=? AND revoked_at IS NULL").bind(now, deviceId, session.user_id),
+    ]);
+    return json({ ok: true, currentDevice: deviceId === session.device_id }, 200, origin);
   }
 
   if (url.pathname === "/v1/auth/passkey/login/options" && request.method === "POST") {
@@ -205,11 +360,30 @@ async function handle(request: Request, env: Env): Promise<Response> {
       const now = Math.floor(Date.now() / 1000);
       await env.DB.prepare("UPDATE passkey_credentials SET sign_count=?,last_used_at=? WHERE credential_id=?")
         .bind(verification.authenticationInfo.newCounter, now, credentialId).run();
-      const session = await createSession(env, String(record.user_id));
+      const session = await createSession(env, String(record.user_id), credentialId, request);
       return json({ ok: true, user: { id: record.user_id, username: record.username, displayName: record.display_name }, ...session }, 200, origin);
     } catch {
       return json({ error: "Passkey verification failed." }, 401, origin);
     }
+  }
+
+  if (url.pathname === "/v1/sessions" && request.method === "GET") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const rows = await env.DB.prepare("SELECT s.id,s.created_at,s.last_seen_at,s.expires_at,s.device_id,d.label,d.platform FROM sessions s LEFT JOIN devices d ON d.id=s.device_id WHERE s.user_id=? AND s.revoked_at IS NULL AND s.expires_at>? ORDER BY s.last_seen_at DESC")
+      .bind(session.user_id, Math.floor(Date.now() / 1000)).all<Record<string, unknown>>();
+    return json({ sessions: rows.results.map((row) => ({ id: row.id, createdAt: row.created_at, lastSeenAt: row.last_seen_at, expiresAt: row.expires_at, deviceId: row.device_id, deviceLabel: row.label, platform: row.platform, current: row.id === session.session_id })) }, 200, origin);
+  }
+
+  if (url.pathname === "/v1/sessions/" && request.method === "DELETE") {
+    const session = await authenticate(request, env);
+    if (!session) return json({ error: "Authentication required." }, 401, origin);
+    const targetId = url.pathname.slice("/v1/sessions/".length);
+    if (!/^[0-9a-f-]{36}$/i.test(targetId)) return json({ error: "Invalid session id." }, 400, origin);
+    const result = await env.DB.prepare("UPDATE sessions SET revoked_at=? WHERE id=? AND user_id=? AND revoked_at IS NULL")
+      .bind(Math.floor(Date.now() / 1000), targetId, session.user_id).run();
+    if (!result.meta.changes) return json({ error: "Session not found." }, 404, origin);
+    return json({ ok: true, currentSession: targetId === session.session_id }, 200, origin);
   }
 
   if (url.pathname === "/v1/me" && request.method === "GET") {
