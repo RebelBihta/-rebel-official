@@ -186,3 +186,12 @@ Scope note: the ZIP is a deployment/source snapshot, not a complete Git clone; i
 - Permanent signing secrets were not available in the V11 build. The release uses a one-run signing key and requires uninstalling an older app before installation. Future in-place updates require the same permanent keystore on every release.
 - Physical Android phone and Android TV/Google TV remote testing: NOT RUN. Automated CI does not certify physical remote behavior.
 - A V11 source snapshot ZIP was generated and integrity-checked; artifact provenance and SHA-256 are recorded in [Backup Manifest](BACKUP_MANIFEST_2026-12-06.md). It is a source snapshot, not a Git clone. GitHub remains the canonical complete source; historical ZIPs are unchanged.
+
+
+## Android v3.5.0 — dynamic launcher themes (development)
+- Branch: `feature/rebel-v3.5-dynamic-launcher-live-cinema`.
+- Adds seven theme-coloured vector launcher assets, seven matching Android TV banners, and independent Android phone / Android TV launcher aliases.
+- `RebelLauncherTheme` persists launcher alias state from the shared `rebel_theme` preference; phone and TV theme selectors both invoke it.
+- App version: 3.5.0 / versionCode 14. The v3.4.0 release remains immutable; no release asset or updater metadata is changed until the new build passes CI and release checks.
+- Existing website-powered trailer catalogue and built-in WebView playback remain the source of live trailer content; the native trailer card opens that current catalogue rather than duplicating provider streams.
+- Pending: Android CI build, manifest/package validation, phone launcher refresh, Android TV launcher verification, physical playback and remote testing.

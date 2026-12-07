@@ -600,3 +600,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Kept existing movie, series, anime, trailers, Goldmines, Hindi cinema, library and other catalogue features intact.
 - External providers retain control over playback, content availability, ads, login and embed policies.
 - **Status:** development branch only; source-level review complete, automated CI and live deployment/device validation pending.
+
+
+## V3.5.0 — theme-aware launcher identity (development)
+- Adds seven original vector launcher icons and seven matching Android TV banners matching REBEL RED, ROYAL GOLD, CYBER NEON, MIDNIGHT, PURE LIGHT, EMERALD and LIQUID GLASS.
+- Adds separate phone and Android TV launcher aliases; changing the shared Theme Studio selection switches both launcher entries while preserving the same application ID and user data.
+- The selected theme is restored on startup on both phone and TV. Android launchers may need a short refresh to replace a cached icon.
+- Retains the v3.4.0 cinematic native layouts, catalogue artwork rails, built-in HTTPS browser, Movie Box / Zoryva Stream navigation and website-hosted trailer playback.
+- VersionCode 14 / versionName 3.5.0. CI and physical-device verification pending.
