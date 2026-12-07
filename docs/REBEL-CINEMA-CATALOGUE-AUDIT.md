@@ -301,3 +301,17 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Official channel: https://www.youtube.com/@TheViralFever
 - Official video sources: https://www.youtube.com/watch?v=z5orlqLCvv4 ; https://www.youtube.com/watch?v=3pCtdz1c69Q ; https://www.youtube.com/watch?v=t0_9ZA2dkoc ; https://www.youtube.com/watch?v=0ghJUGxdM_8 ; https://www.youtube.com/watch?v=58Sq2hqB_oY ; https://www.youtube.com/watch?v=mNcEHwRysnc ; https://www.youtube.com/watch?v=5enla6xnuZA ; https://www.youtube.com/watch?v=AXeoYSqFcxU ; https://www.youtube.com/watch?v=kSzcwoswAKE ; https://www.youtube.com/watch?v=FRXgVkn7juA
 - Cross-checks: official TVF video titles/descriptions and season episode guides. YouTube playback remains subject to embedding restrictions, ads and regional availability.
+
+
+## 2026-12-07 — TVF's Headshot Season 1 official in-page player
+
+- Added all five official full episodes of **TVF's Headshot Season 1**:
+  - EP1 Khel Shuru — `nnlulsmothE`
+  - EP2 Job Vs Gaming — `jVRfc6x7Ayg`
+  - EP3 Aukaat — `FRTxyqgk1QY`
+  - EP4 Level Up — `zjwVB_hXV3A`
+  - EP5 Ranbhoomi (Season Finale) — `UoWUq5dhTgo`
+- Uploads are attributed to The Viral Fever; official channel listing and video descriptions identify the Headshot series and full episodes.
+- Official channel: https://www.youtube.com/@TheViralFever
+- Individual official uploads: https://www.youtube.com/watch?v=nnlulsmothE ; https://www.youtube.com/watch?v=jVRfc6x7Ayg ; https://www.youtube.com/watch?v=FRTxyqgk1QY ; https://www.youtube.com/watch?v=zjwVB_hXV3A ; https://www.youtube.com/watch?v=UoWUq5dhTgo.
+- YouTube playback remains subject to embedding restrictions, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
