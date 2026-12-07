@@ -41,7 +41,7 @@ This repository is the canonical source of truth for the website and its compani
 
 - Static multi-page website source and supporting CSS/JS are present at repository root.
 - Android project exists under `android-app/`.
-- Android package: `com.therebelofficial.app`; source Gradle version: `3.1.0` / versionCode `7`.
+- Android package: `com.therebelofficial.app`; source Gradle version: `3.5.1` / versionCode `15`.
 - Three historical ZIPs are tracked at repository root, inspected and SHA-256 checksummed.
 - Android update manifest: `app-update.json`.
 - GitHub Actions includes website validation and Android build workflows.
