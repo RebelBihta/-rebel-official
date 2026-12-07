@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "3.4.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.4.0/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.4.0: cinematic 3D poster rails for Android Mobile and Android TV, live catalogue artwork, unified seven-theme native Theme Studio, TV remote focus depth and synchronized in-app website theme. Fresh install required because the production signing key is not configured.",
+  "versionCode": 15,
+  "versionName": "3.5.1",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.5.1: defensive launcher theme switching to prevent package-manager or OEM launcher refresh failures from crashing app startup. Includes Android startup and launcher alias resilience fixes. Fresh install required while permanent signing key is unavailable.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.4.0"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1"
 }

@@ -1,3 +1,11 @@
+## Android v3.5.1 crash-resilience candidate — development
+
+- Branch: `fix/rebel-v3.5-launcher-startup-crash-audit`.
+- VersionCode 15 / versionName 3.5.1; immutable v3.5.0 remains unchanged.
+- Launcher alias refresh is now best-effort and isolated per platform group; OEM/PackageManager errors are logged rather than crashing Activity startup.
+- `app-update.json` now targets the future immutable `app-v3.5.1` release asset.
+- Status: CI and static audit pending; physical phone/TV crash reproduction and Logcat verification still required. A passing build alone is not proof that the reported crash is fixed.
+
 ## Android v3.4.0 release — published (2026-12-07)
 
 - Immutable release tag: app-v3.4.0; versionCode 13 / versionName 3.4.0.
