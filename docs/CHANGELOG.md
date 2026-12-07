@@ -1,3 +1,10 @@
+## 2026-12-07 — Android v3.5.1 crash-resilience candidate
+
+- Bumps Android versionCode to 15 / versionName 3.5.1; v3.5.0 and earlier release assets remain immutable.
+- Hardens dynamic phone and Android TV launcher-alias updates: package-manager/OEM launcher failures are logged and isolated instead of propagating into Activity startup or theme selection.
+- Updates the app updater metadata to the versioned app-v3.5.1 release URL; release is pending CI and crash-log validation.
+- Physical-device verification is still required. If the app continues to crash, capture the Android crash screen or Logcat stack trace to identify any unrelated startup fault.
+
 ## 2026-12-07 — Android v3.4.0 published
 
 - Published immutable GitHub Release app-v3.4.0 (versionCode 13) after the merged Android build and site quality checks succeeded.
