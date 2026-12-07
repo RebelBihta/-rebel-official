@@ -3,7 +3,7 @@
 - Theme selection updates native home, app chrome, controls, system bars and in-app website theme integration.
 - Android TV remote MENU includes Theme Studio; TV home refreshes immediately after selection.
 - Mobile discovery rails display catalogue poster artwork using the website's existing TMDB image CDN sources, with asynchronous loading and fallback artwork.
-- Mobile poster cards animate on touch; TV cards use scale, elevation and perspective on D-pad focus.
+- Mobile poster cards animate on touch; Android TV adds a featured poster rail with the same catalogue artwork and uses scale, elevation and perspective on D-pad focus.
 - Build/release publication is pending; prior release assets are not overwritten.
 
 # THE REBEL OFFICIAL — Android App
