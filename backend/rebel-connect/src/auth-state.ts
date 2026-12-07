@@ -4,7 +4,7 @@ export interface AuthStateEnv {
 
 type ChallengeRecord = {
   challenge: string;
-  flow: "registration" | "authentication";
+  flow: "registration" | "authentication" | "add-passkey";
   userId?: string;
   username?: string;
   displayName?: string;
