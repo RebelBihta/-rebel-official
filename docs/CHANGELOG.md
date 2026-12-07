@@ -785,3 +785,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added migration 0003 for session reauthentication timestamps.
 - Expanded automated schema checks for migration 0003, one-time recovery-code consumption/replay rejection and last-passkey protection.
 - Latest completed backend CI on the preceding source revision passed production dependency audit, strict typecheck, all three local D1 migrations and Worker smoke tests; final small challenge-binding hardening is queued for its own CI run.
+
+
+## 2026-12-07 — REBEL CONNECT usability pass
+- Added one-tap copy of the active Connect ID and Android/browser native share-sheet support.
+- Added a manual PeerJS signalling reconnect action alongside the existing automatic reconnect.
+- Added responsive account action controls and an explicit phone-number identity sharing warning.
+- Bumped connect CSS/JS cache versions. Existing PeerJS messaging and calling protocol remain unchanged.
