@@ -345,3 +345,11 @@ The GitHub Actions workflow `.github/workflows/site-quality.yml` runs this on pu
 - `REBEL_CONNECT_PRIVACY.html` explains intended retention boundaries; `docs/REBEL_CONNECT_PLAN.md` is the implementation/security source of truth.
 - The page is linked from main navigation, listed in `sitemap.xml` and included in the PWA static shell.
 - This is not yet a working messenger: OTP, chat and calling remain disabled until providers are provisioned and security acceptance tests pass.
+
+
+## Homepage directory and REBEL Browser routing — 2026-12-07
+
+- `index.html` now surfaces the major existing destinations in the REBEL Universe directory. The dedicated `explore.html` remains the full category directory.
+- `rebel-v11-home.css?v=1` styles the responsive homepage cards.
+- `rebel-browser-bridge.js?v=2` routes external HTTP(S) anchors through `rebel-browser.html?url=...` on shared app-shell pages. Same-origin navigation, downloads and native protocol links are excluded; use `data-no-rebel-browser` or `data-rebel-browser="off"` to opt out. Providers can block iframe embedding.
+- PWA cache key is `rebel-official-v76-home-browser` and includes the Browser page, bridge and homepage CSS.
