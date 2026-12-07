@@ -200,6 +200,11 @@
       } catch (_) {
         status('Private session expired · sign in and reconnect', true);
         window.clearInterval(tokenRefreshTimer);
+        stopLocalCall(false);
+        if (dataChannel) { try { dataChannel.close(); } catch (_) {} }
+        if (pc) { try { pc.close(); } catch (_) {} }
+        if (channel) { try { channel.unsubscribe(); } catch (_) {} }
+        localVerified = false; peerVerified = false; updateUnlockState();
       }
     }, 8 * 60 * 1000);
   }
