@@ -1,3 +1,11 @@
+## 2026-12-07 — Android v3.7.0 premium native UI + live content (release candidate)
+
+- Adds a shared `content/live-tiles.json` feed for Android phone and Android TV home destinations, with HTTPS fetch, strict schema and local-destination allow-list validation, last-valid-feed caching and built-in fallback tiles.
+- Keeps the existing remote featured poster catalogue and improves mobile poster card artwork size and proportions. Curated poster and tile changes can be published without rebuilding the APK.
+- Adds version-aware WebView user-agent marker `RebelApp/3.7.0` while preserving `REBELAndroidApp/` compatibility.
+- Advances Android source to versionName 3.7.0 / versionCode 21. Does not change the published `app-update.json`; it must not point to an APK until a signed release asset is published and verified.
+- CI and physical phone/TV testing pending. No production APK publication is claimed by this source change.
+
 ## 2026-12-07 — REBEL CONNECT on-device chat history
 
 - Adds bounded per-contact chat history stored in the current browser's localStorage, surviving page reloads on the same device/browser.
