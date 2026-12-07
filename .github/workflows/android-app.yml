@@ -44,18 +44,6 @@ jobs:
           else
             echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Build signed release APK
-        if: steps.signing.outputs.ready == 'true'
-        working-directory: android-app
-        env:
-          REBEL_KEYSTORE_PATH: ${{ runner.temp }}/rebel-release.jks
-          REBEL_KEYSTORE_PASSWORD: ${{ secrets.REBEL_KEYSTORE_PASSWORD }}
-          REBEL_KEY_ALIAS: ${{ secrets.REBEL_KEY_ALIAS }}
-          REBEL_KEY_PASSWORD: ${{ secrets.REBEL_KEY_PASSWORD }}
-        run: |
-          gradle --no-daemon assembleRelease
-          mkdir -p dist
-          cp app/build/outputs/apk/release/app-release.apk dist/REBEL-OFFICIAL.apk
       - name: Require permanent signing on main
         if: github.ref == 'refs/heads/main' && steps.signing.outputs.ready != 'true'
         run: |
