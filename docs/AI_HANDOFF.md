@@ -14,7 +14,7 @@
 - Homepage includes a visible 22-destination directory linking to existing pages; no duplicate catalogues or page migrations.
 - `rebel-v11-home.css?v=1` provides the responsive homepage destination grid.
 - `rebel-browser-bridge.js?v=2` routes external HTTP(S) anchors through `rebel-browser.html?url=...` on pages loading the shared `app.js` shell. Same-origin links, downloads and native protocol links are excluded. Explicit opt-out: `data-no-rebel-browser` or `data-rebel-browser="off"`.
-- PWA cache key: `rebel-official-v76-home-browser`; external providers may refuse iframe embedding and require the Browser OPEN fallback.
+- PWA cache key after V12: `rebel-official-v77-mobile-loading`; external providers may refuse iframe embedding and require the Browser OPEN fallback.
 - Scope excludes REBEL CONNECT and Android native source. Automated checks and Pages deployment passed; physical device/browser checks remain unverified.
 
 
