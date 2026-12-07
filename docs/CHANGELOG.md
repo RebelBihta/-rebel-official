@@ -858,7 +858,12 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - No website feature, native Android source, REBEL CONNECT behavior, or historical release backup was intentionally changed.
 
 
-## 2026-12-07 — REBEL V15 premium mobile experience
+## 2026-12-07 — REBEL V15 premium mobile experience (merged + deployed)
+
+- PR #174 merged at `b30fafa37d0adda68b4e39d96e4b517fe9d570c9`.
+- Site Quality run 47878984952 and Pages deployment run 47878983054 passed.
+- V15 source snapshot artifact uploaded: `THE-REBEL-OFFICIAL-V15-source-2026-12-07`.
+
 
 - Adds consistent mobile navigation overflow handling, horizontal rail touch scrolling, minimum navigation touch targets and safe-area-aware dock spacing.
 - Improves Movie Hub action wrapping and Series filter sizing on narrow screens.
