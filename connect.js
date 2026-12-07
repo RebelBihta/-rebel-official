@@ -1,373 +1,405 @@
 'use strict';
-/* REBEL CONNECT: Firebase OTP + ephemeral invites + P2P WebRTC.
-   Messages and media travel over a DTLS-protected peer connection, never through a database.
-   No localStorage/sessionStorage, message archive, offline queue, or call recording is used.
-   Users must compare the DTLS fingerprint safety code out-of-band before chat/calls unlock. */
+/* REBEL CONNECT — PeerJS 1.5.4 / WebRTC. No custom application backend.
+   PeerJS public cloud is used for signalling; chat and media use WebRTC peer transport.
+   Contacts may be stored locally. Message bodies/call media are never persisted. */
 (() => {
   const $ = id => document.getElementById(id);
-  const cfg = window.REBEL_CONNECT_CONFIG;
-  const valid = cfg && cfg.firebase &&
-    ['apiKey','authDomain','projectId','appId'].every(k => cfg.firebase[k] && !String(cfg.firebase[k]).startsWith('REPLACE_')) &&
-    cfg.supabaseUrl && !cfg.supabaseUrl.includes('REPLACE_') &&
-    cfg.supabaseAnonKey && !cfg.supabaseAnonKey.includes('REPLACE_') &&
-    cfg.connectFunctionUrl && !cfg.connectFunctionUrl.includes('REPLACE_');
-  let confirmation = null, user = null, sessionId = null, peerUid = null;
-  let channel = null, recaptcha = null, supabase = null, pc = null, dataChannel = null;
-  let localStream = null, remoteStream = null, tokenRefreshTimer = null;
-  let localVerified = false, peerVerified = false, fingerprintCode = null, pendingPeerCode = null;
-  let candidateQueue = [], initiator = false, connected = false;
+  const PREFIX = 'wapp-';
+  const MAX_MESSAGE = 4000;
+  let peer = null, myNumber = '', activeNumber = '', activeConnection = null;
+  let activeCall = null, localStream = null, pendingCall = null;
+  let contacts = [], connections = Object.create(null), online = Object.create(null);
+  let pingTimer = null, ringTimer = null, destroyed = false;
 
-  const status = (message, bad = false) => {
-    const el = $('account-state');
-    if (el) { el.textContent = message; el.classList.toggle('error', bad); }
-    const header = $('connection-state');
-    if (header) header.textContent = message;
+  const cleanNumber = value => {
+    const raw = String(value || '').trim();
+    if (!/^\+?[0-9\s().-]+$/.test(raw)) return '';
+    const digits = raw.replace(/\D/g, '');
+    return digits.length >= 8 && digits.length <= 15 ? digits : '';
   };
-  const setAuthedControls = enabled => {
-    if ($('create-invite')) $('create-invite').disabled = !enabled;
-    const join = $('accept-invite-form')?.querySelector('button');
-    if (join) join.disabled = !enabled;
+  const peerId = number => PREFIX + number;
+  const displayNumber = number => '+' + number;
+  const status = (message, error = false) => {
+    if ($('account-state')) { $('account-state').textContent = message; $('account-state').classList.toggle('error', error); }
+    if ($('connection-state')) $('connection-state').textContent = message;
   };
-  async function api(action, payload = {}) {
-    if (!user) throw new Error('Please sign in first.');
-    const idToken = await user.getIdToken();
-    const response = await fetch(cfg.connectFunctionUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + idToken },
-      cache: 'no-store', body: JSON.stringify({ action, ...payload })
+  const showScreen = id => document.querySelectorAll('.scr').forEach(el => el.classList.toggle('on', el.id === id));
+  const safeName = number => (contacts.find(item => item.num === number) || {}).name || displayNumber(number);
+  const setButton = (id, disabled) => { if ($(id)) $(id).disabled = !!disabled; };
+
+  function loadContacts() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('rebel-connect-contacts-v1') || '[]');
+      if (Array.isArray(saved)) contacts = saved.filter(c => c && /^\d{8,15}$/.test(c.num) && typeof c.name === 'string').slice(0, 300);
+    } catch (_) { contacts = []; }
+  }
+  function saveContacts() {
+    try { localStorage.setItem('rebel-connect-contacts-v1', JSON.stringify(contacts)); }
+    catch (_) { status('Contacts could not be saved on this device.', true); }
+  }
+  function ensureContact(number) {
+    if (!contacts.some(c => c.num === number)) {
+      contacts.push({ name: displayNumber(number), num: number });
+      saveContacts();
+      renderContacts();
+    }
+  }
+  function renderContacts() {
+    const list = $('contact-list');
+    if (!list) return;
+    list.replaceChildren();
+    const query = ($('contact-search')?.value || '').toLowerCase();
+    const visible = contacts.filter(c => (c.name + c.num).toLowerCase().includes(query));
+    if (!visible.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-list';
+      empty.innerHTML = '<div class="empty-icon">✦</div><strong>No contacts yet</strong><p>Add a contact using their country-code mobile number.</p>';
+      list.appendChild(empty);
+      return;
+    }
+    visible.forEach(contact => {
+      const item = document.createElement('button');
+      item.type = 'button'; item.className = 'contact-item';
+      item.addEventListener('click', () => connectTo(contact.num, true));
+      const avatar = document.createElement('span'); avatar.className = 'avatar';
+      avatar.textContent = (contact.name || '+').trim().charAt(0).toUpperCase();
+      const info = document.createElement('span'); info.className = 'contact-info';
+      const name = document.createElement('b'); name.textContent = contact.name;
+      const sub = document.createElement('small'); sub.textContent = online[contact.num] ? 'ONLINE' : displayNumber(contact.num);
+      info.append(name, sub);
+      const dot = document.createElement('i'); dot.className = 'contact-dot' + (online[contact.num] ? ' online' : '');
+      item.append(avatar, info, dot); list.appendChild(item);
     });
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(result.error || 'Connect service request failed.');
-    return result;
   }
-  function sendSignal(signal) {
-    if (!channel) return Promise.reject(new Error('Private signalling channel is not connected.'));
-    return channel.send({ type: 'broadcast', event: 'signal', payload: { from: user.uid, signal } });
+  function addContact() {
+    const number = cleanNumber($('newnum')?.value);
+    if (!number) return status('Enter a valid number with country code.', true);
+    const name = $('newname').value.trim().slice(0, 40) || displayNumber(number);
+    const found = contacts.find(c => c.num === number);
+    if (found) found.name = name; else contacts.push({ name, num: number });
+    saveContacts(); $('newname').value = ''; $('newnum').value = '';
+    renderContacts(); pingAll();
   }
-  function appendMessage(text, outgoing) {
+  function updateChatControls(connected) {
+    setButton('send-message', !connected);
+    if ($('message-text')) $('message-text').disabled = !connected;
+    setButton('voice-call', !connected);
+    setButton('video-call', !connected);
+    setButton('disconnect-peer', !connected);
+  }
+  function appendMessage(message, outgoing) {
     const list = $('chat-messages');
     if (!list) return;
     const bubble = document.createElement('div');
     bubble.className = 'message-bubble ' + (outgoing ? 'outgoing' : 'incoming');
-    bubble.textContent = text;
+    bubble.textContent = message;
     list.appendChild(bubble);
     while (list.children.length > 120) list.removeChild(list.firstChild);
     list.scrollTop = list.scrollHeight;
   }
-  function updateUnlockState() {
-    const unlocked = localVerified && peerVerified && dataChannel && dataChannel.readyState === 'open';
-    if ($('message-text')) $('message-text').disabled = !unlocked;
-    if ($('send-message')) $('send-message').disabled = !unlocked;
-    if ($('voice-call')) $('voice-call').disabled = !unlocked || !pc || pc.connectionState !== 'connected';
-    if ($('video-call')) $('video-call').disabled = !unlocked || !pc || pc.connectionState !== 'connected';
-    if ($('end-call')) $('end-call').disabled = !localStream;
-    if ($('verification-state')) {
-      $('verification-state').textContent = unlocked
-        ? 'Both devices verified. Messages and calls are peer-to-peer.'
-        : 'Both people must compare and confirm the same code before using chat or calls.';
-    }
+  function clearChat() {
+    if ($('chat-messages')) $('chat-messages').replaceChildren();
+    if ($('message-text')) $('message-text').value = '';
   }
-  async function makeFingerprintCode() {
-    if (!pc || !pc.localDescription || !pc.remoteDescription || !peerUid || !user) return;
-    const getFingerprint = sdp => {
-      const match = String(sdp).match(/a=fingerprint:sha-256 ([0-9A-F:]+)/i);
-      return match ? match[1].toUpperCase() : null;
-    };
-    const localFp = getFingerprint(pc.localDescription.sdp);
-    const remoteFp = getFingerprint(pc.remoteDescription.sdp);
-    if (!localFp || !remoteFp) return;
-    const canonical = user.uid < peerUid
-      ? user.uid + ':' + localFp + '|' + peerUid + ':' + remoteFp
-      : peerUid + ':' + remoteFp + '|' + user.uid + ':' + localFp;
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical)));
-    fingerprintCode = Array.from(digest.slice(0, 6), b => b.toString(16).padStart(2, '0')).join('').toUpperCase().match(/.{1,3}/g).join(' ');
-    $('verification-panel').hidden = false;
-    $('fingerprint-code').textContent = fingerprintCode;
-    $('verify-check').disabled = !(dataChannel && dataChannel.readyState === 'open');
-    if (pendingPeerCode) applyPeerVerification(pendingPeerCode);
-    updateUnlockState();
+  function setActiveChat(number) {
+    activeNumber = number;
+    if ($('cname')) $('cname').textContent = safeName(number);
+    if ($('conversation-title-name')) $('conversation-title-name').textContent = safeName(number);
+    if ($('conversation-avatar')) $('conversation-avatar').textContent = safeName(number).charAt(0).toUpperCase();
+    showScreen('s-chat');
+    clearChat();
+    updateChatControls(!!connections[number]?.open);
   }
-  function applyPeerVerification(code) {
-    if (!fingerprintCode) { pendingPeerCode = code; return; }
-    if (code !== fingerprintCode) {
-      peerVerified = false;
-      status('Fingerprint mismatch · disconnect and create a new invite', true);
-      if ($('verification-state')) $('verification-state').textContent = 'Verification code mismatch. Do not send messages or start calls.';
-      updateUnlockState();
+  function openConnection(connection) {
+    const number = connection.peer.startsWith(PREFIX) ? connection.peer.slice(PREFIX.length) : '';
+    if (!/^\d{8,15}$/.test(number)) { connection.close(); return; }
+    if (connection.metadata && connection.metadata.ping) {
+      connection.on('open', () => { online[number] = true; renderContacts(); connection.close(); });
       return;
     }
-    peerVerified = true;
-    updateUnlockState();
-    status(localVerified ? 'Both devices verified · private chat ready' : 'Friend confirmed the code · confirm yours too');
-  }
-  function setupDataChannel(dc) {
-    dataChannel = dc;
-    dc.onopen = () => {
-      if ($('verify-check')) $('verify-check').disabled = !fingerprintCode;
-      if ($('verification-panel')) $('verification-panel').hidden = false;
-      updateUnlockState();
-      if (fingerprintCode) status('Peer connected · compare the safety code before chatting');
-    };
-    dc.onclose = () => { updateUnlockState(); status('Peer chat connection closed', true); };
-    dc.onmessage = event => {
-      let packet;
-      try { packet = JSON.parse(event.data); } catch (_) { return; }
-      if (packet.kind === 'text' && typeof packet.text === 'string' && packet.text.length <= 4000 && localVerified && peerVerified) appendMessage(packet.text, false);
-      if (packet.kind === 'verify' && typeof packet.code === 'string') applyPeerVerification(packet.code);
-      if (packet.kind === 'call-ended') stopLocalCall(false);
-    };
-  }
-  async function handleSignal(signal) {
-    if (!pc || !signal) return;
-    if (signal.description) {
-      const description = signal.description;
-      await pc.setRemoteDescription(description);
-      if (description.type === 'offer') {
-        pc.getTransceivers().forEach(t => {
-          if (t.receiver && ['audio','video'].includes(t.receiver.track.kind)) t.direction = 'sendrecv';
-        });
-        await pc.setLocalDescription(await pc.createAnswer());
-        await sendSignal({ description: pc.localDescription });
-      }
-      while (candidateQueue.length) {
-        const candidate = candidateQueue.shift();
-        try { await pc.addIceCandidate(candidate); } catch (_) {}
-      }
-      await makeFingerprintCode();
-    } else if (signal.candidate) {
-      if (pc.remoteDescription) {
-        try { await pc.addIceCandidate(signal.candidate); } catch (_) {}
-      } else candidateQueue.push(signal.candidate);
-    }
-  }
-  async function startPeerConnection(iceServers) {
-    if (pc) { try { pc.close(); } catch (_) {} }
-    pc = new RTCPeerConnection({ iceServers });
-    remoteStream = new MediaStream();
-    pc.onicecandidate = event => {
-      if (event.candidate) sendSignal({ candidate: event.candidate.toJSON() }).catch(() => {});
-    };
-    pc.ontrack = event => {
-      remoteStream.addTrack(event.track);
-      $('remote-video').muted = true;
-      $('remote-video').srcObject = remoteStream;
-      $('remote-audio').srcObject = remoteStream;
-      $('remote-audio').play().catch(() => status('Tap the screen once to enable incoming audio'));
-      $('media-stage').hidden = false;
-      const syncRemoteVideo = () => { $('remote-video').hidden = !remoteStream.getVideoTracks().some(t => t.readyState === 'live' && !t.muted); };
-      event.track.onunmute = syncRemoteVideo;
-      event.track.onmute = syncRemoteVideo;
-      syncRemoteVideo();
-      updateUnlockState();
-    };
-    pc.ondatachannel = event => setupDataChannel(event.channel);
-    pc.onconnectionstatechange = async () => {
-      connected = pc.connectionState === 'connected';
-      if (connected) {
-        await makeFingerprintCode();
-        status('Peer transport connected · verify the safety code');
-      } else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
-        status('Peer network disconnected · check TURN/network and reconnect', true);
-      }
-      updateUnlockState();
-    };
-    if (initiator) {
-      pc.addTransceiver('audio', { direction: 'sendrecv' });
-      pc.addTransceiver('video', { direction: 'sendrecv' });
-      setupDataChannel(pc.createDataChannel('rebel-chat', { ordered: true }));
-      await pc.setLocalDescription(await pc.createOffer());
-      await sendSignal({ description: pc.localDescription });
-    }
-  }
-  async function attachRealtime(session, token, peer, isInitiator) {
-    sessionId = session; peerUid = peer; initiator = isInitiator;
-    const ice = await api('get_ice', { session_id: session });
-    if (channel) { try { await channel.unsubscribe(); } catch (_) {} channel = null; }
-    supabase.realtime.setAuth(token);
-    channel = supabase.channel('connect:' + session, { config: { private: true, broadcast: { self: false } } });
-    channel.on('broadcast', { event: 'signal' }, async ({ payload }) => {
-      if (!payload || payload.from !== peerUid) return;
-      try { await handleSignal(payload.signal); }
-      catch (error) { status('Peer negotiation failed · ' + (error.message || 'retry'), true); }
+    ensureContact(number);
+    connections[number] = connection;
+    online[number] = true;
+    connection.on('open', () => {
+      if (activeNumber === number) updateChatControls(true);
+      status('Connected with ' + safeName(number));
+      renderContacts();
     });
-    channel.subscribe(async state => {
-      if (state === 'SUBSCRIBED') {
-        status('Private signalling connected · establishing peer transport');
-        try { await startPeerConnection(ice.ice_servers || [{ urls: ['stun:stun.l.google.com:19302'] }]); }
-        catch (error) { status('WebRTC setup failed · ' + (error.message || 'check permissions/network'), true); }
-      } else if (state === 'CHANNEL_ERROR' || state === 'TIMED_OUT') status('Private signalling unavailable. Check backend setup.', true);
-    });
-    if (tokenRefreshTimer) window.clearInterval(tokenRefreshTimer);
-    tokenRefreshTimer = window.setInterval(async () => {
-      try {
-        const fresh = await api('refresh_token', { session_id: session });
-        supabase.realtime.setAuth(fresh.realtime_token);
-      } catch (_) {
-        status('Private session expired · sign in and reconnect', true);
-        window.clearInterval(tokenRefreshTimer);
-        stopLocalCall(false);
-        if (dataChannel) { try { dataChannel.close(); } catch (_) {} }
-        if (pc) { try { pc.close(); } catch (_) {} }
-        if (channel) { try { channel.unsubscribe(); } catch (_) {} }
-        localVerified = false; peerVerified = false; updateUnlockState();
+    connection.on('data', data => {
+      if (typeof data !== 'string' || data.length > MAX_MESSAGE) return;
+      if (activeNumber !== number) {
+        // No persistent inbox or notification body; message is intentionally not queued.
+        notify(safeName(number), 'New message received. Open REBEL CONNECT to view it.');
+        return;
       }
-    }, 8 * 60 * 1000);
-  }
-  async function startCall(kind) {
-    if (!localVerified || !peerVerified || !pc || pc.connectionState !== 'connected') return;
-    try {
-      if (localStream) stopLocalCall(false);
-      localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: kind === 'video' });
-      for (const track of localStream.getTracks()) {
-        const transceiver = pc.getTransceivers().find(t => t.receiver && t.receiver.track.kind === track.kind);
-        if (!transceiver) throw new Error('Peer did not negotiate ' + track.kind + ' media.');
-        await transceiver.sender.replaceTrack(track);
-      }
-      $('local-video').srcObject = localStream;
-      $('local-video').hidden = kind !== 'video';
-      $('media-stage').hidden = false;
-      $('call-state').textContent = kind === 'video' ? 'Video call active' : 'Voice call active';
-      if ($('end-call')) $('end-call').disabled = false;
-      updateUnlockState();
-    } catch (error) {
-      status('Microphone/camera unavailable · ' + (error.message || 'permission denied'), true);
-      stopLocalCall(false);
-    }
-  }
-  function stopLocalCall(notify = true) {
-    if (notify && dataChannel && dataChannel.readyState === 'open') {
-      try { dataChannel.send(JSON.stringify({ kind: 'call-ended' })); } catch (_) {}
-    }
-    if (localStream) {
-      localStream.getTracks().forEach(track => track.stop());
-      localStream = null;
-    }
-    if (pc) pc.getTransceivers().forEach(t => {
-      if (t.sender && t.sender.track) t.sender.replaceTrack(null).catch(() => {});
+      appendMessage(data, false);
+      if (document.hidden) notify(safeName(number), 'New message received.');
     });
-    if ($('local-video')) $('local-video').srcObject = null;
-    if ($('remote-audio')) $('remote-audio').srcObject = null;
-    if ($('remote-video')) $('remote-video').srcObject = null;
-    if ($('media-stage')) $('media-stage').hidden = true;
-    if ($('call-state')) $('call-state').textContent = 'Call ended';
-    updateUnlockState();
+    connection.on('close', () => {
+      if (connections[number] === connection) delete connections[number];
+      online[number] = false;
+      if (activeNumber === number) updateChatControls(false);
+      renderContacts();
+    });
+    connection.on('error', () => { online[number] = false; renderContacts(); });
+  }
+  function connectTo(number, openAfter = false) {
+    if (!peer || peer.destroyed) return status('Activate your number first.', true);
+    if (number === myNumber) return status('You cannot connect to your own number.', true);
+    ensureContact(number);
+    if (connections[number]?.open) {
+      if (openAfter) setActiveChat(number);
+      return;
+    }
+    status('Connecting to ' + displayNumber(number) + '…');
+    const connection = peer.connect(peerId(number), {
+      reliable: true,
+      metadata: { app: 'rebel-connect', version: 1 }
+    });
+    openConnection(connection);
+    if (openAfter) setActiveChat(number);
+    const timeout = window.setTimeout(() => {
+      if (!connection.open) {
+        status('This number is offline or unavailable. No message was queued.', true);
+        connection.close();
+      }
+    }, 12000);
+    connection.on('open', () => window.clearTimeout(timeout));
+  }
+  function pingAll() {
+    if (!peer || peer.destroyed) return;
+    contacts.forEach(contact => {
+      if (connections[contact.num]?.open) { online[contact.num] = true; return; }
+      const ping = peer.connect(peerId(contact.num), { reliable: false, metadata: { ping: true } });
+      let opened = false;
+      ping.on('open', () => { opened = true; online[contact.num] = true; renderContacts(); ping.close(); });
+      ping.on('error', () => { online[contact.num] = false; renderContacts(); });
+      window.setTimeout(() => {
+        if (!opened) { online[contact.num] = false; renderContacts(); try { ping.close(); } catch (_) {} }
+      }, 5000);
+    });
   }
   function sendMessage() {
     const input = $('message-text');
-    const text = input?.value.trim();
-    if (!text || text.length > 4000 || !localVerified || !peerVerified || !dataChannel || dataChannel.readyState !== 'open') return;
-    dataChannel.send(JSON.stringify({ kind: 'text', text }));
-    appendMessage(text, true);
-    input.value = '';
+    const message = (input?.value || '').trim();
+    const connection = connections[activeNumber];
+    if (!message || message.length > MAX_MESSAGE || !connection?.open) return;
+    try {
+      connection.send(message);
+      appendMessage(message, true);
+      input.value = '';
+    } catch (_) { status('Message could not be sent. Reconnect and try again.', true); }
   }
-  function showInvite(code, expiry) {
-    const box = $('invite-result');
-    if (!box) return;
-    box.hidden = false;
-    box.innerHTML = '<strong>Share this one-time invite code</strong><code></code><small></small>';
-    box.querySelector('code').textContent = code;
-    box.querySelector('small').textContent = 'Expires in ' + expiry + ' seconds. Share privately; anyone holding it can redeem it once.';
-    const copy = document.createElement('button');
-    copy.type = 'button'; copy.className = 'secondary'; copy.textContent = 'COPY INVITE';
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(code); copy.textContent = 'COPIED'; }
-      catch (_) { copy.textContent = 'SELECT CODE TO COPY'; }
+  function notify(title, body) {
+    playBeep();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      try { const notification = new Notification(title, { body, tag: 'rebel-connect' }); notification.onclick = () => { window.focus(); notification.close(); }; } catch (_) {}
+    }
+  }
+  let audioContext;
+  function playBeep() {
+    try {
+      audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+      const oscillator = audioContext.createOscillator(), gain = audioContext.createGain();
+      oscillator.frequency.value = 760; gain.gain.value = 0.08;
+      oscillator.connect(gain); gain.connect(audioContext.destination);
+      oscillator.start(); oscillator.stop(audioContext.currentTime + 0.18);
+    } catch (_) {}
+  }
+  async function acquireMedia(video) {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser does not support camera/microphone access.');
+    return navigator.mediaDevices.getUserMedia({ audio: true, video: !!video });
+  }
+  function showCallStage() {
+    if ($('media-stage')) $('media-stage').hidden = false;
+    if ($('vids')) $('vids').style.display = 'flex';
+  }
+  function stopMediaTracks() {
+    if (localStream) localStream.getTracks().forEach(track => track.stop());
+    localStream = null;
+    if ($('local-video')) $('local-video').srcObject = null;
+    if ($('remote-video')) $('remote-video').srcObject = null;
+    if ($('remote-audio')) $('remote-audio').srcObject = null;
+    if ($('media-stage')) $('media-stage').hidden = true;
+    if ($('vids')) $('vids').style.display = 'none';
+  }
+  function finishCall(closePeerCall = true) {
+    if (ringTimer) window.clearInterval(ringTimer);
+    ringTimer = null;
+    const current = activeCall; activeCall = null;
+    if (closePeerCall && current) { try { current.close(); } catch (_) {} }
+    stopMediaTracks();
+    setButton('end-call', true);
+    setButton('accept-call', true); setButton('reject-call', true);
+    if ($('inc')) $('inc').style.display = 'none';
+    if ($('call-state')) $('call-state').textContent = 'Call ended';
+    status('Call ended');
+  }
+  async function startCall(video) {
+    if (!activeNumber) return status('Open a contact first.', true);
+    try {
+      localStream = await acquireMedia(video);
+      $('local-video').srcObject = localStream;
+      $('local-video').hidden = !video;
+      showCallStage();
+      const call = peer.call(peerId(activeNumber), localStream, { metadata: { video: !!video } });
+      if (!call) throw new Error('PeerJS could not start the call.');
+      activeCall = call;
+      bindCall(call, activeNumber, video);
+      setButton('end-call', false);
+      if ($('call-state')) $('call-state').textContent = video ? 'Calling · video' : 'Calling · voice';
+      status('Calling ' + safeName(activeNumber) + '…');
+    } catch (error) {
+      finishCall(false);
+      status(error.message || 'Microphone/camera permission denied.', true);
+    }
+  }
+  function bindCall(call, number, video) {
+    call.on('stream', remote => {
+      $('remote-video').srcObject = remote;
+      $('remote-video').muted = true;
+      $('remote-audio').srcObject = remote;
+      $('remote-audio').play().catch(() => status('Tap once to enable incoming audio.'));
+      $('remote-video').hidden = !remote.getVideoTracks().length;
+      showCallStage();
+      if ($('call-state')) $('call-state').textContent = video ? 'Video call connected' : 'Voice call connected';
     });
-    box.appendChild(copy);
+    call.on('close', () => { if (activeCall === call) finishCall(false); });
+    call.on('error', error => { status('Call error: ' + (error.type || 'network issue'), true); if (activeCall === call) finishCall(false); });
+  }
+  async function acceptCall() {
+    const call = pendingCall;
+    if (!call) return;
+    const number = call.peer.slice(PREFIX.length);
+    const video = !!call.metadata?.video;
+    try {
+      localStream = await acquireMedia(video);
+      $('local-video').srcObject = localStream;
+      $('local-video').hidden = !video;
+      call.answer(localStream);
+      activeCall = call; pendingCall = null;
+      bindCall(call, number, video);
+      showCallStage();
+      setButton('end-call', false);
+      if ($('inc')) $('inc').style.display = 'none';
+      if (ringTimer) window.clearInterval(ringTimer);
+      ringTimer = null;
+      status('Call connected with ' + safeName(number));
+    } catch (error) {
+      status(error.message || 'Microphone/camera permission denied.', true);
+      rejectCall();
+    }
+  }
+  function rejectCall() {
+    if (ringTimer) window.clearInterval(ringTimer);
+    ringTimer = null;
+    if (pendingCall) { try { pendingCall.close(); } catch (_) {} }
+    pendingCall = null;
+    if ($('inc')) $('inc').style.display = 'none';
+    setButton('accept-call', true); setButton('reject-call', true);
+  }
+  function onIncomingCall(call) {
+    const number = call.peer.startsWith(PREFIX) ? call.peer.slice(PREFIX.length) : '';
+    if (!/^\d{8,15}$/.test(number) || number === myNumber) { call.close(); return; }
+    ensureContact(number);
+    pendingCall = call;
+    if ($('incName')) $('incName').textContent = safeName(number);
+    if ($('incType')) $('incType').textContent = (call.metadata?.video ? 'Video' : 'Voice') + ' call incoming';
+    if ($('inc')) $('inc').style.display = 'flex';
+    setButton('accept-call', false); setButton('reject-call', false);
+    if (ringTimer) window.clearInterval(ringTimer);
+    ringTimer = window.setInterval(playBeep, 1200);
+    notify('Incoming REBEL CONNECT call', safeName(number) + ' is calling.');
+    call.on('close', () => { if (pendingCall === call) rejectCall(); });
+  }
+  function activate(number) {
+    if (!window.Peer) return status('PeerJS library did not load. Refresh and try again.', true);
+    if (peer) { try { peer.destroy(); } catch (_) {} }
+    myNumber = number; destroyed = false;
+    status('Connecting to PeerJS signalling…');
+    const instance = new Peer(peerId(number), { debug: 1 });
+    peer = instance;
+    instance.on('open', id => {
+      if (peer !== instance || destroyed) return;
+      $('me').textContent = displayNumber(number);
+      $('account-state').textContent = 'Online · Peer ID: ' + id;
+      $('account-state').classList.remove('error');
+      $('setup-status').textContent = 'PEERJS CONNECTED';
+      $('setup-status').classList.add('ready');
+      showScreen('s-list');
+      renderContacts(); pingAll();
+      if (pingTimer) window.clearInterval(pingTimer);
+      pingTimer = window.setInterval(pingAll, 20000);
+      if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {});
+    });
+    instance.on('connection', openConnection);
+    instance.on('call', onIncomingCall);
+    instance.on('disconnected', () => status('Signalling disconnected · reconnecting…', true));
+    instance.on('close', () => { if (peer === instance) status('Peer connection closed.', true); });
+    instance.on('error', error => {
+      if (peer !== instance) return;
+      const messages = {
+        'unavailable-id': 'This number is already active on another device. Close that session first.',
+        'peer-unavailable': 'That number is not online. No offline message will be delivered.',
+        'network': 'Network error. Check your connection and retry.',
+        'server-error': 'PeerJS signalling server error. Try again later.'
+      };
+      status(messages[error.type] || ('PeerJS error: ' + error.type), true);
+    });
+  }
+  function login(event) {
+    event?.preventDefault();
+    const number = cleanNumber($('own-phone')?.value);
+    if (!number) return status('Enter a valid international number, e.g. +91 9876543210.', true);
+    if (number.length < 8) return status('Number is too short.', true);
+    activate(number);
+  }
+  function disconnect() {
+    destroyed = true;
+    if (pingTimer) window.clearInterval(pingTimer);
+    pingTimer = null;
+    rejectCall(); finishCall();
+    Object.values(connections).forEach(connection => { try { connection.close(); } catch (_) {} });
+    connections = Object.create(null); online = Object.create(null);
+    if (peer) { try { peer.destroy(); } catch (_) {} }
+    peer = null; myNumber = ''; activeNumber = '';
+    clearChat(); showScreen('s-login');
+    $('setup-status').textContent = 'DISCONNECTED';
+    $('setup-status').classList.remove('ready');
+    status('Disconnected. Your in-memory messages have been cleared.');
   }
 
-  if (!valid || !window.firebase || !window.supabase) {
-    status('Provider setup required · configure connect-config.js and deploy Supabase function', true);
-    return;
-  }
-  try {
-    if (!firebase.apps.length) firebase.initializeApp(cfg.firebase);
-    const auth = firebase.auth();
-    const persistenceReady = auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
-    supabase = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-      realtime: { params: { eventsPerSecond: 5 } }
-    });
-    $('send-otp').disabled = false;
-    status('Ready · phone verification configured');
-    const setupTag = document.querySelector('.setup-tag');
-    if (setupTag) setupTag.textContent = 'PROVIDERS CONFIGURED · LIVE TEST REQUIRED';
-    $('otp-form')?.addEventListener('submit', async event => {
-      event.preventDefault();
-      const phone = $('phone').value.trim().replace(/[\s()-]/g, '');
-      if (!/^\+[1-9]\d{7,14}$/.test(phone)) { status('Enter a valid number with country code, e.g. +91…', true); return; }
-      try {
-        await persistenceReady;
-        $('send-otp').disabled = true;
-        recaptcha = recaptcha || new firebase.auth.RecaptchaVerifier('recaptcha-container', { size: 'invisible' });
-        await recaptcha.render();
-        confirmation = await auth.signInWithPhoneNumber(phone, recaptcha);
-        $('verify-otp-form').hidden = false;
-        status('OTP sent by Firebase · enter the SMS code');
-      } catch (error) {
-        status(error.message || 'OTP could not be sent. Check Firebase SMS quota and allowed regions.', true);
-        $('send-otp').disabled = false;
-        if (recaptcha) { try { recaptcha.clear(); } catch (_) {} recaptcha = null; }
-      }
-    });
-    $('verify-otp-form')?.addEventListener('submit', async event => {
-      event.preventDefault();
-      try {
-        const code = $('otp-code').value.trim();
-        if (!/^\d{6}$/.test(code) || !confirmation) throw new Error('Enter the six-digit OTP first.');
-        const result = await confirmation.confirm(code);
-        user = result.user;
-        $('verify-otp-form').hidden = true;
-        $('otp-form').hidden = true;
-        setAuthedControls(true);
-        status('Signed in · create an invite or redeem a friend’s invite');
-      } catch (error) { status(error.message || 'OTP verification failed.', true); }
-    });
-    $('create-invite')?.addEventListener('click', async () => {
-      try {
-        if (!sessionId) {
-          const result = await api('create_invite');
-          sessionId = result.session_id;
-          showInvite(result.invite_code, result.expires_in_seconds);
-          $('create-invite').textContent = 'CHECK INVITE / CONNECT';
-          status('Invite created · waiting for your friend to accept');
-          return;
-        }
-        const result = await api('refresh_token', { session_id: sessionId });
-        await attachRealtime(sessionId, result.realtime_token, result.peer_uid, true);
-      } catch (error) { status(error.message, true); }
-    });
-    $('accept-invite-form')?.addEventListener('submit', async event => {
-      event.preventDefault();
-      try {
-        const code = $('invite-code').value.trim().toLowerCase();
-        const result = await api('accept_invite', { invite_code: code });
-        sessionId = result.session_id;
-        await attachRealtime(sessionId, result.realtime_token, result.peer_uid, false);
-        $('invite-code').value = '';
-        status('Invite accepted · private peer connection starting');
-      } catch (error) { status(error.message, true); }
-    });
-    $('verify-check')?.addEventListener('change', event => {
-      localVerified = event.target.checked;
-      if (localVerified && dataChannel && dataChannel.readyState === 'open' && fingerprintCode) {
-        dataChannel.send(JSON.stringify({ kind: 'verify', code: fingerprintCode }));
-      }
-      updateUnlockState();
-    });
-    $('send-message')?.addEventListener('click', sendMessage);
-    $('message-text')?.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
-    $('voice-call')?.addEventListener('click', () => startCall('voice'));
-    $('video-call')?.addEventListener('click', () => startCall('video'));
-    $('end-call')?.addEventListener('click', () => stopLocalCall(true));
-    window.addEventListener('pagehide', () => {
-      if (tokenRefreshTimer) window.clearInterval(tokenRefreshTimer);
-      stopLocalCall(false);
-      if (pc) { try { pc.close(); } catch (_) {} }
-      if (channel) { try { channel.unsubscribe(); } catch (_) {} }
-      if (user) { try { auth.signOut(); } catch (_) {} }
-    });
-  } catch (error) {
-    status('Client setup error · ' + (error.message || 'unknown error'), true);
-  }
+  loadContacts();
+  $('identity-form')?.addEventListener('submit', login);
+  $('connect-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    const number = cleanNumber($('peer-phone')?.value);
+    if (!number) return status('Enter a valid friend number with country code.', true);
+    $('peer-phone').value = '';
+    connectTo(number, true);
+  });
+  $('add-contact-form')?.addEventListener('submit', event => { event.preventDefault(); addContact(); });
+  $('add-contact')?.addEventListener('click', addContact);
+  $('contact-search')?.addEventListener('input', renderContacts);
+  $('send-message')?.addEventListener('click', sendMessage);
+  $('message-text')?.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); sendMessage(); } });
+  $('voice-call')?.addEventListener('click', () => startCall(false));
+  $('video-call')?.addEventListener('click', () => startCall(true));
+  $('end-call')?.addEventListener('click', () => finishCall());
+  $('accept-call')?.addEventListener('click', acceptCall);
+  $('reject-call')?.addEventListener('click', rejectCall);
+  $('disconnect-peer')?.addEventListener('click', () => {
+    if (activeNumber && connections[activeNumber]) connections[activeNumber].close();
+    delete connections[activeNumber]; updateChatControls(false); status('Disconnected from contact.');
+  });
+  $('back')?.addEventListener('click', () => { showScreen('s-list'); activeNumber = ''; });
+  $('logout')?.addEventListener('click', disconnect);
+  window.addEventListener('pagehide', () => {
+    destroyed = true;
+    if (pingTimer) window.clearInterval(pingTimer);
+    if (ringTimer) window.clearInterval(ringTimer);
+    if (localStream) localStream.getTracks().forEach(track => track.stop());
+    if (peer) { try { peer.destroy(); } catch (_) {} }
+  });
+  renderContacts();
 })();
