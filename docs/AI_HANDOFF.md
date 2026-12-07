@@ -5,7 +5,7 @@
 - Android parser/fetcher: `RebelFeaturedCatalogue.kt`; validates HTTPS feed, JSON schema, fields, poster URLs and allow-listed local destinations; caches last valid feed and keeps fallback cards.
 - Mobile and Android TV dashboards refresh the shared catalogue; Trailer Studio loads the same JSON, supports query prefill and official YouTube search routing.
 - PWA cache v67 includes the JSON and uses network-first refresh with offline cached fallback.
-- PR #153 merged at `${sha}`. PR Android run 47799547736 and site run 47799547683 passed; main Android run 47799753219, site run 47799753197 and Pages deploy 47799752703 passed. Release: ${release}; APK: ${apk}; SHA-256 `${digest}`. Physical phone/TV verification remains pending.
+- PR #153 merged at `48be7e33e435b56fbad3d62f815f0d7593335697`. PR Android run 47799547736 and site run 47799547683 passed; main Android run 47799753219, site run 47799753197 and Pages deploy 47799752703 passed. Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0; APK: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`. Physical phone/TV verification remains pending.
 - This is remote-curated metadata, not live TMDB API integration or guaranteed trailer playback.
 
 # AI Handoff — THE REBEL OFFICIAL
@@ -17,7 +17,7 @@ Last repository inspection/update: 2026-12-07.
 ## Latest verified update — 2026-12-07
 
 - Android crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; main Android CI and site quality passed (runs 47792121341 and 47792121403).
-- Android v3.5.3 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.3/REBEL-OFFICIAL.apk; SHA-256 `147cb63470dd377b595598109d200ef4be69e79b78f977e5bbf711f7f54fea2d` (746,429 bytes). Permanent signing is not configured; back up data before uninstalling an older build.
+- Android v3.6.0 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a` (751,325 bytes). Permanent signing is not configured; back up data before uninstalling an older build.
 - PR #146 merged as `75dc1887f91dd1d4e7b5c8d672dea71cce596611`. Site-quality validation run 47794552242 and GitHub Pages build/deploy run 47794551023 both passed.
 - Deployed Movie Hub batch includes Trailer Studio v2, curated poster catalogue, category/search filters, official YouTube trailer discovery, internal browser bridge routing, duplicate-search fix, Movie Box/Zoryva/Hindi cinema PWA cache integration and escaped-newline markup corrections.
 - Poster data is curated static metadata, not a live TMDB API. Trailer buttons route to official YouTube search results, not an embedded guaranteed player. Real-device visual/playback verification remains pending.
