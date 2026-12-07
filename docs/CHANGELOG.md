@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL CONNECT peer transport (development)
+
+- Added one-to-one WebRTC DataChannel chat and voice/video media transport, with no server-side message archive or local history.
+- Added a DTLS fingerprint safety code that both participants must compare out-of-band and confirm before chat/calls unlock.
+- Added optional coturn REST credential issuance through Edge Function secrets and restricted-origin Android WebView camera/microphone permission handling.
+- Bumped Android development version to 3.5.4 / versionCode 18; no APK release published.
+- Provider projects are not configured and physical two-device/network tests have not been run. Group chat/calls, attachments, notifications and account safety tools remain pending.
+
 ## 2026-12-07 — REBEL CONNECT backend bootstrap (development)
 
 - Added Firebase ID-token verification Edge Function and short-lived Supabase Realtime JWT issuance.
