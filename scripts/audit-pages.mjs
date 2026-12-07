@@ -22,9 +22,10 @@ function localPath(raw,file){
   if(!value||/^(?:https?:|mailto:|tel:|upi:|data:|javascript:|\/\/|#)/i.test(value))return null;
   try{value=decodeURIComponent(value.split(/[?#]/,1)[0]);}catch{return null;}
   if(!value||value.startsWith('{'))return null;
+  const absolute=value.startsWith('/');
   if(value.startsWith('/-rebel-official/'))value=value.slice('/-rebel-official/'.length);
-  else if(value.startsWith('/'))value=value.slice(1);
-  return path.resolve(value.startsWith('/')?root:path.dirname(file),value);
+  else if(absolute)value=value.slice(1);
+  return path.resolve(absolute?root:path.dirname(file),value);
 }
 
 for(const file of pages){
