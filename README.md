@@ -72,15 +72,15 @@ See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outst
 - REBEL Movie Hub v4.0 website batch is merged to `main` at `75dc1887f91dd1d4e7b5c8d672dea71cce596611`; its plan is `docs/REBEL_MOVIE_HUB_V4_UNIFIED_PLAN.md`.
 - Site-quality validation run `47794552242` and GitHub Pages build/deploy run `47794551023` passed. Trailer Studio v2, curated posters, filters/search, internal browser routing, and Movie Box/Zoryva PWA cache integration are deployed. Physical-device and browser playback checks remain pending.
 
-## Android v3.5.2 theme palette correction — development
+## Android v3.5.2 theme palette correction — historical release
 
-- Candidate branch `fix/rebel-v3.5.2-complete-native-theme-palette` fixes the mobile native toolbar and bottom navigation hard-coded REBEL red states so all seven selected themes recolor the full native shell.
-- VersionCode 16 / versionName 3.5.2; CI and release are pending. Do not install or share a release URL until the main-branch workflow publishes the immutable asset.
+- The mobile native toolbar and bottom navigation selected states were made palette-driven across all seven themes.
+- Published historically as versionCode 16 / versionName 3.5.2. See the Android release history; this is not the current release.
 
-## Android v3.5.3 shared poster loader — development
+## Android v3.5.3 shared poster loader — historical release
 
-- Candidate branch `perf/rebel-v3.5.3-shared-poster-cache` replaces per-poster download threads on Android phone/TV with a shared HTTPS-only loader, bounded concurrency, LRU cache and sampled thumbnail decoding.
-- VersionCode 17 / versionName 3.5.3. CI and device verification pending; v3.5.2 remains the current published release.
+- Replaced per-poster download threads on Android phone/TV with a shared HTTPS-only loader, bounded concurrency, LRU cache and sampled thumbnail decoding.
+- Published historically as versionCode 17 / versionName 3.5.3; v3.6.1 is the current published release.
 
 ## Latest batch integration — 2026-12-06
 
