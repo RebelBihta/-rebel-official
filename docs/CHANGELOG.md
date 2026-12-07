@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL CONNECT session inbox UX
+
+- Fixes a usability gap where incoming messages from a contact were discarded whenever a different conversation was open.
+- Adds a bounded per-contact, memory-only session inbox and unread badges; opening the contact clears its unread count.
+- No offline delivery, persistent chat history, local database, cloud archive or backend is added. Messages still disappear on reload/close and explicit disconnect/logout.
+- Refreshes the PWA cache and connect.js asset version so the new client is loaded.
+- Two-device real-world chat/call testing remains required.
+
 ## 2026-12-07 — Remove website Android APK update popup
 
 - Removes the shared website-side Android APK release dialog from the app.js shell. Browsing or refreshing the website no longer triggers an Android app update popup.

@@ -8,7 +8,7 @@
   const MAX_MESSAGE = 4000;
   let peer = null, myNumber = '', activeNumber = '', activeConnection = null;
   let activeCall = null, localStream = null, pendingCall = null;
-  let contacts = [], connections = Object.create(null), online = Object.create(null);
+  let contacts = [], connections = Object.create(null), online = Object.create(null), unread = Object.create(null);
   let pingTimer = null, ringTimer = null, destroyed = false;
   const liveMessages = Object.create(null);
 
@@ -69,7 +69,10 @@
       const sub = document.createElement('small'); sub.textContent = online[contact.num] ? 'ONLINE' : displayNumber(contact.num);
       info.append(name, sub);
       const dot = document.createElement('i'); dot.className = 'contact-dot' + (online[contact.num] ? ' online' : '');
-      item.append(avatar, info, dot); list.appendChild(item);
+      const badge = document.createElement('span'); badge.className = 'unread-badge';
+      const count = unread[contact.num] || 0; badge.textContent = count > 99 ? '99+' : String(count);
+      badge.hidden = count < 1;
+      item.append(avatar, info, badge, dot); list.appendChild(item);
     });
   }
   function addContact() {
@@ -107,6 +110,8 @@
   }
   function setActiveChat(number) {
     activeNumber = number;
+    unread[number] = 0;
+    renderContacts();
     if ($('cname')) $('cname').textContent = safeName(number);
     if ($('conversation-title-name')) $('conversation-title-name').textContent = safeName(number);
     if ($('conversation-avatar')) $('conversation-avatar').textContent = safeName(number).charAt(0).toUpperCase();
@@ -115,6 +120,7 @@
     (liveMessages[number] || []).forEach(item => {
       const bubble = document.createElement('div'); bubble.className = 'message-bubble ' + (item.outgoing ? 'outgoing' : 'incoming'); bubble.textContent = item.message; $('chat-messages').appendChild(bubble);
     });
+    if ($('chat-messages')) $('chat-messages').scrollTop = $('chat-messages').scrollHeight;
     updateChatControls(!!connections[number]?.open);
   }
   function openConnection(connection) {
@@ -139,7 +145,13 @@
     connection.on('data', data => {
       if (typeof data !== 'string' || data.length > MAX_MESSAGE) return;
       if (activeNumber !== number) {
-        // No persistent inbox or notification body; message is intentionally not queued.
+        // Keep messages only in this page session so switching contacts does not lose them.
+        // This is not offline delivery: the recipient must be online and the page must remain open.
+        if (!liveMessages[number]) liveMessages[number] = [];
+        liveMessages[number].push({ message: data, outgoing: false });
+        if (liveMessages[number].length > 120) liveMessages[number].shift();
+        unread[number] = Math.min(999, (unread[number] || 0) + 1);
+        renderContacts();
         notify(safeName(number), 'New message received. Open REBEL CONNECT to view it.');
         return;
       }
@@ -149,6 +161,7 @@
     connection.on('close', () => {
       if (connections[number] === connection) delete connections[number];
       delete liveMessages[number];
+      delete unread[number];
       online[number] = false;
       if (activeNumber === number) updateChatControls(false);
       renderContacts();
@@ -383,7 +396,7 @@
     connections = Object.create(null); online = Object.create(null);
     if (peer) { try { peer.destroy(); } catch (_) {} }
     peer = null; myNumber = ''; activeNumber = '';
-    clearChat(); Object.keys(liveMessages).forEach(key => delete liveMessages[key]); showScreen('s-login');
+    clearChat(); Object.keys(liveMessages).forEach(key => delete liveMessages[key]); unread = Object.create(null); showScreen('s-login');
     $('setup-status').textContent = 'DISCONNECTED';
     $('setup-status').classList.remove('ready');
     status('Disconnected. Your in-memory messages have been cleared.');
