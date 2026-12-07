@@ -46,7 +46,7 @@ Deno.serve(async req => {
 
     const body = await req.json();
     const action = String(body.action ?? "");
-    let sessionId = "";
+    let sessionId = "";\n    let peerUid = "";
     if (action === "create_invite") {
       const { data: openInvites, error: limitError } = await admin.from("connect_invites").select("id")
         .eq("created_by", uid).gt("expires_at", new Date().toISOString()).limit(3);
@@ -84,7 +84,7 @@ Deno.serve(async req => {
       .setProtectedHeader({ alg: "HS256", typ: "JWT" })
       .setSubject(uid).setIssuedAt(now).setExpirationTime(now + 10 * 60)
       .sign(new TextEncoder().encode(jwtSecret));
-    return json({ session_id: sessionId, realtime_token: realtimeToken, expires_in_seconds: 600 });
+    return json({ session_id: sessionId, peer_uid: peerUid, realtime_token: realtimeToken, expires_in_seconds: 600 });
   } catch (error) {
     console.error("connect-auth failure", error instanceof Error ? error.message : "unknown");
     return json({ error: "Authentication service unavailable" }, 503);
