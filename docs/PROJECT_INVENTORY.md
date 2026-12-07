@@ -5,7 +5,7 @@
 - Mobile selection updates native shell, system bars, controls, home palette and active website theme hook.
 - TV MENU includes Theme Studio; TV dashboard reads and persists the same theme preference and updates hero/cards/focus treatment.
 - Mobile discovery rails load existing catalogue poster artwork asynchronously from the website's TMDB image CDN sources, with gradient fallback and 3D touch response.
-- TV cards receive stronger D-pad focus depth and perspective.
+- TV dashboard also includes a featured live-poster rail using existing catalogue artwork; cards receive stronger D-pad focus depth and perspective.
 - Status: development only; CI, PR, release, deployment and physical-device tests pending. Existing APK releases are unchanged.
 
 ## Website REBEL Browser v2 — development (2026-12-07)
