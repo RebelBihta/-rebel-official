@@ -20,6 +20,13 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin)return;
  if(url.pathname.endsWith('/app-update.json')){event.respondWith(fetch(req,{cache:'no-store'}));return}
+ if(url.pathname.endsWith('/content/featured-posters.json')){
+  event.respondWith(fetch(req,{cache:'no-store'}).then(response=>{
+   if(response&&response.ok)caches.open(CACHE).then(cache=>cache.put(req,response.clone()));
+   return response;
+  }).catch(()=>caches.match(req)));
+  return;
+ }
  if(req.destination==='audio'||req.destination==='video')return;
  if(req.mode==='navigate'){event.respondWith(fetch(req).then(response=>{if(response&&response.ok)caches.open(CACHE).then(cache=>cache.put(req,response.clone()));return response}).catch(()=>caches.match(req).then(hit=>hit||caches.match('./index.html')||caches.match('./offline.html'))));return}
  event.respondWith(caches.match(req).then(hit=>hit||fetch(req).then(response=>{if(response&&response.ok)caches.open(CACHE).then(cache=>cache.put(req,response.clone()));return response}).catch(()=>hit)));
