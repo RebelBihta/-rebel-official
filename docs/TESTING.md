@@ -198,3 +198,17 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Verify remote refresh, invalid-feed rejection and offline cache on real Android phone/TV.
 - [ ] Verify trailer query prefill, filters, image fallback, themes and D-pad focus on devices.
 - [ ] Original APK crash reproduction/Logcat remains NOT RUN.
+
+
+## REBEL v3.6.0 remote featured catalogue release evidence — 2026-12-07
+
+- [x] PR #153 Android build run 47799547736 passed.
+- [x] PR #153 site-quality run 47799547683 passed.
+- [x] PR #153 merged to main at `48be7e33e435b56fbad3d62f815f0d7593335697`.
+- [x] Main Android release build run 47799753219 passed.
+- [x] Main site-quality run 47799753197 passed.
+- [x] GitHub Pages deployment run 47799752703 passed.
+- [x] Immutable release `app-v3.6.0` published; APK size 751,325 bytes; SHA-256 `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
+- [ ] Physical Android phone/TV remote feed refresh, cache/offline fallback, poster loading and D-pad focus tests.
+- [ ] Verify Trailer Studio query prefill and inbuilt browser routing on Android Chrome and app WebView.
+- [ ] Reproduce original reported APK crash and capture Logcat if it persists.
