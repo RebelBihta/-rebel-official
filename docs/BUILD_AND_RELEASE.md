@@ -67,6 +67,8 @@ Do not overwrite the historical ZIP files or existing APK release assets. Keep n
 
 ## Release safety rules
 
+- The signed/debug APK workflow artifact is uploaded before the immutable-tag check. If the version tag already exists, the workflow keeps the artifact and skips GitHub Release publication with a warning; it does not fail solely because the tag exists.
+
 - Pull requests and pushes affecting Android source or this workflow run CI.
 - Missing permanent signing secrets means debug-only test output; never fall back to an ephemeral release key.
 - Only a build signed with the verified permanent production certificate may be published as a production APK.
