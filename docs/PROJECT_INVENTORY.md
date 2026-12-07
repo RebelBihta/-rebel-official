@@ -5,7 +5,7 @@
 - Mobile number is public in the PeerJS ID (`wapp-` + digits). No ownership verification; impersonation and number exposure are documented risks.
 - Contacts may be stored locally; message bodies are memory-only. No offline delivery or chat archive.
 - Features in the development client: contacts/search, best-effort presence, one-to-one chat, incoming/outgoing voice/video calls, generic notifications and cleanup.
-- Android MainActivity restricts WebView camera/microphone grants to the trusted HTTPS origin; versionCode 19 / versionName 3.5.5 is a development bump only.
+- Android MainActivity restricts WebView camera/microphone grants to the trusted HTTPS origin; versionCode 19 / versionName 3.6.1 is a development bump only.
 - PeerJS signalling availability and NAT traversal are external dependencies; TURN is not configured. CI, APK build and physical two-device tests remain pending.
 - See `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md` and `REBEL_CONNECT_PRIVACY.html`.
 
