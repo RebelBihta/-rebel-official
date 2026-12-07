@@ -34,17 +34,17 @@ object RebelLauncherTheme {
 
     private fun setActiveAlias(context: Context, aliases: List<String>, active: String) {
         val manager = context.packageManager
-        aliases.forEach { alias ->
-            val state = if (alias == active) {
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-            } else {
-                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-            }
+        fun setState(alias: String, state: Int) {
             manager.setComponentEnabledSetting(
                 ComponentName(context, "${context.packageName}.$alias"),
                 state,
                 PackageManager.DONT_KILL_APP
             )
+        }
+        // Enable the replacement first so the launcher never briefly has zero app entries.
+        setState(active, PackageManager.COMPONENT_ENABLED_STATE_ENABLED)
+        aliases.filter { it != active }.forEach { alias ->
+            setState(alias, PackageManager.COMPONENT_ENABLED_STATE_DISABLED)
         }
     }
 }
