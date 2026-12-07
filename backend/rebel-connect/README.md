@@ -34,3 +34,16 @@ The API is a foundation only. It does not yet implement chat, media, push, E2EE,
 ## Deployment safety
 
 The deploy command is intentionally fail-closed. Do not enable remote deploy or remote migrations until the owner has configured the Cloudflare account, D1 ID, production origins, free-tier spending protections and reviewed all release gates. Local-only validation is the current target.
+
+
+## Account and device management API (development)
+- `GET /v1/account/passkeys`: list the authenticated user's public passkey metadata.
+- `POST /v1/account/passkeys/register/options` and `/verify`: add another passkey to the authenticated account using a user-bound, one-time WebAuthn challenge.
+- `DELETE /v1/account/passkeys/:credentialId`: remove a passkey only when another passkey remains; linked device sessions are revoked.
+- `POST /v1/account/recovery-codes`: generate ten high-entropy one-time recovery codes. Only SHA-256 hashes are stored; plaintext codes are returned once. Regeneration invalidates prior codes.
+- `POST /v1/auth/recovery/verify`: consume one code atomically and issue a new session; rate-limited and returns generic invalid-credential errors.
+- `GET /v1/devices`, `DELETE /v1/devices/:id`: list/revoke devices and their active sessions.
+- `GET /v1/sessions`, `DELETE /v1/sessions/:id`: list/revoke individual sessions.
+- Device labels are coarse platform labels derived from User-Agent; raw User-Agent strings are not stored.
+- Device/passkey associations are added by migration 0002. Recovery codes are not an email/SMS reset channel; users must keep them offline.
+- Current backend returns bearer session tokens in JSON; the client must hold them in memory only. Do not persist them to localStorage, IndexedDB, or cookies from JavaScript.
