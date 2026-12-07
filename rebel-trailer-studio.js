@@ -126,5 +126,5 @@
   });
   render();
   const status = document.querySelector('.kicker');
-  if (status) status.textContent = 'REBEL CINEMA  ·  LIVE POSTER DISCOVERY';
+  if (status) status.textContent = 'REBEL CINEMA  ·  CURATED POSTER DISCOVERY';
 })();
