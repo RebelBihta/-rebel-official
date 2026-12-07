@@ -45,6 +45,12 @@ class MainActivity : Activity() {
     private lateinit var homeView: RebelHomeView
     private var toolbarView: LinearLayout? = null
     private var bottomBarView: LinearLayout? = null
+    private var brandMarkView: TextView? = null
+    private var brandTitleView: TextView? = null
+    private var brandSubtitleView: TextView? = null
+    private val toolbarButtons = mutableListOf<Button>()
+    private var selectedNavIndex = 0
+    private var activePalette = RebelThemePalette.from("rebel-red")
     private lateinit var favoriteButton: Button
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
     private var customView: View? = null
@@ -95,23 +101,28 @@ class MainActivity : Activity() {
                 cornerRadius = dp(13).toFloat()
             }
         }
+        brandMarkView = brandMark
         toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(30), dp(30)))
         val brandStack = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(8), 0, 0, 0)
-            addView(TextView(this@MainActivity).apply {
+            val brandTitle = TextView(this@MainActivity).apply {
                 text = "THE REBEL OFFICIAL"
                 textSize = 10f
                 setTextColor(Color.WHITE)
                 typeface = Typeface.create("sans-serif", Typeface.BOLD)
                 letterSpacing = .045f
-            })
-            addView(TextView(this@MainActivity).apply {
+            }
+            val brandSubtitle = TextView(this@MainActivity).apply {
                 text = "ENTERTAINMENT  •  GAMING  •  MUSIC"
                 textSize = 6f
                 setTextColor(Color.rgb(158, 160, 170))
                 letterSpacing = .08f
-            })
+            }
+            brandTitleView = brandTitle
+            brandSubtitleView = brandSubtitle
+            addView(brandTitle)
+            addView(brandSubtitle)
         }
         toolbar.addView(brandStack, LinearLayout.LayoutParams(0, -2, 1f))
         toolbarView = toolbar
@@ -181,16 +192,8 @@ class MainActivity : Activity() {
                     typeface = Typeface.create("sans-serif", Typeface.BOLD)
                 })
                 setOnClickListener {
-                    for (childIndex in 0 until bottom.childCount) {
-                        val child = bottom.getChildAt(childIndex) as? LinearLayout ?: continue
-                        val active = childIndex == index
-                        child.background = GradientDrawable().apply {
-                            setColor(if (active) Color.rgb(47, 18, 25) else Color.TRANSPARENT)
-                            cornerRadius = dp(12).toFloat()
-                        }
-                        (child.getChildAt(0) as? TextView)?.setTextColor(if (active) Color.WHITE else Color.rgb(145, 148, 158))
-                        (child.getChildAt(1) as? TextView)?.setTextColor(if (active) Color.WHITE else Color.rgb(145, 148, 158))
-                    }
+                    selectedNavIndex = index
+                    updateBottomNavigationTheme()
                     item.third.invoke()
                 }
             }
@@ -740,6 +743,7 @@ class MainActivity : Activity() {
 
     private fun applyNativeTheme(theme: String) {
         val palette = RebelThemePalette.from(theme)
+        activePalette = palette
         RebelLauncherTheme.apply(this, theme)
         window.statusBarColor = palette.background
         window.navigationBarColor = palette.background
@@ -747,8 +751,23 @@ class MainActivity : Activity() {
         root.setBackgroundColor(palette.background)
         toolbarView?.setBackgroundColor(Color.argb(218, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
         bottomBarView?.setBackgroundColor(Color.argb(226, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
+        brandMarkView?.background = GradientDrawable().apply {
+            setColor(palette.accent)
+            cornerRadius = dp(13).toFloat()
+        }
+        brandTitleView?.setTextColor(palette.foreground)
+        brandSubtitleView?.setTextColor(palette.muted)
+        toolbarButtons.forEach { button ->
+            button.setTextColor(palette.foreground)
+            button.background = GradientDrawable().apply {
+                setColor(Color.argb(210, Color.red(palette.surface), Color.green(palette.surface), Color.blue(palette.surface)))
+                cornerRadius = dp(12).toFloat()
+                setStroke(dp(1), Color.argb(150, Color.red(palette.accentDeep), Color.green(palette.accentDeep), Color.blue(palette.accentDeep)))
+            }
+        }
         progress.progressTintList = android.content.res.ColorStateList.valueOf(palette.accent)
         favoriteButton.setTextColor(palette.foreground)
+        updateBottomNavigationTheme()
         if (::homeView.isInitialized) {
             homeView.setBackgroundColor(palette.background)
             homeView.invalidate()
@@ -757,6 +776,21 @@ class MainActivity : Activity() {
             val safeTheme = theme.replace(Regex("[^a-z-]"), "")
             val js = "try{localStorage.setItem('rebelThemeChoiceV1','$safeTheme');document.documentElement.setAttribute('data-rebel-theme','$safeTheme');if(window.RebelTheme)window.RebelTheme.apply('$safeTheme',localStorage.getItem('rebelGlassAccentV1')||'red');}catch(e){}"
             webView.evaluateJavascript(js, null)
+        }
+    }
+
+    private fun updateBottomNavigationTheme() {
+        val bar = bottomBarView ?: return
+        for (index in 0 until bar.childCount) {
+            val child = bar.getChildAt(index) as? LinearLayout ?: continue
+            val selected = index == selectedNavIndex
+            child.background = GradientDrawable().apply {
+                setColor(if (selected) activePalette.accentDeep else Color.TRANSPARENT)
+                cornerRadius = dp(12).toFloat()
+            }
+            val textColor = if (selected) Color.WHITE else activePalette.muted
+            (child.getChildAt(0) as? TextView)?.setTextColor(textColor)
+            (child.getChildAt(1) as? TextView)?.setTextColor(textColor)
         }
     }
 
@@ -873,6 +907,7 @@ class MainActivity : Activity() {
         minHeight = dp(34)
         setPadding(0, 0, 0, 0)
         stateListAnimator = null
+        toolbarButtons.add(this)
     }
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()

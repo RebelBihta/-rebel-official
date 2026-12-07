@@ -1,3 +1,11 @@
+## Android v3.5.2 complete native theme palette — development (2026-12-07)
+
+- Branch: `fix/rebel-v3.5.2-complete-native-theme-palette`.
+- VersionCode 16 / versionName 3.5.2.
+- Fixes hard-coded red selected state in mobile bottom navigation; toolbar brand mark/text, action buttons and nav active/inactive colors now follow the shared seven-theme palette.
+- Existing launcher alias, system bars, progress indicator, favourites control, home palette and WebView theme injection are preserved.
+- CI, merge, release and physical device verification pending. v3.5.1 and older release assets remain immutable.
+
 ## Android v3.5.1 crash-resilience release — published (2026-12-07)
 
 - PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`.

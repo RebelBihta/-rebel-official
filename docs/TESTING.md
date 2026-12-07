@@ -147,3 +147,12 @@ Do not mark a test as passed based only on source code or a successful CI config
 - [ ] Verify remote poster image availability and trailer routing on a physical phone.
 - [ ] Verify Android app inbuilt browser bridge and Android TV D-pad/remote behavior on devices.
 - [ ] Reproduce original APK crash and capture Logcat if it persists; CI is not a physical crash test.
+
+
+## Android v3.5.2 native theme palette — development
+
+- [x] Static audit found mobile bottom navigation selected-state was hard-coded to REBEL red.
+- [x] Updated toolbar brand mark/title/subtitle, action buttons and bottom navigation states to use the active native theme palette.
+- [ ] Android CI release build and manifest validation.
+- [ ] Test all seven themes on a physical Android phone; verify selected nav, toolbar, system bars, launcher icon and persistence.
+- [ ] Test all seven themes on Android TV and verify D-pad focus colors and launcher banner.

@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-07.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.5.1` (versionCode 15; merged PR #145)
+- Version in `android-app/app/build.gradle`: `3.5.2` (versionCode 16; development branch pending CI/merge)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -52,6 +52,12 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 - PR #145 merged to main; launcher alias updates are best-effort and isolated for phone/TV. Package-manager/OEM failures are logged rather than allowed to interrupt Activity startup.
 - Main-branch Android CI published v3.5.1. The release uses a one-release key; permanent signing remains unavailable.
 - This is defensive hardening, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required. Movie Hub website PR #146 is now merged and deployed; it did not modify Android source.
+
+## v3.5.2 native theme palette correction — development
+
+- Fixes the hard-coded red selected state in the mobile bottom navigation. The toolbar brand mark/text, toolbar buttons and selected navigation surface now derive from the selected `RebelThemePalette`.
+- The launcher, status/navigation bars, progress indicator, favourites control, home palette and WebView theme integration remain connected to the same theme preference.
+- Release publication is pending Android CI and merge. Fresh-install only while permanent signing is unavailable.
 
 ## Build
 
