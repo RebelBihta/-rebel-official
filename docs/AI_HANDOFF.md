@@ -21,6 +21,13 @@ Last repository inspection/update: 2026-12-07.
 - `app-update.json` and `download.html` point to the future immutable `app-v3.5.2` release. Do not tell the user it is published until Android CI and main-branch release publication pass.
 - Physical phone/TV visual verification remains pending; this patch addresses a confirmed source-level theme inconsistency but does not certify all seven themes on hardware.
 
+## Latest Android release and next candidate — 2026-12-07
+
+- v3.5.2 is published at https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.2; versionCode 16; APK SHA-256 `253a16518c17b088350bde505221b4175608314f204115bf892e4c3ede26e45e`. Fresh-install only because permanent signing is unavailable.
+- Main Android workflow run 47795897575 and site-quality run 47795897519 passed for v3.5.2 main commit `37583bb0aea7291262aba9246316872d2885c7da`.
+- v3.5.3 candidate branch `perf/rebel-v3.5.3-shared-poster-cache`, versionCode 17, introduces a shared HTTPS-only cached poster loader for mobile and TV. CI and device verification pending.
+- Do not claim device-level crash is fixed without physical reproduction and Logcat.
+
 ## 1. Identity and constraints
 
 - Project: **THE REBEL OFFICIAL**
