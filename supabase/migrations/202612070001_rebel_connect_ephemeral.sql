@@ -46,6 +46,28 @@ $$;
 revoke all on function public.connect_accept_invite(text,text) from public, anon, authenticated;
 grant execute on function public.connect_accept_invite(text,text) to service_role;
 
+-- RLS helper runs as the table owner so clients do not need direct SELECT access
+-- to session metadata. Identity always comes from the signed Realtime JWT claim.
+create or replace function public.connect_session_member(p_session_id text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select exists (
+    select 1 from public.connect_sessions s
+    where s.id::text = p_session_id
+      and s.expires_at > now()
+      and (
+        s.user_a = (select auth.jwt() ->> 'firebase_uid')
+        or s.user_b = (select auth.jwt() ->> 'firebase_uid')
+      )
+  );
+$;
+revoke all on function public.connect_session_member(text) from public, anon;
+grant execute on function public.connect_session_member(text) to authenticated;
+
 -- Private Realtime Broadcast is authorized only for the two authenticated Firebase identities
 -- named in an unexpired session. No message table or broadcast persistence is created.
 drop policy if exists "connect session members receive private broadcasts" on realtime.messages;
@@ -53,24 +75,12 @@ create policy "connect session members receive private broadcasts"
 on realtime.messages for select to authenticated
 using (
   extension = 'broadcast'
-  and exists (
-    select 1 from public.connect_sessions s
-    where s.id::text = split_part(realtime.topic(), ':', 2)
-      and s.expires_at > now()
-      and (s.user_a = (select auth.jwt() ->> 'firebase_uid')
-        or s.user_b = (select auth.jwt() ->> 'firebase_uid'))
-  )
+  and public.connect_session_member(split_part(realtime.topic(), ':', 2))
 );
 drop policy if exists "connect session members send private broadcasts" on realtime.messages;
 create policy "connect session members send private broadcasts"
 on realtime.messages for insert to authenticated
 with check (
   extension = 'broadcast'
-  and exists (
-    select 1 from public.connect_sessions s
-    where s.id::text = split_part(realtime.topic(), ':', 2)
-      and s.expires_at > now()
-      and (s.user_a = (select auth.jwt() ->> 'firebase_uid')
-        or s.user_b = (select auth.jwt() ->> 'firebase_uid'))
-  )
+  and public.connect_session_member(split_part(realtime.topic(), ':', 2))
 );
