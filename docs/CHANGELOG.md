@@ -1,3 +1,12 @@
+## 2026-12-07 — Android artifact retention and immutable-tag workflow fix
+
+- Moves Android APK artifact upload before the immutable release-tag check so a successful signed build remains downloadable from GitHub Actions even when its version tag already exists.
+- Changes an existing-tag collision from a hard workflow failure into a warning and a skipped release-publish step. Existing tags and assets remain untouched.
+- Keeps the fail-closed signing behavior: missing permanent signing secrets produce only a debug test APK; CI never creates an ephemeral production keystore.
+- Updates the Android app guide, build/release guide and root README to reflect v3.6.1 / versionCode 19, the current signing configuration and the unresolved signing-certificate continuity check.
+- Does not change Android application source, versionCode/versionName, `app-update.json`, release assets, keystores or secrets.
+- Validation: GitHub Actions PR checks are pending. No physical-device test or new APK publication is claimed.
+
 ## 2026-12-07 — Android production signing fail-closed safeguard
 
 - Removes the CI fallback that generated a one-run keystore and published a fresh-install APK when production signing secrets were missing.
