@@ -1,6 +1,7 @@
 /* REBEL THEME STUDIO — local, persistent visitor preferences */
 (function(){
 'use strict';
+if(!document.getElementById('rebel-browser-bridge')){var browserBridge=document.createElement('script');browserBridge.id='rebel-browser-bridge';browserBridge.src='/-rebel-official/rebel-browser-bridge.js?v=2';browserBridge.defer=true;document.head.appendChild(browserBridge);}
 var KEY='rebelThemeChoiceV1',ACCENT='rebelGlassAccentV1';
 var themes=[
 {id:'rebel-red',name:'REBEL RED',desc:'Black + cinematic red',a:'#e11d2a',b:'#ff5968'},

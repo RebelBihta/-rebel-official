@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL V11 homepage and global in-site browser (development)
+
+- Adds a visible homepage directory for major destinations: Entertainment, Movies, TV, Gaming, Arcade, REALMS, AAA, Music, Reels, Quotes, Photography, Bike, Travel, Creator Studio, Journal, Community, Social, Search, Browser, App Download, About and Contact.
+- Adds a responsive premium black/crimson card system; existing pages and their content remain the destinations, avoiding duplicate catalogues.
+- Extends the existing Browser bridge to route external HTTP(S) links through `rebel-browser.html?url=...` on shared app-shell pages. Same-origin navigation, downloads, mail, phone, SMS, UPI and intent links are not intercepted. Providers may block iframe embedding; Browser OPEN remains the fallback.
+- Refreshes PWA cache and precaches the Browser page, redirect bridge and homepage CSS. No REBEL CONNECT or Android native source changes.
+- Status: development branch; automated validation, deployment and physical-device/browser checks pending.
+
 ## 2026-12-07 — Android v3.7.1 automatic mandatory updater (development)
 
 - Changes native Android startup update check to bypass the six-hour throttle on each cold app launch; the resume path retains its throttle to avoid repeated requests while returning to the app.

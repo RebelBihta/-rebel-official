@@ -2,6 +2,8 @@
   'use strict';
   var C = window.SITE || {}, D = document;
   /* Android APK update notices are handled inside the native app, not on the website. */
+  /* Load the shared in-site browser redirect bridge. */
+  if (!D.getElementById('rebel-browser-bridge')) { var browserBridge = D.createElement('script'); browserBridge.id = 'rebel-browser-bridge'; browserBridge.src = '/-rebel-official/rebel-browser-bridge.js?v=2'; browserBridge.defer = true; D.head.appendChild(browserBridge); }
   /* Load the shared visitor Theme Studio on every page using the core app shell. */
   if (!D.getElementById('rebel-device-styles')) { var deviceCss = D.createElement('link'); deviceCss.id = 'rebel-device-styles'; deviceCss.rel = 'stylesheet'; deviceCss.href = 'device-optimization.css?v=1'; D.head.appendChild(deviceCss); }
   if (!D.getElementById('rebel-device-script')) { var deviceJs = D.createElement('script'); deviceJs.id = 'rebel-device-script'; deviceJs.src = 'device-optimization.js?v=3'; deviceJs.defer = true; D.head.appendChild(deviceJs); }
