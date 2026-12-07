@@ -6,7 +6,7 @@ Last repository inspection: 2026-12-07.
 
 - Gradle project: `android-app/`
 - Application ID and namespace: `com.therebelofficial.app`
-- Version in `android-app/app/build.gradle`: `3.6.0` (versionCode 18; published)
+- Source candidate in `android-app/app/build.gradle`: `3.7.0` (versionCode 20; not published until PR merge and successful main-branch release)
 - Minimum SDK: 26 (Android 8.0)
 - Target SDK: 34
 - Compile SDK: 35
@@ -32,9 +32,9 @@ Seven native theme labels listed by the app README:
 ## Update flow and current published release
 
 - Website manifest: root `app-update.json`
-- Current published release: versionCode 18 / versionName 3.6.0.
-- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk
-- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.0
+- Current published release: versionCode 19 / versionName 3.6.1.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.6.1
 - v3.6.0 APK size: 751,325 bytes; digest `sha256:f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
@@ -43,7 +43,7 @@ Seven native theme labels listed by the app README:
 
 ### Signing continuity is critical
 
-The CI workflow supports permanent signing only when all four GitHub Actions secrets are configured: `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, and `REBEL_KEY_PASSWORD`. Without them, CI generates a one-run signing key. Such an APK is a fresh-install build and the previous app must be uninstalled first. A rotated signing key prevents normal in-place updates.
+The CI workflow requires all four GitHub Actions secrets: `REBEL_KEYSTORE_BASE64`, `REBEL_KEYSTORE_PASSWORD`, `REBEL_KEY_ALIAS`, and `REBEL_KEY_PASSWORD`, plus the repository variable `REBEL_CERT_SHA256`. The release workflow verifies the APK certificate against that fingerprint before publishing. Main-branch release builds fail closed if signing configuration is missing or mismatched. Pull requests without signing secrets build a debug-only artifact; CI never generates a temporary release key. A certificate mismatch prevents normal in-place updates.
 
 Never commit a keystore or signing password to Git. Preserve the permanent keystore securely outside the public repository. Do not change package ID or signing identity casually.
 
@@ -71,6 +71,15 @@ Never commit a keystore or signing password to Git. Preserve the permanent keyst
 - Native apps show fallback cards immediately, then load a validated HTTPS catalogue and cache the last valid JSON for offline use. Trailer Studio fetches the same JSON; the PWA uses network-first with cached fallback.
 - Remote updates change curated poster metadata without another APK. This is not a live TMDB API and trailer actions remain official YouTube search routing.
 - PR #153 merged at `48be7e33e435b56fbad3d62f815f0d7593335697`. PR Android run 47799547736 and site-quality run 47799547683 passed; main Android run 47799753219, site-quality run 47799753197 and Pages deployment run 47799752703 passed. Release `app-v3.6.0` is published. Physical phone/TV validation remains pending.
+
+## v3.7.0 release candidate — signing and update safety
+
+- Source version: versionCode 20 / versionName 3.7.0. This is a candidate only; it is not the public release until the PR is reviewed, merged and the main-branch workflow succeeds.
+- Removes automatic one-run keystore generation and fresh-install release publication from Android CI.
+- Requires permanent signing secrets and checks the resulting APK certificate SHA-256 against `REBEL_CERT_SHA256` before a release can be published.
+- Keeps the native WebView marker `REBELAndroidApp/` and appends `RebelApp/3.7.0` for version-aware site behavior.
+- The public `app-update.json` intentionally remains on the last published v3.6.1 release until the v3.7.0 APK asset is published and verified. Do not point users at a release candidate or a missing asset.
+- This repository-side check does not prove that an already installed APK has the same certificate. Compare the installed production APK certificate before changing the manifest to `installMode: in-place`.
 
 ## Build
 

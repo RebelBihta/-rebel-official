@@ -1,6 +1,6 @@
 # Build and Release Guide
 
-Last inspected: 2026-12-06.
+Last inspected: 2026-12-07.
 
 ## Website
 
@@ -39,7 +39,7 @@ Permanent signing secrets required:
 - `REBEL_KEY_ALIAS`
 - `REBEL_KEY_PASSWORD`
 
-If configured, CI builds a signed release APK and publishes the `app-latest` GitHub Release on main. If not configured, CI creates an ephemeral signing key and publishes a fresh-install APK. This requires uninstalling the prior app before installing the new one. The uploaded Actions artifact has a 30-day retention period.
+When all four permanent signing secrets are available, CI builds a release APK and verifies its SHA-256 signing-certificate fingerprint against the `REBEL_CERT_SHA256` repository variable. Main-branch release builds fail if signing secrets or the fingerprint variable are missing. Pull requests without signing secrets build a debug APK for compilation/testing only. CI never generates an ephemeral release key and never publishes a temporary-key release. The uploaded Actions artifact has a 30-day retention period.
 
 ## Release checklist
 
@@ -61,5 +61,5 @@ Do not overwrite the three historical ZIP files currently at repository root. Ke
 ## V4 Android release safety
 
 - The Android workflow runs on pull requests touching `android-app/**` or the workflow itself, and on matching pushes/manual dispatch.
-- If all four permanent signing secrets are unavailable, CI may build a temporary-key APK artifact for compilation/testing, but must not publish or overwrite the public `app-latest` release.
-- Publish only with the permanent production keystore that matches the installed app certificate. Set `app-update.json` to `installMode: in-place` only after signing-certificate continuity is verified. Keep `fresh-install` when a different key is used.
+- If permanent signing secrets are unavailable on a pull request, CI may build a debug-only APK artifact for compilation/testing. It must not generate a temporary release key or publish a release.
+- Publish only with the permanent production keystore whose certificate matches the recorded `REBEL_CERT_SHA256` fingerprint. The workflow verifies this before publication. Set `app-update.json` to `installMode: in-place` only after additionally verifying that this fingerprint matches the certificate on the installed production APK. Keep `fresh-install` when a different key is used.

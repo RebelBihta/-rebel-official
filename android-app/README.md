@@ -23,7 +23,7 @@
 Premium Android shell for the official REBEL website.
 
 - Package: `com.therebelofficial.app`
-- Version: 3.1.0 (versionCode 7)
+- Source version: 3.7.0 (versionCode 20; release candidate until merged and published)
 - Minimum Android: 8.0 (API 26); target SDK 34.
 - Redesigned premium native dashboard with a compact brand header, cinematic hero, four quick-access tiles, curated discovery rails, Continue Watching and account shortcuts.
 - Refined app chrome with a branded top bar, compact action buttons and a five-item icon-and-label bottom navigation.
@@ -42,12 +42,12 @@ Premium Android shell for the official REBEL website.
 - Updated the top app bar and retained search, favourites, back navigation, themes, media playback and update handling.
 
 ## In-app updates
-The app checks `app-update.json` on the REBEL website when opened/resumed (at most once every six hours). When a newer `versionCode` is published, it shows an in-app update popup with a direct DOWNLOAD APK action. Android Download Manager downloads the official APK and then offers an OPEN DOWNLOADS action. This repository currently publishes fresh-install APKs with a rotated signing key, so the user must uninstall the old app before installing the downloaded APK. Android controls the final installation confirmation.
+The app checks `app-update.json` on the REBEL website when opened/resumed (at most once every six hours). When a newer `versionCode` is published, it shows an in-app update popup with a direct DOWNLOAD APK action. Android Download Manager downloads the official APK and then offers an OPEN DOWNLOADS action. The currently published v3.6.1 APK is marked fresh-install because its signing certificate differs from the permanent production key. Do not claim an in-place update until the new APK certificate has been verified against the installed release. Android controls the final installation confirmation.
 
 ## Build and test
 GitHub Actions workflow: **Build REBEL Android App**. A push affecting `android-app/**` runs a Java 17 / Gradle 8.9 debug build. Download artifact **REBEL-OFFICIAL-Android-APK** after the workflow succeeds.
 
-A debug APK is for direct installation. A signed release APK requires a private signing key. Cloud build success confirms compilation; real-device playback, downloads, fullscreen and offline-cache behavior still need device testing.
+A debug APK is for direct installation. A signed release APK requires the configured permanent production signing secrets and must pass the `REBEL_CERT_SHA256` certificate check. Main-branch releases fail closed if signing secrets or the fingerprint variable are missing. Pull requests without signing secrets build a debug-only artifact; no temporary release key is generated. Cloud build success confirms compilation; real-device playback, downloads, fullscreen and offline-cache behavior still need device testing.
 
 
 ## V3.3.0 — Built-in in-app browser navigation

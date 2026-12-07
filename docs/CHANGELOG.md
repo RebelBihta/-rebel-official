@@ -1,3 +1,14 @@
+## 2026-12-07 — Android v3.7.0 signing-safety release candidate (PR pending)
+
+- Advances the Android source version to versionCode 20 / versionName 3.7.0; this is not a published APK yet.
+- Removes automatic ephemeral keystore generation and the fresh-install release publication path. Main-branch releases now require the configured permanent signing secrets.
+- Verifies the signed APK certificate SHA-256 against the repository variable REBEL_CERT_SHA256 before release publication; mismatches or missing fingerprints fail closed.
+- Pull requests without signing secrets build a debug-only artifact for compilation checks. No temporary release signing key is generated.
+- Preserves the native WebView detection token REBELAndroidApp/ and appends RebelApp/3.7.0 for version-aware web behavior.
+- Keeps app-update.json on the currently published v3.6.1 / versionCode 19 until a v3.7.0 release asset has actually been published and verified. The current release remains fresh-install until installed-certificate continuity is proven.
+- Status: implementation branch; CI, APK signature verification, PR review and physical phone/Android TV testing pending. No release or website deployment is claimed.
+
+
 ## 2026-12-07 — REBEL dual update notification system (implementation branch)
 
 - Synchronizes the canonical `app-update.json` metadata to the published Android v3.6.1 release (versionCode 19) and its exact immutable APK/release URLs; correctly labels it fresh-install because permanent signing is not configured.
