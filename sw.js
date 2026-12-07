@@ -1,6 +1,6 @@
 /* REBEL OFFICIAL V11 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v63-rebel-tv-home';
+const CACHE='rebel-official-v64-tv-player-controls';
 const SHELL=[
  './','./index.html','./tv-home.html','./tv-home.css?v=1','./tv-home.js?v=1','./entertainment.html','./series.html','./entertainment-home.css?v=1','./entertainment-home.js?v=1','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./source-studio.html','./music.html','./quotes.html',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./rebel-stream.html','./rebel-player.html','./tv-player-controls.css?v=1','./tv-player-controls.js?v=1','./live.html',
