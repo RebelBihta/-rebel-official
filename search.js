@@ -78,6 +78,27 @@ async function discoverCatalogues(){
  ]);
  populateRefinements();render();
 }
+async function loadCreatorFeed(){
+ try{
+  const response=await fetch('content/rebel-content.json?search='+Date.now(),{cache:'no-store',credentials:'same-origin'});
+  if(!response.ok)return;
+  const data=await response.json(),items=Array.isArray(data)?data:data.items;
+  if(!Array.isArray(items))return;
+  items.filter(item=>item&&item.status==='published'&&['quote','shayari','music'].includes(item.type)&&typeof item.title==='string'&&typeof item.body==='string').forEach(item=>{
+   const tags=Array.isArray(item.tags)?item.tags.join(' '):'';
+   const isMusic=item.type==='music';
+   addEntry({
+    kind:isMusic?'music':'creator',
+    title:item.title,
+    description:[item.artist,item.language,item.body].filter(Boolean).join(' · ').slice(0,420),
+    url:isMusic?'music.html#music':'quotes.html#quotes',
+    keywords:[item.type,item.artist,item.language,item.body,tags].filter(Boolean).join(' '),
+    genre:tags
+   });
+  });
+  render();
+ }catch(_){/* Published creator feed is optional; base search remains usable offline. */}
+}
 function render(){
  const term=input.value.trim().toLowerCase();
  let found=entries.filter(x=>(active==='all'||x.kind===active)&&(!term||(x.title+' '+x.description+' '+(x.keywords||'')+' '+(x.genre||'')+' '+(x.year||'')).toLowerCase().includes(term))&&(!yearFilter||String(x.year||'')===yearFilter)&&(!genreFilter||(x.genre||'').toLowerCase().split(/[·,/|]/).some(v=>v.trim()===genreFilter.toLowerCase())));
