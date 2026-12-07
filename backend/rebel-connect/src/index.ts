@@ -61,7 +61,7 @@ const saveChallenge = async (env: Env, id: string, record: Record<string, unknow
 const takeChallenge = async (env: Env, id: string) => {
   const response = await stateStub(env, "challenge:" + id).fetch("https://auth-state/challenge/consume", { method: "POST" });
   if (!response.ok) return null;
-  return await response.json<Record<string, unknown>>();
+  return await response.json() as Record<string, unknown>;
 };
 const getIp = (request: Request) => request.headers.get("CF-Connecting-IP") || "unknown";
 const createSession = async (env: Env, userId: string) => {
