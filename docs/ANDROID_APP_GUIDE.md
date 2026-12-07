@@ -33,9 +33,9 @@ Seven native theme labels listed by the app README:
 
 - Website manifest: root `app-update.json`
 - Manifest currently targets versionCode 15 / versionName 3.5.1 and the versioned `app-v3.5.1` release asset. Confirm the release asset exists before installation.
-- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
-- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
-- GitHub reports APK size 720,805 bytes and digest `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`.
+- Manifest APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk
+- GitHub Release: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.5.1
+- GitHub reports APK size 744,553 bytes and digest `sha256:d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`.
 - Release notes explicitly state fresh-install only: uninstall the previous app first because the signing key is rotated.
 - App README describes checking the manifest on open/resume (no more than once every six hours), showing an in-app popup and downloading through Android Download Manager.
 - The update manifest supports `installMode`: `fresh-install` (safe default; requires uninstall only when signing differs) or `in-place` (opens Android's package installer and requests per-source install permission when needed). Never publish `in-place` unless the APK uses the same package ID and permanent signing certificate as the installed release.
@@ -47,7 +47,13 @@ The CI workflow supports permanent signing only when all four GitHub Actions sec
 
 Never commit a keystore or signing password to Git. Preserve the permanent keystore securely outside the public repository. Do not change package ID or signing identity casually.
 
-## Latest crash-resilience patch — 2026-12-07\n\n- PR #145 merged to main: launcher alias updates are best-effort and isolated for phone/TV; package-manager/OEM failures are logged rather than allowed to interrupt Activity startup.\n- Android CI fresh-install release APK build passed on PR head. Permanent signing remained skipped because production signing secrets were not configured.\n- This is a defensive crash-resilience patch, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required.\n\n## Build
+## Latest crash-resilience patch — 2026-12-07
+
+- PR #145 merged to main; launcher alias updates are best-effort and isolated for phone/TV. Package-manager/OEM failures are logged rather than allowed to interrupt Activity startup.
+- Main-branch Android CI published v3.5.1. The release uses a one-release key; permanent signing remains unavailable.
+- This is defensive hardening, not proof of the reported device crash root cause. Capture Logcat if the app still crashes; physical phone and TV tests remain required.
+
+## Build
 
 From the repository root:
 ```sh
