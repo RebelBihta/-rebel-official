@@ -56,3 +56,46 @@ html.rebel-tv [data-tv-filter-toggle]{min-width:220px;padding:12px 20px;backgrou
 html.rebel-tv .rs-toolbar .rs-tools{gap:14px}
 html.rebel-tv .rs-toolbar input,html.rebel-tv .rs-toolbar select{min-height:58px;font-size:1rem}
 html.rebel-tv .rebel-tv-focused{scroll-margin-block:110px}
+
+
+/* V15 premium mobile layer: consistent navigation, safe areas and touch ergonomics. */
+@media(max-width:860px){
+ header .links.open{
+  display:flex;max-height:calc(100vh - 66px);max-height:calc(100dvh - 66px);
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding-bottom:max(18px,env(safe-area-inset-bottom));
+ }
+ header .links.open a{display:flex;align-items:center;min-height:44px;padding-block:9px}
+ .arcade-navlinks,.rs-links,.rm-nav{
+  min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none
+ }
+ .arcade-navlinks::-webkit-scrollbar,.rs-links::-webkit-scrollbar,.rm-nav::-webkit-scrollbar{display:none}
+ .arcade-navlinks a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+ .rm-page{width:min(100% - 24px,1480px)}
+ .rs-wrap{width:min(100% - 24px,1320px)}
+ .rm-head{flex-wrap:wrap;align-items:flex-start}
+ .rm-head-actions{flex-wrap:wrap}
+}
+@media(max-width:600px){
+ .rv17-dock{
+  width:calc(100% - 16px);max-width:480px;justify-content:space-around;
+  overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  bottom:max(8px,env(safe-area-inset-bottom))
+ }
+ .rv17-dock::-webkit-scrollbar{display:none}
+ .rv17-dock a{min-height:44px;flex:1 0 auto;justify-content:center}
+ .rv17-top{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .rm-head-actions{width:100%}
+ .rm-head-actions .rm-btn{flex:1 1 120px}
+ .rs-tools input{width:100%;min-width:0}
+ .rs-tools select{flex:1 1 130px;min-width:0}
+}
+@supports selector(body:has(.rv17-dock)){
+ @media(max-width:600px){
+  body:has(.rv17-dock){padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .arcade-navlinks,.rs-links,.rm-nav{scroll-behavior:auto}
+}
