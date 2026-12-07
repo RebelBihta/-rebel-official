@@ -1,6 +1,6 @@
 # Android signing safety — THE REBEL OFFICIAL
 
-Last updated: 2026-12-07.
+Last updated: 2026-12-07. v3.6.2 / versionCode 20 is the permanent-signing transition release.
 
 ## Non-negotiable rules
 
@@ -19,11 +19,11 @@ Last updated: 2026-12-07.
 ## Current repository implementation
 
 The workflow `.github/workflows/android-app.yml` follows a fail-closed release policy:
-- Complete valid permanent signing secrets: build the release variant and publish a versioned release only from `main`, after checking that its tag does not already exist.
+- Complete valid permanent signing secrets: build the release variant, verify the APK certificate SHA-256 digest against the configured keystore alias, and publish a versioned release only from `main` after checking that its tag does not already exist.
 - Missing signing secrets: build `assembleDebug` and upload a clearly named 30-day test artifact. No release tag or public release is created.
 - No step generates a keystore.
 
-The workflow cannot independently prove that the configured keystore is the historically correct production certificate. The owner must verify the certificate fingerprint before enabling public production distribution or declaring an update in-place.
+The v3.6.1 public APK used a different one-release certificate. v3.6.2 is intentionally a fresh-install transition to the configured permanent key. The workflow verifies that each produced APK uses the certificate contained in the configured keystore; it cannot stop an owner from replacing the GitHub secrets later. Preserve the exact same keystore and alias for all future releases. From an installed v3.6.2 onward, later versions can use in-place updates when signed by that same certificate.
 
 ## Owner verification commands
 
@@ -40,5 +40,5 @@ Compare the reported signer certificate SHA-256 digest with a trusted record fro
 - Increment `versionCode` for every new public APK.
 - Keep the release tag unique and immutable: `app-vX.Y.Z`.
 - Update root `app-update.json` only when the corresponding versioned APK has actually been built, verified, and published.
-- Use `installMode: in-place` only after certificate continuity is confirmed. If a different signing certificate is intentionally used, use `fresh-install` and clearly explain that uninstalling the old app may be required.
+- v3.6.2 must use `fresh-install` for users upgrading from v3.6.1. For v3.6.3 and later, `in-place` is appropriate only if the exact same permanent keystore/certificate is reused and the installed baseline is v3.6.2 or newer.
 - Keep older releases available as rollback/history; never replace their APK assets.
