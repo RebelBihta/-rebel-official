@@ -94,3 +94,16 @@ The APK is a workflow artifact from a feature branch, not the same binary as the
 - [ ] Build and test the Android APK on a physical device.
 - [ ] Verify live website deployment and external Cloudflare/Supabase services.
 - [ ] Create a separate Android source-only archive if a standalone app-source ZIP is needed.
+
+
+## V11 merged implementation and Android build evidence — 2026-12-07
+
+- Final V11 source snapshot artifact `THE-REBEL-OFFICIAL-V11-source-2026-12-06`, Actions artifact ID `16029653922`, run `47751371755`, PR head `ae2434ea87e7d24ca41c77692e7d8c6a825962b9`. Outer artifact size 2,687,072 bytes; artifact SHA-256 `d95ef13e7b29f28aa831a7626fb70120d2602a4a913ccab5c4556174c62d8f82`; expires 2027-01-06T04:44:36Z.
+- Inner source archive `THE-REBEL-OFFICIAL-V11-source-2026-12-06.zip`: 2,727,457 bytes; 281 entries; 3,784,064 uncompressed bytes; SHA-256 `2f2ad1f326ef907f0756f98a75da262a1325c09f837e297b18a9c4ae122f98c7`. Downloaded and verified with `unzip -t`; archive integrity passed. The ZIP excludes `.git` and dependency/cache folders; GitHub remains the canonical repository history.
+- V11 PR #133 merged to main at `5df3b97838b180e8ebb33fe26fe3e7749b0cfd99`.
+- Android workflow run `47749104155`: success; artifact `REBEL-OFFICIAL-Android-APK`, ID `16028663208`, ZIP size 721,487 bytes, SHA-256 `8564989511c64207bcda063200060a4433345490a59cfebe545e1fca0acbe904`, expiry 2027-01-06T04:26:08Z. This artifact is temporary and is not a permanent release asset.
+- Site quality workflow run `47749104184`: success.
+- Pages build/deployment run `47749259082`: success for main commit `d8700abb18d848c0fd8f8578e5b05c09b63272cd`.
+- Android release metadata and workflow hardening are prepared on `release/v11-finalize-v3.3.0`: versionCode 9 / versionName 3.3.0, unique immutable version tag, GitHub Release asset URL for the native updater, and no overwrite of previous version tags. Permanent APK publication is pending PR merge and main-branch CI.
+- Physical phone and Android TV/Google TV remote tests remain NOT RUN.
+- No historical ZIP or previous GitHub Release asset was deleted. The existing `app-latest` release remains available as a legacy backup.
