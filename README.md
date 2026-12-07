@@ -14,7 +14,7 @@ This repository is the canonical source of truth for the website and its compani
 - PeerJS 1.5.4 cloud signalling + WebRTC data/media connections; no Firebase, Supabase, OTP, custom application backend or message database.
 - Phone number is the public PeerJS identity (prefixed `wapp-` for PeerJS ID compatibility). No phone ownership verification; number exposure and impersonation risks are documented in `REBEL_CONNECT_PRIVACY.html`.
 - Contacts may persist locally; message bodies stay in memory only. No chat archive or offline delivery.
-- Android MainActivity has restricted HTTPS-origin WebView camera/microphone permission handling; development target is version 3.6.1 / code 19. Real-device testing and build validation remain pending; this is not production-ready.
+- Android MainActivity has restricted HTTPS-origin WebView camera/microphone permission handling; released in Android v3.6.1 / code 19. The Android WebView permission and two-device behavior still require physical-device validation.
 - Architecture, test steps and release gates: `docs/REBEL_CONNECT_PLAN.md` and `docs/REBEL_CONNECT_SETUP.md`.
 
 ## Start here — required reading
@@ -47,21 +47,22 @@ This repository is the canonical source of truth for the website and its compani
 - Every accepted change must update the relevant docs and changelog.
 - Prefer free solutions; get explicit approval before introducing paid services.
 
-## REBEL v3.6.0 — remote featured catalogue (published)
+## REBEL v3.6.1 — CONNECT and update-system release (published)
 
-- Android versionCode 18 / versionName 3.6.0, published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.0/REBEL-OFFICIAL.apk. SHA-256: `f7f7507fb6a33b82c0e3b48a75482283da958569b7d4f6b974e2c432561a736a`.
-- Shared remote-curated poster/trailer metadata in `content/featured-posters.json` feeds Android mobile, Android TV and Trailer Studio; native apps retain a cached offline catalogue and built-in fallback cards.
-- Plan and release gates: [REBEL v3.6 Remote Featured Catalogue](docs/REBEL_V3_6_REMOTE_FEATURED_CATALOGUE.md). PR #153 and main Android/site CI passed; Pages deployment passed. Physical phone/TV verification remains pending.
+- Android versionCode 19 / versionName 3.6.1, published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.6.1/REBEL-OFFICIAL.apk. Release notes specify fresh-install mode because this APK used a one-release signing key.
+- Adds REBEL CONNECT website + Android mobile integration and saved-contact inbound controls; includes the shared remote-curated featured catalogue from v3.6.0.
+- The permanent signing key is now configured in CI and a signed build has succeeded, but its certificate has not been proven to match v3.6.1. Keep updater mode at `fresh-install` until fingerprints are compared. Physical phone/TV verification remains pending.
 
 ## Current verified repository snapshot
 
 - Static multi-page website source and supporting CSS/JS are present at repository root.
 - Android project exists under `android-app/`.
-- Android package: `com.therebelofficial.app`; source Gradle version: `3.6.0` / versionCode `18`.
+- Android package: `com.therebelofficial.app`; source Gradle version: `3.6.1` / versionCode `19`.
 - Three historical ZIPs are tracked at repository root, inspected and SHA-256 checksummed.
 - Android update manifest: `app-update.json`.
 - GitHub Actions includes website validation and Android build workflows.
 - A fresh 2026-12-06 deployment/source snapshot was created and verified locally; see the backup manifest for scope and checksum. The ZIP itself is not yet stored as a GitHub Release asset.
+- Android CI validates the existing permanent signing key, uploads build artifacts before the immutable-tag guard, and safely skips release publication if a version tag already exists. See `docs/BUILD_AND_RELEASE.md`.
 
 See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outstanding verification tasks.
 
