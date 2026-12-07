@@ -1,17 +1,18 @@
-## REBEL CONNECT backend bootstrap — development
+## REBEL CONNECT — current PeerJS implementation (2026-12-07 development)
 
-- Firebase Phone OTP browser flow with in-memory auth persistence and public config template (`connect-config.js`).
-- Supabase Edge Function verifies Firebase ID tokens and issues short-lived private Realtime JWTs.
-- One-time 5-minute invite codes; invite/session metadata only, with 12-hour session expiry. Private Broadcast RLS limits each topic to two session members. No chat message table.
-- Setup: `docs/REBEL_CONNECT_SETUP.md`; architecture and acceptance gates: `docs/REBEL_CONNECT_PLAN.md`.
-- Current status: code added, but no Firebase/Supabase projects configured or deployment/device testing. 1:1 WebRTC DataChannel chat and voice/video transport are coded; controls unlock only after both peers verify the DTLS fingerprint safety code. Provider setup and physical network/device tests remain pending.
+- Current architecture: PeerJS 1.5.4 cloud signalling + WebRTC data/media, with no Firebase, Supabase, OTP, custom application backend or message database.
+- Platforms: website + Android phone app only; Android TV excluded.
+- Mobile number is public in the PeerJS ID (`wapp-` + digits). No ownership verification; impersonation and number exposure are documented risks.
+- Contacts may be stored locally; message bodies are memory-only. No offline delivery or chat archive.
+- Features in the development client: contacts/search, best-effort presence, one-to-one chat, incoming/outgoing voice/video calls, generic notifications and cleanup.
+- Android MainActivity restricts WebView camera/microphone grants to the trusted HTTPS origin; versionCode 19 / versionName 3.5.5 is a development bump only.
+- PeerJS signalling availability and NAT traversal are external dependencies; TURN is not configured. CI, APK build and physical two-device tests remain pending.
+- See `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md` and `REBEL_CONNECT_PRIVACY.html`.
 
-## REBEL CONNECT foundation — 2026-12-07
+## Superseded REBEL CONNECT prototype notes
 
-- Added `connect.html`, `connect.css`, `connect.js` and `REBEL_CONNECT_PRIVACY.html`.
-- Added `docs/REBEL_CONNECT_PLAN.md` with OTP/no-history decisions, backend design, retention rules and security acceptance gates.
-- Main site navigation and PWA shell/sitemap include the new page.
-- Status: UI scaffold only; no Firebase/Supabase/TURN credentials or live backend. OTP/chat/call controls remain disabled. Not production-ready.
+- Earlier Firebase OTP + Supabase invite/signalling and session-metadata prototype entries below have been superseded by the PeerJS-only architecture. The obsolete Connect Edge Function, SQL migration and `connect-config.js` were removed from this branch.
+- Historical release/change records are retained for audit context; do not use them as current setup instructions.
 
 ## Android v3.5.3 shared poster loader — published (2026-12-07)
 
