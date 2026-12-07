@@ -281,3 +281,37 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Official channel: https://www.youtube.com/@TheViralFever. Individual uploads: https://www.youtube.com/watch?v=NTfbAIAoc7Y ; https://www.youtube.com/watch?v=p-7tRYYXZeI ; https://www.youtube.com/watch?v=YtYjP63tLTc ; https://www.youtube.com/watch?v=3r_5BpDiDIA.
 - Sources: official TVF channel listings and upload descriptions, corroborated by indexed video records: https://subsrank.com/video/NTfbAIAoc7Y ; https://subsrank.com/video/p-7tRYYXZeI ; https://subsrank.com/video/YtYjP63tLTc ; https://zolotube.com/watch?v=3r_5BpDiDIA.
 - Playback remains subject to YouTube embedding, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
+
+
+## 2026-12-07 — Family Kirana Store Seasons 1 and 2 complete in-page players
+
+- Added all five official full episodes for **Family Kirana Store Season 1**:
+  - EP1 Jaali Note — `z5orlqLCvv4`
+  - EP2 Grahak Ki Gaddari — `3pCtdz1c69Q`
+  - EP3 Double Munafa — `t0_9ZA2dkoc`
+  - EP4 Dukaan Mein Chori — `0ghJUGxdM_8`
+  - EP5 Grahak Hi Bhagwan Hain? — `58Sq2hqB_oY`
+- Added all five official full episodes for **Family Kirana Store Season 2**:
+  - EP1 Aamdani Athanni — `mNcEHwRysnc`
+  - EP2 Expiry Date — `5enla6xnuZA`
+  - EP3 Digital Scam — `AXeoYSqFcxU`
+  - EP4 Chabi Ka Chakkar — `kSzcwoswAKE`
+  - EP5 Mohalle Ki Shaadi — `FRXgVkn7juA`
+- All IDs resolve to uploads published by the verified official The Viral Fever channel. Season 1 and 2 are shown as complete five-episode seasons. Season 3 remains separately listed and marked as a current/releasing season.
+- Official channel: https://www.youtube.com/@TheViralFever
+- Official video sources: https://www.youtube.com/watch?v=z5orlqLCvv4 ; https://www.youtube.com/watch?v=3pCtdz1c69Q ; https://www.youtube.com/watch?v=t0_9ZA2dkoc ; https://www.youtube.com/watch?v=0ghJUGxdM_8 ; https://www.youtube.com/watch?v=58Sq2hqB_oY ; https://www.youtube.com/watch?v=mNcEHwRysnc ; https://www.youtube.com/watch?v=5enla6xnuZA ; https://www.youtube.com/watch?v=AXeoYSqFcxU ; https://www.youtube.com/watch?v=kSzcwoswAKE ; https://www.youtube.com/watch?v=FRXgVkn7juA
+- Cross-checks: official TVF video titles/descriptions and season episode guides. YouTube playback remains subject to embedding restrictions, ads and regional availability.
+
+
+## 2026-12-07 — TVF's Headshot Season 1 official in-page player
+
+- Added all five official full episodes of **TVF's Headshot Season 1**:
+  - EP1 Khel Shuru — `nnlulsmothE`
+  - EP2 Job Vs Gaming — `jVRfc6x7Ayg`
+  - EP3 Aukaat — `FRTxyqgk1QY`
+  - EP4 Level Up — `zjwVB_hXV3A`
+  - EP5 Ranbhoomi (Season Finale) — `UoWUq5dhTgo`
+- Uploads are attributed to The Viral Fever; official channel listing and video descriptions identify the Headshot series and full episodes.
+- Official channel: https://www.youtube.com/@TheViralFever
+- Individual official uploads: https://www.youtube.com/watch?v=nnlulsmothE ; https://www.youtube.com/watch?v=jVRfc6x7Ayg ; https://www.youtube.com/watch?v=FRTxyqgk1QY ; https://www.youtube.com/watch?v=zjwVB_hXV3A ; https://www.youtube.com/watch?v=UoWUq5dhTgo.
+- YouTube playback remains subject to embedding restrictions, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
