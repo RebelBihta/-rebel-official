@@ -1,0 +1,14 @@
+{
+  "schema": "rebel-live-tiles-v1",
+  "generated_at": "2026-12-07T00:00:00.000Z",
+  "items": [
+    {"title":"CINEMA","subtitle":"Movies, collections and premieres","destination":"movies.html","icon":"🎬"},
+    {"title":"ANIME","subtitle":"Anime worlds and stories","destination":"anime.html","icon":"✦"},
+    {"title":"GAMING","subtitle":"Games, worlds and discoveries","destination":"gaming.html","icon":"🎮"},
+    {"title":"ARCADE","subtitle":"Quick games. Instant play.","destination":"arcade.html","icon":"▦"},
+    {"title":"MUSIC","subtitle":"Listen, search and discover","destination":"music.html","icon":"♫"},
+    {"title":"REBEL LIVE","subtitle":"Live experiences and destinations","destination":"live.html","icon":"◉"},
+    {"title":"REALMS","subtitle":"Explore gaming universes","destination":"realms.html","icon":"⌘"},
+    {"title":"CONNECT","subtitle":"Chat and calls","destination":"connect.html","icon":"✉"}
+  ]
+}
