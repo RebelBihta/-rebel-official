@@ -1,8 +1,7 @@
 (function () {
   'use strict';
   var C = window.SITE || {}, D = document;
-  /* Shared Android release notice; native REBEL app uses its native updater dialog. */
-  if (!D.getElementById('rebel-release-update-script')) { var updateJs = D.createElement('script'); updateJs.id = 'rebel-release-update-script'; updateJs.src = D.currentScript && D.currentScript.src ? new URL('rebel-update.js?v=1', D.currentScript.src).href : 'rebel-update.js?v=1'; updateJs.defer = true; D.head.appendChild(updateJs); }
+  /* Android APK update notices are handled inside the native app, not on the website. */
   /* Load the shared visitor Theme Studio on every page using the core app shell. */
   if (!D.getElementById('rebel-device-styles')) { var deviceCss = D.createElement('link'); deviceCss.id = 'rebel-device-styles'; deviceCss.rel = 'stylesheet'; deviceCss.href = 'device-optimization.css?v=1'; D.head.appendChild(deviceCss); }
   if (!D.getElementById('rebel-device-script')) { var deviceJs = D.createElement('script'); deviceJs.id = 'rebel-device-script'; deviceJs.src = 'device-optimization.js?v=3'; deviceJs.defer = true; D.head.appendChild(deviceJs); }

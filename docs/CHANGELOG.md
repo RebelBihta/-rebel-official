@@ -1,3 +1,12 @@
+## 2026-12-07 — Remove website Android APK update popup
+
+- Removes the shared website-side Android APK release dialog from the app.js shell. Browsing or refreshing the website no longer triggers an Android app update popup.
+- Keeps app-update.json and the native Android app's own update checker unchanged; future APK updates continue to be announced inside the installed Android app.
+- Removes the legacy browser notice script from the PWA precache and bumps the service-worker cache key so clients replace the old cached shell.
+- Keeps the website Download App page and latest GitHub Release download links intact.
+- Leaves the separate PWA service-worker refresh prompt in place for installed website/PWA clients.
+- No Android source, version, signing key, APK, or GitHub Release is changed.
+
 ## 2026-12-07 — Android v3.6.2 permanent-signing transition preparation
 
 - Bumps Android versionName to 3.6.2 / versionCode 20.
