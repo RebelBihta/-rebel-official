@@ -54,3 +54,19 @@ Creator Studio uses the same login flow from `creator-studio.html`. The Worker v
 - The Worker is not live until you create it, enable its `workers.dev` URL, create the OAuth App, add all variables/secrets and deploy. The repository change alone does not deploy Cloudflare.
 - GitHub Pages remains on the free project URL; no custom domain or paid service is required.
 - Backups are timestamped and never overwrite previous backup files. Keep regular offline exports as an additional precaution.
+
+
+## 5. Admin Dashboard update — 2026-12-08
+
+The main `admin.html` page is now a mobile-friendly control-room dashboard. It provides:
+- Quick navigation to Creator Studio, Movie Source Studio, REBEL Arcade, Music, Quotes/Shayari and project documentation.
+- Worker connection test, GitHub OAuth sign-in, session check and sign-out.
+- A read-only live-feed summary showing total published items and counts for quotes, Shayari and music, loaded from `content/rebel-content.json`.
+- The existing movie manifest editor with load, JSON import/export and protected publish actions.
+
+Use **Creator Studio** for creating and editing quote, Shayari and music entries. Drafts remain in that device's browser storage until exported; approved posts are sent to the Worker for protected publishing. Use **Movie Source Studio** for the movie-source workflow. The dashboard does not bypass either tool's publishing validation.
+
+### Release note
+- Updated `admin.html` in commit `f3716f745cd4e59ab268dd9e1d4eed54c9d8829c`.
+- Existing Worker endpoints and OAuth/session design were not changed by this dashboard update.
+- GitHub Pages deployment is automatic after the commit, but Cloudflare Worker deployment/configuration remains a separate step.
