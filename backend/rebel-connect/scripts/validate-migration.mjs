@@ -41,6 +41,16 @@ db.prepare("INSERT INTO recovery_codes (id,user_id,code_hash,created_at) VALUES 
   .run("recovery-test-1", "user-test-1", new Uint8Array([4, 5, 6]), now);
 const linked = db.prepare("SELECT credential_id FROM devices WHERE id=?").get(deviceId).credential_id;
 if (linked !== "credential-test-1") throw new Error("Device/passkey association failed");
+const sessionId = "session-test-1";
+db.prepare("INSERT INTO sessions (id,user_id,device_id,token_hash,created_at,expires_at,last_seen_at,reauthenticated_at) VALUES (?,?,?,?,?,?,?,?)")
+  .run(sessionId, "user-test-1", deviceId, new Uint8Array([1, 1, 1]), now, now + 3600, now, now);
+const consumedRecovery = db.prepare("UPDATE recovery_codes SET used_at=? WHERE id=? AND used_at IS NULL RETURNING id").get(now, "recovery-test-1");
+if (!consumedRecovery) throw new Error("Recovery code was not consumed");
+const replayRecovery = db.prepare("UPDATE recovery_codes SET used_at=? WHERE id=? AND used_at IS NULL RETURNING id").get(now, "recovery-test-1");
+if (replayRecovery) throw new Error("Recovery code replay was not rejected");
+const lastPasskeyDelete = db.prepare("DELETE FROM passkey_credentials WHERE credential_id=? AND user_id=? AND (SELECT count(*) FROM passkey_credentials WHERE user_id=?)>1 RETURNING credential_id")
+  .get("credential-test-1", "user-test-1", "user-test-1");
+if (lastPasskeyDelete) throw new Error("The last passkey must not be removable");
 const foreignKeyErrors = db.prepare("PRAGMA foreign_key_check").all();
 if (foreignKeyErrors.length) throw new Error("Foreign key violations detected");
 const messageCount = db.prepare("SELECT count(*) AS count FROM messages").get().count;
