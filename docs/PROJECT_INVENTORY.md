@@ -1,3 +1,10 @@
+## Android v3.4.0 release — published (2026-12-07)
+
+- Immutable release tag: app-v3.4.0; versionCode 13 / versionName 3.4.0.
+- Includes shared seven-theme Mobile/TV native palette, mobile and TV poster rails using existing website catalogue artwork, animated touch cards and 3D D-pad focus surfaces.
+- Android CI and website quality checks passed on merge commit 232984efced69e2186f41781f3be13716585517e.
+- APK is fresh-install-only while permanent signing secrets are unavailable. Physical device verification remains pending.
+
 ## Android Mobile + Android TV cinematic refresh / unified themes — development (2026-12-07)
 
 - Branch: feature/rebel-mobile-tv-3d-live-theme-v1.
