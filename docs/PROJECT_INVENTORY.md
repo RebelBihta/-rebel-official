@@ -259,3 +259,14 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - App version: 3.5.0 / versionCode 14. The v3.4.0 release remains immutable; no release asset or updater metadata is changed until the new build passes CI and release checks.
 - Existing website-powered trailer catalogue and built-in WebView playback remain the source of live trailer content; the native trailer card opens that current catalogue rather than duplicating provider streams.
 - Pending: Android CI build, manifest/package validation, phone launcher refresh, Android TV launcher verification, physical playback and remote testing.
+
+
+## REBEL CONNECT — PeerJS client (2026-12-07 development)
+
+- Replaced Firebase/Supabase prototype with PeerJS 1.5.4 and direct WebRTC connections.
+- Website + Android phone WebView only; Android TV excluded.
+- Phone number is embedded in public PeerJS ID (`wapp-` + digits). No OTP/ownership verification; spoofing and number exposure are material risks.
+- Contact list/search, local contact storage, best-effort presence pings, one-to-one temporary text chat, incoming/outgoing voice/video call UI, generic notifications and call teardown.
+- Message bodies are memory-only; no offline queue. PeerJS cloud signalling is an external service; TURN is not configured, so restrictive NATs may fail.
+- Android WebView camera/mic runtime permission support is in MainActivity; physical-device tests and APK build remain pending.
+- See `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md` and `REBEL_CONNECT_PRIVACY.html`.
