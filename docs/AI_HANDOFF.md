@@ -6,11 +6,13 @@ Last repository inspection/update: 2026-12-07.
 
 ## Latest verified update — 2026-12-07
 
-- PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; main-branch Android CI and site-quality workflows passed (runs 47792121341 and 47792121403).
-- Published Android v3.5.1 fresh-install APK: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`. Permanent signing is not configured; uninstall may be required after backing up data.
-- The launcher alias patch is defensive hardening, not confirmed root-cause proof for the reported crash. Physical crash reproduction and Logcat remain pending.
-- Active integrated Movie Hub upgrade branch: `release/rebel-movie-hub-v4.0-unified`. The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge it directly.
-- Trailer Studio v2 is implemented on the integrated branch; PR #146 site-quality validation passed (run 47793931808). Pages deployment will run after merge; no production deployment claim before that succeeds.
+- Android crash-resilience PR #145 merged to main at `26d6daf305e7925d71a37e92a32c0dea89ce0479`; main Android CI and site quality passed (runs 47792121341 and 47792121403).
+- Android v3.5.1 fresh-install APK published: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.5.1/REBEL-OFFICIAL.apk; SHA-256 `d4d442c0c386fc8bb5697c73c0a04c04fd4b208a113167b5620d9c8170a7a094`. Permanent signing is not configured; back up data before uninstalling an older build.
+- PR #146 merged as `75dc1887f91dd1d4e7b5c8d672dea71cce596611`. Site-quality validation run 47794552242 and GitHub Pages build/deploy run 47794551023 both passed.
+- Deployed Movie Hub batch includes Trailer Studio v2, curated poster catalogue, category/search filters, official YouTube trailer discovery, internal browser bridge routing, duplicate-search fix, Movie Box/Zoryva/Hindi cinema PWA cache integration and escaped-newline markup corrections.
+- Poster data is curated static metadata, not a live TMDB API. Trailer buttons route to official YouTube search results, not an embedded guaranteed player. Real-device visual/playback verification remains pending.
+- The launcher alias patch is defensive hardening, not confirmed root-cause proof for the user's reported crash. Physical crash reproduction and Logcat remain pending.
+- The old `release/big-update-v4` branch is divergent and 270 commits behind main; do not merge it directly.
 
 ## 1. Identity and constraints
 
@@ -27,7 +29,7 @@ Last repository inspection/update: 2026-12-07.
 
 Maintain a premium creator website and companion Android app covering creator identity, gaming, music, entertainment, visual content and interactive experiences. Preserve existing working behavior and project history. This repository is the canonical source of truth, not chat history.
 
-## 3. Current repository facts inspected on 2026-12-06
+## 3. Current repository facts inspected on 2026-12-07
 
 - Git tree contains 219 entries (recursive tree response was not truncated).
 - Website is a static multi-page HTML/CSS/JavaScript project. Latest validated Pages artifact contains 69 HTML pages.
