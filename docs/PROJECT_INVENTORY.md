@@ -270,3 +270,9 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - App version: 3.5.0 / versionCode 14. The v3.4.0 release remains immutable; no release asset or updater metadata is changed until the new build passes CI and release checks.
 - Existing website-powered trailer catalogue and built-in WebView playback remain the source of live trailer content; the native trailer card opens that current catalogue rather than duplicating provider streams.
 - Pending: Android CI build, manifest/package validation, phone launcher refresh, Android TV launcher verification, physical playback and remote testing.
+
+
+## REBEL CONNECT inbound allowlist hardening (development)
+- Incoming data connections and calls require the caller's number to be manually present in the local contact list; unknown callers are rejected.
+- This is an abuse-reduction control only, not proof of phone-number ownership. Public PeerJS IDs remain spoofable without a trusted verification mechanism.
+- `connect.js?v=6`; PWA shell cache `rebel-official-v69-rebel-connect-inbound-allowlist`. Physical two-device verification is pending.
