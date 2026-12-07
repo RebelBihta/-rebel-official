@@ -283,3 +283,13 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - Incoming data connections and calls require the caller's number to be manually present in the local contact list; unknown callers are rejected.
 - This is an abuse-reduction control only, not proof of phone-number ownership. Public PeerJS IDs remain spoofable without a trusted verification mechanism.
 - `connect.js?v=6`; PWA shell cache `rebel-official-v69-rebel-connect-inbound-allowlist`. Physical two-device verification is pending.
+
+
+## Android v3.7.0 — Premium Native UI + Live Home Tiles (candidate)
+
+- Source branch: `feature/rebel-nexus-ui-live-content-v3.7.0`; source version 3.7.0 / versionCode 21.
+- Mobile home poster cards have larger artwork surfaces; seven existing native themes and navigation remain.
+- `content/featured-posters.json` remains the shared curated poster feed. New `content/live-tiles.json` feeds home destinations to Android phone and TV through `RebelLiveTiles.kt`.
+- Live tile loader uses HTTPS, strict JSON schema and destination allow-list validation, bounded response size, last-valid-feed cache and built-in fallback. It is refresh-based, not push/instant delivery.
+- Root `app-update.json` must remain on the last verified release until v3.7.0 is signed, published and checked. Old APK assets and backups remain immutable.
+- Physical phone and TV checks remain required; see `docs/REBEL_V3_7_PREMIUM_NATIVE_UI.md`.
