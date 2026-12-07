@@ -685,3 +685,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - The selected theme is restored on startup on both phone and TV. Android launchers may need a short refresh to replace a cached icon.
 - Retains the v3.4.0 cinematic native layouts, catalogue artwork rails, built-in HTTPS browser, Movie Box / Zoryva Stream navigation and website-hosted trailer playback.
 - VersionCode 14 / versionName 3.5.0. CI and physical-device verification pending.
+
+
+## REBEL CONNECT — inbound abuse-reduction hardening (development)
+- Incoming PeerJS data channels and voice/video calls are accepted only from numbers already saved in the recipient's local contacts; unknown callers are rejected and are no longer silently added.
+- A pending incoming call is closed before a new one is presented, avoiding multiple overlapping incoming-call prompts.
+- This allowlist is not authentication: public phone-number PeerJS IDs can still be impersonated. OTP/ownership verification and an audited cryptographic identity protocol remain out of scope.
+- Updated service-worker cache version and connect.js asset version. Two-device functional testing remains required.
