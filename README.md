@@ -55,6 +55,11 @@ See [Project Inventory](docs/PROJECT_INVENTORY.md) for exact filenames and outst
 - REBEL Movie Hub v4.0 website batch is merged to `main` at `75dc1887f91dd1d4e7b5c8d672dea71cce596611`; its plan is `docs/REBEL_MOVIE_HUB_V4_UNIFIED_PLAN.md`.
 - Site-quality validation run `47794552242` and GitHub Pages build/deploy run `47794551023` passed. Trailer Studio v2, curated posters, filters/search, internal browser routing, and Movie Box/Zoryva PWA cache integration are deployed. Physical-device and browser playback checks remain pending.
 
+## Android v3.5.2 theme palette correction — development
+
+- Candidate branch `fix/rebel-v3.5.2-complete-native-theme-palette` fixes the mobile native toolbar and bottom navigation hard-coded REBEL red states so all seven selected themes recolor the full native shell.
+- VersionCode 16 / versionName 3.5.2; CI and release are pending. Do not install or share a release URL until the main-branch workflow publishes the immutable asset.
+
 ## Latest batch integration — 2026-12-06
 
 - REBEL Cinema Goldmines catalogue is merged into `main` (17 curated entries; official YouTube embeds remain subject to owner/embed/region restrictions).
