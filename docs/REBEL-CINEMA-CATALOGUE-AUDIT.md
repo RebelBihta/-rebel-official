@@ -334,3 +334,15 @@ All 10 are marked as official-catalogue discovery entries; episode counts are no
 - Official channel: https://www.youtube.com/@TheViralFever
 - Individual official uploads: https://www.youtube.com/watch?v=tWUNkqapKmk ; https://www.youtube.com/watch?v=LX4TM0EhWMw ; https://www.youtube.com/watch?v=8vSfbRZyEVk ; https://www.youtube.com/watch?v=BuFR-tbtaQ4 ; https://www.youtube.com/watch?v=-UFaqYejd5c ; https://www.youtube.com/watch?v=AiuLmDXHK80 ; https://www.youtube.com/watch?v=pkQNJxAkYt4 ; https://www.youtube.com/watch?v=Qf1OyJQr3lk ; https://www.youtube.com/watch?v=-2LFF_ybwKQ ; https://www.youtube.com/watch?v=uIYPTsB6g8E.
 - Episode titles and order cross-checked against the official TVF uploads and season episode guide. Playback remains subject to YouTube embedding restrictions, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
+
+
+## 2026-12-07 — Cubicles Season 1 partial official in-page player
+
+- Added only the two currently verified full episodes of **Cubicles Season 1**:
+  - EP1 — Access Denied: `JbBsqmKclXE`
+  - EP5 — System Down (Season Finale): `DQUwWbKCaa8`
+- Both uploads are attributed to The Viral Fever's verified official YouTube channel. Episodes 2–4 are deliberately not presented as playable; their exact official video IDs were not verified in this audit.
+- Season guide confirms five episodes and the titles CTC, Stand By and Reconfiguration for EP2–4; this metadata does not establish official YouTube video IDs.
+- Official uploads: https://www.youtube.com/watch?v=JbBsqmKclXE ; https://www.youtube.com/watch?v=DQUwWbKCaa8.
+- Sources: verified TVF channel uploads and season guide: https://www.youtube.com/@TheViralFever ; https://moviesandtv.myvi.in/tvshow/cubicles.
+- Playback remains subject to YouTube embedding restrictions, ads and regional availability. No unofficial mirrors or DRM bypasses were added.
