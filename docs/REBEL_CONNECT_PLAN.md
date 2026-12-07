@@ -24,8 +24,8 @@ Status: **PeerJS client implementation added on development branch; provider ava
 - Message rendering uses textContent; payload size is limited; current DOM list is capped.
 - Android app must grant WebView microphone/camera capture only on the trusted HTTPS website origin and request Android runtime permissions at call time.
 
-## Explicit non-goals
-- OTP or verified accounts, cloud sync, offline delivery, persistent chat history, group chat/calls, attachments, recording/transcription, push delivery, Android TV, custom backend, and Signal Protocol claims.
+## Not yet implemented in the live client (planned backend phases)
+- The current PeerJS client does not yet provide passkey accounts, persistent history, offline delivery, group chat, attachments, push delivery or E2EE. These are planned backend phases; do not enable them or make security claims before implementation and testing. Android TV remains excluded.
 
 ## Release gates
 1. Check PeerJS library availability and signalling server terms/availability.
@@ -55,7 +55,7 @@ Never label this implementation production-ready or independently audited until 
 - Reworks REBEL CONNECT into a compact two-pane messenger workspace with responsive mobile chat navigation, contact search/list, account drawer, call controls and a chat composer.
 - Adds session-only message timestamps and per-message Reply, Copy and Delete-for-me controls. Reply is sent as a visible quoted-text prefix; delete affects only the local in-memory view and cannot delete the other peer's copy.
 - Adds an emoji picker and session-only last-message preview in the contact list.
-- Keeps all message bodies in memory only. No persistent chat history, offline delivery, cloud sync, attachment storage, groups, OTP or custom backend is introduced.
+- Keeps all message bodies in memory only. No persistent chat history, offline delivery, cloud sync, attachment storage, groups or account system is introduced by this UI-only release. The separately approved Cloudflare backend is now being developed.
 - UI and browser behavior still require visual and two-device testing on Android Chrome and the installed Android WebView.
 
 
@@ -65,4 +65,4 @@ Never label this implementation production-ready or independently audited until 
 - Added docs/REBEL_CONNECT_BACKEND_ARCHITECTURE.md with current free-tier quotas, security/threat model, passkey identity, ciphertext-only persistence invariant, media controls, phased delivery, API contract and deployment boundary.
 - Added backend/rebel-connect/migrations/0001_core.sql and backend/rebel-connect/README.md as the initial schema/foundation. This is not deployed and is not production-ready.
 - Explicitly deferred group calls/SFU and TURN guarantees because a dependable hosted relay is not assumed free. SMS OTP and paid services are excluded by default.
-- Next: implement Worker + WebAuthn/session APIs and tests, then crypto protocol integration before enabling persisted messages. No live credentials or secrets are committed.
+- Added Worker + WebAuthn/session APIs, local D1 schema validation and Worker smoke-test coverage. The backend remains undeployed and disconnected from the live UI. Next: finish Worker runtime smoke tests, add device/account management and authorization tests, then integrate a reviewed E2EE protocol before any persistent messaging. No live credentials or secrets are committed.
