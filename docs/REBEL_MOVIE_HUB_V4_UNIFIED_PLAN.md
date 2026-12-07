@@ -27,9 +27,11 @@
 
 ## Release gates
 
-- [ ] Identify reported crash root cause from device Logcat and reproduce/fix it.
-- [ ] Confirm main-branch v3.5.1 APK asset, checksum and install mode.
-- [x] Run integrated branch website quality: PR head passed in run 47794472790.\n- [x] Run main-branch website quality: run 47794552242 passed.\n- [ ] Android CI is required only for future Android source changes; this website-only batch did not modify Android source.
+- [ ] Identify reported crash root cause from device Logcat and reproduce/fix it. (Requires physical device / Logcat.)
+- [x] Confirm main-branch v3.5.1 APK asset, checksum and fresh-install mode; details are in `docs/ANDROID_APP_GUIDE.md`.
+- [x] Run integrated branch website quality: PR head passed in run 47794472790.
+- [x] Run main-branch website quality: run 47794552242 passed.
+Note: this website-only batch did not modify Android source; Android CI is required for future native Android changes.
 - [ ] Verify trailer poster URLs and single-action browser routing.
 - [ ] Test all seven themes on mobile and TV; confirm launcher icon/banner update and persistence.
 - [ ] Test browser redirects, custom HTTPS URLs, downloads, fullscreen media and Back behavior.
@@ -38,7 +40,8 @@
 - [ ] Confirm Cloudflare/Supabase backend configuration before enabling publishing or cloud sync.
 - [ ] Verify permanent Android signing certificate before any in-place update; otherwise clearly mark fresh-install and preserve user data guidance.
 - [ ] Generate versioned source backup, APK artifact checksum, changelog and rollback note.
-- [x] Merge and deploy website batch after site-quality CI passed; main Pages build/deploy run 47794551023 succeeded.\n- [ ] Complete physical-device and browser smoke tests before declaring the full multi-platform v4.0 scope complete.
+- [x] Merge and deploy website batch after site-quality CI passed; main Pages build/deploy run 47794551023 succeeded.
+- [ ] Complete physical-device and browser smoke tests before declaring the full multi-platform v4.0 scope complete.
 
 ## Known limits
 
