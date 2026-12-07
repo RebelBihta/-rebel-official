@@ -36,7 +36,6 @@ for(const file of pages){
   const noindex=/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html);
   if(!noindex&&!/<meta\b[^>]*name=["']description["']/i.test(html))warnings.push(rel+': missing meta description');
   if(!noindex&&!/<link\b[^>]*rel=["']canonical["']/i.test(html))warnings.push(rel+': missing canonical URL');
-  if(!/<link\b[^>]*rel=["']canonical["']/i.test(html))warnings.push(rel+': missing canonical URL');
 
   for(const tag of ['link','script']){
     const attr=tag==='link'?'href':'src';
