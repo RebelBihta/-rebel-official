@@ -220,7 +220,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Manifest home-screen shortcuts include Music Zone; Creator Studio offline assets were already present in the main service-worker shell.
 - Native Android `MainActivity.kt` already checks `app-update.json`, compares version codes, downloads the official APK and guides the user through installation. Current release manifest uses `fresh-install` because release signing key continuity is not established. Never claim seamless/in-place APK updates until the same permanent signing key is configured and verified.
 - Build/deployment status must be read from the exact commit's workflow runs. A green site-quality check is not proof of Cloudflare build success, Pages deployment, APK install, or device playback.
-\n\n- 2026-12-06: REBEL MINI BROWSER added on `feature/rebel-mini-browser-main`, branched from current `main`. It targets `https://music.youtube.com/` in an iframe and provides back/forward, reload, home, search, and official-site external fallback. Files: `music.html`, `rebel-mini-browser.css`, `rebel-mini-browser.js`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`. YouTube can block full-site iframe embedding; this provider restriction is not bypassed. Validate on target Android browser/PWA before release.\n
+
+
+- 2026-12-06: REBEL MINI BROWSER added on `feature/rebel-mini-browser-main`, branched from current `main`. It targets `https://music.youtube.com/` in an iframe and provides back/forward, reload, home, search, and official-site external fallback. Files: `music.html`, `rebel-mini-browser.css`, `rebel-mini-browser.js`, `sw.js`, `docs/CHANGELOG.md`, `docs/AI_HANDOFF.md`. YouTube can block full-site iframe embedding; this provider restriction is not bypassed. Validate on target Android browser/PWA before release.
+
 
 ## 2026-12-06 — Full website theme layout profiles (development branch)
 
@@ -467,7 +470,14 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Added the TV Home entry to the homepage navigation and quick links; PWA shell cache advanced to v63.
 - The page loads the shared `app.js` device optimization layer. TV user-agent detection and D-pad support are best-effort; verify on physical Android TV / Google TV hardware before merging.
 - Web Series implementation remains paused. CI, review, merge, Pages deployment and physical remote testing remain pending.
-\n\n## 2026-12-07 — REBEL TV Player Controls\n- Added `tv-player-controls.js` and `tv-player-controls.css` for TV user agents only.\n- Integrated on `movies.html` (native REBEL Movies video) and `rebel-player.html` (standalone local/URL media player).\n- Remote mode is explicitly enabled and provides Play/Pause, ±10s, volume ±, Mute, Fullscreen and return to native controls. Escape/Back exits the overlay first.\n- PWA shell updated to precache TV player assets. Automated validation pending; confirm D-pad focus and actual remote keys on Android/Google TV before merge.\n
+
+
+## 2026-12-07 — REBEL TV Player Controls
+- Added `tv-player-controls.js` and `tv-player-controls.css` for TV user agents only.
+- Integrated on `movies.html` (native REBEL Movies video) and `rebel-player.html` (standalone local/URL media player).
+- Remote mode is explicitly enabled and provides Play/Pause, ±10s, volume ±, Mute, Fullscreen and return to native controls. Escape/Back exits the overlay first.
+- PWA shell updated to precache TV player assets. Automated validation pending; confirm D-pad focus and actual remote keys on Android/Google TV before merge.
+
 
 ## 2026-12-07 — TV player reliability pass
 - `tv-player-controls.js` / `.css` are now v2 on `movies.html` and `rebel-player.html`.
