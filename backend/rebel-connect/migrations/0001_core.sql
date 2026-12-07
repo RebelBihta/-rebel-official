@@ -2,8 +2,6 @@
 -- SQLite / Cloudflare D1. This migration stores only opaque message payloads.
 -- Do not accept plaintext message bodies from clients.
 
-PRAGMA foreign_keys = ON;
-
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY NOT NULL,
   username TEXT NOT NULL COLLATE NOCASE UNIQUE,
@@ -193,4 +191,3 @@ CREATE TABLE IF NOT EXISTS user_audit_events (
 );
 CREATE INDEX IF NOT EXISTS user_audit_events_created_idx ON user_audit_events(created_at);
 
-PRAGMA user_version = 1;
