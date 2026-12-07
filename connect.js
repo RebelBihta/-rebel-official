@@ -14,7 +14,7 @@
 
   const cleanNumber = value => {
     const raw = String(value || '').trim();
-    if (!/^\+?[0-9\s().-]+$/.test(raw)) return '';
+    if (!/^\+[0-9\s().-]+$/.test(raw)) return '';
     const digits = raw.replace(/\D/g, '');
     return digits.length >= 8 && digits.length <= 15 ? digits : '';
   };
