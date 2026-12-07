@@ -36,7 +36,7 @@ for(const file of ['theme-studio.js','theme-studio.css','theme-layouts.css','sw.
 const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(path.join(root,'theme-studio.js'),'utf8'):'';
 const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSync(path.join(root,'theme-layouts.css'),'utf8'):'';
 const sw=fs.existsSync(path.join(root,'sw.js'))?fs.readFileSync(path.join(root,'sw.js'),'utf8'):'';
-if(!sw.includes('rebel-official-v67-rebel-connect')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
+if(!sw.includes('rebel-official-v69-rebel-connect-webrtc')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
 if(!sw.includes('rebel-official-v67-rebel-connect')||!sw.includes('device-optimization.css?v=1')||!sw.includes('device-optimization.js?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','emerald','liquid-glass'])if(!themeJs.includes("id:'"+id+"'"))errors.push('Theme Studio is missing theme: '+id);
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
@@ -86,7 +86,7 @@ const connectBackend=fs.existsSync(path.join(root,'supabase/functions/connect-au
 const connectSql=fs.existsSync(path.join(root,'supabase/migrations/202612070001_rebel_connect_ephemeral.sql'))?fs.readFileSync(path.join(root,'supabase/migrations/202612070001_rebel_connect_ephemeral.sql'),'utf8'):'';
 if(!connectBackend.includes('jwtVerify')||!connectBackend.includes('connect_accept_invite')||!connectBackend.includes('SUPABASE_JWT_SECRET')||!connectBackend.includes('get_ice')||!connectSql.includes('connect_sessions')||connectSql.includes('create table if not exists public.messages'))errors.push('REBEL CONNECT backend must verify Firebase identity and use ephemeral session-only storage');
 if(!connectScript.includes('signInWithPhoneNumber')||!connectScript.includes('accept_invite')||!connectScript.includes('RTCPeerConnection')||!connectScript.includes('fingerprintCode')||!connectScript.includes('RTCDataChannel')||!connectScript.includes('persistSession: false')||!connectScript.includes('No chat history or message persistence'))errors.push('REBEL CONNECT must clearly avoid simulating OTP before provider setup');
-if(!sw.includes('connect.html')||!sw.includes('connect.css?v=1')||!sw.includes('connect.js?v=2')||!sw.includes('connect-config.js'))errors.push('PWA shell is missing REBEL CONNECT static assets');
+if(!sw.includes('connect.html')||!sw.includes('connect.css?v=2')||!sw.includes('connect.js?v=3')||!sw.includes('connect-config.js'))errors.push('PWA shell is missing REBEL CONNECT static assets');
 function walk(dir){
   const out=[];
   for(const item of fs.readdirSync(dir,{withFileTypes:true})){
