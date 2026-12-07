@@ -46,7 +46,7 @@ class TvMainActivity : Activity() {
 
     private fun dashboard(): ScrollView {
         val scroll = ScrollView(this).apply { isFillViewport=true; setBackgroundColor(dark); overScrollMode=View.OVER_SCROLL_NEVER }
-        val page = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(52),dp(28),dp(52),dp(40)) }
+        val page = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(34),dp(20),dp(34),dp(34)) }
         scroll.addView(page)
         val header = LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL; orientation=LinearLayout.HORIZONTAL }
         header.addView(TextView(this).apply {
@@ -65,7 +65,7 @@ class TvMainActivity : Activity() {
         page.addView(header); page.addView(gap(26))
         val hero = LinearLayout(this).apply {
             orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(28),dp(24),dp(28),dp(24))
-            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(0xff42101b.toInt(),0xff17131a.toInt(),0xff11151d.toInt())).apply { cornerRadius=dp(22).toFloat(); setStroke(dp(1),0xff66303b.toInt()) }
+            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(0xff5a101d.toInt(),0xff21131a.toInt(),0xff101116.toInt()))
         }
         val copy=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL
             addView(label("THE ENTERTAINMENT UNIVERSE",12,0xffff6978.toInt(),true))
@@ -206,7 +206,7 @@ class TvMainActivity : Activity() {
         setOnFocusChangeListener{v,f->v.background=focusBg(f);v.scaleX=if(f)1.04f else 1f;v.scaleY=if(f)1.04f else 1f}
         setOnClickListener{action()}
     }
-    private fun focusBg(f:Boolean)=GradientDrawable().apply { setColor(if(f)0xff35141c.toInt() else 0xff14161d.toInt());cornerRadius=dp(15).toFloat();setStroke(dp(if(f)3 else 1),if(f)red else 0xff343844.toInt()) }
+    private fun focusBg(f:Boolean)=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, if(f) intArrayOf(0xff5b1722.toInt(),0xff35141c.toInt()) else intArrayOf(0xff191b22.toInt(),0xff111318.toInt())).apply { cornerRadius=dp(5).toFloat() }
     private fun shape(c:Int)=GradientDrawable().apply{setColor(c);cornerRadius=dp(18).toFloat()}
     private fun label(s:String,size:Int,color:Int,bold:Boolean)=TextView(this).apply{text=s;textSize=size.toFloat();setTextColor(color);typeface=if(bold)Typeface.DEFAULT_BOLD else Typeface.DEFAULT}
     private fun gap(h:Int)=View(this).apply{layoutParams=LinearLayout.LayoutParams(1,dp(h))}
