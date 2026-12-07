@@ -1,12 +1,12 @@
-## 2026-12-07 — REBEL V13 homepage rendering and mobile optimization (implementation branch)
+## 2026-12-07 — REBEL V13 homepage rendering and mobile optimization (merged)
 
-- Branch: `perf/rebel-homepage-rendering-v13`, based on the merged V12 main branch.
+- PR #171 merged to `main` at `7612e2f54e2ea2e66622523c9a6872654b8f39f7`; Site Quality validation passed in run 47875155283.
 - Removed the unused Three.js CDN download and its homepage-only 3D loader/styles; current homepage markup has no `#hero3d` canvas, so this was unused network and script work.
 - Removed the unused homepage `home-future.js` include; its generic reveal observer duplicated the existing V17 section reveal behavior on this page.
 - Preloads `banner.jpg`, the CSS hero background/LCP artwork.
 - Adds `home-performance.css`: browser-native offscreen section rendering, lighter mobile header and card effects, static mobile hero background, and reduced-motion handling.
 - Refreshes the PWA shell cache to `rebel-official-v78-home-rendering` and adds the new CSS to precache.
-- No content, destination links, SEO metadata, REBEL CONNECT, or Android native source changes. CI and deployment pending; physical Android testing remains unverified.
+- No content, destination links, SEO metadata, REBEL CONNECT, or Android native source changes. Site Quality validation passed; Pages deployment and physical Android testing remain unverified.
 
 ## 2026-12-07 — REBEL V12 shared asset and mobile loading cleanup (merged)
 
