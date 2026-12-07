@@ -517,3 +517,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Validate mobile two-column Movie Box cards, separate Zoryva styling, anchor navigation and redirect routing before merge.
 - External-site restrictions are not bypassed; no scraping/proxying/rehosting is part of these launch cards.
 - Current status: development branch; CI, merge, GitHub Pages deployment and physical Android checks pending.
+
+
+## REBEL CONNECT — new foundation work (2026-12-07)
+
+- User decisions locked: limited free-quota phone OTP; no chat history and no offline message delivery.
+- New interface files: `connect.html`, `connect.css`, `connect.js`; privacy notice: `REBEL_CONNECT_PRIVACY.html`; full architecture/security gates: `docs/REBEL_CONNECT_PLAN.md`.
+- Added main navigation link, sitemap entries and PWA shell cache v67.
+- Current status is UI foundation only. Backend, OTP, encrypted messaging, WebRTC calls, provider setup and physical-device tests are pending. Controls remain disabled; do not claim a live service.
