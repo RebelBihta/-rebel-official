@@ -1,3 +1,12 @@
+## 2026-12-07 — Android v3.3.2 immersive streaming shell correction
+
+- Corrected the mobile app shell so the redesigned home screen is truly edge-to-edge: legacy top toolbar and bottom navigation are hidden while the native streaming home is visible.
+- Restores the app toolbar and bottom navigation only when opening a web destination, preserving browser/page controls without stacking them over the home dashboard.
+- Reapplies immersive system-bar flags when returning home; the existing fullscreen player path remains unchanged.
+- Bumped Android versionCode to 11 / versionName 3.3.2; updater metadata and both universal APK download cards now target the immutable app-v3.3.2 release URL.
+- This is a corrective build candidate. CI, release publication and physical mobile/TV validation are pending. Existing v3.3.0 and v3.3.1 releases remain untouched.
+- Fresh install is expected while permanent production signing secrets remain unconfigured.
+
 ## 2026-12-07 — Android v3.3.1 release candidate
 
 - Prepared immutable release candidate `app-v3.3.1` with Android versionCode 10 / versionName 3.3.1; existing v3.3.0 release remains untouched.
