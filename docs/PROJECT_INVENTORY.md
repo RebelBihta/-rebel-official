@@ -35,14 +35,14 @@ The three root archives were inspected and passed ZIP integrity checks. Exact SH
 
 ## Historical Android GitHub Release inspected
 
-- Release tag: `app-latest`
-- Release page: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
-- Release date: 2026-12-06
-- Asset: `REBEL-OFFICIAL.apk`, 720,805 bytes
-- GitHub asset digest: `sha256:5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`
-- Direct asset URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
-- Release body says fresh-install only because signing key is rotated.
-- `app-update.json` declares versionCode 7 / versionName 3.1.0 and points to this asset.
+- Legacy release tag: `app-latest`; release page: https://github.com/RebelBihta/-rebel-official/releases/tag/app-latest
+- Release date: 2026-12-06.
+- Legacy asset: `REBEL-OFFICIAL.apk`, 720,805 bytes; GitHub SHA-256 `5042475f3971bd0f8e2ae996c85fc841e2c59fbcadcbb13fa70cae371d7ced0d`.
+- Legacy direct asset URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-latest/REBEL-OFFICIAL.apk
+- The release body requires a fresh install because the signing key was rotated. This legacy release remains available and is not overwritten.
+- At the time of the 2026-12-06 release audit, `app-update.json` declared versionCode 7 / versionName 3.1.0 and pointed to this asset.
+- The V11 main build was versionCode 8 / versionName 3.2.0. Its APK artifact is recorded below; the website path was not a valid native-updater target because the updater accepts GitHub Releases download URLs only.
+- The V11 finalization branch updates the app to versionCode 9 / versionName 3.3.0 and points both website download cards and the native updater to the immutable `app-v3.3.0` release asset. Publication is pending merge and successful main-branch CI.
 
 The APK has not been installed/tested on a physical device in this audit.
 
