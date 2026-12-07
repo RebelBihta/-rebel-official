@@ -1,3 +1,14 @@
+## 2026-12-07 — Android v3.6.2 permanent-signing transition preparation
+
+- Bumps Android versionName to 3.6.2 / versionCode 20.
+- Uses only the existing permanent production keystore configured in GitHub Actions; no key generation, replacement, or key upload.
+- Adds a CI certificate check: the built APK signer SHA-256 digest must match the certificate for the configured keystore alias.
+- Points the native updater manifest to the versioned v3.6.2 APK and keeps `installMode: fresh-install` because v3.6.1 used a different certificate.
+- Release notes explicitly explain that v3.6.1 users must back up local data, uninstall the old app and install v3.6.2 once. Future releases must reuse the same permanent key and can use in-place updates from v3.6.2 onward.
+- The website Download App page already links to the latest immutable GitHub Release and reads its release notes to show fresh-install instructions. The v3.6.2 release asset becomes available there after the main-branch release workflow succeeds.
+- Existing release tags/assets and historical backups remain untouched. Physical-device install/update testing remains required.
+- Status: preparation branch; PR checks and publication/deployment pending.
+
 ## 2026-12-07 — Android artifact retention and immutable-tag workflow fix
 
 - Moves Android APK artifact upload before the immutable release-tag check so a successful signed build remains downloadable from GitHub Actions even when its version tag already exists.
