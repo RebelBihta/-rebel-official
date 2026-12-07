@@ -1,8 +1,8 @@
 {
-  "versionCode": 11,
-  "versionName": "3.3.2",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.3.2/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.3.2: full-screen borderless Netflix-inspired mobile home and refreshed Android TV cinematic dashboard, alongside V11 browser and remote-navigation features. Fresh install required because the production signing key is not configured.",
+  ""versionCode": 12,
+  "versionName": "3.3.3",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.3.3/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL v3.3.3: full-screen borderless Netflix-inspired mobile home and refreshed Android TV cinematic dashboard, alongside V11 browser and remote-navigation features. Fresh install required because the production signing key is not configured.",
   "installMode": "fresh-install",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.3.2"
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.3.3"
 }
