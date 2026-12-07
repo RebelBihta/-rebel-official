@@ -1,0 +1,33 @@
+/* REBEL V17 — live homepage showcase, original artwork treatments */
+.home-live-showcase{position:relative;isolation:isolate;overflow:hidden;padding:clamp(42px,6vw,72px) 0!important;background:radial-gradient(ellipse at 90% 0,rgba(174,33,52,.18),transparent 42%),linear-gradient(180deg,#0a0b10,#08090d);border-top:1px solid #ffffff10!important;border-bottom:1px solid #ffffff10!important}
+.home-live-showcase:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,black 30%,black 75%,transparent)}
+.home-showcase-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+.home-showcase-heading h2{font-size:clamp(26px,3.4vw,40px);margin:4px 0 8px;letter-spacing:-.04em}
+.home-showcase-heading h2 span{color:#f04450}
+.home-showcase-heading p:not(.section-kicker){margin:0;color:#a9abb4;font-size:13px;max-width:560px}
+.home-showcase-all{flex:none;padding:12px 15px;border:1px solid #e2c58e66;border-radius:7px;color:#f4dfb8;font-size:9px;font-weight:900;letter-spacing:.14em}
+.home-live-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.home-live-tile{--tile-accent:#df2638;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:154px;overflow:hidden;padding:18px;border:1px solid rgba(226,190,126,.2);border-radius:12px;background:radial-gradient(ellipse at 85% 12%,color-mix(in srgb,var(--tile-accent) 42%,transparent),transparent 56%),linear-gradient(145deg,#211a20,#0c0d12 72%);box-shadow:0 12px 30px #0005;transition:transform .22s,border-color .22s,box-shadow .22s}
+.home-live-tile:before{content:"";position:absolute;z-index:-1;right:-25px;top:-44px;width:140px;height:140px;border:1px solid color-mix(in srgb,var(--tile-accent) 38%,transparent);border-radius:50%;box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff05}
+.home-live-tile:after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:3px;background:linear-gradient(90deg,var(--tile-accent),transparent 85%);opacity:.85}
+.home-live-tile .home-tile-icon{font-size:25px;line-height:1;margin-bottom:17px;color:#f3d9aa}
+.home-live-tile b{font:400 20px/1.05 var(--head,Impact,sans-serif);letter-spacing:.02em}
+.home-live-tile small{margin-top:7px;color:#b7b6bd;font-size:10px;line-height:1.45}
+.home-live-tile i{margin-top:13px;color:#f1c98f;font-size:8px;font-style:normal;font-weight:900;letter-spacing:.16em}
+.home-live-tile:focus-visible{outline:2px solid #f2d9a8;outline-offset:4px}
+.home-live-tile.tile-cinema{--tile-accent:#db344d}.home-live-tile.tile-anime{--tile-accent:#9254c6}.home-live-tile.tile-gaming{--tile-accent:#2498a3}.home-live-tile.tile-arcade{--tile-accent:#d78c36}.home-live-tile.tile-music{--tile-accent:#bd4d8a}.home-live-tile.tile-realms{--tile-accent:#ba9148}.home-live-tile.tile-live{--tile-accent:#b43a3a}.home-live-tile.tile-connect{--tile-accent:#3d8c9d}
+.home-featured-posters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,1fr);gap:15px;overflow-x:auto;padding:4px 2px 18px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#60404a transparent}
+.poster.poster-live{min-height:290px;aspect-ratio:2/2.8;padding:0;scroll-snap-align:start}
+.poster-live .poster-live-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .45s ease}
+.poster-live:after{background:linear-gradient(0deg,#05060bf5 0%,#05060b78 52%,#05060b08 100%),linear-gradient(135deg,#ffffff12,transparent 45%)}
+.poster-live .poster-live-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:18px}
+.poster-live .poster-tag{position:static;display:inline-block;margin-bottom:auto;padding:7px 9px;border:1px solid #ffffff45;border-radius:4px;background:#08090b66;backdrop-filter:blur(8px)}
+.poster-live b{font-size:clamp(19px,2.4vw,28px);line-height:1.02;letter-spacing:-.035em}
+.poster-live small{font-size:10px;line-height:1.4}
+.poster-live i{margin-top:13px}
+.poster-live:hover .poster-live-art{transform:scale(1.06)}
+.poster-live.no-art{background:radial-gradient(ellipse at 72% 20%,#8f263eaa,transparent 48%),linear-gradient(145deg,#24202a,#08090d 72%)}
+@media(max-width:900px){.home-live-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.home-showcase-heading{align-items:flex-start;flex-direction:column}.home-showcase-all{padding:10px 12px}.home-live-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.home-live-tile{min-height:142px;padding:14px}.home-live-tile b{font-size:18px}.home-featured-posters{grid-auto-columns:minmax(155px,44vw);gap:11px}.poster.poster-live{min-height:255px}}
+@media(max-width:360px){.home-live-tiles{grid-template-columns:1fr}.home-live-tile{min-height:120px}}
+@media(prefers-reduced-motion:reduce){.home-live-tile,.poster-live .poster-live-art{transition:none!important}.home-live-tile:hover,.poster-live:hover .poster-live-art{transform:none}}

@@ -1,3 +1,11 @@
+## 2026-12-07 — REBEL V17 homepage live showcase (development)
+
+- Adds a homepage Live Tiles section backed by `content/live-tiles.json`; updating the feed changes the visible destinations without editing homepage markup.
+- Converts the featured poster rail to render curated entries from `content/featured-posters.json`, using HTTPS artwork and existing local Movies / Anime / Trailers / Series destinations.
+- Includes safe destination allowlists, DOM text rendering, lazy-loaded poster images and visual fallbacks if a remote artwork host fails.
+- Adds responsive premium showcase styling and updates the service worker to cache the new assets and refresh both JSON feeds with network-first behavior.
+- Existing static homepage fallback cards remain available if JavaScript or the feeds fail. Website-only; no native app, SEO metadata, Browser, or REBEL CONNECT changes. CI and Pages deployment pending; no physical Android visual QA claimed.
+
 ## 2026-12-07 — REBEL V16 shared premium surface system (PR validation pending)
 
 - Adds rebel-v16-premium.css as a shared, progressive visual layer for common cards, poster tiles, buttons, forms and focus states; it preserves existing page-specific layouts and feature styles.
