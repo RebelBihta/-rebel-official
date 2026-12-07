@@ -1,11 +1,11 @@
 ## Latest development handoff — REBEL CONNECT PeerJS (2026-12-07)
 
-- Current branch: `feature/rebel-connect-foundation`; PR #152 remains open and unmerged.
+- Current branch: `feature/rebel-connect-peerjs-v1`; current PR is being prepared against latest main.
 - The user confirmed a backend-free PeerJS-style model and explicitly accepted using the mobile number as the public PeerJS identity.
 - Current implementation replaces Firebase/Supabase OTP and custom signalling with PeerJS 1.5.4 cloud signalling + WebRTC data/media connections. This is no custom app backend, not server-free.
 - Scope is Website + Android phone app only; Android TV excluded.
 - Message bodies are memory-only; contacts may be stored locally. No offline delivery or chat archive.
-- Phone number is exposed in the PeerJS ID and not verified. Impersonation is possible. TURN is not configured; some NATs may fail.
+- Phone number is exposed in the PeerJS ID and not verified. Impersonation is possible. PeerJS default public STUN/TURN is used; some NATs may still fail.
 - Android MainActivity already contains trusted-origin camera/microphone WebView permission handling; manifest declares optional camera/mic hardware and permissions. Android dev version bumped to 3.6.1 / code 19; no APK built or released yet.
 - Do not merge or call production-ready until CI, two-device chat/call tests, Android build and permission tests pass. Review `docs/REBEL_CONNECT_PLAN.md`, `docs/REBEL_CONNECT_SETUP.md`, `REBEL_CONNECT_PRIVACY.html`.
 
