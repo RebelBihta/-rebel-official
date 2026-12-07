@@ -219,7 +219,7 @@ const adminSetup=fs.existsSync(path.join(root,'REBEL-ADMIN-SETUP.md'))?fs.readFi
 if(!adminWorker.includes('/auth/callback')||!adminWorker.includes('ALLOWED_GITHUB_LOGIN')||!adminWorker.includes('SESSION_KV')||!adminWorker.includes('SESSION_KV.delete')||!adminWorker.includes('x-rebel-request'))errors.push('REBEL Admin Worker must enforce GitHub OAuth, revocable KV sessions and protected API requests');
 if(adminWorker.includes('x-rebel-admin-password')||adminWorker.includes('ADMIN_PASSWORD'))errors.push('Legacy shared admin password authentication must not return');
 if(!adminPage.includes('SIGN IN WITH GITHUB')||adminPage.includes('x-rebel-admin-password')||!adminPage.includes('rebel_session='))errors.push('Admin Console must use the GitHub OAuth in-memory session flow');
-if(!creatorPage.includes('creator-github-login')||creatorPage.includes('publish-admin-password')||!creatorScript.includes('/api/content/publish')||!creatorScript.includes('Authorization')||!creatorScript.includes('/api/logout'))errors.push('Creator Studio must use the GitHub OAuth session for publishing and sign-out');
+if(!creatorPage.includes('creator-github-login')||creatorPage.includes('publish-admin-password')||!creatorScript.includes('/api/content/publish')||!creatorScript.includes('authorization')||!creatorScript.includes('/api/logout'))errors.push('Creator Studio must use the GitHub OAuth session for publishing and sign-out');
 if(!adminSetup.includes('SESSION_KV')||!adminSetup.includes('GITHUB_CLIENT_SECRET')||!adminSetup.includes('ALLOWED_GITHUB_LOGIN'))errors.push('REBEL Admin deployment guide is missing OAuth/KV configuration steps');
 
 if(errors.length){
