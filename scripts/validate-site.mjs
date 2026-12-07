@@ -204,6 +204,8 @@ if(homePage.includes('three.min.js')||homePage.includes('hero3d.js')||homePage.i
 if(!homePage.includes('rel="preload" as="image" href="banner.jpg"'))errors.push('Homepage hero artwork preload is missing');
 if(!sw.includes('home-performance.css?v=1'))errors.push('PWA shell is missing homepage performance CSS');
 
+if(!tvPlayerJs.includes('FULLSCREEN NOT AVAILABLE IN THIS BROWSER')||!tvPlayerJs.includes('stalled')||!tvPlayerJs.includes('stopImmediatePropagation'))errors.push('REBEL TV player recovery and Back handling are incomplete');
+
 if(errors.length){
   console.error('REBEL SITE CHECKS FAILED ('+errors.length+')');
   for(const error of errors)console.error(' - '+error);
@@ -211,5 +213,3 @@ if(errors.length){
 }
 console.log('REBEL SITE CHECKS PASSED');
 console.log('Validated '+js.length+' JavaScript files, '+json.length+' JSON files and local references in '+pages.length+' HTML pages.');
-
-if(!tvPlayerJs.includes('FULLSCREEN NOT AVAILABLE IN THIS BROWSER')||!tvPlayerJs.includes('stalled')||!tvPlayerJs.includes('stopImmediatePropagation'))errors.push('REBEL TV player recovery and Back handling are incomplete');
