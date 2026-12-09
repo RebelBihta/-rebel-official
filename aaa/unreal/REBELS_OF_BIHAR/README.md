@@ -138,3 +138,5 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Bots stop active path requests when close enough to follow or attack.
 - Editor setup: add a Nav Mesh Bounds Volume covering the playable island and press P to confirm green navigation coverage. Without a NavMesh, bots use direct movement fallback and may still get stuck.
 - Offline AI only; bot-vs-bot faction combat, cover tactics and advanced perception remain unimplemented. Compile and play-test in UE5 before treating navigation as verified.
+
+- Follow-up AI tuning: repeated MoveToLocation requests are throttled to avoid resetting active paths every 0.35-second think cycle; bots stop moving when the player is outside detection range or a follower reaches its follow distance. This is source-level tuning and still needs in-editor profiling.
