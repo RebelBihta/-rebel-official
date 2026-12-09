@@ -45,6 +45,7 @@ void ARebelHUD::DrawHUD()
     TouchButton(0.61f,0.88f,TEXT("SWAP"),false);
     TouchButton(0.61f,0.73f,TEXT("USE"),false);
     TouchButton(0.90f,0.45f,TEXT("CHUTE"),false);
+    TouchButton(0.40f,0.68f,TEXT("SPRINT"),false);
 #endif
 
     const float X = 36.0f;
