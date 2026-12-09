@@ -1,6 +1,6 @@
 # REBELS OF BIHAR — Unreal Engine 5 edition
 
-**Status: source foundation committed; not yet compiled or packaged.**
+**Status: expanding offline vertical-slice source prototype; Unreal Editor compilation, runtime QA and packaging are still pending.**
 
 This is a separate native Unreal project scaffold. The existing Three.js browser edition remains untouched.
 
@@ -18,6 +18,9 @@ This is a separate native Unreal project scaffold. The existing Three.js browser
 - Left mouse: fire
 - R: reload
 - Q: switch prototype weapon slot
+- Left Shift: sprint
+- Left Ctrl: crouch
+- Right mouse: aim
 
 ## Current scope
 Implemented as source scaffolding: project descriptor, C++ game module, third-person character movement/camera, basic health, hitscan line trace, ammo/reload and a two-slot placeholder.
@@ -85,3 +88,12 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - The zone currently has no visible boundary ring, warning UI, staged pauses, map marker or network replication. Those require editor-authored UI/visuals and later server-authoritative match logic.
 - The safe-zone actor is spawned by GameMode for the offline prototype.
 - **Not compiled or play-tested in Unreal Editor.** Verify radius progression and outside-zone damage before treating the feature as working.
+
+
+## Match flow, eliminations and HUD milestone
+- Added match states: Waiting, In Progress, Victory and Defeat.
+- Match starts with 40 combatants (player + 39 bots). Bot eliminations decrement the alive counter; eliminations credited to the player increment the kill counter.
+- The prototype ends in Victory when only the player remains, or Defeat when the player health reaches zero.
+- Added a C++ HUD showing health, armor, current magazine/reserve ammo, alive count and kills; a large result label appears after match end.
+- HUD values are local prototype data. There is no persistent ranked score, placement reward, season system, squad/duo logic, server authority, replication or online anti-cheat.
+- **Not compiled or tested in Unreal Editor.** Verify HUD rendering, controller ownership, damage attribution, match-state transitions and bot count in a real UE5 session.
