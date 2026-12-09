@@ -47,6 +47,8 @@ void ARebelHUD::DrawHUD()
     TouchButton(0.90f,0.45f,TEXT("CHUTE"),false);
     TouchButton(0.40f,0.68f,TEXT("SPRINT"),false);
     TouchButton(0.48f,0.83f,TEXT("SENS"),false);
+    const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
+    TouchButton(0.48f,0.72f,GraphicsLabel,false);
     TouchButton(0.48f,0.94f,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false);
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("LOOK %.2fx"),Player->GetTouchLookSensitivity()/0.075f),SW*0.48f-35.0f,SH*0.73f);
