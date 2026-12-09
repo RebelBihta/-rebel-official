@@ -71,13 +71,13 @@ const themeJs=fs.existsSync(path.join(root,'theme-studio.js'))?fs.readFileSync(p
 const themeCss=fs.existsSync(path.join(root,'theme-layouts.css'))?fs.readFileSync(path.join(root,'theme-layouts.css'),'utf8'):'';
 const sw=fs.existsSync(path.join(root,'sw.js'))?fs.readFileSync(path.join(root,'sw.js'),'utf8'):'';
 if(!sw.includes('content/featured-posters.json')||!sw.includes('rebel-trailer-studio.js?v=2'))errors.push('PWA shell is missing remote featured catalogue assets');
-if(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
-if(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('device-optimization.css?v=2')||!sw.includes('device-optimization.js?v=1')||!sw.includes('rebel-v16-premium.css?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
+if(!sw.includes('rebel-official-v85-rebel-ai')||!sw.includes('entertainment.html')||!sw.includes('entertainment-home.css?v=1')||!sw.includes('entertainment-home.js?v=1'))errors.push('PWA shell is missing REBEL Entertainment Home assets');
+if(!sw.includes('rebel-official-v85-rebel-ai')||!sw.includes('device-optimization.css?v=2')||!sw.includes('device-optimization.js?v=1')||!sw.includes('rebel-v16-premium.css?v=1'))errors.push('PWA shell cache is missing current device optimization assets');
 for(const id of ['rebel-red','royal-gold','cyber-neon','midnight','pure-light','emerald','liquid-glass'])if(!themeJs.includes("id:'"+id+"'"))errors.push('Theme Studio is missing theme: '+id);
 for(const [theme,layout] of [['rebel-red','cinematic'],['royal-gold','luxury'],['cyber-neon','gaming'],['midnight','midnight'],['pure-light','minimal'],['emerald','emerald'],['liquid-glass','glass']])if(!themeJs.includes("'"+theme+"':'"+layout+"'"))errors.push('Theme-to-layout mapping is missing or not unique: '+theme+' → '+layout);
 for(const layout of ['luxury','cinematic','gaming','minimal','midnight','emerald','glass'])if(!themeCss.includes('data-rebel-layout="'+layout+'"'))errors.push('Theme layout profile missing: '+layout);
 if(!themeJs.includes('theme-layouts.css?v=3'))errors.push('Theme Studio does not load theme-layouts.css v3');
-if(!sw.includes('theme-layouts.css?v=3')||!sw.includes("const CACHE='rebel-official-v84-rebel-wallpapers'"))errors.push('PWA shell cache is not updated for theme layouts v3 and REBEL Entertainment Home');
+if(!sw.includes('theme-layouts.css?v=3')||!sw.includes("const CACHE='rebel-official-v85-rebel-ai'"))errors.push('PWA shell cache is not updated for theme layouts v3 and REBEL Entertainment Home');
 for(const file of themePages){const full=path.join(root,file);if(!fs.existsSync(full)){errors.push('Missing theme-enabled page: '+file);continue;}const html=fs.readFileSync(full,'utf8');if(!html.includes('theme-studio.css?v=9'))errors.push('Theme CSS cache version not refreshed in '+file);if(!html.includes('theme-studio.js?v=10'))errors.push('Theme JS cache version not refreshed in '+file);}
 
 const entertainmentPage=fs.existsSync(path.join(root,'entertainment.html'))?fs.readFileSync(path.join(root,'entertainment.html'),'utf8'):'';
@@ -87,7 +87,7 @@ const unifiedSearchPage=fs.existsSync(path.join(root,'search.html'))?fs.readFile
 const unifiedSearchJs=fs.existsSync(path.join(root,'search.js'))?fs.readFileSync(path.join(root,'search.js'),'utf8'):'';
 if(!['movie','anime','live','music','game','page','creator'].every(kind=>unifiedSearchPage.includes('data-kind="'+kind+'"')))errors.push('Unified Search is missing one or more entertainment category filters');
 if(!unifiedSearchJs.includes('discoverCatalogues')||!unifiedSearchJs.includes("loadCatalogue('movies.html'")||!unifiedSearchJs.includes("loadCatalogue('anime.html'")||!unifiedSearchJs.includes("loadCatalogue('arcade.html'")||!unifiedSearchJs.includes("loadCatalogue('live.html'")||!unifiedSearchJs.includes('rebel-search-history-v2'))errors.push('Unified Search catalogue indexing or device-local recent search is missing');
-if(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('search.css?v=2')||!sw.includes('search.js?v=3'))errors.push('PWA shell is missing Unified Search v2 assets');
+if(!sw.includes('rebel-official-v85-rebel-ai')||!sw.includes('search.css?v=2')||!sw.includes('search.js?v=3'))errors.push('PWA shell is missing Unified Search v2 assets');
 if(!entertainmentJs.includes('rebel-entertainment-recent-v1')||!entertainmentJs.includes('eh-clear'))errors.push('REBEL Entertainment Home local history or clear action is missing');
 const musicPage=fs.existsSync(path.join(root,'music.html'))?fs.readFileSync(path.join(root,'music.html'),'utf8'):'';
 const musicHub=fs.existsSync(path.join(root,'music-hub.js'))?fs.readFileSync(path.join(root,'music-hub.js'),'utf8'):'';
@@ -126,7 +126,7 @@ if(!wallpaperJs.includes('content/wallpapers.json')||!wallpaperJs.includes('down
 if(!fs.existsSync(wallpaperFeedPath))errors.push('Missing REBEL WALLPAPERS shared catalogue');
 else{try{const feed=JSON.parse(fs.readFileSync(wallpaperFeedPath,'utf8'));if(feed.schema!=='rebel-wallpapers-v1'||!Array.isArray(feed.items))errors.push('REBEL WALLPAPERS catalogue schema is invalid');for(const item of feed.items||[])if(!item.title||!(item.previewUrl||'').startsWith('https://')||!(item.downloadUrl||'').startsWith('https://'))errors.push('Wallpaper entry is missing title or safe HTTPS image URLs');}catch(error){errors.push('REBEL WALLPAPERS catalogue JSON is invalid: '+error.message)}}
 if(!nativeHome.includes('wallpapers.html'))errors.push('Android dashboard must link directly to REBEL WALLPAPERS');
-if(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('wallpapers.html')||!sw.includes('content/wallpapers.json'))errors.push('PWA shell is missing REBEL WALLPAPERS assets or cache version');
+if(!sw.includes('rebel-official-v85-rebel-ai')||!sw.includes('wallpapers.html')||!sw.includes('content/wallpapers.json'))errors.push('PWA shell is missing REBEL WALLPAPERS assets or cache version');
 const updateManifestPath=path.join(root,'app-update.json');
 if(!fs.existsSync(updateManifestPath))errors.push('Missing Android update manifest');
 else{
@@ -140,7 +140,7 @@ else{
 }
 const coreApp=fs.existsSync(path.join(root,'app.js'))?fs.readFileSync(path.join(root,'app.js'),'utf8'):'';
 if(coreApp.includes('rebel-update.js'))errors.push('Website core shell still loads the Android APK update popup');
-if(!sw.includes('rebel-official-v84-rebel-wallpapers')||sw.includes('rebel-update.js?v=1')||!sw.includes("url.pathname.endsWith('/app-update.json')"))errors.push('PWA cache or no-store native updater manifest handling is incomplete');
+if(!sw.includes('rebel-official-v85-rebel-ai')||sw.includes('rebel-update.js?v=1')||!sw.includes("url.pathname.endsWith('/app-update.json')"))errors.push('PWA cache or no-store native updater manifest handling is incomplete');
 
 const connectPage=fs.existsSync(path.join(root,'connect.html'))?fs.readFileSync(path.join(root,'connect.html'),'utf8'):'';
 const connectScript=fs.existsSync(path.join(root,'connect.js'))?fs.readFileSync(path.join(root,'connect.js'),'utf8'):'';
@@ -201,7 +201,7 @@ for(const key of ['rebel-my-list-v1','rebel-anime-favourites-v1','rebelMusicFavo
 if(!animeZone.includes('rebel-anime-favourites-v1')||!animeZone.includes('rebel-anime-recent-v1')||!animeZone.includes('anime-library-save'))errors.push('Anime save and recent-history integration is missing');
 if(!cinemaDetails.includes('rebel-movie-recent-v1')||!cinemaDetails.includes('resumeId'))errors.push('Cinema recent history or library resume handoff is missing');
 if(!libraryJs.includes('rebel-watch-')||!libraryPage.includes('data-tab="continue"'))errors.push('Continue Watching does not use actual saved cinema progress');
-if(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('my-list.css?v=2')||!sw.includes('my-list.js?v=2'))errors.push('PWA shell is missing Unified My Library assets');
+if(!sw.includes('rebel-official-v85-rebel-ai')||!sw.includes('my-list.css?v=2')||!sw.includes('my-list.js?v=2'))errors.push('PWA shell is missing Unified My Library assets');
 if(!libraryCss.includes('prefers-reduced-motion')||!libraryCss.includes('focus-visible'))errors.push('Unified My Library accessibility styles are missing');
 
 const homePage=fs.existsSync(path.join(root,'index.html'))?fs.readFileSync(path.join(root,'index.html'),'utf8'):'';

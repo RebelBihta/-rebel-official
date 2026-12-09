@@ -8,6 +8,7 @@ window.SITE = {
 
   /* Shows a red LIVE button in the header, opens your YouTube live page. Set "" to hide. */
   liveUrl: "https://www.youtube.com/@GamingR3BEL/live",
+  aiApiBase: "https://rebel-admin.shekharsumanbihta.workers.dev",
 
   /* Social links (your real profiles, must start with https://) */
   social: {

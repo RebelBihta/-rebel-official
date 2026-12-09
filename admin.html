@@ -37,6 +37,7 @@ button.primary,.btn.primary{background:linear-gradient(120deg,#e33c4c,#941f2d);b
 </header>
 
 <section class="grid" aria-label="Admin tools">
+ <a class="tile" href="ai.html"><span class="symbol">✦</span><b>REBEL AI</b><p>Open the Hindi-first AI assistant and test discovery, voice and recommendations.</p></a>
  <a class="tile" href="creator-studio.html"><span class="symbol">✍️</span><b>Creator Studio</b><p>Create, edit and publish Quotes, Attitude Shayari and Music posts.</p></a>
  <a class="tile" href="source-studio.html"><span class="symbol">🎬</span><b>Movie Source Studio</b><p>Manage authorised movie playback sources and subtitles.</p></a>
  <a class="tile" href="arcade.html"><span class="symbol">🎮</span><b>REBEL Arcade</b><p>Open the gaming section and check the public experience.</p></a>
@@ -75,6 +76,12 @@ button.primary,.btn.primary{background:linear-gradient(120deg,#e33c4c,#941f2d);b
  <p class="muted">Only direct HTTPS MP4/HLS sources and HTTPS VTT subtitles are accepted. Previous backups are retained in .rebel-backups/.</p>
 </section>
 
+<section class="panel" style="margin-top:14px">
+ <div class="eyebrow">04 / REBEL AI CONTROL</div><div class="section-head"><h2>REBEL AI System</h2><span class="muted" id="ai-admin-state">Sign in to inspect AI status.</span></div>
+ <p class="muted">Private diagnostics and emergency pause. Provider keys remain in Cloudflare Worker Secrets and are never displayed here.</p>
+ <div class="actions"><button id="ai-admin-refresh">CHECK AI STATUS</button><button class="primary" id="ai-admin-toggle">PAUSE / RESUME AI</button><a class="btn" href="ai.html">OPEN REBEL AI</a></div>
+ <p class="muted" id="ai-admin-details">Admin authentication is required.</p>
+</section>
 <footer class="muted" style="padding:20px 4px">THE REBEL OFFICIAL · Admin Console · Keep your Worker secrets private.</footer>
 </main>
 <script>
@@ -93,8 +100,8 @@ $('publish').onclick=async()=>{if(!confirm('Publish this manifest to the live we
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{$('manifest').value=JSON.stringify(JSON.parse(await f.text()),null,2);status('JSON imported.')}catch(_){status('Invalid JSON file.')}};
 $('download').onclick=()=>{try{const b=new Blob([JSON.stringify(JSON.parse($('manifest').value),null,2)+'\n'],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='movie-sources.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}catch(e){status('JSON error: '+e.message)}};
 async function refreshFeed(){const button=$('refresh-content');button.disabled=true;try{const r=await fetch('content/rebel-content.json?admin='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('Feed request failed ('+r.status+')');const data=await r.json(),items=Array.isArray(data)?data:data.items;if(!Array.isArray(items))throw Error('Feed format is invalid');const count=t=>items.filter(x=>x.type===t).length;$('count-total').textContent=items.length;$('count-quotes').textContent=count('quote');$('count-shayari').textContent=count('shayari');$('count-music').textContent=count('music');$('feed-updated').textContent='Feed loaded successfully · '+(data.generated_at||'Last update not specified');}catch(e){$('feed-updated').textContent='Could not load public feed: '+e.message}finally{button.disabled=false}}
-$('refresh-content').onclick=refreshFeed;
-try{$('endpoint').value=localStorage.getItem('rebel_admin_worker_url_v2')||'';readSession();if(session)$('check').click()}catch(e){status(e.message)}
+$('refresh-content').onclick=refreshFeed;async function refreshAiAdmin(){try{const me=await call('/api/auth/me');$('identity').textContent='Signed in as @'+me.login+' · session expires in about 4 hours.';const d=await call('/api/admin/ai/status');$('ai-admin-state').textContent=d.enabled?'● AI ENABLED':'● AI PAUSED';$('ai-admin-details').textContent='Workers AI: '+(d.workersAi?'ready':'not configured')+' · Claude: '+(d.claudeConfigured?'configured':'optional / not configured')+' · Primary: '+d.primaryModel+' · Fallback: '+d.fallbackModel;$('ai-admin-toggle').textContent=d.enabled?'PAUSE REBEL AI':'RESUME REBEL AI';}catch(e){$('ai-admin-state').textContent='Sign in required';$('ai-admin-details').textContent=e.message;}}$('ai-admin-refresh').onclick=refreshAiAdmin;$('ai-admin-toggle').onclick=async()=>{try{const current=await call('/api/admin/ai/status');if(!confirm(current.enabled?'Pause REBEL AI for all visitors?':'Resume REBEL AI for all visitors?'))return;await call('/api/admin/ai/toggle','POST',{enabled:!current.enabled});await refreshAiAdmin();}catch(e){$('ai-admin-details').textContent=e.message;}};
+try{$('endpoint').value=localStorage.getItem('rebel_admin_worker_url_v2')||'';readSession();if(session)refreshAiAdmin()}catch(e){status(e.message)}
 refreshFeed();
 })();
 </script>

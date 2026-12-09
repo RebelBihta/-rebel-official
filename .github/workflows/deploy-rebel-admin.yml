@@ -69,3 +69,28 @@ jobs:
             console.log('Music Search API passed. Results returned: ' + body.items.length);
           })().catch(error => { console.error(error.message); process.exit(1); });
           NODE
+
+      - name: Smoke test REBEL AI
+        run: |
+          node <<'NODE'
+          (async () => {
+            const base = 'https://rebel-admin.shekharsumanbihta.workers.dev';
+            const origin = 'https://rebelbihta.github.io';
+            const headers = { Origin: origin, 'x-rebel-request': '1', Accept: 'application/json' };
+            const statusResponse = await fetch(base + '/api/ai/status', { headers });
+            const status = await statusResponse.json();
+            if (!statusResponse.ok || status.primary !== 'ready') {
+              throw new Error('REBEL AI binding is not ready: ' + (status.error || status.primary || statusResponse.status));
+            }
+            const response = await fetch(base + '/api/ai/chat', {
+              method: 'POST',
+              headers: { ...headers, 'content-type': 'application/json' },
+              body: JSON.stringify({ messages: [{ role: 'user', content: 'Reply with a short Hindi greeting.' }] })
+            });
+            const body = await response.json();
+            if (!response.ok || typeof body.reply !== 'string' || !body.reply.trim()) {
+              throw new Error('REBEL AI chat smoke test failed: HTTP ' + response.status + ' — ' + (body.error || 'Empty reply'));
+            }
+            console.log('REBEL AI passed. Provider: ' + body.provider + '; model: ' + body.model);
+          })().catch(error => { console.error(error.message); process.exit(1); });
+          NODE

@@ -122,6 +122,18 @@
           "type": "image/svg+xml"
         }
       ]
+    },
+    {
+      "name": "REBEL AI Assistant",
+      "short_name": "REBEL AI",
+      "url": "./ai.html",
+      "icons": [
+        {
+          "src": "app-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
     }
   ]
 }
