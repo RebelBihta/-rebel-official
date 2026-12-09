@@ -45,7 +45,6 @@ void ARebelBotCharacter::Tick(float DeltaSeconds)
     FireCooldown = FMath::Max(0.0f, FireCooldown - DeltaSeconds);
     MoveRequestCooldown = FMath::Max(0.0f, MoveRequestCooldown - DeltaSeconds);
     CoverSearchCooldown = FMath::Max(0.0f, CoverSearchCooldown - DeltaSeconds);
-    CoverSearchCooldown = FMath::Max(0.0f, CoverSearchCooldown - DeltaSeconds);
 }
 void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float DirectInputScale)
 {
@@ -66,7 +65,7 @@ void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float Di
     const FVector Delta = Destination - GetActorLocation();
     AddMovementInput(Delta.GetSafeNormal2D(), DirectInputScale);
 }
-bool ARebelBotCharacter::FindCoverFromTarget(const ARebelCharacter* Target, FVector& OutCoverLocation) const
+bool ARebelBotCharacter::FindCoverFromTarget(const AActor* Target, FVector& OutCoverLocation) const
 {
     if (!Target || !GetWorld()) return false;
     const FVector TargetPoint = Target->GetActorLocation() + FVector(0, 0, 55);
@@ -91,28 +90,43 @@ bool ARebelBotCharacter::FindCoverFromTarget(const ARebelCharacter* Target, FVec
 void ARebelBotCharacter::UpdateCombatAI()
 {
     if (bEliminated || bKnockedDown || !GetWorld()) return;
-    ARebelCharacter* Target = nullptr;
-    for (TActorIterator<ARebelCharacter> It(GetWorld()); It; ++It)
+    AActor* Target = nullptr;
+    float BestDistance = DetectionRange;
+    // Player is the target for hostile factions, while allied bots protect the player.
+    if (TeamId != 0)
     {
-        if (It->GetHealth() > 0.0f) { Target = *It; break; }
+        for (TActorIterator<ARebelCharacter> It(GetWorld()); It; ++It)
+        {
+            if (It->GetHealth() > 0.0f)
+            {
+                const float D = FVector::Dist(GetActorLocation(), It->GetActorLocation());
+                if (D < BestDistance) { BestDistance = D; Target = *It; }
+            }
+        }
     }
-    if (!Target) return;
-    if (TeamId == 0)
+    // Different bot squads are enemies; same-squad bots never damage each other.
+    for (TActorIterator<ARebelBotCharacter> It(GetWorld()); It; ++It)
     {
-        const FVector FollowDelta = Target->GetActorLocation() - GetActorLocation();
-        if (FollowDelta.Size2D() > 420.0f)
-            MoveTowardLocation(Target->GetActorLocation(), 0.65f);
-        else if (AAIController* AI = Cast<AAIController>(GetController()))
-            AI->StopMovement();
+        ARebelBotCharacter* Other = *It;
+        if (Other == this || Other->IsEliminated() || Other->IsKnockedDown() || Other->GetTeamId() == TeamId) continue;
+        const float D = FVector::Dist(GetActorLocation(), Other->GetActorLocation());
+        if (D < BestDistance) { BestDistance = D; Target = Other; }
+    }
+    if (!Target)
+    {
+        if (TeamId == 0)
+        {
+            ARebelCharacter* Player = nullptr;
+            for (TActorIterator<ARebelCharacter> It(GetWorld()); It; ++It) { Player = *It; break; }
+            if (Player && FVector::Dist2D(GetActorLocation(), Player->GetActorLocation()) > 420.0f)
+                MoveTowardLocation(Player->GetActorLocation(), 0.65f);
+            else if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        }
+        else if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
         return;
     }
     const FVector Delta = Target->GetActorLocation() - GetActorLocation();
     const float Distance = Delta.Size();
-    if (Distance > DetectionRange)
-    {
-        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
-        return;
-    }
     const FRotator FaceRotation = FRotationMatrix::MakeFromX(FVector(Delta.X, Delta.Y, 0.0f)).Rotator();
     SetActorRotation(FMath::RInterpTo(GetActorRotation(), FaceRotation, 0.35f, 5.0f));
     if (Health <= 40.0f)
@@ -134,17 +148,14 @@ void ARebelBotCharacter::UpdateCombatAI()
         }
     }
     else { bSeekingCover = false; }
-    if (Distance > AttackRange)
-    {
-        MoveTowardLocation(Target->GetActorLocation(), 0.75f);
-    }
+    if (Distance > AttackRange) MoveTowardLocation(Target->GetActorLocation(), 0.75f);
     else
     {
         if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
         if (FireCooldown <= 0.0f) FireAtTarget(Target);
     }
 }
-void ARebelBotCharacter::FireAtTarget(ARebelCharacter* Target)
+void ARebelBotCharacter::FireAtTarget(AActor* Target)
 {
     if (!Target || !GetWorld()) return;
     FireCooldown = 1.15f;
@@ -154,7 +165,10 @@ void ARebelBotCharacter::FireAtTarget(ARebelCharacter* Target)
     FCollisionQueryParams Params(SCENE_QUERY_STAT(RebelBotShot), true, this);
     if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params) && Hit.GetActor() == Target)
     {
-        Target->TakeDamage(7.0f, FDamageEvent(), GetController(), this);
+        if (ARebelCharacter* Player = Cast<ARebelCharacter>(Target))
+            Player->TakeDamage(7.0f, FDamageEvent(), GetController(), this);
+        else if (ARebelBotCharacter* Bot = Cast<ARebelBotCharacter>(Target))
+            Bot->TakeDamage(7.0f, FDamageEvent(), GetController(), this);
     }
 }
 float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AController* Instigator, AActor* Causer)
@@ -164,6 +178,7 @@ float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AC
     {
         bKnockedDown = false;
         bEliminated = true;
+        GetWorldTimerManager().ClearTimer(BleedOutTimer);
         GetWorldTimerManager().ClearTimer(ThinkTimer);
         SetActorEnableCollision(false);
         SetLifeSpan(4.0f);
@@ -175,6 +190,7 @@ float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AC
     {
         bKnockedDown = true;
         Health = 0.0f;
+        GetWorldTimerManager().SetTimer(BleedOutTimer, this, &ARebelBotCharacter::HandleBleedOut, 25.0f, false);
         GetWorldTimerManager().ClearTimer(ThinkTimer);
         GetCharacterMovement()->DisableMovement();
         SetActorEnableCollision(true);
@@ -187,7 +203,7 @@ float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AC
         if (GetWorld())
         {
             if (ARebelGameMode* GM = Cast<ARebelGameMode>(GetWorld()->GetAuthGameMode()))
-                GM->NotifyBotEliminated(Instigator, TeamId != 0);
+                GM->NotifyBotEliminated(Instigator, TeamId);
         }
         GetWorldTimerManager().ClearTimer(ThinkTimer);
         SetActorEnableCollision(false);
@@ -200,9 +216,20 @@ void ARebelBotCharacter::Revive(float RestoreHealth)
 {
     if (!bKnockedDown || bEliminated) return;
     bKnockedDown = false;
+    GetWorldTimerManager().ClearTimer(BleedOutTimer);
     Health = FMath::Clamp(RestoreHealth, 1.0f, 100.0f);
     SetActorScale3D(FVector::OneVector);
     SetActorEnableCollision(true);
     GetCharacterMovement()->SetMovementMode(MOVE_Walking);
     GetWorldTimerManager().SetTimer(ThinkTimer, this, &ARebelBotCharacter::UpdateCombatAI, 0.35f, true);
+}
+
+void ARebelBotCharacter::HandleBleedOut()
+{
+    if (!bKnockedDown || bEliminated) return;
+    bKnockedDown = false;
+    bEliminated = true;
+    GetWorldTimerManager().ClearTimer(ThinkTimer);
+    SetActorEnableCollision(false);
+    SetLifeSpan(4.0f);
 }
