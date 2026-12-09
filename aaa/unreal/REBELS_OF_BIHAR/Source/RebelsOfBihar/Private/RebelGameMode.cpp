@@ -5,6 +5,7 @@
 #include "RebelSafeZone.h"
 #include "RebelIsland.h"
 #include "RebelHUD.h"
+#include "RebelBotCharacter.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -48,6 +49,9 @@ void ARebelGameMode::BeginPlay()
         }
     }
 
+    TeamSize = TeamFormat == ERebelTeamFormat::Squad ? 4 :
+        TeamFormat == ERebelTeamFormat::Duo ? 2 : 1;
+    const int32 AlliedBotCount = TeamSize - 1;
     const int32 BotCount = 39;
     RemainingCombatants = BotCount + 1;
     MatchState = ERebelMatchState::InProgress;
@@ -64,7 +68,9 @@ void ARebelGameMode::BeginPlay()
         const FRotator SpawnRotation(0.0f, FMath::RadiansToDegrees(Angle + PI), 0.0f);
         FActorSpawnParameters Params;
         Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
-        GetWorld()->SpawnActor<ARebelBotCharacter>(ARebelBotCharacter::StaticClass(), SpawnLocation, SpawnRotation, Params);
+        ARebelBotCharacter* Bot = GetWorld()->SpawnActor<ARebelBotCharacter>(
+            ARebelBotCharacter::StaticClass(), SpawnLocation, SpawnRotation, Params);
+        if (Bot && Index < AlliedBotCount) Bot->SetTeamId(0);
     }
 }
 
