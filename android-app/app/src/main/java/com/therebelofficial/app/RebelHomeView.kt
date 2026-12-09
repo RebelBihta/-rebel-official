@@ -316,7 +316,7 @@ class RebelHomeView(
                     }
                     false
                 }
-                setOnClickListener { onNavigate(if (item.url == "trailers.html" && !item.trailerQuery.isNullOrBlank()) "trailers.html?q=" + Uri.encode(item.trailerQuery) else item.url) }
+                setOnClickListener { onNavigate(if (!item.trailerQuery.isNullOrBlank()) "rebel-browser.html?youtube=" + Uri.encode(item.trailerQuery) else item.url) }
             }
             row.addView(poster, LinearLayout.LayoutParams(dp(154), dp(224)).apply { rightMargin = dp(11) })
         }
