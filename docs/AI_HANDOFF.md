@@ -1,3 +1,8 @@
+## 2026-12-09 — REBEL AI V4 Android 3.8.6 permission polish
+- Android 13+ explicitly requests POST_NOTIFICATIONS together with RECORD_AUDIO when enabling Always Listen; mic grant is evaluated by permission name/index.
+- Version 3.8.6 / versionCode 29; 3.8.5 release remains preserved.
+- Android build and permanent signer verification must pass before release.
+
 ## 2026-12-09 — REBEL AI V4 Always Listen (development)
 
 - Branch: `feature/rebel-ai-v4-always-listen`.

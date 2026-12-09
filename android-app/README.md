@@ -1,3 +1,8 @@
+## Android v3.8.6 / versionCode 29 — Always Listen permission polish
+- Requests microphone and notification permissions before enabling Hey REBEL on Android 13+; mic permission is checked by its named index in the permission callback.
+- Includes the v3.8.5 opt-in wake phrase foreground service and Hindi command handoff.
+- Physical-device QA is still required for continuous recognition, background and battery behavior.
+
 ## Android v3.8.5 / versionCode 28 — REBEL AI Always Listen candidate
 - Adds an opt-in Hey REBEL wake phrase foreground service, Hindi wake response, voice command handoff, persistent notification and STOP control.
 - Requires microphone permission and explicit activation from the AI page. Recognition provider, offline behavior and background reliability require physical-device validation.

@@ -1030,7 +1030,9 @@ class MainActivity : Activity() {
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == wakePermissionRequestCode) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) startRebelWakeService() else Toast.makeText(this, "Microphone permission is required for Hey REBEL.", Toast.LENGTH_LONG).show()
+            val micIndex = permissions.indexOf(Manifest.permission.RECORD_AUDIO)
+            if (micIndex >= 0 && grantResults.size > micIndex && grantResults[micIndex] == PackageManager.PERMISSION_GRANTED) startRebelWakeService()
+            else Toast.makeText(this, "Microphone permission is required for Hey REBEL.", Toast.LENGTH_LONG).show()
             return
         }
         if (requestCode != webPermissionRequestCode) return
@@ -1068,7 +1070,10 @@ class MainActivity : Activity() {
     }
 
     private fun startRebelWakeService() {
-        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), wakePermissionRequestCode); return }
+        val missingPermissions = mutableListOf<String>()
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) missingPermissions.add(Manifest.permission.RECORD_AUDIO)
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) missingPermissions.add(Manifest.permission.POST_NOTIFICATIONS)
+        if (missingPermissions.isNotEmpty()) { requestPermissions(missingPermissions.toTypedArray(), wakePermissionRequestCode); return }
         val serviceIntent = Intent(this, RebelWakeService::class.java).setAction(RebelWakeService.ACTION_START)
         try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(serviceIntent) else startService(serviceIntent); prefs.edit().putBoolean("rebel_wake_enabled", true).apply(); Toast.makeText(this, "Hey REBEL listening enabled", Toast.LENGTH_SHORT).show() }
         catch (e: Exception) { Toast.makeText(this, "Could not start listening: ${e.message ?: "Android restriction"}", Toast.LENGTH_LONG).show() }
