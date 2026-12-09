@@ -18,6 +18,9 @@
 ## Current browser prototype — 2026-12-09
 - Route: `aaa/battle-royale.html`; linked from `aaa/universe.html`.
 - Three.js WebGL third-person camera and player movement.
+- Player and AI combatants now have separate arm/leg geometry with simple procedural run cycles; the player has a visible rifle/shotgun-style weapon mesh.
+- Added a tactical minimap showing the player, nearby AI opponents, map grid/roads and the current safe-zone boundary.
+- Fixed the initial HUD count so the pre-deploy display correctly shows 40 rather than 15.
 - Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local test score.
 - Bihta-inspired visual landmarks added: railway corridor/platform, town road cross, Education & Tech campus blocks, industrial sheds/chimneys, heritage gateway, village compounds and tree belts.
 - Added the missing Reload control that the game script previously attempted to bind despite no matching button existing. This prevented later input setup from running; the control now exists.
