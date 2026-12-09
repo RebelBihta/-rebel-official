@@ -1,5 +1,7 @@
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
+- Adds outbound discovery links for Pexels and Pixabay (plus category searches) alongside Zedge. These sources open in the current REBEL view; assets are previewed/downloaded on their original platforms, not mirrored into REBEL. Pexels prohibits redistribution on wallpaper platforms; Pixabay prohibits standalone distribution, so do not copy their originals into our catalogue.
+
 - Zedge category links navigate in the current page rather than opening a new tab, so the Android app's existing WebView keeps the destination inside REBEL where Zedge permits WebView access; ordinary browsers stay on the Zedge site. Zedge thumbnails/content are not embedded or mirrored without an authorized feed/license.
 
 - Adds a responsive REBEL WALLPAPERS gallery for the website and Android app WebView route, with search, category filters, preview overlay and high-resolution download links.
