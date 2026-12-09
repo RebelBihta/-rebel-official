@@ -23,9 +23,9 @@ This is a separate native Unreal project scaffold. The existing Three.js browser
 - Right mouse: aim
 
 ## Current scope
-Implemented as source scaffolding: project descriptor, C++ game module, third-person character movement/camera, basic health, hitscan line trace, ammo/reload and a two-slot placeholder.
+Implemented as source scaffolding: project descriptor, C++ game module, third-person movement/camera, basic combat and two weapon slots, procedural Bihta island greybox, 39 offline AI bots, pickups, armor, shrinking safe zone, local match flow/HUD, and configurable Solo/Duo/Squad follower-team logic.
 
-Not implemented yet: character/weapon art assets, animations, Bihta map, AI bots, loot, safe zone, vehicles, UI, Android touch controls, online networking, matchmaking, authoritative ranked services, audio, packaged builds and QA.
+Not implemented yet: final character/weapon art and animations, NavMesh/advanced AI, vehicles, Android touch controls, online networking, matchmaking, authoritative ranked services, audio, packaged builds and QA.
 
 The scaffold requires a real Unreal Engine 5 installation and compile test. GitHub text files alone cannot produce binary uasset content or verify a packaged game.
 
