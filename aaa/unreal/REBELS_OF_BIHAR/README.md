@@ -1,0 +1,27 @@
+# REBELS OF BIHAR — Unreal Engine 5 edition
+
+**Status: source foundation committed; not yet compiled or packaged.**
+
+This is a separate native Unreal project scaffold. The existing Three.js browser edition remains untouched.
+
+## Open
+1. Install a compatible Unreal Engine 5 release using Epic Games Launcher on Windows.
+2. Right-click the project descriptor and generate Visual Studio project files.
+3. Open the generated solution and build the Editor target, or open the project in Unreal Editor and allow C++ compilation.
+4. Create a test map and set RebelGameMode as its GameMode override.
+5. Add a PlayerStart and basic lighting/floor to the map. The C++ character provides a third-person spring-arm camera, movement, jump, hitscan fire, reload and a two-slot prototype switch.
+
+## Controls
+- WASD: move
+- Mouse: look
+- Space: jump
+- Left mouse: fire
+- R: reload
+- Q: switch prototype weapon slot
+
+## Current scope
+Implemented as source scaffolding: project descriptor, C++ game module, third-person character movement/camera, basic health, hitscan line trace, ammo/reload and a two-slot placeholder.
+
+Not implemented yet: character/weapon art assets, animations, Bihta map, AI bots, loot, safe zone, vehicles, UI, Android touch controls, online networking, matchmaking, authoritative ranked services, audio, packaged builds and QA.
+
+The scaffold requires a real Unreal Engine 5 installation and compile test. GitHub text files alone cannot produce binary uasset content or verify a packaged game.
