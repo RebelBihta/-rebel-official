@@ -117,7 +117,7 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 ## Solo / Duo / Squad team foundation
 - Added configurable match format: Solo (1), Duo (2), Squad (4). GameMode defaults to Solo and exposes TeamFormat for editor configuration.
 - TeamSize is derived from the selected format.
-- In the offline prototype, Duo spawns one allied bot and Squad spawns three allied bots; these allied bots follow the player rather than attacking them. Solo spawns no allies.
+- In the offline prototype, Duo spawns one allied bot and Squad spawns three allied bots; these allied bots follow the player rather than attacking them. A team can win when only its team-size count remains alive (player alone in Solo, player plus surviving allies in Duo/Squad).
 - Remaining bots remain hostile to the player. Team identity is a lightweight local prototype field, not a complete team combat system.
 - HUD displays the selected format and team size.
 - Still missing: teammate health/name markers, revive/knock system, friendly-fire rules for all damage sources, bot-vs-bot combat, team placement scoring, squad matchmaking, online replication and server authority.
