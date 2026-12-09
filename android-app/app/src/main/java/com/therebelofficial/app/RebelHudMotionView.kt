@@ -48,7 +48,8 @@ class RebelHudMotionView(
         var y = 0f
         while (y < h) { canvas.drawLine(0f, y, w, y, paint); y += step }
 
-        for (i in 0 until if (coreMode) 4 else 3) {
+        val ringCount = if (coreMode) 4 else 3
+        for (i in 0 until ringCount) {
             val r = base * (0.40f + i * 0.19f)
             paint.color = if (i % 2 == 0) Color.argb(if (coreMode) 115 else 25, Color.red(accent), Color.green(accent), Color.blue(accent))
                 else Color.argb(if (coreMode) 95 else 20, Color.red(secondary), Color.green(secondary), Color.blue(secondary))
