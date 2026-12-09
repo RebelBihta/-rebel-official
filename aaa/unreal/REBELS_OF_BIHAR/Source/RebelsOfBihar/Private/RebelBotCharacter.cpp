@@ -45,6 +45,7 @@ void ARebelBotCharacter::Tick(float DeltaSeconds)
     FireCooldown = FMath::Max(0.0f, FireCooldown - DeltaSeconds);
     MoveRequestCooldown = FMath::Max(0.0f, MoveRequestCooldown - DeltaSeconds);
     CoverSearchCooldown = FMath::Max(0.0f, CoverSearchCooldown - DeltaSeconds);
+    CoverSearchCooldown = FMath::Max(0.0f, CoverSearchCooldown - DeltaSeconds);
 }
 void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float DirectInputScale)
 {
@@ -114,6 +115,21 @@ void ARebelBotCharacter::UpdateCombatAI()
     }
     const FRotator FaceRotation = FRotationMatrix::MakeFromX(FVector(Delta.X, Delta.Y, 0.0f)).Rotator();
     SetActorRotation(FMath::RInterpTo(GetActorRotation(), FaceRotation, 0.35f, 5.0f));
+    if (Health <= 40.0f)
+    {
+        if (!bSeekingCover && CoverSearchCooldown <= 0.0f)
+        {
+            bSeekingCover = FindCoverFromTarget(Target, CoverLocation);
+            CoverSearchCooldown = 3.0f;
+        }
+        if (bSeekingCover)
+        {
+            if (FVector::Dist2D(GetActorLocation(), CoverLocation) > 140.0f) MoveTowardLocation(CoverLocation, 0.8f);
+            else if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+            return;
+        }
+    }
+    else { bSeekingCover = false; }
     if (Distance > AttackRange)
     {
         MoveTowardLocation(Target->GetActorLocation(), 0.75f);
