@@ -109,7 +109,10 @@ void ARebelCharacter::StopAim()
 void ARebelCharacter::ReceiveDamage(float Amount)
 {
     if (Amount <= 0.0f || Health <= 0.0f) return;
-    Health = FMath::Clamp(Health - Amount, 0.0f, MaxHealth);
+    const float Absorbed = FMath::Min(Armor, Amount * 0.55f);
+    Armor -= Absorbed;
+    const float RemainingDamage = Amount - Absorbed;
+    Health = FMath::Clamp(Health - RemainingDamage, 0.0f, MaxHealth);
     if (Health <= 0.0f) {
         StopSprint();
         StopAim();
@@ -173,4 +176,19 @@ float ARebelCharacter::TakeDamage(float DamageAmount, FDamageEvent const& Damage
 {
     ReceiveDamage(DamageAmount);
     return FMath::Max(0.0f, DamageAmount);
+}
+
+void ARebelCharacter::AddHealth(float Amount)
+{
+    if (Amount > 0.0f && Health > 0.0f) Health = FMath::Clamp(Health + Amount, 0.0f, MaxHealth);
+}
+void ARebelCharacter::AddArmor(float Amount)
+{
+    if (Amount > 0.0f && Health > 0.0f) Armor = FMath::Clamp(Armor + Amount, 0.0f, MaxArmor);
+}
+void ARebelCharacter::AddAmmo(int32 Amount, bool bForPrimary)
+{
+    if (Amount <= 0) return;
+    if (bForPrimary) RifleReserveAmmo = FMath::Clamp(RifleReserveAmmo + Amount, 0, 240);
+    else SecondaryReserveAmmo = FMath::Clamp(SecondaryReserveAmmo + Amount, 0, 90);
 }
