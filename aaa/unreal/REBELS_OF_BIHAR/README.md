@@ -84,7 +84,7 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 ## Shrinking safe-zone milestone
 - Added a safe-zone actor centered at the island origin.
 - The prototype zone shrinks from 5,000 cm to 450 cm over four minutes.
-- Players outside the current radius take five damage per second; armor mitigation applies through the shared player damage function.
+- Player and AI bots outside the current radius take five damage per second; player armor mitigation applies through the shared player damage function. Zone eliminations of bots are counted by match flow.
 - The zone currently has no visible boundary ring, warning UI, staged pauses, map marker or network replication. Those require editor-authored UI/visuals and later server-authoritative match logic.
 - The safe-zone actor is spawned by GameMode for the offline prototype.
 - **Not compiled or play-tested in Unreal Editor.** Verify radius progression and outside-zone damage before treating the feature as working.
