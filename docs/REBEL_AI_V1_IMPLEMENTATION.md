@@ -39,3 +39,11 @@ The existing GitHub OAuth-protected Admin dashboard now includes a private REBEL
 
 ## Inference response compatibility fix
 Workers AI chat-completion responses may use the OpenAI-compatible choices[0].message.content shape. The Worker parser supports this alongside model-specific response fields. Gemma 4 calls explicitly disable thinking mode to keep normal chat responses concise. Provider failures are written to Worker logs without returning secrets to clients.
+
+
+## REBEL AI V2 brain improvements (in progress)
+- Stronger intent-first system behaviour: handles multi-part requests, uses the user's language, gives practical steps, asks clarifying questions only when needed, and distinguishes verified facts from suggestions.
+- Adds explicit user-approved preference memory stored locally on the user's device. Memory is sent as bounded context and treated as untrusted data; users can clear it independently of chat history. Sensitive-looking secrets and personal/health data are not saved by the simple memory trigger.
+- Catalogue retrieval no longer falls back to unrelated first entries when there is no keyword match, reducing fabricated or misleading recommendations.
+- No new paid provider is required; Workers AI remains primary and existing optional Claude routing is unchanged.
+- Release validation still required: JavaScript syntax, Worker smoke test, website deploy, Android WebView behaviour and physical device QA.
