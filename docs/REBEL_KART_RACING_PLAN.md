@@ -7,7 +7,7 @@
 
 ## Current integration scaffold
 - Native Android dashboard: the Live Modules rail now has a dedicated KART RACING tile routed to `kart-racing.html` inside the existing trusted WebView. The remote tile feed and native destination allow-list are updated together.
-- Android candidate version: 3.8.8 / versionCode 31. This is a build candidate only; `app-update.json` and public releases must remain unchanged until signing, CI and device gates pass.
+- Android candidate version: 3.8.8 / versionCode 31. Latest site-quality and Android release-build workflows passed on PR head `8ff3d0759c0c8796ef659ea1c75dd4400563f237`; permanent signing verification passed and signed APK artifact was uploaded (Actions run 48327366994). Physical-device install/gameplay QA is still pending. Keep `app-update.json` and public releases unchanged until device QA and review pass.
 - kart-racing.html is the branded landing/launch page.
 - kart-racing.css supplies responsive REBEL styling.
 - The launch button points to an experimental third-party browser build of SuperTuxKart 1.5 at Source Quest. It is not self-hosted and is not a REBEL-operated multiplayer service.
