@@ -173,3 +173,13 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Mobile HUD is drawn only on Android builds; existing PC HUD remains unchanged. Touch input is enabled in DefaultInput.ini.
 - Control positions are normalized to viewport dimensions and scale with the smaller screen dimension. This is an original layout inspired by common mobile battle-royale conventions, not a copied BGMI UI asset.
 - **Not compiled or device-tested.** Validate Android multi-touch support, safe-area/insets, tablet and phone aspect ratios, thumb ergonomics, camera sensitivity, joystick dead-zone, touch button overlap, and performance on the target device. Android packaging still requires the UE Android toolchain/SDK/NDK and project platform setup.
+
+
+## Mobile aim, gyro and graphics controls — 2026-12-09
+- Added configurable touch camera sensitivity and joystick dead-zone properties, plus five runtime touch-look sensitivity presets.
+- Added optional gyro aiming using Unreal PlayerController motion input (rotation-rate sensor data), gyro sensitivity/dead-zone settings, and aim-only mode by default. Gyro is OFF by default and can be toggled from the on-screen GYRO button. Device-axis mapping and sensor availability must be calibrated on physical Android devices.
+- Added on-screen SENS cycling control and live sensitivity indicator. Sensitivity and gyro properties can also be tuned in a derived character Blueprint.
+- Enabled Unreal motion controls in project input settings.
+- Added a conservative Android scalability baseline: reduced shadows/post-process/foliage and moderate texture/resolution settings, intended as a starting point rather than a guaranteed FPS profile.
+- These runtime touch presets currently reset when the player character is recreated; a persistent settings menu/save profile is still pending.
+- **Not compiled or tested on a phone.** Verify exact UE version API compatibility, gyroscope axis orientation/sign, sensor availability, multi-touch, safe areas, landscape aspect ratios, and GPU/thermal performance before treating this as device-ready.
