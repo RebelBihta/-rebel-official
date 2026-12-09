@@ -40,7 +40,7 @@ class RebelWakeService : Service() {
   if(intent?.action==ACTION_STOP){stopSelf();return START_NOT_STICKY}
   if(checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)!=PackageManager.PERMISSION_GRANTED){stopSelf();return START_NOT_STICKY}
   if(!active){active=true;val n=notification("Listening for Hey REBEL");if(Build.VERSION.SDK_INT>=29)startForeground(NOTIFICATION_ID,n,ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE) else startForeground(NOTIFICATION_ID,n);preferences.edit().putBoolean("rebel_wake_enabled",true).apply();listen()}
-  return START_STICKY
+  return START_NOT_STICKY
  }
  private fun createChannel(){if(Build.VERSION.SDK_INT>=26){val c=NotificationChannel(CHANNEL_ID,"REBEL AI voice assistant",NotificationManager.IMPORTANCE_LOW);c.description="Visible status and stop control for Hey REBEL";c.setShowBadge(false);(getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(c)}}
  private fun notification(status:String):Notification{
@@ -52,6 +52,7 @@ class RebelWakeService : Service() {
  private fun status(s:String){(getSystemService(NOTIFICATION_SERVICE) as NotificationManager).notify(NOTIFICATION_ID,notification(s))}
  private fun listen(){
   if(!active)return
+  if(!SpeechRecognizer.isRecognitionAvailable(this)){status("Speech recognition unavailable on this device");stopSelf();return}
   try{
    recognizer?.destroy()
    recognizer=SpeechRecognizer.createSpeechRecognizer(this).apply{
