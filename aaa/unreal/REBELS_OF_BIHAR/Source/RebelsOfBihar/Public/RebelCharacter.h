@@ -21,6 +21,7 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") float Health = 100.0f;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 ActiveWeaponSlot = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 MagazineAmmo = 30;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 PrimaryMagazineAmmo = 30;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 RifleReserveAmmo = 120;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 SecondaryMagazineAmmo = 5;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 SecondaryReserveAmmo = 30;
