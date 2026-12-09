@@ -97,7 +97,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.61f,0.88f,0.045f)) return 8; // Weapon switch
     if (Near(0.61f,0.73f,0.045f)) return 9; // Interact
     if (Near(0.90f,0.45f,0.045f)) return 10; // Parachute
-    if (P.X < W * 0.43f && P.Y > H * 0.48f) return 1; // Left movement stick
+    if (Near(0.18f,0.79f,0.15f)) return 1; // Fixed left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
 }
@@ -117,6 +117,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             TouchStart[I] = FVector2D(TX,TY);
             TouchLast[I] = TouchStart[I];
             TouchRole[I] = GetMobileTouchRole(TouchStart[I], (float)ViewX, (float)ViewY);
+            if (TouchRole[I] == 1) { TouchStart[I] = FVector2D(ViewX*0.18f,ViewY*0.79f); bMobileStickActive = true; }
             if (TouchRole[I] == 4) StartAim();
             else if (TouchRole[I] == 5) StartJump();
             else if (TouchRole[I] == 6) ToggleCrouch();
@@ -135,6 +136,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
                 FVector2D Axis = D / Radius;
                 if (Axis.Size() > 1.0f) Axis.Normalize();
                 const float DeadZone = 0.14f;
+                MobileStickAxis = Axis;
                 MoveForward(FMath::Abs(Axis.Y) < DeadZone ? 0.0f : -Axis.Y);
                 MoveRight(FMath::Abs(Axis.X) < DeadZone ? 0.0f : Axis.X);
             }
@@ -150,7 +152,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
         }
         else if (bTouchWasDown[I])
         {
-            if (TouchRole[I] == 1) { MoveForward(0.0f); MoveRight(0.0f); }
+            if (TouchRole[I] == 1) { MoveForward(0.0f); MoveRight(0.0f); MobileStickAxis = FVector2D::ZeroVector; bMobileStickActive = false; }
             else if (TouchRole[I] == 4) StopAim();
             else if (TouchRole[I] == 5) StopJump();
             TouchRole[I] = 0;
