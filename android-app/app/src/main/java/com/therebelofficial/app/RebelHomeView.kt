@@ -242,7 +242,7 @@ class RebelHomeView(
             val actions = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                addView(actionButton("▶  EXPLORE NOW", true) { onNavigate("explore.html") }, LinearLayout.LayoutParams(0, dp(46), 1f))
+                addView(actionButton("▶  EXPLORE NOW", true) { onNavigate("movies.html") }, LinearLayout.LayoutParams(0, dp(46), 1f))
                 addView(spaceWidth(9))
                 addView(actionButton("♡  MY LIST", false) { onFavorites() }, LinearLayout.LayoutParams(dp(112), dp(46)))
             }
