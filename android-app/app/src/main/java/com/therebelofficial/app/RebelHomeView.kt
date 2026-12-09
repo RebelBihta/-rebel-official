@@ -1,23 +1,26 @@
 package com.therebelofficial.app
 
 import android.content.Context
+import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.net.Uri
+import android.os.SystemClock
 import android.view.Gravity
-import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
-import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import kotlin.math.min
 
 /**
- * REBEL NEXUS V4 native discovery dashboard.
- * All destinations continue to use the existing website routes and playback engine.
+ * Native REBEL CINEMA dashboard — Iron HUD visual language.
+ * Keeps all catalogue feeds and existing navigation callbacks intact.
  */
 class RebelHomeView(
     context: Context,
@@ -25,77 +28,188 @@ class RebelHomeView(
     private val onResume: () -> Unit,
     private val onFavorites: () -> Unit,
     private val onSettings: () -> Unit,
-    private val onMore: () -> Unit,
     lastTitle: String?,
     private val theme: String
-) : FrameLayout(context) {
+) : ScrollView(context) {
     private val palette = RebelThemePalette.from(theme)
-    private val bg = palette.background
-    private val fg = palette.foreground
-    private val muted = palette.muted
-    private val accent = palette.accent
-    private val horizontal = dp(20)
+    private val bg = Color.rgb(5, 9, 15)
+    private val white = Color.rgb(238, 247, 252)
+    private val muted = Color.rgb(132, 157, 174)
+    private val cyan = Color.rgb(67, 224, 255)
+    private val red = palette.accent
 
     init {
         setBackgroundColor(bg)
-        clipChildren = false
+        isFillViewport = true
         clipToPadding = false
-
-        addView(RebelAmbientView(context, palette), LayoutParams(-1, -1))
-
-        val scroll = ScrollView(context).apply {
-            isFillViewport = true
-            clipToPadding = false
-            overScrollMode = View.OVER_SCROLL_NEVER
-            setBackgroundColor(Color.TRANSPARENT)
-            setPadding(0, 0, 0, dp(112))
-        }
+        overScrollMode = View.OVER_SCROLL_NEVER
         val page = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.TRANSPARENT)
-            setPadding(0, 0, 0, dp(24))
+            setBackgroundColor(bg)
+            setPadding(0, 0, 0, dp(34))
         }
-        scroll.addView(page, FrameLayout.LayoutParams(-1, -2))
-        addView(scroll, FrameLayout.LayoutParams(-1, -1))
+        addView(page)
 
-        page.addView(buildHeader { scroll.smoothScrollTo(0, 0) })
-        page.addView(buildHero(), LinearLayout.LayoutParams(-1, dp(360)).apply {
-            setMargins(horizontal, dp(10), horizontal, dp(24))
+        val header = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(19), dp(18), dp(19), dp(13))
+        }
+        val emblem = TextView(context).apply {
+            text = "R"
+            textSize = 20f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(red, Color.rgb(72, 12, 25))).apply {
+                cornerRadius = dp(11).toFloat()
+                setStroke(dp(1), 0xfffb6574.toInt())
+            }
+        }
+        header.addView(emblem, LinearLayout.LayoutParams(dp(42), dp(42)))
+        header.addView(LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(11), 0, 0, 0)
+            addView(label("REBEL CINEMA", 14, white, true).apply { letterSpacing = .10f })
+            addView(label("PERSONAL ENTERTAINMENT SYSTEM", 7, muted, true).apply {
+                setPadding(0, dp(3), 0, 0); letterSpacing = .12f
+            })
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        val live = TextView(context).apply {
+            text = "● ONLINE"
+            textSize = 8f
+            letterSpacing = .10f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(cyan)
+            setPadding(dp(9), dp(7), dp(9), dp(7))
+            background = hudPanel(0x182cecff)
+        }
+        header.addView(live)
+        page.addView(header)
+
+        val telemetry = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(20), dp(5), dp(20), dp(12))
+            addView(label("SYSTEM STATUS", 8, muted, true), LinearLayout.LayoutParams(0, -2, 1f))
+            addView(label("HUD / CORE  •  V3", 8, cyan, true))
+        }
+        page.addView(telemetry)
+
+        val heroFrame = FrameLayout(context).apply {
+            layoutParams = sideMargins()
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(0xff102b3b.toInt(), 0xff091722.toInt(), 0xff090d15.toInt())).apply {
+                cornerRadius = dp(19).toFloat()
+                setStroke(dp(1), 0x8843dfff.toInt())
+            }
+            clipToOutline = true
+            elevation = dp(8).toFloat()
+            minimumHeight = dp(345)
+        }
+        heroFrame.addView(HudScanner(context, cyan, red), FrameLayout.LayoutParams(-1, -1))
+        val hero = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.BOTTOM
+            setPadding(dp(21), dp(23), dp(21), dp(20))
+        }
+        val topLine = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(label("◈  REBEL ORIGINALS", 8, cyan, true), LinearLayout.LayoutParams(0, -2, 1f))
+            addView(label("01 / 07", 8, muted, true))
+        }
+        hero.addView(topLine)
+        hero.addView(space(36))
+        hero.addView(label("YOUR WORLD.\nYOUR RULES.", 35, white, true).apply {
+            letterSpacing = -.035f
+            setLineSpacing(dp(1).toFloat(), .94f)
+            setShadowLayer(dp(16).toFloat(), 0f, 0f, 0x8843dfff.toInt())
         })
+        hero.addView(space(10))
+        hero.addView(label("MOVIES  /  SERIES  /  MUSIC  /  GAMING", 9, 0xffb7d5e2.toInt(), true).apply {
+            letterSpacing = .07f
+        })
+        hero.addView(space(19))
+        val actions = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        actions.addView(heroAction("▶  ENTER CINEMA", true) { onNavigate("movies.html") },
+            LinearLayout.LayoutParams(0, dp(46), 1.25f))
+        actions.addView(spaceWidth(9))
+        actions.addView(heroAction("⌕  SEARCH", false) { onNavigate("search.html") },
+            LinearLayout.LayoutParams(0, dp(46), .85f))
+        hero.addView(actions)
+        heroFrame.addView(hero, FrameLayout.LayoutParams(-1, -1))
+        page.addView(heroFrame)
+        page.addView(space(14))
+
+        val metrics = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(20), 0, dp(20), 0)
+        }
+        listOf(Triple("01", "CINEMA", "movies.html"), Triple("02", "SOUND", "music.html"), Triple("03", "ARCADE", "arcade.html")).forEachIndexed { i, item ->
+            val cell = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(12), dp(8), dp(12))
+                background = hudPanel(0x1025d5f2)
+                addView(label(item.first, 16, cyan, true))
+                addView(label(item.second, 8, white, true).apply {
+                    setPadding(0, dp(3), 0, 0); letterSpacing = .10f
+                })
+                setOnClickListener { onNavigate(item.third) }
+            }
+            metrics.addView(cell, LinearLayout.LayoutParams(0, dp(65), 1f).apply {
+                if (i > 0) leftMargin = dp(8)
+            })
+        }
+        page.addView(metrics)
+        page.addView(space(25))
 
         if (!lastTitle.isNullOrBlank()) {
-            page.addView(sectionHeader("PICK UP WHERE YOU LEFT", "Your last destination is ready", "RESUME"))
-            page.addView(buildContinueCard(lastTitle), sideMargins(dp(12)))
+            page.addView(sectionTitle("RESUME SESSION", "Continue from your last destination"))
+            val resume = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(16), dp(15), dp(16), dp(15))
+                background = hudPanel(0x1827d9ef)
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    addView(label(lastTitle, 13, white, true))
+                    addView(label("SESSION SAVED  •  TAP TO RESUME", 8, muted, true).apply { setPadding(0, dp(5), 0, 0) })
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(label("▶", 21, cyan, true))
+                setOnClickListener { onResume() }
+            }
+            page.addView(resume, sideMargins())
             page.addView(space(24))
         }
 
-        page.addView(sectionHeader("THE REBEL DISCOVERY", "Explore the universe. Find your next obsession.", "EXPLORE"))
-        page.addView(buildQuickAccessRail())
-        page.addView(space(26))
-
-        page.addView(sectionHeader("FEATURED UNIVERSE", "Curated cinema, anime and stories", "VIEW ALL"))
+        page.addView(sectionTitle("FEATURED INTEL", "Curated discoveries from the REBEL universe"))
         val fallbackFeatured = listOf(
             Poster("Dune: Part Two", "The desert calls. Return to Arrakis.", "trailers.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", "Dune Part Two official trailer Warner Bros", "SCI-FI", "2024"),
             Poster("Deadpool & Wolverine", "Maximum chaos. Maximum attitude.", "trailers.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg", "Deadpool and Wolverine official trailer Marvel", "ACTION", "2024"),
             Poster("Solo Leveling", "The hunter who rises above all.", "anime.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/geCRueV3ElhRTr0xtjuEWJt6dJ1.jpg", "Solo Leveling official anime trailer Aniplex", "ANIME", "2024"),
             Poster("Demon Slayer", "A breathtaking journey of swords and courage.", "trailers.html", palette.accentDeep, "https://image.tmdb.org/t/p/w500/xUfRZu2mi8jH6SzQEJGP6awsKxL.jpg", "Demon Slayer official trailer Aniplex", "ANIME", "2024")
         )
-        val featuredHost = FrameLayout(context).apply { addView(posterRail(fallbackFeatured)) }
-        page.addView(featuredHost)
+        val featuredRailHost = FrameLayout(context).apply { addView(posterRail(fallbackFeatured)) }
+        page.addView(featuredRailHost)
         RebelFeaturedCatalogue.load(context, fallbackFeatured.map {
             RebelFeaturedCatalogue.Entry(it.title, it.category, it.year, it.subtitle, it.imageUrl.orEmpty(), it.url, it.trailerQuery.orEmpty())
         }) { entries ->
             val refreshed = entries.map {
                 Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl, it.trailerQuery, it.category, it.year)
             }
-            featuredHost.post {
-                if (featuredHost.isAttachedToWindow) {
-                    featuredHost.removeAllViews()
-                    featuredHost.addView(posterRail(refreshed))
+            featuredRailHost.post {
+                if (featuredRailHost.isAttachedToWindow) {
+                    featuredRailHost.removeAllViews()
+                    featuredRailHost.addView(posterRail(refreshed))
                 }
             }
         }
-        page.addView(space(26))
+        page.addView(space(25))
 
         val fallbackTiles = listOf(
             RebelLiveTiles.Entry("GAMING", "Games, worlds and discoveries", "gaming.html", "🎮", ""),
@@ -103,380 +217,142 @@ class RebelHomeView(
             RebelLiveTiles.Entry("MUSIC", "Listen, search and discover", "music.html", "♫", ""),
             RebelLiveTiles.Entry("REBEL LIVE", "Live experiences and destinations", "live.html", "◉", "")
         )
-        page.addView(sectionHeader("LIVE DESTINATIONS", "Fresh places to explore across REBEL", "LIVE"))
-        val liveHost = FrameLayout(context).apply {
-            addView(posterRail(fallbackTiles.map {
-                Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", "", it.icon)
-            }))
+        page.addView(sectionTitle("LIVE MODULES", "Remote destinations • Synced when online"))
+        val liveTilesHost = FrameLayout(context).apply {
+            addView(posterRail(fallbackTiles.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", "", it.icon) }))
         }
-        page.addView(liveHost)
+        page.addView(liveTilesHost)
         RebelLiveTiles.load(context, fallbackTiles) { entries ->
-            val cards = entries.map {
-                Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", "", it.icon)
-            }
-            liveHost.post {
-                if (liveHost.isAttachedToWindow) {
-                    liveHost.removeAllViews()
-                    liveHost.addView(posterRail(cards))
+            val cards = entries.map { Poster(it.title, it.subtitle, it.destination, palette.accentDeep, it.posterUrl.ifBlank { null }, null, "LIVE", "", it.icon) }
+            liveTilesHost.post {
+                if (liveTilesHost.isAttachedToWindow) {
+                    liveTilesHost.removeAllViews()
+                    liveTilesHost.addView(posterRail(cards))
                 }
             }
         }
-        page.addView(space(26))
+        page.addView(space(25))
 
-        page.addView(sectionHeader("INSIDE THE NEXUS", "More worlds. More ways to play.", "DISCOVER"))
-        page.addView(posterRail(listOf(
-            Poster("REALMS", "Gaming worlds", "realms.html", 0xff3a1d25.toInt(), icon = "⌘"),
-            Poster("CREATOR", "Create and connect", "community.html", 0xff343024.toInt(), icon = "✦"),
-            Poster("PHOTOS", "Visual stories", "photography.html", 0xff1d3b39.toInt(), icon = "◈"),
-            Poster("CONNECT", "Private chat and calls", "connect.html", 0xff3b1c2a.toInt(), icon = "◎"),
-            Poster("QUOTES", "Words and attitude", "quotes.html", 0xff263044.toInt(), icon = "❝")
-        )))
-        page.addView(space(28))
+        page.addView(sectionTitle("THE REBEL UNIVERSE", "Additional systems and experiences"))
+        posterRail(listOf(
+            Poster("REALMS", "Gaming worlds", "realms.html", 0xff3a1d25.toInt()),
+            Poster("REELS", "Short-form video", "reels.html", 0xff25344b.toInt()),
+            Poster("CREATOR", "Create and connect", "community.html", 0xff343024.toInt()),
+            Poster("PHOTOS", "Visual stories", "photography.html", 0xff1d3b39.toInt()),
+            Poster("CONNECT", "Private chat & calls", "connect.html", 0xff3b1c2a.toInt())
+        )).also { page.addView(it) }
+        page.addView(space(24))
 
-        val footer = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(horizontal, dp(12), horizontal, dp(18))
-            addView(label("THE REBEL OFFICIAL", 10, fg, true).apply { letterSpacing = .16f })
-            addView(space(5))
-            addView(label("YOUR WORLD. YOUR RULES.  •  NEXUS V4", 8, muted, true).apply { letterSpacing = .10f })
-            addView(space(12))
-            addView(label("MY LIST     •     THEME STUDIO     •     SETTINGS", 8, accent, true).apply {
-                gravity = Gravity.CENTER
-                setOnClickListener { onSettings() }
-            })
+        val utilities = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(20), dp(16), dp(20), dp(16))
+            background = hudPanel(0x1427d9ef)
+            addView(label("▣  MY LIST", 10, white, true), LinearLayout.LayoutParams(0, -2, 1f))
+            addView(label("⚙  SETTINGS", 10, cyan, true).apply { setOnClickListener { onSettings() } })
         }
-        page.addView(footer)
-
-        addView(buildDock { scroll.smoothScrollTo(0, 0) }, LayoutParams(-1, dp(78), Gravity.BOTTOM).apply {
-            leftMargin = dp(14)
-            rightMargin = dp(14)
-            bottomMargin = dp(10)
+        utilities.setOnClickListener { onFavorites() }
+        page.addView(utilities, sideMargins())
+        page.addView(space(18))
+        page.addView(label("REBEL CINEMA  •  SYSTEM NOMINAL  •  2026", 7, muted, true).apply {
+            gravity = Gravity.CENTER
+            letterSpacing = .12f
         })
     }
 
-    private data class Poster(
-        val title: String,
-        val subtitle: String,
-        val url: String,
-        val color: Int,
-        val imageUrl: String? = null,
-        val trailerQuery: String? = null,
-        val category: String = "FEATURED",
-        val year: String = "",
-        val icon: String = "✦"
-    )
-
-    private fun buildHeader(onHome: () -> Unit) = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(horizontal, dp(18), horizontal, dp(12))
-        val mark = TextView(context).apply {
-            text = "R"
-            textSize = 22f
-            gravity = Gravity.CENTER
-            setTextColor(Color.WHITE)
-            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(accent, palette.accentDeep)).apply {
-                cornerRadius = dp(13).toFloat()
-                setStroke(dp(1), Color.argb(150, 255, 255, 255))
-            }
-            elevation = dp(8).toFloat()
-            setOnClickListener { onHome() }
-        }
-        addView(mark, LinearLayout.LayoutParams(dp(46), dp(46)))
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(11), 0, 0, 0)
-            addView(label("THE REBEL OFFICIAL", 12, fg, true).apply { letterSpacing = .07f })
-            addView(label("N E X U S   /   ENTERTAINMENT SYSTEM", 7, muted, true).apply { setPadding(0, dp(4), 0, 0) })
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        addView(roundIcon("⌕", "Search REBEL") { onNavigate("search.html") })
-        addView(spaceWidth(8))
-        addView(roundIcon("♡", "My favourites") { onFavorites() })
-        addView(spaceWidth(8))
-        addView(roundIcon("⚙", "Settings") { onSettings() })
-    }
-
-    private fun buildHero(): View {
-        val hero = FrameLayout(context).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(palette.heroStart, palette.heroMiddle, palette.surface, bg)).apply {
-                cornerRadius = dp(24).toFloat()
-                setStroke(dp(1), Color.argb(100, Color.red(accent), Color.green(accent), Color.blue(accent)))
-            }
-            clipToOutline = true
-            elevation = dp(12).toFloat()
-        }
-        val artwork = ImageView(context).apply {
-            scaleType = ImageView.ScaleType.CENTER_CROP
-            alpha = .40f
-            setBackgroundColor(palette.heroStart)
-            contentDescription = "Featured REBEL cinematic artwork"
-        }
-        RebelPosterLoader.load("https://image.tmdb.org/t/p/w780/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg", artwork)
-        hero.addView(artwork, LayoutParams(-1, -1))
-        val shade = View(context).apply {
-            background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(bg, Color.argb(30, 0, 0, 0), Color.TRANSPARENT))
-        }
-        hero.addView(shade, LayoutParams(-1, -1))
-        val topLine = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(17), dp(15), dp(17), 0)
-            addView(label("●  NEXUS ONLINE", 8, accent, true), LinearLayout.LayoutParams(0, -2, 1f))
-            addView(pill("V4  •  LIVE", accent))
-        }
-        hero.addView(topLine, LayoutParams(-1, -2, Gravity.TOP))
-        val copy = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), 0, dp(20), dp(22))
-            addView(label("THE ENTERTAINMENT MULTIVERSE", 8, accent, true).apply { letterSpacing = .15f })
-            addView(space(9))
-            addView(label("ENTER THE\nREBEL UNIVERSE.", 31, fg, true).apply {
-                letterSpacing = -.035f
-                setLineSpacing(0f, .95f)
-            })
-            addView(space(8))
-            addView(label("Cinema  •  Music  •  Gaming  •  Anime  •  Creator", 10, fg, false))
-            addView(space(17))
-            val actions = LinearLayout(context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                addView(actionButton("▶  EXPLORE NOW", true) { onNavigate("movies.html") }, LinearLayout.LayoutParams(0, dp(46), 1f))
-                addView(spaceWidth(9))
-                addView(actionButton("♡  MY LIST", false) { onFavorites() }, LinearLayout.LayoutParams(dp(112), dp(46)))
-            }
-            addView(actions)
-        }
-        hero.addView(copy, LayoutParams(-1, -2, Gravity.BOTTOM))
-        return hero
-    }
-
-    private fun buildContinueCard(title: String) = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(16), dp(15), dp(16), dp(15))
-        background = panelBackground()
-        elevation = dp(4).toFloat()
-        addView(TextView(context).apply {
-            text = "▶"
-            gravity = Gravity.CENTER
-            textSize = 17f
-            setTextColor(Color.WHITE)
-            background = GradientDrawable().apply { setColor(accent); cornerRadius = dp(12).toFloat() }
-        }, LinearLayout.LayoutParams(dp(42), dp(42)))
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(12), 0, 0, 0)
-            addView(label(title, 13, fg, true))
-            addView(label("CONTINUE YOUR LAST DESTINATION", 8, muted, true).apply { setPadding(0, dp(4), 0, 0) })
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        addView(label("RESUME  ›", 9, accent, true))
-        setOnClickListener { onResume() }
-    }
-
-    private fun buildQuickAccessRail(): View {
-        val items = listOf(
-            Poster("CINEMA", "Movies and series", "movies.html", palette.accentDeep, icon = "▣"),
-            Poster("MUSIC", "Listen and discover", "music.html", palette.accentDeep, icon = "♫"),
-            Poster("GAMING", "Play your world", "gaming.html", palette.accentDeep, icon = "⌘"),
-            Poster("ARCADE", "Instant games", "arcade.html", palette.accentDeep, icon = "▦"),
-            Poster("ANIME", "Stories beyond", "anime.html", palette.accentDeep, icon = "✦")
-        )
-        val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
-        items.forEach { item ->
-            val card = LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(14), dp(13), dp(14), dp(12))
-                background = panelBackground()
-                elevation = dp(5).toFloat()
-                addView(label(item.icon, 24, accent, true))
-                addView(space(8))
-                addView(label(item.title, 10, fg, true))
-                addView(label(item.subtitle, 8, muted, false).apply { setPadding(0, dp(3), 0, 0) })
-                setOnTouchListener { v, event -> animatePress(v, event) }
-                setOnClickListener { onNavigate(item.url) }
-            }
-            row.addView(card, LinearLayout.LayoutParams(dp(138), dp(112)).apply { rightMargin = dp(10) })
-        }
-        return HorizontalScrollView(context).apply {
-            isHorizontalScrollBarEnabled = false
-            clipToPadding = false
-            overScrollMode = View.OVER_SCROLL_NEVER
-            setPadding(horizontal, 0, horizontal, dp(4))
-            addView(row)
-        }
-    }
+    private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int,
+        val imageUrl: String? = null, val trailerQuery: String? = null, val category: String = "FEATURED",
+        val year: String = "", val icon: String = "✦")
 
     private fun posterRail(items: List<Poster>): View {
         val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
         items.forEach { item ->
-            val card = LinearLayout(context).apply {
+            val poster = LinearLayout(context).apply {
                 orientation = LinearLayout.VERTICAL
-                background = panelBackground()
-                elevation = dp(7).toFloat()
-                clipToOutline = true
-                val art = FrameLayout(context).apply {
-                    background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(item.color, palette.surface)).apply {
-                        cornerRadius = dp(13).toFloat()
-                    }
-                    val image = ImageView(context).apply {
-                        scaleType = ImageView.ScaleType.CENTER_CROP
+                setPadding(dp(9), dp(9), dp(9), dp(11))
+                background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                    intArrayOf(0xff142b39.toInt(), 0xff0b131d.toInt())).apply {
+                    cornerRadius = dp(11).toFloat()
+                    setStroke(dp(1), 0x6639cde8)
+                }
+                elevation = dp(4).toFloat()
+                cameraDistance = dp(900).toFloat()
+                val artworkFrame = FrameLayout(context).apply {
+                    background = hudPanel(0x1839cde8)
+                    clipToOutline = true
+                    val artwork = android.widget.ImageView(context).apply {
+                        scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
                         setBackgroundColor(item.color)
-                        contentDescription = item.title + " artwork"
+                        contentDescription = item.title + " poster"
+                        item.imageUrl?.let { RebelPosterLoader.load(it, this) }
                     }
-                    item.imageUrl?.let { RebelPosterLoader.load(it, image) }
-                    addView(image, LayoutParams(-1, -1))
-                    addView(View(context).apply {
-                        background = GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, intArrayOf(Color.argb(210, 0, 0, 0), Color.TRANSPARENT))
-                    }, LayoutParams(-1, -1))
-                    addView(pill(item.category, accent), LayoutParams(-2, dp(23), Gravity.TOP or Gravity.LEFT).apply {
-                        leftMargin = dp(9); topMargin = dp(9)
-                    })
-                    if (item.imageUrl.isNullOrBlank()) {
-                        addView(label(item.icon, 35, accent, true).apply { gravity = Gravity.CENTER }, LayoutParams(-1, -1))
-                    }
-                }
-                addView(art, LinearLayout.LayoutParams(-1, dp(166)))
-                val info = LinearLayout(context).apply {
-                    orientation = LinearLayout.VERTICAL
-                    setPadding(dp(11), dp(10), dp(10), dp(12))
-                    addView(label(item.title, 11, fg, true).apply { maxLines = 1 })
-                    addView(label(item.subtitle, 8, muted, false).apply {
-                        maxLines = 2
-                        setPadding(0, dp(4), 0, 0)
+                    addView(artwork, FrameLayout.LayoutParams(-1, -1))
+                    addView(TextView(context).apply {
+                        text = item.category
+                        textSize = 7f
+                        letterSpacing = .08f
+                        typeface = Typeface.DEFAULT_BOLD
+                        setTextColor(Color.WHITE)
+                        setPadding(dp(6), dp(4), dp(6), dp(4))
+                        background = GradientDrawable().apply {
+                            setColor(0xcc07131d.toInt()); cornerRadius = dp(4).toFloat()
+                        }
+                    }, FrameLayout.LayoutParams(-2, -2, Gravity.TOP or Gravity.LEFT).apply {
+                        setMargins(dp(6), dp(6), 0, 0)
                     })
                 }
-                addView(info)
-                contentDescription = item.title + ". " + item.subtitle
-                setOnTouchListener { v, event -> animatePress(v, event) }
-                setOnClickListener {
-                    onNavigate(if (item.url == "trailers.html" && !item.trailerQuery.isNullOrBlank()) {
-                        "trailers.html?q=" + Uri.encode(item.trailerQuery)
-                    } else item.url)
+                addView(artworkFrame, LinearLayout.LayoutParams(-1, dp(158)))
+                addView(space(9))
+                addView(label(item.title, 12, white, true).apply { maxLines = 1 })
+                addView(label(item.subtitle, 9, muted, false).apply {
+                    setPadding(0, dp(4), 0, 0); maxLines = 2
+                })
+                setOnTouchListener { v, event ->
+                    when (event.action) {
+                        android.view.MotionEvent.ACTION_DOWN -> v.animate().scaleX(1.035f).scaleY(1.035f).translationZ(dp(9).toFloat()).setDuration(120).start()
+                        android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> v.animate().scaleX(1f).scaleY(1f).translationZ(0f).setDuration(170).start()
+                    }
+                    false
                 }
+                setOnClickListener { onNavigate(if (item.url == "trailers.html" && !item.trailerQuery.isNullOrBlank()) "trailers.html?q=" + Uri.encode(item.trailerQuery) else item.url) }
             }
-            row.addView(card, LinearLayout.LayoutParams(dp(154), dp(244)).apply { rightMargin = dp(11) })
+            row.addView(poster, LinearLayout.LayoutParams(dp(154), dp(224)).apply { rightMargin = dp(11) })
         }
         return HorizontalScrollView(context).apply {
             isHorizontalScrollBarEnabled = false
             clipToPadding = false
             overScrollMode = View.OVER_SCROLL_NEVER
-            setPadding(horizontal, dp(2), horizontal, dp(6))
+            setPadding(dp(20), dp(2), dp(20), dp(3))
             addView(row)
         }
     }
 
-    private fun sectionHeader(title: String, subtitle: String, action: String) = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(horizontal, 0, horizontal, dp(13))
-        val accentBar = View(context).apply {
-            background = GradientDrawable().apply { setColor(accent); cornerRadius = dp(2).toFloat() }
-        }
-        addView(accentBar, LinearLayout.LayoutParams(dp(3), dp(34)))
-        addView(LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(10), 0, 0, 0)
-            addView(label(title, 13, fg, true).apply { letterSpacing = .06f })
-            addView(label(subtitle, 8, muted, false).apply { setPadding(0, dp(4), 0, 0) })
-        }, LinearLayout.LayoutParams(0, -2, 1f))
-        addView(label(action + "  ›", 8, accent, true))
+    private fun sectionTitle(title: String, subtitle: String) = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(20), 0, dp(20), dp(13))
+        addView(label("◈  $title", 13, white, true).apply { letterSpacing = .06f })
+        addView(label(subtitle, 9, muted, false).apply { setPadding(0, dp(5), 0, 0) })
     }
 
-    private fun buildDock(onHome: () -> Unit) = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER
-        setPadding(dp(7), dp(7), dp(7), dp(7))
-        background = GradientDrawable().apply {
-            setColor(Color.argb(232, Color.red(palette.surface), Color.green(palette.surface), Color.blue(palette.surface)))
-            cornerRadius = dp(25).toFloat()
-            setStroke(dp(1), Color.argb(150, Color.red(accent), Color.green(accent), Color.blue(accent)))
-        }
-        elevation = dp(18).toFloat()
-        val items = listOf(
-            Triple("⌂", "HOME", onHome),
-            Triple("▣", "EXPLORE", { onNavigate("movies.html") }),
-            Triple("♫", "MUSIC", { onNavigate("music.html") }),
-            Triple("▦", "ARCADE", { onNavigate("arcade.html") }),
-            Triple("•••", "MORE", onMore)
-        )
-        items.forEachIndexed { index, item ->
-            val selected = index == 0
-            val cell = LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER
-                setPadding(dp(3), dp(5), dp(3), dp(5))
-                background = GradientDrawable().apply {
-                    setColor(if (selected) palette.accentDeep else Color.TRANSPARENT)
-                    cornerRadius = dp(17).toFloat()
-                }
-                addView(label(item.first, 17, if (selected) Color.WHITE else muted, true).apply { gravity = Gravity.CENTER })
-                addView(label(item.second, 7, if (selected) Color.WHITE else muted, true).apply { gravity = Gravity.CENTER; letterSpacing = .04f })
-                setOnTouchListener { v, event -> animatePress(v, event) }
-                setOnClickListener { item.third.invoke() }
-            }
-            addView(cell, LinearLayout.LayoutParams(0, -1, 1f).apply {
-                if (index > 0) leftMargin = dp(3)
-            })
-        }
-    }
-
-    private fun roundIcon(symbol: String, description: String, action: () -> Unit) = TextView(context).apply {
-        text = symbol
-        textSize = 20f
-        gravity = Gravity.CENTER
-        setTextColor(fg)
-        contentDescription = description
-        background = panelBackground()
-        elevation = dp(3).toFloat()
-        setOnClickListener { action() }
-    }.also { it.layoutParams = LinearLayout.LayoutParams(dp(40), dp(40)) }
-
-    private fun pill(text: String, color: Int) = TextView(context).apply {
-        this.text = text
-        textSize = 7f
-        gravity = Gravity.CENTER
-        setPadding(dp(8), dp(4), dp(8), dp(4))
-        setTextColor(Color.WHITE)
-        typeface = Typeface.create("sans-serif", Typeface.BOLD)
-        background = GradientDrawable().apply {
-            setColor(Color.argb(218, Color.red(color), Color.green(color), Color.blue(color)))
-            cornerRadius = dp(20).toFloat()
-        }
-    }
-
-    private fun actionButton(text: String, primary: Boolean, action: () -> Unit) = TextView(context).apply {
+    private fun heroAction(text: String, primary: Boolean, action: () -> Unit) = TextView(context).apply {
         this.text = text
         textSize = 9f
+        letterSpacing = .06f
         gravity = Gravity.CENTER
         typeface = Typeface.create("sans-serif", Typeface.BOLD)
-        setTextColor(Color.WHITE)
-        background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
-            if (primary) intArrayOf(accent, palette.accentDeep) else intArrayOf(Color.argb(235, 28, 30, 38), Color.argb(225, 18, 20, 27))
-        ).apply {
-            cornerRadius = dp(13).toFloat()
-            setStroke(dp(1), Color.argb(130, 255, 255, 255))
+        setTextColor(if (primary) Color.rgb(4, 16, 23) else cyan)
+        background = GradientDrawable().apply {
+            setColor(if (primary) cyan else 0x3323d8f4)
+            cornerRadius = dp(7).toFloat()
+            setStroke(dp(1), if (primary) 0xff9af1ff.toInt() else 0xaa43dfff.toInt())
         }
-        setOnTouchListener { v, event -> animatePress(v, event) }
         setOnClickListener { action() }
     }
 
-    private fun panelBackground() = GradientDrawable(GradientDrawable.Orientation.TL_BR,
-        intArrayOf(Color.argb(238, Color.red(palette.surface), Color.green(palette.surface), Color.blue(palette.surface)),
-            Color.argb(220, Color.red(bg), Color.green(bg), Color.blue(bg)))
-    ).apply {
-        cornerRadius = dp(17).toFloat()
-        setStroke(dp(1), Color.argb(85, Color.red(accent), Color.green(accent), Color.blue(accent)))
-    }
-
-    private fun animatePress(view: View, event: MotionEvent): Boolean {
-        when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> view.animate().scaleX(.965f).scaleY(.965f).translationZ(dp(2).toFloat()).setDuration(90).start()
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> view.animate().scaleX(1f).scaleY(1f).translationZ(0f).setDuration(160).start()
-        }
-        return false
+    private fun hudPanel(fill: Int) = GradientDrawable().apply {
+        setColor(fill)
+        cornerRadius = dp(9).toFloat()
+        setStroke(dp(1), 0x6639cde8)
     }
 
     private fun label(value: String, size: Int, color: Int, bold: Boolean) = TextView(context).apply {
@@ -489,8 +365,65 @@ class RebelHomeView(
 
     private fun space(height: Int) = View(context).apply { layoutParams = LinearLayout.LayoutParams(1, dp(height)) }
     private fun spaceWidth(width: Int) = View(context).apply { layoutParams = LinearLayout.LayoutParams(dp(width), 1) }
-    private fun sideMargins(top: Int = 0) = LinearLayout.LayoutParams(-1, -2).apply {
-        setMargins(horizontal, dp(top), horizontal, 0)
+    private fun sideMargins() = LinearLayout.LayoutParams(-1, -2).apply { setMargins(dp(20), 0, dp(20), 0) }
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
+}
+
+/** Lightweight animated scanner overlay; runs only while attached to the visible home screen. */
+private class HudScanner(context: Context, private val cyan: Int, private val red: Int) : View(context) {
+    private val gridPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x1e53dff2; strokeWidth = dp(1).toFloat() }
+    private val ringPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = dp(1).toFloat() }
+    private val sweepPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = dp(2).toFloat(); strokeCap = Paint.Cap.ROUND }
+    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { strokeWidth = dp(1).toFloat() }
+    private val bounds = RectF()
+    private var running = false
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        running = true
+        postInvalidateOnAnimation()
     }
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density + .5f).toInt()
+
+    override fun onDetachedFromWindow() {
+        running = false
+        super.onDetachedFromWindow()
+    }
+
+    override fun onDraw(canvas: Canvas) {
+        super.onDraw(canvas)
+        val w = width.toFloat()
+        val h = height.toFloat()
+        if (w <= 0f || h <= 0f) return
+        val step = dp(24).toFloat()
+        var x = 0f
+        while (x < w) { canvas.drawLine(x, 0f, x, h, gridPaint); x += step }
+        var y = 0f
+        while (y < h) { canvas.drawLine(0f, y, w, y, gridPaint); y += step }
+
+        val cx = w * .78f
+        val cy = h * .31f
+        val radius = min(w, h) * .29f
+        ringPaint.color = 0x5543dfff
+        canvas.drawCircle(cx, cy, radius, ringPaint)
+        ringPaint.color = 0x3343dfff
+        canvas.drawCircle(cx, cy, radius * .72f, ringPaint)
+        ringPaint.color = 0x2243dfff
+        canvas.drawCircle(cx, cy, radius * .43f, ringPaint)
+        linePaint.color = 0x5543dfff
+        canvas.drawLine(cx - radius - dp(12), cy, cx + radius + dp(12), cy, linePaint)
+        canvas.drawLine(cx, cy - radius - dp(12), cx, cy + radius + dp(12), linePaint)
+
+        val phase = (SystemClock.uptimeMillis() % 4200L) / 4200f
+        bounds.set(cx - radius, cy - radius, cx + radius, cy + radius)
+        sweepPaint.color = cyan
+        sweepPaint.alpha = 190
+        canvas.drawArc(bounds, phase * 360f, 58f, false, sweepPaint)
+        val pulse = .5f + .5f * kotlin.math.sin(phase * Math.PI * 2).toFloat()
+        ringPaint.color = red
+        ringPaint.alpha = (70 + pulse * 100).toInt()
+        canvas.drawCircle(cx, cy, dp(5).toFloat() + pulse * dp(3), ringPaint)
+        if (running && isAttachedToWindow) postInvalidateDelayed(48L)
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
