@@ -39,7 +39,11 @@ ARebelCharacter::ARebelCharacter()
     ParachuteCanopy->SetRelativeScale3D(FVector(2.8f,2.8f,0.18f));
     ParachuteCanopy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     ParachuteCanopy->SetVisibility(false);
-    MobileHudButtonPositions = { FVector2D(0.88f,0.64f), FVector2D(0.73f,0.72f), FVector2D(0.91f,0.81f), FVector2D(0.77f,0.88f), FVector2D(0.91f,0.93f), FVector2D(0.61f,0.88f), FVector2D(0.61f,0.73f), FVector2D(0.90f,0.45f), FVector2D(0.40f,0.68f) };
+    MobileHudButtonPositions.SetNum(10);
+    MobileHudButtonPositions[0]=FVector2D(0.88f,0.64f); MobileHudButtonPositions[1]=FVector2D(0.73f,0.72f); MobileHudButtonPositions[2]=FVector2D(0.91f,0.81f);
+    MobileHudButtonPositions[3]=FVector2D(0.77f,0.88f); MobileHudButtonPositions[4]=FVector2D(0.91f,0.93f); MobileHudButtonPositions[5]=FVector2D(0.61f,0.88f);
+    MobileHudButtonPositions[6]=FVector2D(0.61f,0.73f); MobileHudButtonPositions[7]=FVector2D(0.90f,0.45f); MobileHudButtonPositions[8]=FVector2D(0.40f,0.68f);
+    MobileHudButtonPositions[9]=FVector2D(0.18f,0.79f);
 }
 void ARebelCharacter::BeginPlay()
 {
@@ -101,7 +105,8 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
         return 0;
     }
     if (bSettingsMenuOpen) {
-        if (Near(0.50f,0.94f,0.055f)) return 22;
+        if (Near(0.40f,0.90f,0.055f)) return 21;
+        if (Near(0.62f,0.90f,0.055f)) return 22;
         if (Near(0.50f,0.34f,0.055f)) return 16;
         if (Near(0.50f,0.46f,0.055f)) return 17;
         if (Near(0.50f,0.58f,0.055f)) return 18;
@@ -123,7 +128,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.48f,0.94f,0.045f)) return 12; // Gyro toggle
     if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
     if (Near(0.48f,0.72f,0.045f)) return 14; // Graphics preset
-    if (Near(0.18f,0.79f,0.15f)) return 1; // Fixed left movement stick
+    if (Near(MobileHudButtonPositions[9].X,MobileHudButtonPositions[9].Y,0.15f)) return 1; // Left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
 }
@@ -157,7 +162,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             TouchStart[I] = FVector2D(TX,TY);
             TouchLast[I] = TouchStart[I];
             TouchRole[I] = GetMobileTouchRole(TouchStart[I], (float)ViewX, (float)ViewY);
-            if (TouchRole[I] == 1) { TouchStart[I] = FVector2D(ViewX*0.18f,ViewY*0.79f); bMobileStickActive = true; }
+            if (TouchRole[I] == 1) { TouchStart[I] = FVector2D(ViewX*MobileHudButtonPositions[9].X,ViewY*MobileHudButtonPositions[9].Y); bMobileStickActive = true; }
             if (TouchRole[I] >= 30) ActiveHudDragIndex = TouchRole[I]-30;
             else if (TouchRole[I] == 15 || TouchRole[I] == 16) ToggleSettingsMenu();
                         else if (TouchRole[I] == 17) CycleMobileGraphicsPreset();
@@ -297,7 +302,7 @@ void ARebelCharacter::LoadMobileSettings()
             TouchSensitivityPreset = FMath::Clamp(Saved->TouchSensitivityPreset,0,4);
             MobileGraphicsPreset = FMath::Clamp(Saved->GraphicsPreset,0,2);
             MobileHudScale = FMath::Clamp(Saved->HudScale,0.80f,1.20f);
-            if (Saved->HudButtonPositions.Num() == 9) MobileHudButtonPositions = Saved->HudButtonPositions;
+            if (Saved->HudButtonPositions.Num() == 10) MobileHudButtonPositions = Saved->HudButtonPositions;
         }
     }
     if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
