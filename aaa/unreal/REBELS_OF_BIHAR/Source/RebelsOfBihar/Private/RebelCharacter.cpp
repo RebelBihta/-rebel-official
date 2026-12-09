@@ -48,6 +48,7 @@ void ARebelCharacter::BeginPlay()
 void ARebelCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    ProcessMobileTouch(DeltaSeconds);
     if (!GetCharacterMovement()->IsFalling())
     {
         if (bParachuteDeployed) EndParachute();
@@ -80,6 +81,79 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction("Aim", IE_Released, this, &ARebelCharacter::StopAim);
     Input->BindAction("Interact", IE_Pressed, this, &ARebelCharacter::TryInteract);
     Input->BindAction("Parachute", IE_Pressed, this, &ARebelCharacter::ToggleParachute);
+}
+int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) const
+{
+    const FVector2D N(P.X / FMath::Max(1.0f,W), P.Y / FMath::Max(1.0f,H));
+    const auto Near = [&N](float X,float Y,float R){ return FVector2D::Distance(N,FVector2D(X,Y)) <= R; };
+    if (Near(0.88f,0.64f,0.085f)) return 3; // Fire
+    if (Near(0.73f,0.72f,0.075f)) return 4; // Aim
+    if (Near(0.91f,0.81f,0.065f)) return 5; // Jump
+    if (Near(0.77f,0.88f,0.065f)) return 6; // Crouch
+    if (Near(0.91f,0.93f,0.060f)) return 7; // Reload
+    if (Near(0.61f,0.88f,0.065f)) return 8; // Weapon switch
+    if (Near(0.61f,0.73f,0.065f)) return 9; // Interact
+    if (Near(0.90f,0.45f,0.060f)) return 10; // Parachute
+    if (P.X < W * 0.43f && P.Y > H * 0.48f) return 1; // Left movement stick
+    if (P.X > W * 0.43f) return 2; // Right camera look
+    return 0;
+}
+void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
+{
+    APlayerController* PC = Cast<APlayerController>(Controller);
+    if (!PC || !PC->IsLocalController()) return;
+    int32 ViewX = 0, ViewY = 0;
+    PC->GetViewportSize(ViewX, ViewY);
+    if (ViewX <= 0 || ViewY <= 0) return;
+    for (int32 I=0; I<5; ++I)
+    {
+        float TX=0.0f, TY=0.0f; bool bPressed=false;
+        PC->GetInputTouchState(static_cast<ETouchIndex::Type>(I), TX, TY, bPressed);
+        if (bPressed && !bTouchWasDown[I])
+        {
+            TouchStart[I] = FVector2D(TX,TY);
+            TouchLast[I] = TouchStart[I];
+            TouchRole[I] = GetMobileTouchRole(TouchStart[I], (float)ViewX, (float)ViewY);
+            if (TouchRole[I] == 4) StartAim();
+            else if (TouchRole[I] == 5) StartJump();
+            else if (TouchRole[I] == 6) ToggleCrouch();
+            else if (TouchRole[I] == 7) ReloadWeapon();
+            else if (TouchRole[I] == 8) SwitchWeapon();
+            else if (TouchRole[I] == 9) TryInteract();
+            else if (TouchRole[I] == 10) ToggleParachute();
+        }
+        if (bPressed)
+        {
+            const FVector2D Current(TX,TY);
+            if (TouchRole[I] == 1)
+            {
+                const FVector2D D = Current - TouchStart[I];
+                const float Radius = FMath::Max(45.0f, FMath::Min(ViewX,ViewY) * 0.105f);
+                FVector2D Axis = D / Radius;
+                if (Axis.Size() > 1.0f) Axis.Normalize();
+                const float DeadZone = 0.14f;
+                MoveForward(FMath::Abs(Axis.Y) < DeadZone ? 0.0f : -Axis.Y);
+                MoveRight(FMath::Abs(Axis.X) < DeadZone ? 0.0f : Axis.X);
+            }
+            else if (TouchRole[I] == 2)
+            {
+                const FVector2D Delta = Current - TouchLast[I];
+                AddControllerYawInput(Delta.X * 0.075f);
+                AddControllerPitchInput(-Delta.Y * 0.075f);
+            }
+            else if (TouchRole[I] == 3) FireWeapon();
+            else if (TouchRole[I] == 4) { /* hold-to-aim */ }
+            TouchLast[I] = Current;
+        }
+        else if (bTouchWasDown[I])
+        {
+            if (TouchRole[I] == 1) { MoveForward(0.0f); MoveRight(0.0f); }
+            else if (TouchRole[I] == 4) StopAim();
+            else if (TouchRole[I] == 5) StopJump();
+            TouchRole[I] = 0;
+        }
+        bTouchWasDown[I] = bPressed;
+    }
 }
 void ARebelCharacter::TryInteract()
 {
