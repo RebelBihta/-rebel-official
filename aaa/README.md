@@ -7,7 +7,7 @@ The browser game is the primary target and runs directly in Android/desktop brow
 - Route: `battle-royale.html`; listed in `universe.html`.
 - Current milestone: Solo offline simulation with 39 AI bots (40 combatants total), TPP follow camera, shrinking zone, loot, medkits, ammo, two main weapon slots, reload and local test scoring.
 - Bihta-inspired landmark pass: railway corridor/platform, town road cross, Education & Tech campus, industrial yard, heritage gateway, village compounds and tree belts.
-- Added player/AI arm and leg meshes with simple movement animation, a visible player weapon mesh, a tactical minimap, centered reticle and hit feedback.
+- Added player/AI arm and leg meshes with simple movement animation, a visible player weapon mesh, a tactical minimap, named Bihta landmark markers, nearest-POI distance indicator, centered reticle and hit feedback.
 - Added hold-to-fire for touch/keyboard with rate-limited firing and weapon recoil recovery.
 - Corrected the pre-deploy HUD count to 40.
 - Local points are practice-only. This is not online Ranked matchmaking; Duo and four-player Squad are not yet implemented.
