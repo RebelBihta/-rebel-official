@@ -4,6 +4,8 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "AIController.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
 #include "TimerManager.h"
 
 ARebelBotCharacter::ARebelBotCharacter()
@@ -14,6 +16,20 @@ ARebelBotCharacter::ARebelBotCharacter()
     GetCharacterMovement()->MaxWalkSpeed = MoveSpeed;
     GetCharacterMovement()->bOrientRotationToMovement = true;
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 420.0f, 0.0f);
+    UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+    UStaticMesh* Sphere = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    BodyVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BotBodyVisual"));
+    BodyVisual->SetupAttachment(GetCapsuleComponent());
+    BodyVisual->SetStaticMesh(Cube);
+    BodyVisual->SetRelativeLocation(FVector(0,0,-8));
+    BodyVisual->SetRelativeScale3D(FVector(0.48f,0.32f,0.72f));
+    BodyVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    HeadVisual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BotHeadVisual"));
+    HeadVisual->SetupAttachment(GetCapsuleComponent());
+    HeadVisual->SetStaticMesh(Sphere);
+    HeadVisual->SetRelativeLocation(FVector(0,0,66));
+    HeadVisual->SetRelativeScale3D(FVector(0.28f,0.28f,0.28f));
+    HeadVisual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 void ARebelBotCharacter::BeginPlay()
 {
