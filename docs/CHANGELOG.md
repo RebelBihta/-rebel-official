@@ -897,3 +897,10 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Added a dedicated in-app YouTube search panel powered by the existing Cloudflare Worker YouTube Data API route; avoids loading YouTube search HTML inside a blocked iframe.
 - Added result thumbnails, video titles/channels and official embedded playback; provider embedding restrictions remain respected.
 - Website-only update; Android APK/version/signing identity unchanged.
+
+
+## 2026-12-09 — Android FEATURED INTEL → REBEL Browser YouTube search
+- FEATURED INTEL posters in the native Android home screen now route directly to REBEL Browser with their curated trailer query.
+- Browser opens its YouTube search panel automatically and searches via the existing Worker API; no YouTube search iframe is loaded.
+- Browser JavaScript cache bumped to v2 and PWA shell cache to `rebel-official-v83-featured-intel-youtube`.
+- Playback remains subject to YouTube's video-owner, regional and embedding restrictions. Android CI build, new signed release and device test remain pending.
