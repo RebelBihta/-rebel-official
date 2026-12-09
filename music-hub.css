@@ -33,3 +33,13 @@
 /* V11 in-page music search action */
 .mh-provider-row button{display:inline-flex;padding:11px 14px;border:0;border-radius:9px;background:#a51d2b;color:#fff;font-weight:900;font-size:12px;cursor:pointer}
 .ml-actions button:focus-visible,.mh-provider-row button:focus-visible{outline:2px solid #f6d18c;outline-offset:3px}
+
+/* REBEL MUSIC UNIVERSE v22 — multi-provider in-page player */
+.rmx-section{margin-top:34px;padding:clamp(16px,3vw,28px);border:1px solid #62303b;border-radius:20px;background:radial-gradient(ellipse at 92% 0%,#79202c55,transparent 38%),linear-gradient(135deg,#1b121a,#0b0a0e)}
+.rmx-head h2{font-size:clamp(22px,4vw,34px);margin:10px 0}.rmx-head h2 span{color:#ff5968}.rmx-head p,.rmx-foot{color:#b8adb5;font-size:13px;line-height:1.7}
+.rmx-link-form{margin:18px 0 10px}.rmx-link-form label{display:block;font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+.rmx-link-row{display:flex;gap:9px}.rmx-link-row input{flex:1;min-width:0;padding:14px;border:1px solid #573640;border-radius:11px;background:#0d0b10;color:#fff;font:inherit}.rmx-link-row button{border:0;border-radius:11px;padding:12px 18px;background:#b51f31;color:#fff;font-weight:900;cursor:pointer}
+.rmx-sources{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.rmx-sources span{font-size:10px;font-weight:900;letter-spacing:1px;padding:7px 10px;border:1px solid #51323b;border-radius:99px;color:#e8dfe3;background:#21151d}
+.rmx-status{font-size:11px;letter-spacing:1px;color:#ff8a96;margin:10px 0}.rmx-player{width:100%;min-height:180px;aspect-ratio:16/9;max-height:560px;border-radius:13px;overflow:hidden;background:#050508;display:grid;place-items:center}.rmx-player iframe{width:100%;height:100%;border:0}.rmx-empty{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:52px;color:#ff5968}.rmx-empty small{font-size:10px;letter-spacing:3px;color:#aaa}
+.rmx-foot{font-size:11px;margin-top:12px}
+@media(max-width:620px){.rmx-link-row{flex-direction:column}.rmx-link-row button{min-height:46px}.rmx-player{min-height:190px;aspect-ratio:4/3}}
