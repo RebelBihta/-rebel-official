@@ -1,9 +1,9 @@
 {
-  "versionCode": 27,
-  "versionName": "3.8.4",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.4/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL AI V1 adds Hindi-first AI chat, REBEL catalogue discovery, female Hindi voice preference, Android voice input and private Admin emergency controls. Existing features and permanent signing identity are preserved.",
+  "versionCode": 29,
+  "versionName": "3.8.6",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.6/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL AI Always Listen: opt-in Hey REBEL wake phrase, Hindi voice prompt and command capture, foreground listening notification with STOP control, Android 13+ microphone and notification permission handling, plus stability improvements.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.4",
-  "forceUpdate": true
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.6",
+  "forceUpdate": false
 }
