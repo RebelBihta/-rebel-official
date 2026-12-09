@@ -1,8 +1,17 @@
-## 2026-12-09 — Premium compact Android update prompt (development)\n\n- Restyles the native APK update dialog as a compact dark REBEL panel with red accent, version chip, concise notes and install guidance. Keeps Download/Update and optional Later actions; does not change update delivery or Android's user-confirmed installer flow. PR #195 CI and deployment pending.\n\n## 2026-12-09 — REBEL WALLPAPERS visual category catalogue (development)
+## 2026-12-09 — Premium compact Android update prompt (development)\n\n- Restyles the native APK update dialog as a compact dark REBEL panel with red accent, version chip, concise notes and install guidance. Keeps Download/Update and optional Later actions; does not change update delivery or Android's user-confirmed installer flow. PR #195 CI and deployment pending.\n\n## 2026-12-09 — REBEL WALLPAPERS V2 (merged + deployed)
+
+- PR #196 merged to `main` at `eee3f6374460e89a1ad580c9b652aeca8f241d2f`.
+- Adds quick filters for Anime, Space and City; Pexels/Pixabay discovery links adapt to the selected category while Zedge remains available as an external source.
+- Updates CSS/JS asset references and validator expectations; keeps the existing PWA cache identity consistent with repository validation.
+- PR quality workflow run 48268286419 and main quality run 48268347203 passed; Pages deployment run 48268346186 passed.
+- Website-only. No APK rebuild was needed. The shared JSON catalogue still contains eight sample wallpapers; original REBEL-exclusive artwork is not yet created or published.
+- Source sites retain their own content and download flows. No scraping, hotlinking, mirroring or redistribution is performed.
+
+## 2026-12-09 — REBEL WALLPAPERS visual category catalogue (merged + deployed)
 
 - Adds category tiles for All Wallpapers, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City. Counts are calculated from the current JSON feed; selecting a tile filters the existing gallery and scrolls to results. Empty categories remain visible with a zero count until matching wallpapers are added.
 - Responsive grid: five columns on desktop and two on mobile. Existing search, category chips, preview/download and external source links are preserved.
-- Updates AI handoff and changelog. PR #195 CI and deployment still required.
+- Included in the V2 deployment through PR #196.
 
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
