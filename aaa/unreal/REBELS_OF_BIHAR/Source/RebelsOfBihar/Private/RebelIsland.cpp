@@ -64,7 +64,15 @@ void ARebelIsland::BuildTerrain()
 
 void ARebelIsland::BuildLandmark(const FVector& Location, const FVector& Scale, const FLinearColor& Color, int32 Style)
 {
+    const FName LandmarkTag(*FString::Printf(TEXT("IslandLandmark_%d"), Style));
+    TArray<UStaticMeshComponent*> ExistingParts;
+    GetComponents<UStaticMeshComponent>(ExistingParts);
+    for (UStaticMeshComponent* Existing : ExistingParts)
+    {
+        if (Existing && Existing->ComponentHasTag(LandmarkTag)) return;
+    }
     UStaticMeshComponent* Part=NewObject<UStaticMeshComponent>(this);
+    Part->ComponentTags.Add(LandmarkTag);
     Part->SetupAttachment(Root);
     Part->RegisterComponent();
     Part->SetRelativeLocation(Location+FVector(0,0,120));
