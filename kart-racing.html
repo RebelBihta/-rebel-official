@@ -10,16 +10,16 @@
 <header class="kart-nav"><a href="arcade.html">← REBEL ARCADE</a><a href="index.html">THE <b>REBEL</b> OFFICIAL</a></header>
 <main class="kart-shell"><section class="kart-hero">
 <div class="kart-kicker">REBEL ARCADE · RACING DIVISION</div><h1>REBEL KART <span>RACING</span></h1><p class="kart-lead">Pick your line. Hit the nitro. Own the track.</p>
-<div class="kart-actions"><a class="kart-primary" href="https://sourcequest.games/games/stk/" rel="noopener">LAUNCH BROWSER RACE ↗</a><a class="kart-secondary" href="https://supertuxkart.net/Download" rel="noopener">ANDROID / PC DOWNLOADS</a></div>
+<div class="kart-actions"><a class="kart-primary" href="#kart-game">PLAY INSIDE REBEL ↓</a><a class="kart-secondary" href="https://sourcequest.games/playstk/application.html" target="_blank" rel="noopener">OPEN FULL-SCREEN PLAYER ↗</a></div>
 <div class="kart-platforms"><span>ANDROID CHROME</span><span>DESKTOP BROWSER</span><span>WEBGL 2 REQUIRED</span></div>
 </section>
-<section class="kart-info-grid">
-<article><span class="kart-icon">🏁</span><h2>RACE NOW</h2><p>The launch button opens an experimental WebAssembly browser build of SuperTuxKart. It uses the original 3D engine, physics, tracks and AI.</p></article>
+<section class="kart-embed-section" id="kart-game"><div class="kart-embed-heading"><div><span class="kart-kicker">NO APP INSTALL · PLAY IN THE PAGE</span><h2>START YOUR <span>RACE</span></h2></div><p>Tap “Start SuperTuxKart” inside the game. First launch loads the game data; later visits can use browser storage.</p></div><div class="kart-game-frame"><iframe src="https://sourcequest.games/playstk/application.html" title="REBEL KART RACING browser game" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; pointer-lock" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><p class="kart-embed-fallback">If the embedded player is blocked by your browser, <a href="https://sourcequest.games/playstk/application.html" target="_blank" rel="noopener">open the player directly</a>.</p></section>\n<section class="kart-info-grid">
+<article><span class="kart-icon">🏁</span><h2>RACE NOW</h2><p>The embedded player runs an experimental WebAssembly browser build of SuperTuxKart. It uses the original 3D engine, physics, tracks and AI.</p></article>
 <article><span class="kart-icon">📱</span><h2>PHONE READY</h2><p>Compatible Android browsers can use touch controls. Enable hardware acceleration and use a stable Wi-Fi connection for the first load.</p></article>
 <article><span class="kart-icon">⬇</span><h2>FIRST LOAD</h2><p>The browser version downloads about 350 MB of game data the first time. Later visits may reuse its browser cache.</p></article>
 </section>
 <section class="kart-notice"><strong>EXPERIMENTAL BUILD & ATTRIBUTION</strong>
-<p>This is an early REBEL ARCADE integration, not a separately developed REBEL game engine yet. The browser game is hosted by Source Quest and is based on SuperTuxKart 1.5, licensed GPL-3.0-or-later. Game data has separate licenses and attribution. The external host, its availability, performance and network rooms are not operated by The Rebel Official.</p>
+<p>This is an early REBEL ARCADE integration, not a separately developed REBEL game engine yet. The embedded browser game is hosted by Source Quest and is based on SuperTuxKart 1.5, licensed GPL-3.0-or-later. Game data has separate licenses and attribution. The external host, its availability, performance and network rooms are not operated by The Rebel Official.</p>
 <p>If the browser build does not run on your device, use the official SuperTuxKart download link above. No progress or multiplayer account is shared with REBEL at this stage.</p></section></main>
 <footer class="kart-footer">© <span id="kart-year"></span> THE REBEL OFFICIAL · <a href="gaming.html">GAMING ZONE</a></footer>
 <script>document.getElementById('kart-year').textContent=new Date().getFullYear();</script><script src="theme-studio.js?v=10" defer></script><script src="pwa.js" defer></script>
