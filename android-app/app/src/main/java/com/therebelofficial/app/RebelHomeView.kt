@@ -31,7 +31,7 @@ class RebelHomeView(
 ) : FrameLayout(context) {
     private val palette = RebelThemePalette.from(theme)
     private val bg = palette.background
-    private val fg = palette.fg
+    private val fg = palette.foreground
     private val muted = palette.muted
     private val accent = palette.accent
     private val horizontal = dp(20)
@@ -55,7 +55,7 @@ class RebelHomeView(
             setBackgroundColor(Color.TRANSPARENT)
             setPadding(0, 0, 0, dp(24))
         }
-        scroll.addView(page, ScrollView.LayoutParams(-1, -2))
+        scroll.addView(page, FrameLayout.LayoutParams(-1, -2))
         addView(scroll, FrameLayout.LayoutParams(-1, -1))
 
         page.addView(buildHeader { scroll.smoothScrollTo(0, 0) })
