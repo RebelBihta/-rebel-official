@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="luxury.css?v=1">
   <link rel="stylesheet" href="rebel-v11.css?v=11">
 <link rel="stylesheet" href="rebel-v17.css?v=17">
-<link rel="stylesheet" href="theme-studio.css?v=9">
+<link rel="stylesheet" href="theme-studio.css?v=9">\n<link rel="stylesheet" href="rebel-browser-youtube.css?v=1">
 </head>
 <body>
 <header class="top"><a class="brand" href="./index.html">THE <b>REBEL</b> OFFICIAL</a><a href="./rebel-stream.html">← BACK TO REBEL STREAM</a></header>
@@ -23,6 +23,13 @@
 <button id="open-tab" title="Open current page in new tab">↗ OPEN</button><button id="fullscreen" title="Fullscreen">⛶ FULLSCREEN</button>
 </section>
 <div class="shortcuts"><button class="active" data-url="https://bingr.st/home">BINGR</button><button data-url="https://www.youtube.com/">YOUTUBE</button><button data-url="https://www.google.com/">GOOGLE</button></div>
+<section class="yt-search-panel" id="yt-search-panel" hidden aria-label="YouTube search">
+  <div class="yt-search-head"><div><span>REBEL DISCOVERY</span><h2>YOUTUBE <b>SEARCH</b></h2><p>Search official YouTube videos without loading the blocked YouTube search page.</p></div><button type="button" id="yt-back-browser">BACK TO BROWSER</button></div>
+  <form id="yt-search-form" class="yt-search-form"><input id="yt-search-query" type="search" minlength="2" maxlength="100" placeholder="Search songs, gaming, trailers…" autocomplete="off" required><button type="submit">SEARCH</button></form>
+  <p class="yt-search-status" id="yt-search-status" role="status" aria-live="polite">READY · Search YouTube videos</p>
+  <div class="yt-search-layout"><div id="yt-search-results" class="yt-search-results"></div><section class="yt-search-player" id="yt-search-player"><div class="yt-player-placeholder">▶<small>SELECT A VIDEO TO PLAY</small></div></section></div>
+  <p class="yt-search-note">Search metadata comes from YouTube Data API. Playback uses the official YouTube embed and remains subject to video owner, region and embedding restrictions.</p>
+</section>
 <section class="viewport" id="viewport"><iframe id="webview" title="REBEL Browser website view" src="https://bingr.st/home" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="loadcover" id="hint">Loading page… If the site refuses embedding, use ↗ OPEN to continue in a normal browser tab.</div></section>
 <div class="status"><span id="state">READY · HTTPS WEB VIEW</span><span>REBEL BROWSER · BETA</span></div>
 <div class="warning"><b>Embedding &amp; advertising notice:</b> This is an in-site browser view, not a separate browser engine. A website can refuse to load inside it using its own security policy. Its own ads may still appear; this page cannot safely remove ads or bypass site restrictions. Use OPEN if the website blocks embedded viewing. Video fullscreen rotation depends on browser/device orientation-lock support.</div>
@@ -54,5 +61,5 @@ document.getElementById('year').textContent=new Date().getFullYear();
   <script src="rebel-v11.js?v=11" defer></script>
 <script src="rebel-v17.js?v=17" defer></script>
 <script src="theme-studio.js?v=10" defer></script>
-</body>
+<script src="rebel-browser-youtube.js?v=1" defer></script>\n</body>
 </html>

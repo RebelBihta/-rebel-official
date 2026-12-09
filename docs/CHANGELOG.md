@@ -892,3 +892,8 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Improves Movie Hub action wrapping and Series filter sizing on narrow screens.
 - Updates the shared device CSS version and PWA shell cache to `rebel-official-v79-mobile-premium`.
 - Preserves page-specific design, content, navigation destinations, Android TV behavior and reduced-motion support. Physical device/browser visual QA remains outstanding.
+
+## 2026-12-09 — REBEL Browser YouTube Search
+- Added a dedicated in-app YouTube search panel powered by the existing Cloudflare Worker YouTube Data API route; avoids loading YouTube search HTML inside a blocked iframe.
+- Added result thumbnails, video titles/channels and official embedded playback; provider embedding restrictions remain respected.
+- Website-only update; Android APK/version/signing identity unchanged.
