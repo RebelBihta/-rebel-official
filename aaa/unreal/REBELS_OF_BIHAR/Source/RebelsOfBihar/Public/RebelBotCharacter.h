@@ -12,6 +12,8 @@ public:
     ARebelBotCharacter();
     void SetTeamId(int32 NewTeamId) { TeamId = NewTeamId; }
     int32 GetTeamId() const { return TeamId; }
+    float GetHealth() const { return Health; }
+    bool IsEliminated() const { return bEliminated; }
     virtual void Tick(float DeltaSeconds) override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 protected:
