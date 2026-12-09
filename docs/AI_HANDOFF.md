@@ -1,5 +1,7 @@
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
+- Zedge category links navigate in the current page rather than opening a new tab, so the Android app's existing WebView keeps the destination inside REBEL where Zedge permits WebView access; ordinary browsers stay on the Zedge site. Zedge thumbnails/content are not embedded or mirrored without an authorized feed/license.
+
 - Adds a responsive REBEL WALLPAPERS gallery for the website and Android app WebView route, with search, category filters, preview overlay and high-resolution download links.
 - Adds a shared `content/wallpapers.json` catalogue, initially seeded with eight Unsplash-hosted sample entries. Resolution is source-dependent; do not claim every image is native 4K without checking its original dimensions.
 - Adds direct external Zedge discovery links for all wallpapers, Anime, Cars, Gaming and Nature. Zedge content is not copied, hotlinked or redistributed; users open Zedge to preview/download under its own terms because Zedge states its content is owned by Zedge or its licensors and does not grant reuse rights by default.
