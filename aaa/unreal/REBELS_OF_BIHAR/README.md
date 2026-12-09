@@ -165,3 +165,11 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Added rifle and sidearm weapon pickup types. Interacting equips that weapon slot and replenishes its basic magazine/reserve ammo. The two-slot limit remains.
 - Expanded the world loot set with weapon pickups. Visuals remain placeholders; no cloth/cord animation, loot prompt, rarity, crate inventory or polished landing camera sequence exists.
 - Not compiled or runtime-tested in Unreal Editor. Verify spawn height, parachute deployment, countdown lock, E interaction priority, weapon slot state and pickup range.
+
+
+## Android touch controls — 2026-12-09
+- Added a responsive Android HUD control cluster: left virtual movement stick; right-side camera drag; hold Fire; hold ADS; Jump, Crouch, Reload, Weapon Switch, Interact/Revive and Parachute touch zones.
+- Touch is polled for up to five simultaneous fingers so movement, camera look and a combat button can be used together. Mouse/keyboard bindings remain for PC.
+- Mobile HUD is drawn only on Android builds; existing PC HUD remains unchanged. Touch input is enabled in DefaultInput.ini.
+- Control positions are normalized to viewport dimensions and scale with the smaller screen dimension. This is an original layout inspired by common mobile battle-royale conventions, not a copied BGMI UI asset.
+- **Not compiled or device-tested.** Validate Android multi-touch support, safe-area/insets, tablet and phone aspect ratios, thumb ergonomics, camera sensitivity, joystick dead-zone, touch button overlap, and performance on the target device. Android packaging still requires the UE Android toolchain/SDK/NDK and project platform setup.
