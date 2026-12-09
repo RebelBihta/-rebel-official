@@ -70,3 +70,19 @@ Use **Creator Studio** for creating and editing quote, Shayari and music entries
 - Updated `admin.html` in commit `f3716f745cd4e59ab268dd9e1d4eed54c9d8829c`.
 - Existing Worker endpoints and OAuth/session design were not changed by this dashboard update.
 - GitHub Pages deployment is automatic after the commit, but Cloudflare Worker deployment/configuration remains a separate step.
+
+
+## 6. Automated Cloudflare Worker deployment — 2026-12-09
+
+A separate GitHub Actions workflow now deploys only the JavaScript Worker in `cloudflare-worker/`:
+
+- Worker config: `cloudflare-worker/wrangler.toml`.
+- Entry point: `cloudflare-worker/rebel-admin.js`.
+- KV binding: `SESSION_KV` → `REBEL_SESSIONS`.
+- Workflow: `.github/workflows/deploy-rebel-admin.yml`.
+- GitHub Actions repository secrets required: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+- The workflow runs on changes under `cloudflare-worker/**` and can also be started manually with **Actions → Deploy REBEL Admin Worker → Run workflow**.
+- Deployment uses Wrangler's `--keep-vars` option so dashboard-managed variables and secrets are retained. The KV binding is declared in the dedicated Worker config.
+- This workflow does not deploy GitHub Pages assets and does not modify the existing Android or site-quality workflows.
+
+After the first successful deployment, verify `https://rebel-admin.shekharsumanbihta.workers.dev/api/health`, then test Music Search from the live website. Do not test the music endpoint by opening its URL directly because it requires the website Origin and `x-rebel-request: 1` header.
