@@ -1,3 +1,10 @@
+## 2026-12-09 — Integrated ecosystem audit
+
+- See `docs/ULTIMATE_ECOSYSTEM_AUDIT_2026-12-09.md` for the verified module inventory and upgrade gates.
+- Main has REALMS V20, existing Arcade, Music/Quotes + Creator Studio, Admin/Cloudflare Worker source, Android 3.7.1/code 22, PWA assets and Supabase starter files.
+- Confirmed operational gaps: creator feed currently empty; Worker/Supabase deployment is unverified; admin source uses GitHub OAuth; Android docs lag the current release manifest; forced update is enabled; physical device QA is pending.
+- Isolated follow-up branch: `feature/rebel-ultimate-ecosystem-2026-12-09`. Main remains unchanged by this audit.
+
 ## REALMS live-source audit and first fix (2026-12-08)
 
 - Working branch: `feature/realms-live-v1` (based on current `main`; production branch not changed).
