@@ -2,5 +2,8 @@
   "FileVersion": 3,
   "Category": "Games",
   "Description": "REBELS OF BIHAR - original third-person battle royale",
+  "Plugins": [
+    { "Name": "ProceduralMeshComponent", "Enabled": true }
+  ],
   "Modules": [{ "Name": "RebelsOfBihar", "Type": "Runtime", "LoadingPhase": "Default" }]
 }
