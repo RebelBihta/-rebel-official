@@ -1,0 +1,40 @@
+#include "RebelPickup.h"
+#include "RebelCharacter.h"
+#include "Components/SphereComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+
+ARebelPickup::ARebelPickup()
+{
+    PrimaryActorTick.bCanEverTick = false;
+    Trigger = CreateDefaultSubobject<USphereComponent>(TEXT("PickupTrigger"));
+    SetRootComponent(Trigger);
+    Trigger->SetSphereRadius(115.0f);
+    Trigger->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    Trigger->SetCollisionObjectType(ECC_WorldDynamic);
+    Trigger->SetCollisionResponseToAllChannels(ECR_Ignore);
+    Trigger->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+    Trigger->OnComponentBeginOverlap.AddDynamic(this, &ARebelPickup::HandleOverlap);
+
+    Visual = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("PickupVisual"));
+    Visual->SetupAttachment(Trigger);
+    Visual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+    Visual->SetStaticMesh(Mesh);
+    Visual->SetRelativeScale3D(FVector(0.45f));
+}
+void ARebelPickup::HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+    UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
+{
+    ARebelCharacter* Player = Cast<ARebelCharacter>(OtherActor);
+    if (!Player || Player->GetHealth() <= 0.0f) return;
+    switch (PickupType)
+    {
+        case ERebelPickupType::Health: Player->AddHealth(PickupAmount); break;
+        case ERebelPickupType::Armor: Player->AddArmor(PickupAmount); break;
+        case ERebelPickupType::RifleAmmo: Player->AddAmmo(FMath::RoundToInt(PickupAmount), true); break;
+        case ERebelPickupType::SidearmAmmo: Player->AddAmmo(FMath::RoundToInt(PickupAmount), false); break;
+        default: return;
+    }
+    Destroy();
+}
