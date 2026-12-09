@@ -23,7 +23,7 @@ class TvMainActivity : Activity() {
     private val dark get() = palette.background
     private val red get() = palette.accent
     private lateinit var root: FrameLayout
-    private lateinit var home: ScrollView
+    private lateinit var home: FrameLayout
     private lateinit var web: WebView
     private var inWeb = false
     private var fullView: View? = null
@@ -50,10 +50,13 @@ class TvMainActivity : Activity() {
         else home.post { firstFocusable(home)?.requestFocus() }
     }
 
-    private fun dashboard(): ScrollView {
-        val scroll = ScrollView(this).apply { isFillViewport=true; setBackgroundColor(dark); overScrollMode=View.OVER_SCROLL_NEVER }
-        val page = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setPadding(dp(34),dp(20),dp(34),dp(34)) }
+    private fun dashboard(): FrameLayout {
+        val container = FrameLayout(this)
+        container.addView(RebelAmbientView(this, palette), FrameLayout.LayoutParams(-1, -1))
+        val scroll = ScrollView(this).apply { isFillViewport=true; setBackgroundColor(Color.TRANSPARENT); overScrollMode=View.OVER_SCROLL_NEVER; clipToPadding=false }
+        val page = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setBackgroundColor(Color.TRANSPARENT); setPadding(dp(34),dp(24),dp(34),dp(42)) }
         scroll.addView(page)
+        container.addView(scroll, FrameLayout.LayoutParams(-1, -1))
         val header = LinearLayout(this).apply { gravity=Gravity.CENTER_VERTICAL; orientation=LinearLayout.HORIZONTAL }
         header.addView(TextView(this).apply {
             text="R"; textSize=30f; gravity=Gravity.CENTER; setTextColor(Color.WHITE)
@@ -61,8 +64,8 @@ class TvMainActivity : Activity() {
         }, LinearLayout.LayoutParams(dp(58),dp(58)))
         val title = LinearLayout(this).apply {
             orientation=LinearLayout.VERTICAL; setPadding(dp(18),0,0,0)
-            addView(label("THE REBEL OFFICIAL",22,Color.WHITE,true))
-            addView(label("YOUR WORLD. YOUR RULES.   •   ANDROID TV",11,0xffa6a9b3.toInt(),true))
+            addView(label("THE REBEL OFFICIAL",23,Color.WHITE,true))
+            addView(label("N E X U S   /   YOUR WORLD. YOUR RULES.",10,0xffa6a9b3.toInt(),true))
         }
         header.addView(title,LinearLayout.LayoutParams(0,-2,1f))
         header.addView(tvButton("⌕  SEARCH", { search() }),LinearLayout.LayoutParams(dp(150),dp(58)))
@@ -71,16 +74,16 @@ class TvMainActivity : Activity() {
         page.addView(header); page.addView(gap(26))
         val hero = LinearLayout(this).apply {
             orientation=LinearLayout.HORIZONTAL; gravity=Gravity.CENTER_VERTICAL; setPadding(dp(28),dp(24),dp(28),dp(24))
-            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(palette.heroStart,palette.heroMiddle,palette.surface))
+            background=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,intArrayOf(palette.heroStart,palette.heroMiddle,palette.surface)).apply { cornerRadius=dp(22).toFloat(); setStroke(dp(1),Color.argb(130,Color.red(palette.accent),Color.green(palette.accent),Color.blue(palette.accent))) }
         }
         val copy=LinearLayout(this).apply { orientation=LinearLayout.VERTICAL
-            addView(label("THE ENTERTAINMENT UNIVERSE",12,palette.accent,true))
-            addView(gap(9)); addView(label("ONE APP. ENDLESS WORLDS.",30,Color.WHITE,true))
-            addView(gap(7)); addView(label("Movies  •  Music  •  Gaming  •  Anime  •  Creator experiences",15,palette.muted,false))
+            addView(label("NEXUS ONLINE   •   ENTERTAINMENT MULTIVERSE",11,palette.accent,true))
+            addView(gap(9)); addView(label("ENTER THE REBEL UNIVERSE.",30,Color.WHITE,true))
+            addView(gap(7)); addView(label("Cinema  •  Music  •  Gaming  •  Anime  •  Creator experiences",14,palette.muted,false))
         }
         hero.addView(copy,LinearLayout.LayoutParams(0,-2,1f))
         hero.addView(tvButton("EXPLORE NOW   ›") { open("explore.html") },LinearLayout.LayoutParams(dp(210),dp(62)))
-        page.addView(hero,LinearLayout.LayoutParams(-1,dp(145))); page.addView(gap(24))
+        page.addView(hero,LinearLayout.LayoutParams(-1,dp(170))); page.addView(gap(26))
         posterRail(page)
         liveTileRail(page)
         rail(page,"WATCH & EXPLORE","Entertainment on the big screen",listOf(
@@ -91,14 +94,14 @@ class TvMainActivity : Activity() {
             Card("⌘","REALMS","Gaming worlds","realms.html"),Card("▣","COMMUNITY","Connect with REBEL","community.html"),
             Card("❝","QUOTES","Words & attitude","quotes.html"),Card("▦","PHOTOGRAPHY","Visual stories","photography.html"),
             Card("⚙","ABOUT","Project details","about.html")))
-        page.addView(label("REMOTE:  ▲ ▼ ◀ ▶ Navigate    •    OK Select    •    BACK Return    •    MENU Shortcuts",12,0xff888d98.toInt(),false))
-        return scroll
+        page.addView(label("REMOTE:  ▲ ▼ ◀ ▶ NAVIGATE    •    OK SELECT    •    BACK RETURN    •    MENU SHORTCUTS",11,0xff888d98.toInt(),true))
+        return container
     }
 
     private data class TvPoster(val title:String,val image:String,val url:String,val trailerQuery:String="",val category:String="FEATURED")
 
     private fun posterRail(page:LinearLayout) {
-        page.addView(label("LIVE POSTERS  •  REMOTE CURATED PICKS",19,Color.WHITE,true))
+        page.addView(label("NEXUS PICKS  •  LIVE POSTERS",20,Color.WHITE,true))
         page.addView(gap(5))
         page.addView(label("Catalogue updates arrive from REBEL without an app update",11,palette.muted,false))
         page.addView(gap(12))
@@ -170,7 +173,7 @@ class TvMainActivity : Activity() {
     }
 
     private fun liveTileRail(page: LinearLayout) {
-        page.addView(label("LIVE DESTINATIONS",18,Color.WHITE,true))
+        page.addView(label("EXPLORE THE NEXUS",19,Color.WHITE,true))
         page.addView(gap(4))
         page.addView(label("Categories can be refreshed remotely without an APK update",12,palette.muted,false))
         page.addView(gap(12))
@@ -370,7 +373,7 @@ class TvMainActivity : Activity() {
         setOnFocusChangeListener{v,f->v.background=focusBg(f);v.scaleX=if(f)1.04f else 1f;v.scaleY=if(f)1.04f else 1f}
         setOnClickListener{action()}
     }
-    private fun focusBg(f:Boolean)=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, if(f) intArrayOf(palette.accentDeep,palette.accent) else intArrayOf(palette.surface,dark)).apply { cornerRadius=dp(9).toFloat() }
+    private fun focusBg(f:Boolean)=GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, if(f) intArrayOf(palette.accentDeep,palette.accent) else intArrayOf(palette.surface,dark)).apply { cornerRadius=dp(15).toFloat(); setStroke(if(f) dp(2) else dp(1), if(f) Color.argb(235,255,255,255) else Color.argb(95,Color.red(palette.accent),Color.green(palette.accent),Color.blue(palette.accent))) }
     private fun shape(c:Int)=GradientDrawable().apply{setColor(c);cornerRadius=dp(18).toFloat()}
     private fun label(s:String,size:Int,color:Int,bold:Boolean)=TextView(this).apply{text=s;textSize=size.toFloat();setTextColor(color);typeface=if(bold)Typeface.DEFAULT_BOLD else Typeface.DEFAULT}
     private fun gap(h:Int)=View(this).apply{layoutParams=LinearLayout.LayoutParams(1,dp(h))}
