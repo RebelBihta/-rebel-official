@@ -22,6 +22,7 @@
 - Added a centered aiming reticle, hit confirmation flash, held-fire for touch and keyboard, and a short weapon recoil/recovery response.
 - Added a tactical minimap showing the player, nearby AI opponents, map grid/roads, named point-of-interest markers and the current safe-zone boundary.
 - Added world-space landmark nameplates and a nearest-POI distance indicator for Bihta Town, Bihta Station, Education & Tech Corridor, Industrial Yard and Heritage Gate.
+- Added a basic enterable off-road vehicle prototype with a procedural body, cabin, wheels, headlights, faster driving movement, follow camera and enter/exit control. This is an early arcade vehicle placeholder, not final vehicle physics.
 - Fixed the initial HUD count so the pre-deploy display correctly shows 40 rather than 15.
 - Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local test score.
 - Bihta-inspired visual landmarks added: railway corridor/platform, town road cross, Education & Tech campus blocks, industrial sheds/chimneys, heritage gateway, village compounds and tree belts.
@@ -37,7 +38,7 @@
 - Real device QA and gameplay validation remain pending; do not claim tested until verified on physical Android and desktop browsers.
 
 ## Next development sequence
-1. Validate startup, Reload, weapon switching, movement, firing, loot, zone damage, pause/resume and match-end behavior on Android Chrome and the Android app WebView.
+1. Validate startup, Reload, weapon switching, movement, firing, loot, zone damage, vehicle enter/exit, pause/resume and match-end behavior on Android Chrome and the Android app WebView.
 2. Profile the 40-combatant simulation on low/mid-range Android devices; tune draw calls, geometry reuse, resolution and AI update cadence.
 3. Replace generic placeholder meshes with original low-poly-to-high-detail modular assets, materials, character rig/animations, weapon models and sound; add LODs and texture budgets.
 4. Build a real minimap, named POIs, drop/spawn flow, loot tables, inventory and spectator/end-match flow.
