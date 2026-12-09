@@ -1,6 +1,7 @@
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
 - Adds responsive wallpaper gallery with category filters, search, preview and high-resolution download links.
+- Adds licensing-safe outbound Zedge discovery links for All, Anime, Cars, Gaming and Nature; Zedge assets remain hosted and downloadable on Zedge itself, not copied into REBEL.
 - Shares a JSON wallpaper catalogue between the website and native Android dashboard WebView route.
 - Adds homepage and Android dashboard shortcuts; refreshes PWA shell cache and sitemap; extends site validation.
 - Initial sample image resolution depends on source availability; direct Android system wallpaper application is not yet included. PR validation and deployment pending.
