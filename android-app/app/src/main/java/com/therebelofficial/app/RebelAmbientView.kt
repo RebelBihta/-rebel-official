@@ -34,7 +34,6 @@ class RebelAmbientView(context: Context, private val palette: RebelThemePalette)
     init {
         isClickable = false
         isFocusable = false
-        setLayerType(View.LAYER_TYPE_SOFTWARE, null)
     }
 
     override fun onDraw(canvas: Canvas) {
