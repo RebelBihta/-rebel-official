@@ -53,6 +53,8 @@ void ARebelHUD::DrawHUD()
     TouchButton(B6.X,B6.Y,TEXT("USE"),false,6);
     TouchButton(B7.X,B7.Y,TEXT("CHUTE"),false,7);
     TouchButton(B8.X,B8.Y,TEXT("SPRINT"),false,8);
+    const FString HudScaleLabel = FString::Printf(TEXT("HUD %.0f%%"),Player->GetMobileHudScale()*100.0f);
+    TouchButton(0.48f,0.65f,*HudScaleLabel,false,-1);
     TouchButton(0.48f,0.83f,TEXT("SENS"),false,-1);
     const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
     TouchButton(0.48f,0.72f,GraphicsLabel,false,-1);
@@ -84,7 +86,8 @@ void ARebelHUD::DrawHUD()
         Canvas->SetDrawColor(FColor(40,48,62,245));
         Canvas->DrawRect(SW*0.34f,SH*0.90f,SW*0.32f,SH*0.06f);
         Canvas->SetDrawColor(FColor::White);
-        Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("HUD %.0f%%"),Player->GetMobileHudScale()*100.0f),SW*0.37f,SH*0.915f);
+        const TCHAR* LayoutName = Player->GetMobileHudLayoutProfile()==0?TEXT("DEFAULT"):Player->GetMobileHudLayoutProfile()==1?TEXT("LEFT"):TEXT("COMPACT");
+        Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("LAYOUT: %s"),LayoutName),SW*0.37f,SH*0.915f);
         Canvas->DrawText(GEngine->GetSmallFont(),TEXT("EDIT HUD"),SW*0.56f,SH*0.915f);
     }
     if (Player->IsMobileHudEditMode())
