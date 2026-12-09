@@ -1,9 +1,9 @@
 {
-  "versionCode": 30,
-  "versionName": "3.8.7",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.7/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL AI wake-word recognition improvements: clearer listening and processing status, improved Hey REBEL phrase matching, Hindi voice response, recognition error handling and Always Listen stability.",
+  "versionCode": 32,
+  "versionName": "3.8.9",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.9/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL Universe home refresh: native quick-launch tiles for Movies, Songs, Cinema, Live TV, Gaming, Arcade, Realms and More, plus header search and Live shortcut. Existing app features retained.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.7",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.9",
   "forceUpdate": false
 }
