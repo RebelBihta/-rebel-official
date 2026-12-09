@@ -2,6 +2,7 @@
 #include "RebelCharacter.h"
 #include "RebelBotCharacter.h"
 #include "RebelPickup.h"
+#include "RebelSafeZone.h"
 #include "RebelIsland.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
@@ -17,6 +18,7 @@ void ARebelGameMode::BeginPlay()
     Super::BeginPlay();
     if (!GetWorld()) return;
     GetWorld()->SpawnActor<ARebelIsland>(ARebelIsland::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator);
+    GetWorld()->SpawnActor<ARebelSafeZone>(ARebelSafeZone::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator);
 
     APawn* PlayerPawn = GetWorld()->GetFirstPlayerController()
         ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr;
