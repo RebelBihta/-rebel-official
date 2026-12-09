@@ -91,9 +91,9 @@ class MainActivity : Activity() {
         val toolbar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(12), dp(3), dp(10), dp(3))
-            setBackgroundColor(Color.argb(174, 9, 9, 11))
-            elevation = dp(4).toFloat()
+            setPadding(dp(14), dp(7), dp(12), dp(7))
+            background = chromePanel(activePalette)
+            elevation = dp(10).toFloat()
         }
         val brandMark = TextView(this).apply {
             text = "R"
@@ -107,20 +107,20 @@ class MainActivity : Activity() {
             }
         }
         brandMarkView = brandMark
-        toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(30), dp(30)))
+        toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(36), dp(36)))
         val brandStack = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(8), 0, 0, 0)
             val brandTitle = TextView(this@MainActivity).apply {
                 text = "THE REBEL OFFICIAL"
-                textSize = 10f
+                textSize = 11f
                 setTextColor(Color.WHITE)
                 typeface = Typeface.create("sans-serif", Typeface.BOLD)
                 letterSpacing = .045f
             }
             val brandSubtitle = TextView(this@MainActivity).apply {
                 text = "ENTERTAINMENT  •  GAMING  •  MUSIC"
-                textSize = 6f
+                textSize = 7f
                 setTextColor(Color.rgb(158, 160, 170))
                 letterSpacing = .08f
             }
@@ -140,7 +140,7 @@ class MainActivity : Activity() {
         favoriteButton = smallButton("☆")
         favoriteButton.setOnClickListener { toggleFavorite() }
         toolbar.addView(favoriteButton)
-        root.addView(toolbar)
+        root.addView(toolbar, LinearLayout.LayoutParams(-1, dp(58)).apply { setMargins(dp(10), dp(8), dp(10), dp(4)) })
 
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = 100
@@ -160,9 +160,9 @@ class MainActivity : Activity() {
         val bottom = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            setPadding(dp(6), dp(2), dp(6), dp(2))
-            setBackgroundColor(Color.argb(184, 9, 9, 11))
-            elevation = dp(12).toFloat()
+            setPadding(dp(7), dp(7), dp(7), dp(7))
+            background = chromePanel(activePalette)
+            elevation = dp(16).toFloat()
         }
         val navItems = listOf(
             Triple("⌂", "HOME", { showHome() }),
@@ -176,10 +176,12 @@ class MainActivity : Activity() {
             val nav = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER
-                setPadding(dp(2), dp(2), dp(2), dp(2))
-                background = GradientDrawable().apply {
-                    setColor(if (selected) Color.rgb(47, 18, 25) else Color.TRANSPARENT)
-                    cornerRadius = dp(12).toFloat()
+                setPadding(dp(2), dp(4), dp(2), dp(4))
+                background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                    if (selected) intArrayOf(activePalette.accentDeep, activePalette.accent) else intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT)
+                ).apply {
+                    cornerRadius = dp(14).toFloat()
+                    if (selected) setStroke(dp(1), Color.argb(145, 255, 255, 255))
                 }
                 addView(TextView(this@MainActivity).apply {
                     text = item.first
@@ -202,11 +204,11 @@ class MainActivity : Activity() {
                     item.third.invoke()
                 }
             }
-            bottom.addView(nav, LinearLayout.LayoutParams(0, dp(54), 1f).apply {
+            bottom.addView(nav, LinearLayout.LayoutParams(0, dp(52), 1f).apply { leftMargin = dp(2); rightMargin = dp(2);
                 if (index > 0) leftMargin = dp(4)
             })
         }
-        root.addView(bottom)
+        root.addView(bottom, LinearLayout.LayoutParams(-1, dp(66)).apply { setMargins(dp(12), dp(3), dp(12), dp(8)) })
         bottomBarView = bottom
         setContentView(root)
         registerUpdateDownloadReceiver()
@@ -565,6 +567,7 @@ class MainActivity : Activity() {
         },
         onFavorites = { showFavorites() },
         onSettings = { showSettings() },
+        onMore = { showMore() },
         lastTitle = prefs.getString("last_title", null),
         theme = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
     )
@@ -786,8 +789,8 @@ class MainActivity : Activity() {
         window.navigationBarColor = palette.background
         window.decorView.systemUiVisibility = if (theme == "pure-light") View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else immersiveFlags()
         root.setBackgroundColor(palette.background)
-        toolbarView?.setBackgroundColor(Color.argb(218, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
-        bottomBarView?.setBackgroundColor(Color.argb(226, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
+        toolbarView?.background = chromePanel(palette)
+        bottomBarView?.background = chromePanel(palette)
         brandMarkView?.background = GradientDrawable().apply {
             setColor(palette.accent)
             cornerRadius = dp(13).toFloat()
@@ -821,9 +824,11 @@ class MainActivity : Activity() {
         for (index in 0 until bar.childCount) {
             val child = bar.getChildAt(index) as? LinearLayout ?: continue
             val selected = index == selectedNavIndex
-            child.background = GradientDrawable().apply {
-                setColor(if (selected) activePalette.accentDeep else Color.TRANSPARENT)
-                cornerRadius = dp(12).toFloat()
+            child.background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                if (selected) intArrayOf(activePalette.accentDeep, activePalette.accent) else intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT)
+            ).apply {
+                cornerRadius = dp(14).toFloat()
+                if (selected) setStroke(dp(1), Color.argb(145, 255, 255, 255))
             }
             val textColor = if (selected) Color.WHITE else activePalette.muted
             (child.getChildAt(0) as? TextView)?.setTextColor(textColor)
@@ -946,15 +951,27 @@ class MainActivity : Activity() {
         return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
+    private fun chromePanel(palette: RebelThemePalette) = GradientDrawable(
+        GradientDrawable.Orientation.TL_BR,
+        intArrayOf(
+            Color.argb(242, Color.red(palette.surface), Color.green(palette.surface), Color.blue(palette.surface)),
+            Color.argb(235, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background))
+        )
+    ).apply {
+        cornerRadius = dp(18).toFloat()
+        setStroke(dp(1), Color.argb(135, Color.red(palette.accent), Color.green(palette.accent), Color.blue(palette.accent)))
+    }
+
     private fun smallButton(label: String): Button = Button(this).apply {
         text = label
         textSize = 19f
         isAllCaps = false
         setTextColor(Color.WHITE)
-        background = GradientDrawable().apply {
-            setColor(Color.argb(190, 24, 25, 30))
-            cornerRadius = dp(12).toFloat()
-            setStroke(dp(1), Color.argb(115, 100, 103, 115))
+        background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            intArrayOf(activePalette.surface, activePalette.background)
+        ).apply {
+            cornerRadius = dp(13).toFloat()
+            setStroke(dp(1), Color.argb(150, Color.red(activePalette.accent), Color.green(activePalette.accent), Color.blue(activePalette.accent)))
         }
         minWidth = dp(34)
         minHeight = dp(34)
