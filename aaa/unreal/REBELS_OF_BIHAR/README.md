@@ -168,7 +168,7 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 
 
 ## Android touch controls — 2026-12-09
-- Added a responsive Android HUD control cluster: left virtual movement stick; right-side camera drag; hold Fire; hold ADS; Jump, Crouch, Reload, Weapon Switch, Interact/Revive and Parachute touch zones.
+- Added a responsive Android HUD control cluster: left virtual movement stick; right-side camera drag; hold Fire, ADS and Sprint; Jump, Crouch, Reload, Weapon Switch, Interact/Revive and Parachute touch zones.
 - Touch is polled for up to five simultaneous fingers so movement, camera look and a combat button can be used together. Mouse/keyboard bindings remain for PC.
 - Mobile HUD is drawn only on Android builds; existing PC HUD remains unchanged. Touch input is enabled in DefaultInput.ini.
 - Control positions are normalized to viewport dimensions and scale with the smaller screen dimension. This is an original layout inspired by common mobile battle-royale conventions, not a copied BGMI UI asset.
