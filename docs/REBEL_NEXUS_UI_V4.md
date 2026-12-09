@@ -3,7 +3,8 @@
 ## Release target
 - App: THE REBEL OFFICIAL (com.therebelofficial.app)
 - Source target: 3.8.0 / versionCode 23
-- Last published baseline: 3.7.1 / versionCode 22
+- Previous published baseline: 3.7.1 / versionCode 22
+- Published release: 3.8.0 / versionCode 23; tag app-v3.8.0; signed APK CI verified against the permanent production key.
 - Target form factors: Android phone, Android TV and Google TV.
 - Visual direction: Hybrid cinematic + futuristic, branded as REBEL NEXUS.
 
@@ -32,14 +33,14 @@
 
 ## Release safety
 - Incremented target to 3.8.0 / versionCode 23.
-- Existing public v3.7.1 remains the update manifest baseline until the v3.8.0 APK is built, signer-verified and published.
+- v3.8.0 was built, signer-verified and published as app-v3.8.0; root app-update.json now points to this release.
 - The release workflow must use the exact existing permanent keystore and verify its SHA-256 signer fingerprint.
 - v3.8.0 is intended for in-place upgrades from v3.6.2+ only if certificate verification succeeds. v3.6.1 users must follow the documented one-time fresh-install transition.
 - Never generate/replace a production keystore or overwrite an existing release tag or APK.
 
 ## Validation checklist
-- [ ] Android CI compile and APK build pass.
-- [ ] CI confirms production APK certificate matches the configured permanent key.
+- [x] Android CI compile and APK build pass.
+- [x] CI confirms production APK certificate matches the configured permanent key.
 - [ ] Install and smoke-test on physical Android phone at compact and large display sizes.
 - [ ] Test all seven themes and launcher icon switching.
 - [ ] Test search, favourites, recent pages, downloads, upload/file chooser, HTML5 audio/video and fullscreen.
