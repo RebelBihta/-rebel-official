@@ -44,6 +44,8 @@ ARebelCharacter::ARebelCharacter()
     MobileHudButtonPositions[3]=FVector2D(0.77f,0.88f); MobileHudButtonPositions[4]=FVector2D(0.91f,0.93f); MobileHudButtonPositions[5]=FVector2D(0.61f,0.88f);
     MobileHudButtonPositions[6]=FVector2D(0.61f,0.73f); MobileHudButtonPositions[7]=FVector2D(0.90f,0.45f); MobileHudButtonPositions[8]=FVector2D(0.40f,0.68f);
     MobileHudButtonPositions[9]=FVector2D(0.18f,0.79f);
+    MobileHudButtonScales.Init(1.0f,10);
+    MobileHudButtonOpacities.Init(0.70f,10);
 }
 void ARebelCharacter::BeginPlay()
 {
@@ -101,7 +103,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     };
     if (bMobileHudEditMode) {
         if (Near(0.95f,0.08f,0.045f)) return 15;
-        for (int32 I=0; I<MobileHudButtonPositions.Num(); ++I) if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,I==9?0.12f:0.065f)) return 30+I;
+        for (int32 I=0; I<MobileHudButtonPositions.Num(); ++I) if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,(I==9?0.12f:0.065f)*GetMobileHudButtonScale(I))) return 30+I;
         return 0;
     }
     if (bSettingsMenuOpen) {
@@ -117,11 +119,11 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     }
     if (Near(0.95f,0.08f,0.045f)) return 15;
     for (int32 I=0; I<9; ++I)
-        if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,I==0?0.060f:0.045f)) return 3+I;
+        if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,(I==0?0.060f:0.045f)*GetMobileHudButtonScale(I))) return 3+I;
     if (Near(0.48f,0.94f,0.045f)) return 12; // Gyro toggle
     if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
     if (Near(0.48f,0.72f,0.045f)) return 14; // Graphics preset
-    if (Near(MobileHudButtonPositions[9].X,MobileHudButtonPositions[9].Y,0.15f)) return 1; // Left movement stick
+    if (Near(MobileHudButtonPositions[9].X,MobileHudButtonPositions[9].Y,0.15f*GetMobileHudButtonScale(9))) return 1; // Left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
 }
@@ -156,7 +158,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             TouchLast[I] = TouchStart[I];
             TouchRole[I] = GetMobileTouchRole(TouchStart[I], (float)ViewX, (float)ViewY);
             if (TouchRole[I] == 1) { TouchStart[I] = FVector2D(ViewX*MobileHudButtonPositions[9].X,ViewY*MobileHudButtonPositions[9].Y); bMobileStickActive = true; }
-            if (TouchRole[I] >= 30) ActiveHudDragIndex = TouchRole[I]-30;
+            if (TouchRole[I] >= 30) { ActiveHudDragIndex = TouchRole[I]-30; TouchHoldSeconds[I] = 0.0f; }
             else if (TouchRole[I] == 15 || TouchRole[I] == 16) ToggleSettingsMenu();
                         else if (TouchRole[I] == 17) CycleMobileGraphicsPreset();
                         else if (TouchRole[I] == 18) ToggleGyroAim();
@@ -181,6 +183,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             const FVector2D Current(TX,TY);
             if (TouchRole[I] >= 30 && ActiveHudDragIndex == TouchRole[I]-30)
             {
+                TouchHoldSeconds[I] += DeltaSeconds;
                 SetMobileHudButtonPosition(ActiveHudDragIndex,FVector2D(Current.X/(float)ViewX,Current.Y/(float)ViewY));
             }
             else if (TouchRole[I] == 1)
@@ -206,7 +209,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
         }
         else if (bTouchWasDown[I])
         {
-            if (TouchRole[I] >= 30) { ActiveHudDragIndex = INDEX_NONE; SaveMobileSettings(); }
+            if (TouchRole[I] >= 30) { const int32 EditedIndex=TouchRole[I]-30; if (FVector2D::Distance(TouchStart[I],TouchLast[I]) < 18.0f) { if (TouchHoldSeconds[I] >= 0.55f) CycleMobileHudButtonOpacity(EditedIndex); else CycleMobileHudButtonScale(EditedIndex); } ActiveHudDragIndex = INDEX_NONE; SaveMobileSettings(); }
             else if (TouchRole[I] == 1) { MoveForward(0.0f); MoveRight(0.0f); MobileStickAxis = FVector2D::ZeroVector; bMobileStickActive = false; }
             else if (TouchRole[I] == 4) StopAim();
             else if (TouchRole[I] == 5) StopJump();
@@ -231,6 +234,26 @@ void ARebelCharacter::SetMobileHudButtonPosition(int32 Index,const FVector2D& Po
 {
     if (!MobileHudButtonPositions.IsValidIndex(Index)) return;
     MobileHudButtonPositions[Index] = FVector2D(FMath::Clamp(Position.X,0.04f,0.96f),FMath::Clamp(Position.Y,0.08f,0.92f));
+}
+float ARebelCharacter::GetMobileHudButtonScale(int32 Index) const
+{
+    return MobileHudButtonScales.IsValidIndex(Index) ? MobileHudButtonScales[Index] : 1.0f;
+}
+float ARebelCharacter::GetMobileHudButtonOpacity(int32 Index) const
+{
+    return MobileHudButtonOpacities.IsValidIndex(Index) ? MobileHudButtonOpacities[Index] : 0.70f;
+}
+void ARebelCharacter::CycleMobileHudButtonScale(int32 Index)
+{
+    if (!MobileHudButtonScales.IsValidIndex(Index)) return;
+    const float Current=MobileHudButtonScales[Index];
+    MobileHudButtonScales[Index]=Current<0.90f?1.0f:Current<1.10f?1.20f:0.80f;
+}
+void ARebelCharacter::CycleMobileHudButtonOpacity(int32 Index)
+{
+    if (!MobileHudButtonOpacities.IsValidIndex(Index)) return;
+    const float Current=MobileHudButtonOpacities[Index];
+    MobileHudButtonOpacities[Index]=Current<0.60f?0.70f:Current<0.85f?1.0f:0.45f;
 }
 void ARebelCharacter::ToggleMobileHudEditMode()
 {
@@ -296,6 +319,8 @@ void ARebelCharacter::LoadMobileSettings()
             MobileGraphicsPreset = FMath::Clamp(Saved->GraphicsPreset,0,2);
             MobileHudScale = FMath::Clamp(Saved->HudScale,0.80f,1.20f);
             if (Saved->HudButtonPositions.Num() == 10) MobileHudButtonPositions = Saved->HudButtonPositions;
+            if (Saved->HudButtonScales.Num() == 10) MobileHudButtonScales = Saved->HudButtonScales;
+            if (Saved->HudButtonOpacities.Num() == 10) MobileHudButtonOpacities = Saved->HudButtonOpacities;
         }
     }
     if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
@@ -318,6 +343,8 @@ void ARebelCharacter::SaveMobileSettings()
     Saved->GraphicsPreset = MobileGraphicsPreset;
     Saved->HudScale = MobileHudScale;
     Saved->HudButtonPositions = MobileHudButtonPositions;
+    Saved->HudButtonScales = MobileHudButtonScales;
+    Saved->HudButtonOpacities = MobileHudButtonOpacities;
     UGameplayStatics::SaveGameToSlot(Saved,TEXT("RebelMobileSettings"),0);
 }
 void ARebelCharacter::TryInteract()
