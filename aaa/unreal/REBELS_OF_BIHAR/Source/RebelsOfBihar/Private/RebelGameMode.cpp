@@ -28,13 +28,15 @@ void ARebelGameMode::BeginPlay()
     APawn* PlayerPawn = GetWorld()->GetFirstPlayerController()
         ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr;
     const FVector Center = PlayerPawn ? PlayerPawn->GetActorLocation() : FVector::ZeroVector;
+    if (PlayerPawn) PlayerPawn->SetActorLocation(Center + FVector(0,0,3600));
     const FVector PickupSpots[] = {
         FVector(450,350,150), FVector(-700,600,150), FVector(1100,-500,150),
         FVector(-1500,900,150), FVector(2200,500,150), FVector(-2500,-1200,150),
         FVector(300,-2100,150), FVector(3300,1800,150), FVector(-3600,2500,150),
-        FVector(800,3300,150), FVector(-900,-3400,150), FVector(3900,-900,150)
+        FVector(800,3300,150), FVector(-900,-3400,150), FVector(3900,-900,150),
+        FVector(1700,2400,150), FVector(-2100,3000,150), FVector(2800,-2600,150), FVector(-3200,-2800,150)
     };
-    for (int32 I=0; I<12; ++I)
+    for (int32 I=0; I<15; ++I)
     {
         FActorSpawnParameters PickupParams;
         PickupParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
@@ -42,7 +44,7 @@ void ARebelGameMode::BeginPlay()
             Center + PickupSpots[I], FRotator::ZeroRotator, PickupParams);
         if (Pickup)
         {
-            const ERebelPickupType Type = static_cast<ERebelPickupType>(I % 4);
+            const ERebelPickupType Type = I == 12 ? ERebelPickupType::WeaponRifle : I == 13 ? ERebelPickupType::WeaponSidearm : static_cast<ERebelPickupType>(I % 4);
             const float Amount = Type == ERebelPickupType::Health ? 35.0f :
                 Type == ERebelPickupType::Armor ? 35.0f : Type == ERebelPickupType::RifleAmmo ? 60.0f : 14.0f;
             Pickup->ConfigurePickup(Type, Amount);
@@ -54,8 +56,9 @@ void ARebelGameMode::BeginPlay()
     const int32 AlliedBotCount = TeamSize - 1;
     const int32 BotCount = 39;
     RemainingCombatants = 1 + FMath::DivideAndRoundUp(BotCount - AlliedBotCount, 4); // Player team plus hostile four-player squads.
-    MatchState = ERebelMatchState::InProgress;
-    GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 1.0f, true);
+    MatchState = ERebelMatchState::Waiting;
+    if (PlayerPawn) PlayerPawn->DisableInput(Cast<APlayerController>(PlayerPawn->GetController()));
+    GetWorldTimerManager().SetTimer(StartMatchTimer, this, &ARebelGameMode::StartLiveMatch, 3.0f, false);
     const float Radius = 2600.0f;
     for (int32 Index=0; Index<BotCount; ++Index)
     {
