@@ -1,5 +1,7 @@
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
+- Zedge category links open in the current page/current Android WebView instead of a separate tab; Zedge-hosted content remains on Zedge and is not copied or embedded without permission.
+
 - Adds responsive wallpaper gallery with category filters, search, preview and high-resolution download links.
 - Adds licensing-safe outbound Zedge discovery links for All, Anime, Cars, Gaming and Nature; Zedge assets remain hosted and downloadable on Zedge itself, not copied into REBEL.
 - Shares a JSON wallpaper catalogue between the website and native Android dashboard WebView route.
