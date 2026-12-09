@@ -43,6 +43,7 @@ void ARebelCharacter::BeginPlay()
     Health = MaxHealth;
     ApplyWeaponSlot();
     OriginalGravityScale = GetCharacterMovement()->GravityScale;
+    if (APlayerController* PC = Cast<APlayerController>(Controller)) PC->SetMotionControlsEnabled(true);
     GetWorldTimerManager().SetTimer(DropStartTimer, this, &ARebelCharacter::StartParachuteDrop, 1.5f, false);
 }
 void ARebelCharacter::Tick(float DeltaSeconds)
@@ -98,6 +99,8 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.61f,0.73f,0.045f)) return 9; // Interact
     if (Near(0.90f,0.45f,0.045f)) return 10; // Parachute
     if (Near(0.40f,0.68f,0.050f)) return 11; // Sprint
+    if (Near(0.48f,0.94f,0.045f)) return 12; // Gyro toggle
+    if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
     if (Near(0.18f,0.79f,0.15f)) return 1; // Fixed left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
@@ -106,6 +109,20 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
 {
     APlayerController* PC = Cast<APlayerController>(Controller);
     if (!PC || !PC->IsLocalController()) return;
+#if PLATFORM_ANDROID
+    PC->SetMotionControlsEnabled(true);
+    if (bGyroAimEnabled && (!bGyroOnlyWhileAiming || bIsAiming))
+    {
+        FVector Tilt=FVector::ZeroVector, RotationRate=FVector::ZeroVector;
+        FVector Gravity=FVector::ZeroVector, Acceleration=FVector::ZeroVector;
+        PC->GetInputMotionState(Tilt,RotationRate,Gravity,Acceleration);
+        const float YawRate = FMath::Abs(RotationRate.Z) < GyroDeadZone ? 0.0f : RotationRate.Z;
+        const float PitchRate = FMath::Abs(RotationRate.X) < GyroDeadZone ? 0.0f : RotationRate.X;
+        constexpr float RadiansToDegrees = 57.2957795f;
+        AddControllerYawInput(YawRate * RadiansToDegrees * GyroSensitivity * DeltaSeconds);
+        AddControllerPitchInput(-PitchRate * RadiansToDegrees * GyroSensitivity * DeltaSeconds);
+    }
+#endif
     int32 ViewX = 0, ViewY = 0;
     PC->GetViewportSize(ViewX, ViewY);
     if (ViewX <= 0 || ViewY <= 0) return;
@@ -127,6 +144,8 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             else if (TouchRole[I] == 9) TryInteract();
             else if (TouchRole[I] == 10) ToggleParachute();
             else if (TouchRole[I] == 11) StartSprint();
+            else if (TouchRole[I] == 12) ToggleGyroAim();
+            else if (TouchRole[I] == 13) CycleTouchSensitivity();
         }
         if (bPressed)
         {
@@ -137,7 +156,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
                 const float Radius = FMath::Max(45.0f, FMath::Min(ViewX,ViewY) * 0.105f);
                 FVector2D Axis = D / Radius;
                 if (Axis.Size() > 1.0f) Axis.Normalize();
-                const float DeadZone = 0.14f;
+                const float DeadZone = JoystickDeadZone;
                 MobileStickAxis = Axis;
                 MoveForward(FMath::Abs(Axis.Y) < DeadZone ? 0.0f : -Axis.Y);
                 MoveRight(FMath::Abs(Axis.X) < DeadZone ? 0.0f : Axis.X);
@@ -145,8 +164,8 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             else if (TouchRole[I] == 2)
             {
                 const FVector2D Delta = Current - TouchLast[I];
-                AddControllerYawInput(Delta.X * 0.075f);
-                AddControllerPitchInput(-Delta.Y * 0.075f);
+                AddControllerYawInput(Delta.X * TouchLookSensitivity);
+                AddControllerPitchInput(-Delta.Y * TouchLookSensitivity);
             }
             else if (TouchRole[I] == 3) FireWeapon();
             else if (TouchRole[I] == 4) { /* hold-to-aim */ }
@@ -162,6 +181,18 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
         }
         bTouchWasDown[I] = bPressed;
     }
+}
+void ARebelCharacter::ToggleGyroAim()
+{
+    bGyroAimEnabled = !bGyroAimEnabled;
+    if (APlayerController* PC = Cast<APlayerController>(Controller))
+        PC->SetMotionControlsEnabled(bGyroAimEnabled);
+}
+void ARebelCharacter::CycleTouchSensitivity()
+{
+    static const float Presets[] = {0.045f,0.060f,0.075f,0.095f,0.120f};
+    TouchSensitivityPreset = (TouchSensitivityPreset + 1) % 5;
+    TouchLookSensitivity = Presets[TouchSensitivityPreset];
 }
 void ARebelCharacter::TryInteract()
 {
