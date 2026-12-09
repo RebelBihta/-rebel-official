@@ -1,3 +1,14 @@
+## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+
+- Working branch: feature/rebel-kart-racing-integration.
+- Adds kart-racing.html and kart-racing.css as a branded REBEL ARCADE launch page.
+- Adds entry points from Gaming Zone (gaming.html) and REBEL ARCADE library (arcade.html).
+- Browser launch currently links to Source Quest's experimental SuperTuxKart 1.5 WebAssembly build; it is third-party hosted, not a REBEL-hosted game service.
+- The Android app's existing WebView loads the same website route; a dedicated native dashboard tile is still pending.
+- First launch may download ~350 MB and requires a compatible browser, WebGL 2/WebAssembly threads and hardware acceleration.
+- Do not claim REBEL multiplayer, self-hosted game files, a custom branded engine, APK integration, physical device testing or production deployment until each is actually completed.
+- Full roadmap and license notes: docs/REBEL_KART_RACING_PLAN.md.
+
 ## 2026-12-09 — REBEL AI V4 Android 3.8.6 permission polish
 - Android 13+ explicitly requests POST_NOTIFICATIONS together with RECORD_AUDIO when enabling Always Listen; mic grant is evaluated by permission name/index.
 - Version 3.8.6 / versionCode 29; 3.8.5 release remains preserved.
