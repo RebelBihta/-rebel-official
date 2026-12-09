@@ -65,3 +65,10 @@
 - A separate native UE5 project is the chosen path for the higher-fidelity edition. Preserve the browser prototype and all existing site routes/backups while the UE5 edition is developed and tested independently.
 - First target is a Windows Third Person vertical slice; Android packaging is a later milestone after PC gameplay and performance are stable.
 - No Unreal project has yet been generated, compiled or packaged. See `docs/UNREAL_ENGINE_5_MIGRATION_PLAN.md` for the complete phases, constraints and known laptop hardware limits.
+
+
+## UE5 vertical-slice source progress — 2026-12-09
+- Separate native UE5 project source is maintained on branch `unreal/vertical-slice` under `aaa/unreal/REBELS_OF_BIHAR/`.
+- Current source milestones include Bihta island greybox, player movement/combat, 39 offline bots, pickups/armor, shrinking safe zone, HUD/match flow and Solo/Duo/Squad allied follower logic.
+- Team match accounting was corrected: ALIVE counts hostile opponents plus the player's team as one unit; allied deaths do not count as enemy eliminations; victory requires no hostile bots remaining.
+- This is not online multiplayer or live ranked play. Unreal Editor compilation, runtime QA and packaging remain unverified.
