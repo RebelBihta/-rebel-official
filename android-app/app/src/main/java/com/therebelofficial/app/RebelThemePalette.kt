@@ -4,10 +4,11 @@ import android.graphics.Color
 
 data class RebelThemePalette(
     val background: Int, val surface: Int, val accent: Int, val accentDeep: Int,
-    val foreground: Int, val muted: Int, val heroStart: Int, val heroMiddle: Int
+    val foreground: Int, val muted: Int, val heroStart: Int, val heroMiddle: Int,
+    val hudAccent: Int = 0xff54dfff.toInt()
 ) {
     companion object {
-        fun from(id: String): RebelThemePalette = when (id) {
+        fun from(id: String): RebelThemePalette = when (id) {\n            "iron-hud" -> RebelThemePalette(Color.rgb(5, 9, 16), Color.rgb(14, 24, 37), Color.rgb(226, 55, 49), Color.rgb(103, 24, 35), Color.WHITE, 0xff9fb3c8.toInt(), 0xff40101b.toInt(), 0xff102b40.toInt(), 0xff54dfff.toInt())
             "royal-gold" -> RebelThemePalette(Color.rgb(15,13,10),Color.rgb(35,29,19),Color.rgb(219,177,82),Color.rgb(111,76,25),Color.WHITE,0xffc6bda9.toInt(),0xff61471d.toInt(),0xff2d2417.toInt())
             "cyber-neon" -> RebelThemePalette(Color.rgb(9,8,23),Color.rgb(27,20,48),Color.rgb(163,96,255),Color.rgb(77,38,139),Color.WHITE,0xffb9afd0.toInt(),0xff3b1768.toInt(),0xff21143c.toInt())
             "midnight" -> RebelThemePalette(Color.rgb(13,17,23),Color.rgb(29,36,46),Color.rgb(161,184,210),Color.rgb(65,82,105),Color.WHITE,0xffaab5c3.toInt(),0xff34465d.toInt(),0xff1c2938.toInt())
