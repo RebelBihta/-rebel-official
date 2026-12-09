@@ -1,9 +1,9 @@
 {
-  "versionCode": 22,
-  "versionName": "3.7.1",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.7.1/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL v3.7.1: checks for updates automatically on every app launch. Mandatory releases show a blocking Update Now prompt; normal releases remain dismissible. Preserves the existing permanent signing identity and in-place update support.",
+  "versionCode": 23,
+  "versionName": "3.8.0",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.0/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL NEXUS UI V4: premium cinematic Android and Android TV redesign with ambient particle motion, glass surfaces, floating mobile navigation and improved TV focus. Preserves all seven themes, playback, downloads, favourites, WebView features and permanent signing identity.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.7.1",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.0",
   "forceUpdate": true
 }
