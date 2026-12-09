@@ -194,7 +194,7 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - **Not compiled or device-tested.** Validate UHT, SaveGame persistence, Android save path, and scalability changes on target hardware.
 
 ## In-game pause/settings and mobile HUD controls — 2026-12-09
-- Added a native C++ pause/settings overlay for Android (MENU/BACK touch target) and PC (Escape). Menu options resume play, cycle LOW/MID/HIGH scalability, toggle gyro, cycle touch-look sensitivity, change joystick dead-zone, and cycle HUD size presets.
+- Added a native C++ pause/settings overlay for Android (MENU/BACK touch target). Menu options resume play, cycle LOW/MID/HIGH scalability, toggle gyro, cycle touch-look sensitivity, change joystick dead-zone, and cycle HUD size presets.
 - HUD size presets are 80%, 100%, and 120%; the virtual joystick, touch-button visuals, joystick radius and touch hit zones scale together. The selected size is stored in the existing `RebelMobileSettings` SaveGame slot.
 - Existing SaveGame settings now also persist HUD scale alongside gyro, touch sensitivity, joystick dead-zone and graphics preset.
 - Added a lightweight HUD diagnostic line for average FPS and available physical RAM. This is not a GPU profiler and does not report GPU frame time, thermal throttling or network latency.
