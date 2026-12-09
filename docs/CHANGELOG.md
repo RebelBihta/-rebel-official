@@ -1,3 +1,10 @@
+## 2026-12-09 — REBEL Ultimate Ecosystem repository audit
+
+- Adds `docs/ULTIMATE_ECOSYSTEM_AUDIT_2026-12-09.md` with a source-verified inventory of the website, REALMS, ARCADE, Creator Studio, publishing Worker, Android app, PWA and Supabase starter assets.
+- Records confirmed gaps: empty public creator feed, externally configured Cloudflare Worker, GitHub OAuth-based admin, stale Android documentation, forced-update manifest and unverified external backend/device readiness.
+- Audited on isolated branch `feature/rebel-ultimate-ecosystem-2026-12-09`; production `main` is unchanged. Main Site Quality run 47915405373 passed; Android CI was not triggered for this website-only commit.
+- Audit only: no production deployment, credential changes, authentication changes, content publication or physical-device QA is claimed.
+
 ## 2026-12-07 — REBEL V17 homepage live showcase (merged + deployed)
 
 - Adds feed-driven homepage Live Tiles and featured poster artwork using the existing JSON catalogues.
