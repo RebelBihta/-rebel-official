@@ -24,6 +24,10 @@ public:
     float GetJoystickDeadZone() const { return JoystickDeadZone; }
     float GetMobileHudScale() const { return MobileHudScale; }
     void CycleMobileHudScale();
+    void ToggleMobileHudEditMode();
+    bool IsMobileHudEditMode() const { return bMobileHudEditMode; }
+    FVector2D GetMobileHudButtonPosition(int32 Index) const;
+    void SetMobileHudButtonPosition(int32 Index, const FVector2D& Position);
     float GetTouchLookSensitivity() const { return TouchLookSensitivity; }
     void ToggleGyroAim();
     void CycleTouchSensitivity();
@@ -93,6 +97,9 @@ protected:
     int32 TouchSensitivityPreset = 2;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") int32 MobileGraphicsPreset = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") float MobileHudScale = 1.0f;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<FVector2D> MobileHudButtonPositions;
+    bool bMobileHudEditMode = false;
+    int32 ActiveHudDragIndex = INDEX_NONE;
     FVector2D MobileStickAxis = FVector2D::ZeroVector;
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
