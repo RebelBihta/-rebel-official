@@ -1,3 +1,10 @@
+## REBEL NEXUS UI V4 — Android 3.8.0 candidate (2026-12-09)
+
+- Native Android phone and Android TV dashboard redesign: cinematic NEXUS hero, ambient particle/light motion, premium glass-like surfaces, improved poster/live rails, floating phone navigation and clearer TV focus states.
+- Motion is lightweight, attached/visible-only, and respects the device's system animation setting.
+- Existing seven themes, launcher icon aliases, playback, WebView routes, downloads, favourites, updater, remote catalogue feeds and signing continuity are preserved.
+- Source target: versionName 3.8.0 / versionCode 23. CI must verify the build and the configured permanent signing certificate before a public release. Keep `app-update.json` on the last published APK until that release exists.
+
 ## Android signing and release safety — v3.7.0 candidate (2026-12-07)
 
 - Production releases require the four existing GitHub Actions secrets documented in `docs/BUILD_AND_RELEASE.md`.
