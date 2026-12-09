@@ -14,6 +14,9 @@ protected:
 private:
     UPROPERTY(VisibleAnywhere) class USceneComponent* Root;
     UPROPERTY(VisibleAnywhere) class UProceduralMeshComponent* Terrain;
+    UPROPERTY(VisibleAnywhere) class UDirectionalLightComponent* SunLight;
+    UPROPERTY(VisibleAnywhere) class USkyLightComponent* SkyLight;
+    UPROPERTY(VisibleAnywhere) class USkyAtmosphereComponent* SkyAtmosphere;
     UPROPERTY(Transient) TArray<class UStaticMeshComponent*> GeneratedParts;
     void ClearGeneratedParts();
     void BuildTerrain();
