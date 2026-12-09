@@ -53,3 +53,8 @@
 - Keep the website and Android app routes working; no unrelated files or game releases should be overwritten.
 - Preserve every prior release backup and update this document with each material gameplay change.
 - Do not call the game online, multiplayer, ranked-live, BGMI-quality or finished until the corresponding implementation and tests exist.
+
+
+## Testing phase readiness
+- Added a dedicated GitHub Actions pre-test gate checking inline Three.js module syntax, required HUD/control elements, gameplay-system presence, mobile input hooks and explicit offline Solo disclosure.
+- Added the manual Android/desktop test plan at `tests/BATTLE_ROYALE_TEST_PLAN.md`. Automated checks are static; real-device gameplay, performance and browser-console testing remain required.
