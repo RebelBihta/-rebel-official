@@ -1,3 +1,11 @@
+## 2026-12-09 — REBEL WEB GAMES: Street Racer 3D playability update
+
+- Improves the existing first-party Three.js/WebGL Street Racer with a clearly visible START RACE / RACE AGAIN button and dedicated mobile LEFT / RIGHT touch controls.
+- Retains keyboard steering, canvas touch steering, pause, difficulty, local personal best and optional sound.
+- Adds a clear startup message if WebGL or the local score helper is unavailable; updates the game script cache version.
+- This is an original browser game intended to run in the website and Android WebView without a separate game install. It is not a cloud-streamed commercial Android title.
+- Source update committed. GitHub Pages deployment and physical Android/WebView QA remain pending; no APK rebuild or performance test is claimed.
+
 ## 2026-12-09 — REBEL KART RACING Android shortcut candidate
 - Adds a dedicated Kart Racing tile to the native Android home Live Modules rail and permits its route through the safe destination allow-list.
 - Updates the remote live tile feed and Android candidate to 3.8.8 / versionCode 31. Site quality checks, signed Android build and permanent signer verification passed (Actions runs 48327366996 and 48327366994). Physical-device QA remains pending; no public APK release or updater manifest change.
