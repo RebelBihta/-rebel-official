@@ -124,7 +124,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
     if (Near(0.48f,0.72f,0.045f)) return 14; // Graphics preset
     if (Near(MobileHudButtonPositions[9].X,MobileHudButtonPositions[9].Y,0.15f*GetMobileHudButtonScale(9))) return 1; // Left movement stick
-    if (P.X > W * 0.43f) return 2; // Right camera look
+    if (MobileHudLayoutProfile == 1 ? P.X < W * 0.57f : P.X > W * 0.43f) return 2; // Free camera look side follows handedness
     return 0;
 }
 void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
