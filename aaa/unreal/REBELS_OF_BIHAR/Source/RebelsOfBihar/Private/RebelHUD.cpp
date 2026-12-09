@@ -7,6 +7,7 @@
 #include "Engine/Engine.h"
 #include "GameFramework/PlayerController.h"
 #include "HAL/Platform.h"
+#include "HAL/PlatformMemory.h"
 
 void ARebelHUD::DrawHUD()
 {
@@ -50,6 +51,31 @@ void ARebelHUD::DrawHUD()
     const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
     TouchButton(0.48f,0.72f,GraphicsLabel,false);
     TouchButton(0.48f,0.94f,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false);
+    TouchButton(0.95f,0.08f,Player->IsSettingsMenuOpen() ? TEXT("BACK") : TEXT("MENU"),false);
+    const FPlatformMemoryStats MemStats = FPlatformMemory::GetStats();
+    Canvas->SetDrawColor(FColor(235,235,245,220));
+    Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("FPS %.0f  FREE RAM %d MB"),GEngine->GetAverageFPS(),int32(MemStats.AvailablePhysical/(1024ull*1024ull))),SW-260.0f,SH-34.0f);
+    if (Player->IsSettingsMenuOpen())
+    {
+        Canvas->SetDrawColor(FColor(5,7,12,235));
+        Canvas->DrawRect(SW*0.28f,SH*0.20f,SW*0.44f,SH*0.68f);
+        Canvas->SetDrawColor(FColor(190,35,45,255));
+        Canvas->DrawRect(SW*0.28f,SH*0.20f,SW*0.44f,5.0f);
+        Canvas->SetDrawColor(FColor::White);
+        Canvas->DrawText(GEngine->GetLargeFont(),TEXT("REBEL SETTINGS"),SW*0.39f,SH*0.23f);
+        const auto MenuLine = [this,SW,SH](float Y,const FString& Label)
+        {
+            Canvas->SetDrawColor(FColor(40,48,62,245));
+            Canvas->DrawRect(SW*0.34f,SH*Y,SW*0.32f,SH*0.075f);
+            Canvas->SetDrawColor(FColor::White);
+            Canvas->DrawText(GEngine->GetSmallFont(),Label,SW*0.37f,SH*Y+SH*0.025f);
+        };
+        MenuLine(0.34f,TEXT("RESUME"));
+        MenuLine(0.46f,FString::Printf(TEXT("GRAPHICS: %s"),Player->GetMobileGraphicsPreset()==0?TEXT("LOW"):Player->GetMobileGraphicsPreset()==1?TEXT("MID"):TEXT("HIGH")));
+        MenuLine(0.58f,Player->IsGyroAimEnabled()?TEXT("GYRO: ON"):TEXT("GYRO: OFF"));
+        MenuLine(0.70f,FString::Printf(TEXT("LOOK SENSITIVITY: %.2fx"),Player->GetTouchLookSensitivity()/0.075f));
+        MenuLine(0.82f,FString::Printf(TEXT("JOYSTICK DEAD-ZONE: %.2f"),Player->GetJoystickDeadZone()));
+    }
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("LOOK %.2fx"),Player->GetTouchLookSensitivity()/0.075f),SW*0.48f-35.0f,SH*0.73f);
 #endif
