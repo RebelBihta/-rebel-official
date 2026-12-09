@@ -193,6 +193,7 @@ void ARebelCharacter::ToggleGyroAim()
     bGyroAimEnabled = !bGyroAimEnabled;
     if (APlayerController* PC = Cast<APlayerController>(Controller))
         PC->SetMotionControlsEnabled(bGyroAimEnabled);
+    SaveMobileSettings();
 }
 void ARebelCharacter::CycleTouchSensitivity()
 {
