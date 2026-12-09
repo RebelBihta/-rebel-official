@@ -57,3 +57,13 @@
 
 /* Artist cards: in-site REBEL search action */
 .mh-actions button{font-size:10px;padding:8px 10px;border-radius:8px;border:1px solid #d43c4a;color:#fff;background:#a51d2b;font-weight:900;cursor:pointer}.mh-actions button:focus-visible{outline:2px solid #f6d18c;outline-offset:3px}
+
+/* REBEL mood playlists */
+.ml-playlists{margin:0 0 18px;padding:16px;border:1px solid #3c252e;border-radius:16px;background:linear-gradient(135deg,#1a1017,#0d0c11)}
+.ml-playlists-heading{display:grid;gap:5px;margin-bottom:13px}.ml-playlists-heading strong{font-size:13px;letter-spacing:1.7px;color:#ff8796}.ml-playlists-heading small{font-size:11px;color:#a9a2aa}
+.ml-playlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ml-playlist-card{min-width:0;min-height:88px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:12px;border:1px solid #49333b;border-radius:12px;background:linear-gradient(145deg,#21151d,#110e14);color:#fff;cursor:pointer}
+.ml-playlist-card strong{font-size:12px;letter-spacing:.5px}.ml-playlist-card small{font-size:10px;color:#b7aab2}.ml-playlist-card span{font-size:9px;font-weight:900;letter-spacing:1px;color:#ff8796}
+.ml-playlist-card[aria-pressed=true]{border-color:#ef5360;background:linear-gradient(145deg,#6f1725,#25121b);box-shadow:0 0 0 1px #ef536044}
+.ml-playlist-card:focus-visible{outline:2px solid #f6d18c;outline-offset:3px}
+@media(max-width:620px){.ml-playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-playlist-card{min-height:82px;padding:10px}.ml-playlist-card strong{font-size:10px}}
