@@ -101,7 +101,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     };
     if (bMobileHudEditMode) {
         if (Near(0.95f,0.08f,0.045f)) return 15;
-        for (int32 I=0; I<MobileHudButtonPositions.Num(); ++I) if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,0.065f)) return 30+I;
+        for (int32 I=0; I<MobileHudButtonPositions.Num(); ++I) if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,I==9?0.12f:0.065f)) return 30+I;
         return 0;
     }
     if (bSettingsMenuOpen) {
