@@ -31,3 +31,7 @@ Run site-quality and JS syntax checks, deploy Worker and verify AI binding, test
 
 ## Catalogue grounding
 REBEL AI loads the current public featured-poster, wallpaper, live-tile, Hindi-film and music-library metadata from the repository's main branch. It caches the compact metadata in the existing Worker KV namespace for five minutes and sends only relevant text snippets to the model. The model is instructed not to invent site catalogue entries or claim unverified playback availability.
+
+
+## Private Admin controls
+The existing GitHub OAuth-protected Admin dashboard now includes a private REBEL AI status panel and an emergency pause/resume switch. Its endpoints verify the existing four-hour signed Admin session. The switch is stored in the existing SESSION_KV namespace; public AI chat is blocked while paused. Provider keys are never displayed or written by this UI.
