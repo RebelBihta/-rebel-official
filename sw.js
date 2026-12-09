@@ -20,7 +20,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin)return;
  if(url.pathname.endsWith('/app-update.json')){event.respondWith(fetch(req,{cache:'no-store'}));return}
- if(url.pathname.endsWith('/content/featured-posters.json')||url.pathname.endsWith('/content/live-tiles.json')){
+ if(url.pathname.endsWith('/content/featured-posters.json')||url.pathname.endsWith('/content/live-tiles.json')||url.pathname.endsWith('/content/wallpapers.json')){
   event.respondWith(fetch(req,{cache:'no-store'}).then(response=>{
    if(response&&response.ok)caches.open(CACHE).then(cache=>cache.put(req,response.clone()));
    return response;
