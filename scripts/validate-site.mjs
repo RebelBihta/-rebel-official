@@ -24,7 +24,7 @@ else{
  try{
   const feed=JSON.parse(fs.readFileSync(liveTilesPath,'utf8'));
   if(feed.schema!=='rebel-live-tiles-v1'||!Array.isArray(feed.items)||!feed.items.length||feed.items.length>12)errors.push('Live home tiles feed schema/items are invalid');
-  const allowedTiles=new Set(['movies.html','anime.html','gaming.html','arcade.html','music.html','live.html','realms.html','reels.html','community.html','photography.html','connect.html','quotes.html','trailers.html','series.html']);
+  const allowedTiles=new Set(['movies.html','anime.html','gaming.html','arcade.html','music.html','live.html','realms.html','reels.html','community.html','photography.html','connect.html','quotes.html','trailers.html','series.html','kart-racing.html']);
   for(const item of (feed.items||[])){
    if(!item.title||item.title.length>32||!allowedTiles.has(item.destination)||typeof item.subtitle!=='string'||item.subtitle.length>70)errors.push('Live tile is missing valid title, subtitle or safe destination');
    if(item.posterUrl&&!/^https:\/\//i.test(item.posterUrl))errors.push('Live tile artwork must use HTTPS');
