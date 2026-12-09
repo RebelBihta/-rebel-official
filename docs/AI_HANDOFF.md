@@ -1,4 +1,4 @@
-## 2026-12-09 — REBEL WALLPAPERS category catalogue (development)
+## 2026-12-09 — Compact premium Android update prompt (development)\n\n- Replaces the default large text-only APK update alert with a compact REBEL-branded dark panel, red accent, version chip, trimmed release notes and concise install guidance. Download/update and LATER behavior remains intact; force-update metadata still controls dismissal.\n\n## 2026-12-09 — REBEL WALLPAPERS category catalogue (development)
 
 - Adds a visual Wallpaper Catalogue section with All, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City category tiles. Tiles display live counts from the shared JSON feed and filter the same gallery; unavailable categories show zero results until content is added.
 - Keeps the existing search, filter chips, preview/download behavior and external Zedge/Pexels/Pixabay source links. Responsive five-column desktop / two-column mobile layout.
