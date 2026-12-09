@@ -97,6 +97,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.61f,0.88f,0.045f)) return 8; // Weapon switch
     if (Near(0.61f,0.73f,0.045f)) return 9; // Interact
     if (Near(0.90f,0.45f,0.045f)) return 10; // Parachute
+    if (Near(0.40f,0.68f,0.050f)) return 11; // Sprint
     if (Near(0.18f,0.79f,0.15f)) return 1; // Fixed left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
@@ -125,6 +126,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             else if (TouchRole[I] == 8) SwitchWeapon();
             else if (TouchRole[I] == 9) TryInteract();
             else if (TouchRole[I] == 10) ToggleParachute();
+            else if (TouchRole[I] == 11) StartSprint();
         }
         if (bPressed)
         {
@@ -155,6 +157,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             if (TouchRole[I] == 1) { MoveForward(0.0f); MoveRight(0.0f); MobileStickAxis = FVector2D::ZeroVector; bMobileStickActive = false; }
             else if (TouchRole[I] == 4) StopAim();
             else if (TouchRole[I] == 5) StopJump();
+            else if (TouchRole[I] == 11) StopSprint();
             TouchRole[I] = 0;
         }
         bTouchWasDown[I] = bPressed;
