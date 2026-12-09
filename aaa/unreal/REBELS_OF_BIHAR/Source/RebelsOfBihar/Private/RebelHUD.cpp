@@ -53,7 +53,11 @@ void ARebelHUD::DrawHUD()
 #endif
 
     const float X = 36.0f;
+#if PLATFORM_ANDROID
+    const float Y = 92.0f;
+#else
     const float Y = Canvas->ClipY - 116.0f;
+#endif
     const float BarW = 250.0f;
     const float BarH = 16.0f;
     Canvas->SetDrawColor(FColor(18,18,22,210));
