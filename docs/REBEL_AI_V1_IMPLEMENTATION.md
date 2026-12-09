@@ -47,3 +47,12 @@ Workers AI chat-completion responses may use the OpenAI-compatible choices[0].me
 - Catalogue retrieval no longer falls back to unrelated first entries when there is no keyword match, reducing fabricated or misleading recommendations.
 - No new paid provider is required; Workers AI remains primary and existing optional Claude routing is unchanged.
 - Release validation still required: JavaScript syntax, Worker smoke test, website deploy, Android WebView behaviour and physical device QA.
+
+
+## REBEL AI V3 — Web Search and source-aware answers
+- Adds an explicit WEB SEARCH toggle to chat. When enabled, the Worker retrieves up to five result snippets and passes them as untrusted evidence to the model; the UI displays clickable HTTPS source links under the answer.
+- Search provider priority: optional Tavily (`TAVILY_API_KEY` Worker secret), with a public Wikipedia search fallback when no key is configured. The fallback is encyclopedia-focused and is not a substitute for current-news/general web search.
+- Adds `POST /api/ai/search` for bounded, origin-validated searches, with existing hashed-IP rate limiting. The chat route can include the same search context when the user opts in.
+- No cross-device conversation or preference sync is claimed. Current preferences remain local to each browser/device; cross-device sync needs an authenticated user identity and a provisioned D1 database with explicit privacy/retention controls.
+- Deployment: optional `TAVILY_API_KEY` may be added as a Cloudflare Worker secret; without it, Wikipedia fallback is used. No API key is committed.
+- QA gate: verify the explicit toggle, source link rendering, search-provider fallback, CORS/origin validation, rate limiting, site checks and live Worker smoke test.
