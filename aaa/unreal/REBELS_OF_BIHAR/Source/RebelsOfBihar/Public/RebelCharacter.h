@@ -22,6 +22,8 @@ public:
     void ToggleSettingsMenu();
     void CycleJoystickDeadZone();
     float GetJoystickDeadZone() const { return JoystickDeadZone; }
+    float GetMobileHudScale() const { return MobileHudScale; }
+    void CycleMobileHudScale();
     float GetTouchLookSensitivity() const { return TouchLookSensitivity; }
     void ToggleGyroAim();
     void CycleTouchSensitivity();
@@ -90,6 +92,7 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.05",ClampMax="0.35")) float JoystickDeadZone = 0.14f;
     int32 TouchSensitivityPreset = 2;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") int32 MobileGraphicsPreset = 0;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") float MobileHudScale = 1.0f;
     FVector2D MobileStickAxis = FVector2D::ZeroVector;
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
