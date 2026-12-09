@@ -22,19 +22,21 @@ void ARebelHUD::DrawHUD()
     const float SW = Canvas->ClipX, SH = Canvas->ClipY;
     const float Unit = FMath::Min(SW,SH);
     const FVector2D StickPos = Player->GetMobileHudButtonPosition(9);
-    const float StickX = SW * StickPos.X, StickY = SH * StickPos.Y, StickR = Unit * 0.105f * Player->GetMobileHudScale();
-    Canvas->SetDrawColor(FColor(220,220,230,65));
+    const float StickX = SW * StickPos.X, StickY = SH * StickPos.Y, StickR = Unit * 0.105f * Player->GetMobileHudScale() * Player->GetMobileHudButtonScale(9);
+    Canvas->SetDrawColor(FColor(220,220,230,uint8(65.0f*Player->GetMobileHudButtonOpacity(9))));
     Canvas->DrawRect(StickX-StickR,StickY-StickR,StickR*2,StickR*2);
     const FVector2D StickAxis = Player->GetMobileStickAxis();
     const float KnobX = StickX + StickAxis.X * StickR * 0.62f;
     const float KnobY = StickY + StickAxis.Y * StickR * 0.62f;
     Canvas->SetDrawColor(FColor(220,220,230,Player->IsMobileStickActive() ? 210 : 125));
     Canvas->DrawRect(KnobX-Unit*0.032f,KnobY-Unit*0.032f,Unit*0.064f,Unit*0.064f);
-    const auto TouchButton = [this,Unit,Player](float NX,float NY,const TCHAR* Label,bool bPrimary)
+    const auto TouchButton = [this,Unit,Player](float NX,float NY,const TCHAR* Label,bool bPrimary,int32 ControlIndex)
     {
-        const float Size = Unit * (bPrimary ? 0.105f : 0.075f) * Player->GetMobileHudScale();
+        const float ButtonScale = ControlIndex>=0 ? Player->GetMobileHudButtonScale(ControlIndex) : 1.0f;
+        const float ButtonOpacity = ControlIndex>=0 ? Player->GetMobileHudButtonOpacity(ControlIndex) : 0.65f;
+        const float Size = Unit * (bPrimary ? 0.105f : 0.075f) * Player->GetMobileHudScale() * ButtonScale;
         const float BX = Canvas->ClipX*NX, BY = Canvas->ClipY*NY;
-        Canvas->SetDrawColor(bPrimary ? FColor(190,35,45,155) : FColor(35,42,55,155));
+        Canvas->SetDrawColor(bPrimary ? FColor(190,35,45,uint8(230.0f*ButtonOpacity)) : FColor(35,42,55,uint8(230.0f*ButtonOpacity)));
         Canvas->DrawRect(BX-Size*0.5f,BY-Size*0.5f,Size,Size);
         Canvas->SetDrawColor(FColor::White);
         Canvas->DrawText(GEngine->GetSmallFont(),Label,BX-Size*0.34f,BY-8.0f);
@@ -42,20 +44,20 @@ void ARebelHUD::DrawHUD()
     const FVector2D B0=Player->GetMobileHudButtonPosition(0), B1=Player->GetMobileHudButtonPosition(1), B2=Player->GetMobileHudButtonPosition(2);
     const FVector2D B3=Player->GetMobileHudButtonPosition(3), B4=Player->GetMobileHudButtonPosition(4), B5=Player->GetMobileHudButtonPosition(5);
     const FVector2D B6=Player->GetMobileHudButtonPosition(6), B7=Player->GetMobileHudButtonPosition(7), B8=Player->GetMobileHudButtonPosition(8);
-    TouchButton(B0.X,B0.Y,TEXT("FIRE"),true);
-    TouchButton(B1.X,B1.Y,TEXT("ADS"),false);
-    TouchButton(B2.X,B2.Y,TEXT("JUMP"),false);
-    TouchButton(B3.X,B3.Y,TEXT("CROUCH"),false);
-    TouchButton(B4.X,B4.Y,TEXT("RELOAD"),false);
-    TouchButton(B5.X,B5.Y,TEXT("SWAP"),false);
-    TouchButton(B6.X,B6.Y,TEXT("USE"),false);
-    TouchButton(B7.X,B7.Y,TEXT("CHUTE"),false);
-    TouchButton(B8.X,B8.Y,TEXT("SPRINT"),false);
-    TouchButton(0.48f,0.83f,TEXT("SENS"),false);
+    TouchButton(B0.X,B0.Y,TEXT("FIRE"),true,0);
+    TouchButton(B1.X,B1.Y,TEXT("ADS"),false,1);
+    TouchButton(B2.X,B2.Y,TEXT("JUMP"),false,2);
+    TouchButton(B3.X,B3.Y,TEXT("CROUCH"),false,3);
+    TouchButton(B4.X,B4.Y,TEXT("RELOAD"),false,4);
+    TouchButton(B5.X,B5.Y,TEXT("SWAP"),false,5);
+    TouchButton(B6.X,B6.Y,TEXT("USE"),false,6);
+    TouchButton(B7.X,B7.Y,TEXT("CHUTE"),false,7);
+    TouchButton(B8.X,B8.Y,TEXT("SPRINT"),false,8);
+    TouchButton(0.48f,0.83f,TEXT("SENS"),false,-1);
     const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
-    TouchButton(0.48f,0.72f,GraphicsLabel,false);
-    TouchButton(0.48f,0.94f,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false);
-    TouchButton(0.95f,0.08f,(Player->IsSettingsMenuOpen() ? TEXT("BACK") : Player->IsMobileHudEditMode() ? TEXT("DONE") : TEXT("MENU")),false);
+    TouchButton(0.48f,0.72f,GraphicsLabel,false,-1);
+    TouchButton(0.48f,0.94f,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false,-1);
+    TouchButton(0.95f,0.08f,(Player->IsSettingsMenuOpen() ? TEXT("BACK") : Player->IsMobileHudEditMode() ? TEXT("DONE") : TEXT("MENU")),false,-1);
     const FPlatformMemoryStats MemStats = FPlatformMemory::GetStats();
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("FPS %.0f  FREE RAM %d MB"),GEngine->GetAverageFPS(),int32(MemStats.AvailablePhysical/(1024ull*1024ull))),SW-260.0f,SH-34.0f);
@@ -90,7 +92,7 @@ void ARebelHUD::DrawHUD()
         Canvas->SetDrawColor(FColor(190,35,45,230));
         Canvas->DrawRect(SW*0.28f,SH*0.16f,SW*0.44f,SH*0.055f);
         Canvas->SetDrawColor(FColor::White);
-        Canvas->DrawText(GEngine->GetSmallFont(),TEXT("DRAG BUTTONS | TAP BACK WHEN DONE"),SW*0.31f,SH*0.175f);
+        Canvas->DrawText(GEngine->GetSmallFont(),TEXT("DRAG: MOVE  |  TAP: SIZE  |  HOLD: OPACITY  |  DONE"),SW*0.31f,SH*0.175f);
     }
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("LOOK %.2fx"),Player->GetTouchLookSensitivity()/0.075f),SW*0.48f-35.0f,SH*0.73f);
