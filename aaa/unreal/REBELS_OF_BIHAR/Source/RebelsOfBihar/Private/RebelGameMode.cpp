@@ -11,7 +11,7 @@ ARebelGameMode::ARebelGameMode()
 void ARebelGameMode::BeginPlay()
 {
     Super::BeginPlay();
-    if (GetWorld() && !GetWorld()->GetAuthGameMode()->IsRunningDedicatedServer())
+    if (GetWorld())
     {
         GetWorld()->SpawnActor<ARebelIsland>(ARebelIsland::StaticClass(), FVector::ZeroVector, FRotator::ZeroRotator);
     }
