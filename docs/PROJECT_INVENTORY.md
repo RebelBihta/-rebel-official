@@ -338,3 +338,12 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - Existing quick search can search arbitrary song/artist names in the YouTube Music mini browser. Provider playback/sign-in/ads/region restrictions remain controlled by each provider; unsupported or short links receive clear guidance rather than being scraped or proxied.
 - Only HTTPS URLs are accepted. No copyrighted audio is downloaded, rehosted, DRM-bypassed or streamed from unauthorized mirrors. This does not create a universal unrestricted catalogue or guarantee every provider allows iframe playback.
 - CI, live deployment and physical Android/browser playback checks are pending. Do not call production updated until PR merge and Pages deployment pass.
+
+
+
+## V23 — Universal Music Search (development)
+- New `rebel-music-search-v23.js` powers YouTube song search, result cards, embedded playback and previous/next queue controls.
+- `music.html` adds the V23 search section; `music-hub.css` adds responsive result/player styling.
+- `cloudflare-worker/rebel-admin.js` adds public GET `/api/music/search`, reading `YOUTUBE_API_KEY` only from Worker Secret storage.
+- Required deployment config: Worker Secret `YOUTUBE_API_KEY`; existing `SITE_ORIGIN` must exactly match the live Pages origin `https://rebelbihta.github.io`. Deploy the updated Worker and Pages site before testing.
+- V22 and existing Music Hub features are retained. Search uses YouTube Data API v3 and official YouTube IFrame playback; API quota and embed restrictions apply.
