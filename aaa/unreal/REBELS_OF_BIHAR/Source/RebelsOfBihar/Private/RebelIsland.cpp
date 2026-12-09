@@ -3,6 +3,9 @@
 #include "Components/SceneComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/SkyLightComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
 
 ARebelIsland::ARebelIsland()
 {
@@ -11,6 +14,16 @@ ARebelIsland::ARebelIsland()
     Terrain = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("IslandTerrain"));
     Terrain->SetupAttachment(Root);
     Terrain->bUseAsyncCooking = true;
+
+    SkyAtmosphere = CreateDefaultSubobject<USkyAtmosphereComponent>(TEXT("SkyAtmosphere"));
+    SkyAtmosphere->SetupAttachment(Root);
+    SkyLight = CreateDefaultSubobject<USkyLightComponent>(TEXT("SkyLight"));
+    SkyLight->SetupAttachment(Root);
+    SkyLight->bRealTimeCapture = true;
+    SunLight = CreateDefaultSubobject<UDirectionalLightComponent>(TEXT("SunLight"));
+    SunLight->SetupAttachment(Root);
+    SunLight->SetRelativeRotation(FRotator(-42.0f, -32.0f, 0.0f));
+    SunLight->SetIntensity(10.0f);
 }
 
 void ARebelIsland::OnConstruction(const FTransform& Transform)
@@ -101,6 +114,11 @@ void ARebelIsland::BuildRoadNetwork()
     AddBlock(FVector(0,0,9), FVector(1.5f,5200,0.08f));
     AddBlock(FVector(1450,1100,8), FVector(1.0f,2100,0.08f), 28.0f);
     AddBlock(FVector(-1700,-950,8), FVector(1.0f,1900,0.08f), -34.0f);
+    // Dashed center markings on the main north-south road.
+    for (int32 I=-18; I<=18; ++I)
+    {
+        AddBlock(FVector(0,I*260.0f,15),FVector(0.035f,0.75f,0.012f));
+    }
 }
 
 void ARebelIsland::BuildRailway()
