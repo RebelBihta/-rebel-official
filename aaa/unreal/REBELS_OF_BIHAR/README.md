@@ -25,3 +25,12 @@ Implemented as source scaffolding: project descriptor, C++ game module, third-pe
 Not implemented yet: character/weapon art assets, animations, Bihta map, AI bots, loot, safe zone, vehicles, UI, Android touch controls, online networking, matchmaking, authoritative ranked services, audio, packaged builds and QA.
 
 The scaffold requires a real Unreal Engine 5 installation and compile test. GitHub text files alone cannot produce binary uasset content or verify a packaged game.
+
+
+## First island environment milestone
+- Enabled Unreal's ProceduralMeshComponent plugin.
+- Added `ARebelIsland`, which builds a 100 x 100 grid terrain at construction time using layered Perlin height variation and collision.
+- Added placeholder landmark blockouts for a town district, industrial area, heritage area and education/tech zone.
+- GameMode now spawns the procedural island actor when play begins.
+- This is a greybox terrain/blockout pass, not a finished realistic art environment. The current landmark meshes are placeholders; custom materials, foliage, roads, rail assets, buildings, water, sky and lighting still need an editor-authored art pass.
+- The procedural actor source has not been compiled in Unreal Editor. Verify plugin availability and C++ build before treating it as runnable.
