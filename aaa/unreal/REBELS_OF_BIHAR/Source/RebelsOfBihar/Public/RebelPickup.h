@@ -9,7 +9,9 @@ enum class ERebelPickupType : uint8
     Health UMETA(DisplayName="Health"),
     Armor UMETA(DisplayName="Armor"),
     RifleAmmo UMETA(DisplayName="Rifle Ammo"),
-    SidearmAmmo UMETA(DisplayName="Sidearm Ammo")
+    SidearmAmmo UMETA(DisplayName="Sidearm Ammo"),
+    WeaponRifle UMETA(DisplayName="Rifle Weapon"),
+    WeaponSidearm UMETA(DisplayName="Sidearm Weapon")
 };
 
 UCLASS()
@@ -19,6 +21,7 @@ class REBELS_OF_BIHAR_API ARebelPickup : public AActor
 public:
     ARebelPickup();
     void ConfigurePickup(ERebelPickupType Type, float Amount);
+    void Interact(class ARebelCharacter* Player);
 protected:
     UPROPERTY(VisibleAnywhere) class USphereComponent* Trigger;
     UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* Visual;
