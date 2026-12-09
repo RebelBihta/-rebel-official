@@ -84,16 +84,19 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
 }
 int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) const
 {
-    const FVector2D N(P.X / FMath::Max(1.0f,W), P.Y / FMath::Max(1.0f,H));
-    const auto Near = [&N](float X,float Y,float R){ return FVector2D::Distance(N,FVector2D(X,Y)) <= R; };
-    if (Near(0.88f,0.64f,0.085f)) return 3; // Fire
-    if (Near(0.73f,0.72f,0.075f)) return 4; // Aim
-    if (Near(0.91f,0.81f,0.065f)) return 5; // Jump
-    if (Near(0.77f,0.88f,0.065f)) return 6; // Crouch
-    if (Near(0.91f,0.93f,0.060f)) return 7; // Reload
-    if (Near(0.61f,0.88f,0.065f)) return 8; // Weapon switch
-    if (Near(0.61f,0.73f,0.065f)) return 9; // Interact
-    if (Near(0.90f,0.45f,0.060f)) return 10; // Parachute
+    const float Unit = FMath::Min(W,H);
+    const auto Near = [&P,W,H,Unit](float X,float Y,float RadiusScale)
+    {
+        return FVector2D::Distance(P,FVector2D(W*X,H*Y)) <= Unit*RadiusScale;
+    };
+    if (Near(0.88f,0.64f,0.060f)) return 3; // Fire
+    if (Near(0.73f,0.72f,0.045f)) return 4; // Aim
+    if (Near(0.91f,0.81f,0.045f)) return 5; // Jump
+    if (Near(0.77f,0.88f,0.045f)) return 6; // Crouch
+    if (Near(0.91f,0.93f,0.045f)) return 7; // Reload
+    if (Near(0.61f,0.88f,0.045f)) return 8; // Weapon switch
+    if (Near(0.61f,0.73f,0.045f)) return 9; // Interact
+    if (Near(0.90f,0.45f,0.045f)) return 10; // Parachute
     if (P.X < W * 0.43f && P.Y > H * 0.48f) return 1; // Left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
