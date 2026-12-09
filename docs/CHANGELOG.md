@@ -1,3 +1,7 @@
+## 2026-12-09 — REBEL KART RACING Android shortcut candidate
+- Adds a dedicated Kart Racing tile to the native Android home Live Modules rail and permits its route through the safe destination allow-list.
+- Updates the remote live tile feed and Android candidate to 3.8.8 / versionCode 31. No public APK release or updater manifest change.
+
 ## 2026-12-09 — REBEL KART RACING integration scaffold (development)
 
 - Adds a branded kart-racing launch page and responsive styling.
