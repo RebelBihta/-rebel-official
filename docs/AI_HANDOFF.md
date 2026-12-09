@@ -1,7 +1,16 @@
-## 2026-12-09 — Compact premium Android update prompt (development)\n\n- Replaces the default large text-only APK update alert with a compact REBEL-branded dark panel, red accent, version chip, trimmed release notes and concise install guidance. Download/update and LATER behavior remains intact; force-update metadata still controls dismissal.\n\n## 2026-12-09 — REBEL WALLPAPERS category catalogue (development)
+## 2026-12-09 — Compact premium Android update prompt (development)\n\n- Replaces the default large text-only APK update alert with a compact REBEL-branded dark panel, red accent, version chip, trimmed release notes and concise install guidance. Download/update and LATER behavior remains intact; force-update metadata still controls dismissal.\n\n## 2026-12-09 — REBEL WALLPAPERS V2 (merged + deployed)
 
-- Adds a visual Wallpaper Catalogue section with All, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City category tiles. Tiles display live counts from the shared JSON feed and filter the same gallery; unavailable categories show zero results until content is added.
-- Keeps the existing search, filter chips, preview/download behavior and external Zedge/Pexels/Pixabay source links. Responsive five-column desktop / two-column mobile layout.
+- PR #196 merged to `main` at `eee3f6374460e89a1ad580c9b652aeca8f241d2f`.
+- Anime, Space and City quick filters are live; Pexels and Pixabay category discovery links adapt to the selected category, with Zedge retained as an external source.
+- PR quality run 48268286419, main quality run 48268347203 and Pages deployment run 48268346186 passed.
+- Website-only; no APK rebuild was needed. The shared JSON feed still contains eight sample entries. Original REBEL-exclusive wallpaper artwork remains pending; do not treat UI mockups as wallpaper assets.
+- Never scrape, hotlink, mirror or redistribute source-site images. Do not claim verified 4K dimensions unless the original asset dimensions have been checked.
+
+## 2026-12-09 — REBEL WALLPAPERS category catalogue (merged + deployed)
+
+- The visual category catalogue includes All, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City. Counts are derived from the shared JSON feed and selecting a tile filters the existing gallery.
+- Responsive five-column desktop / two-column mobile layout; search, category chips, preview/download and external source links remain available.
+- Included in the V2 deployment through PR #196.
 
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
