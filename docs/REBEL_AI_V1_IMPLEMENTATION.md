@@ -27,3 +27,7 @@ Website uses SpeechRecognition/SpeechSynthesis where supported. Android uses Rec
 
 ## Release gate
 Run site-quality and JS syntax checks, deploy Worker and verify AI binding, test chat/rate limit/fallback, run Android Gradle CI and physical voice QA, then open PR to main. Keep the pre-AI backup branch. A Git commit alone does not mean production deployment or physical-device QA is complete.
+
+
+## Catalogue grounding
+REBEL AI loads the current public featured-poster, wallpaper, live-tile, Hindi-film and music-library metadata from the repository's main branch. It caches the compact metadata in the existing Worker KV namespace for five minutes and sends only relevant text snippets to the model. The model is instructed not to invent site catalogue entries or claim unverified playback availability.
