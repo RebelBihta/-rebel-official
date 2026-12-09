@@ -16,4 +16,5 @@ public:
     UPROPERTY() float JoystickDeadZone = 0.14f;
     UPROPERTY() int32 TouchSensitivityPreset = 2;
     UPROPERTY() int32 GraphicsPreset = 0;
+    UPROPERTY() float HudScale = 1.0f;
 };
