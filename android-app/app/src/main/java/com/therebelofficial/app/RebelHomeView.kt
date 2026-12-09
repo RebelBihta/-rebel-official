@@ -31,7 +31,7 @@ class RebelHomeView(
 ) : FrameLayout(context) {
     private val palette = RebelThemePalette.from(theme)
     private val bg = palette.background
-    private val foreground = palette.foreground
+    private val fg = palette.fg
     private val muted = palette.muted
     private val accent = palette.accent
     private val horizontal = dp(20)
@@ -56,7 +56,7 @@ class RebelHomeView(
             setPadding(0, 0, 0, dp(24))
         }
         scroll.addView(page, ScrollView.LayoutParams(-1, -2))
-        addView(scroll, LayoutParams(-1, -1))
+        addView(scroll, FrameLayout.LayoutParams(-1, -1))
 
         page.addView(buildHeader { scroll.smoothScrollTo(0, 0) })
         page.addView(buildHero(), LinearLayout.LayoutParams(-1, dp(360)).apply {
@@ -137,7 +137,7 @@ class RebelHomeView(
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(horizontal, dp(12), horizontal, dp(18))
-            addView(label("THE REBEL OFFICIAL", 10, foreground, true).apply { letterSpacing = .16f })
+            addView(label("THE REBEL OFFICIAL", 10, fg, true).apply { letterSpacing = .16f })
             addView(space(5))
             addView(label("YOUR WORLD. YOUR RULES.  •  NEXUS V4", 8, muted, true).apply { letterSpacing = .10f })
             addView(space(12))
@@ -188,7 +188,7 @@ class RebelHomeView(
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(11), 0, 0, 0)
-            addView(label("THE REBEL OFFICIAL", 12, foreground, true).apply { letterSpacing = .07f })
+            addView(label("THE REBEL OFFICIAL", 12, fg, true).apply { letterSpacing = .07f })
             addView(label("N E X U S   /   ENTERTAINMENT SYSTEM", 7, muted, true).apply { setPadding(0, dp(4), 0, 0) })
         }, LinearLayout.LayoutParams(0, -2, 1f))
         addView(roundIcon("⌕", "Search REBEL") { onNavigate("search.html") })
@@ -232,12 +232,12 @@ class RebelHomeView(
             setPadding(dp(20), 0, dp(20), dp(22))
             addView(label("THE ENTERTAINMENT MULTIVERSE", 8, accent, true).apply { letterSpacing = .15f })
             addView(space(9))
-            addView(label("ENTER THE\nREBEL UNIVERSE.", 31, foreground, true).apply {
+            addView(label("ENTER THE\nREBEL UNIVERSE.", 31, fg, true).apply {
                 letterSpacing = -.035f
                 setLineSpacing(0f, .95f)
             })
             addView(space(8))
-            addView(label("Cinema  •  Music  •  Gaming  •  Anime  •  Creator", 10, foreground, false))
+            addView(label("Cinema  •  Music  •  Gaming  •  Anime  •  Creator", 10, fg, false))
             addView(space(17))
             val actions = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -268,7 +268,7 @@ class RebelHomeView(
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), 0, 0, 0)
-            addView(label(title, 13, foreground, true))
+            addView(label(title, 13, fg, true))
             addView(label("CONTINUE YOUR LAST DESTINATION", 8, muted, true).apply { setPadding(0, dp(4), 0, 0) })
         }, LinearLayout.LayoutParams(0, -2, 1f))
         addView(label("RESUME  ›", 9, accent, true))
@@ -293,7 +293,7 @@ class RebelHomeView(
                 elevation = dp(5).toFloat()
                 addView(label(item.icon, 24, accent, true))
                 addView(space(8))
-                addView(label(item.title, 10, foreground, true))
+                addView(label(item.title, 10, fg, true))
                 addView(label(item.subtitle, 8, muted, false).apply { setPadding(0, dp(3), 0, 0) })
                 setOnTouchListener { v, event -> animatePress(v, event) }
                 setOnClickListener { onNavigate(item.url) }
@@ -342,7 +342,7 @@ class RebelHomeView(
                 val info = LinearLayout(context).apply {
                     orientation = LinearLayout.VERTICAL
                     setPadding(dp(11), dp(10), dp(10), dp(12))
-                    addView(label(item.title, 11, foreground, true).apply { maxLines = 1 })
+                    addView(label(item.title, 11, fg, true).apply { maxLines = 1 })
                     addView(label(item.subtitle, 8, muted, false).apply {
                         maxLines = 2
                         setPadding(0, dp(4), 0, 0)
@@ -379,7 +379,7 @@ class RebelHomeView(
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(10), 0, 0, 0)
-            addView(label(title, 13, foreground, true).apply { letterSpacing = .06f })
+            addView(label(title, 13, fg, true).apply { letterSpacing = .06f })
             addView(label(subtitle, 8, muted, false).apply { setPadding(0, dp(4), 0, 0) })
         }, LinearLayout.LayoutParams(0, -2, 1f))
         addView(label(action + "  ›", 8, accent, true))
@@ -427,7 +427,7 @@ class RebelHomeView(
         text = symbol
         textSize = 20f
         gravity = Gravity.CENTER
-        setTextColor(foreground)
+        setTextColor(fg)
         contentDescription = description
         background = panelBackground()
         elevation = dp(3).toFloat()
