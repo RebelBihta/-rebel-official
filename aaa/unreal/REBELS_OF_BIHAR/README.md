@@ -130,3 +130,11 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Press E within 280 cm to begin a four-second revive. The player is temporarily held in place; revive completes only if the player remains alive and within 320 cm. The ally returns with 45 health.
 - A further hit while knocked eliminates the ally. Hostile bot elimination and ALIVE counting remain separate from allied knock/revive.
 - This is an offline prototype mechanic. No player knock state, bleed-out timer, revive animation, progress bar, audio, network replication or server authority is implemented. Compile and test in Unreal Editor before treating it as verified.
+
+
+## AI navigation improvement — 2026-12-09
+- Bot movement now asks its AIController to use Unreal navigation pathfinding toward the player or follow target.
+- If no usable navigation path is available, the bot falls back to direct movement input.
+- Bots stop active path requests when close enough to follow or attack.
+- Editor setup: add a Nav Mesh Bounds Volume covering the playable island and press P to confirm green navigation coverage. Without a NavMesh, bots use direct movement fallback and may still get stuck.
+- Offline AI only; bot-vs-bot faction combat, cover tactics and advanced perception remain unimplemented. Compile and play-test in UE5 before treating navigation as verified.
