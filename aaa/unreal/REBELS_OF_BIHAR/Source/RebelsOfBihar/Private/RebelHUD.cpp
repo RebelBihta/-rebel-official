@@ -44,6 +44,7 @@ void ARebelHUD::DrawHUD()
     const FVector2D B0=Player->GetMobileHudButtonPosition(0), B1=Player->GetMobileHudButtonPosition(1), B2=Player->GetMobileHudButtonPosition(2);
     const FVector2D B3=Player->GetMobileHudButtonPosition(3), B4=Player->GetMobileHudButtonPosition(4), B5=Player->GetMobileHudButtonPosition(5);
     const FVector2D B6=Player->GetMobileHudButtonPosition(6), B7=Player->GetMobileHudButtonPosition(7), B8=Player->GetMobileHudButtonPosition(8);
+    const FVector2D B10=Player->GetMobileHudButtonPosition(10), B11=Player->GetMobileHudButtonPosition(11), B12=Player->GetMobileHudButtonPosition(12);
     TouchButton(B0.X,B0.Y,TEXT("FIRE"),true,0);
     TouchButton(B1.X,B1.Y,TEXT("ADS"),false,1);
     TouchButton(B2.X,B2.Y,TEXT("JUMP"),false,2);
@@ -55,10 +56,10 @@ void ARebelHUD::DrawHUD()
     TouchButton(B8.X,B8.Y,TEXT("SPRINT"),false,8);
     const FString HudScaleLabel = FString::Printf(TEXT("HUD %.0f%%"),Player->GetMobileHudScale()*100.0f);
     TouchButton(0.48f,0.65f,*HudScaleLabel,false,-1);
-    TouchButton(0.48f,0.83f,TEXT("SENS"),false,-1);
+    TouchButton(B10.X,B10.Y,TEXT("SENS"),false,10);
     const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
-    TouchButton(0.48f,0.72f,GraphicsLabel,false,-1);
-    TouchButton(0.48f,0.94f,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false,-1);
+    TouchButton(B11.X,B11.Y,GraphicsLabel,false,11);
+    TouchButton(B12.X,B12.Y,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false,12);
     TouchButton(0.95f,0.08f,(Player->IsSettingsMenuOpen() ? TEXT("BACK") : Player->IsMobileHudEditMode() ? TEXT("DONE") : TEXT("MENU")),false,-1);
     const FPlatformMemoryStats MemStats = FPlatformMemory::GetStats();
     Canvas->SetDrawColor(FColor(235,235,245,220));
