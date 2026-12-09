@@ -1,6 +1,6 @@
 # Build and Release Guide
 
-Last inspected: 2026-12-09. Current source candidate: Android v3.8.0 / versionCode 23 (REBEL NEXUS UI V4); public update manifest remains on published v3.7.1 / versionCode 22 until a signed v3.8.0 APK is verified and published.
+Last inspected: 2026-12-09. Current published Android release: v3.8.0 / versionCode 23 (REBEL NEXUS UI V4). Signed APK and signer fingerprint were verified in CI; app-update.json now targets app-v3.8.0. Physical phone/TV QA remains required.
 
 ## Website
 
