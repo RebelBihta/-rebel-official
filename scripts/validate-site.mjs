@@ -121,7 +121,7 @@ for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push(
 const wallpaperPage=fs.existsSync(path.join(root,'wallpapers.html'))?fs.readFileSync(path.join(root,'wallpapers.html'),'utf8'):'';
 const wallpaperJs=fs.existsSync(path.join(root,'wallpapers.js'))?fs.readFileSync(path.join(root,'wallpapers.js'),'utf8'):'';
 const wallpaperFeedPath=path.join(root,'content','wallpapers.json');
-if(!wallpaperPage.includes('wallpapers.css?v=1')||!wallpaperPage.includes('wallpapers.js?v=1'))errors.push('REBEL WALLPAPERS page assets are not linked');
+if(!wallpaperPage.includes('wallpapers.css?v=2')||!wallpaperPage.includes('wallpapers.js?v=2'))errors.push('REBEL WALLPAPERS page assets are not linked');
 if(!wallpaperJs.includes('content/wallpapers.json')||!wallpaperJs.includes('downloadUrl')||!wallpaperJs.includes('wallpaper-search'))errors.push('REBEL WALLPAPERS gallery, search or download flow is incomplete');
 if(!fs.existsSync(wallpaperFeedPath))errors.push('Missing REBEL WALLPAPERS shared catalogue');
 else{try{const feed=JSON.parse(fs.readFileSync(wallpaperFeedPath,'utf8'));if(feed.schema!=='rebel-wallpapers-v1'||!Array.isArray(feed.items))errors.push('REBEL WALLPAPERS catalogue schema is invalid');for(const item of feed.items||[])if(!item.title||!(item.previewUrl||'').startsWith('https://')||!(item.downloadUrl||'').startsWith('https://'))errors.push('Wallpaper entry is missing title or safe HTTPS image URLs');}catch(error){errors.push('REBEL WALLPAPERS catalogue JSON is invalid: '+error.message)}}
