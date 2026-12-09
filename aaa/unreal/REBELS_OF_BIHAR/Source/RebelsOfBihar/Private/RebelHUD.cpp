@@ -55,7 +55,7 @@ void ARebelHUD::DrawHUD()
     const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
     TouchButton(0.48f,0.72f,GraphicsLabel,false);
     TouchButton(0.48f,0.94f,Player->IsGyroAimEnabled() ? TEXT("GYRO ON") : TEXT("GYRO OFF"),false);
-    TouchButton(0.95f,0.08f,Player->IsSettingsMenuOpen() ? TEXT("BACK") : TEXT("MENU"),false);
+    TouchButton(0.95f,0.08f,(Player->IsSettingsMenuOpen() ? TEXT("BACK") : Player->IsMobileHudEditMode() ? TEXT("DONE") : TEXT("MENU")),false);
     const FPlatformMemoryStats MemStats = FPlatformMemory::GetStats();
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("FPS %.0f  FREE RAM %d MB"),GEngine->GetAverageFPS(),int32(MemStats.AvailablePhysical/(1024ull*1024ull))),SW-260.0f,SH-34.0f);
