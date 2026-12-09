@@ -29,7 +29,7 @@ void ARebelHUD::DrawHUD()
     const float KnobY = StickY + StickAxis.Y * StickR * 0.62f;
     Canvas->SetDrawColor(FColor(220,220,230,Player->IsMobileStickActive() ? 210 : 125));
     Canvas->DrawRect(KnobX-Unit*0.032f,KnobY-Unit*0.032f,Unit*0.064f,Unit*0.064f);
-    const auto TouchButton = [this,Unit](float NX,float NY,const TCHAR* Label,bool bPrimary)
+    const auto TouchButton = [this,Unit,Player](float NX,float NY,const TCHAR* Label,bool bPrimary)
     {
         const float Size = Unit * (bPrimary ? 0.105f : 0.075f) * Player->GetMobileHudScale();
         const float BX = Canvas->ClipX*NX, BY = Canvas->ClipY*NY;
@@ -38,15 +38,18 @@ void ARebelHUD::DrawHUD()
         Canvas->SetDrawColor(FColor::White);
         Canvas->DrawText(GEngine->GetSmallFont(),Label,BX-Size*0.34f,BY-8.0f);
     };
-    TouchButton(0.88f,0.64f,TEXT("FIRE"),true);
-    TouchButton(0.73f,0.72f,TEXT("ADS"),false);
-    TouchButton(0.91f,0.81f,TEXT("JUMP"),false);
-    TouchButton(0.77f,0.88f,TEXT("CROUCH"),false);
-    TouchButton(0.91f,0.93f,TEXT("RELOAD"),false);
-    TouchButton(0.61f,0.88f,TEXT("SWAP"),false);
-    TouchButton(0.61f,0.73f,TEXT("USE"),false);
-    TouchButton(0.90f,0.45f,TEXT("CHUTE"),false);
-    TouchButton(0.40f,0.68f,TEXT("SPRINT"),false);
+    const FVector2D B0=Player->GetMobileHudButtonPosition(0), B1=Player->GetMobileHudButtonPosition(1), B2=Player->GetMobileHudButtonPosition(2);
+    const FVector2D B3=Player->GetMobileHudButtonPosition(3), B4=Player->GetMobileHudButtonPosition(4), B5=Player->GetMobileHudButtonPosition(5);
+    const FVector2D B6=Player->GetMobileHudButtonPosition(6), B7=Player->GetMobileHudButtonPosition(7), B8=Player->GetMobileHudButtonPosition(8);
+    TouchButton(B0.X,B0.Y,TEXT("FIRE"),true);
+    TouchButton(B1.X,B1.Y,TEXT("ADS"),false);
+    TouchButton(B2.X,B2.Y,TEXT("JUMP"),false);
+    TouchButton(B3.X,B3.Y,TEXT("CROUCH"),false);
+    TouchButton(B4.X,B4.Y,TEXT("RELOAD"),false);
+    TouchButton(B5.X,B5.Y,TEXT("SWAP"),false);
+    TouchButton(B6.X,B6.Y,TEXT("USE"),false);
+    TouchButton(B7.X,B7.Y,TEXT("CHUTE"),false);
+    TouchButton(B8.X,B8.Y,TEXT("SPRINT"),false);
     TouchButton(0.48f,0.83f,TEXT("SENS"),false);
     const TCHAR* GraphicsLabel = Player->GetMobileGraphicsPreset()==0 ? TEXT("GFX LOW") : (Player->GetMobileGraphicsPreset()==1 ? TEXT("GFX MID") : TEXT("GFX HIGH"));
     TouchButton(0.48f,0.72f,GraphicsLabel,false);
