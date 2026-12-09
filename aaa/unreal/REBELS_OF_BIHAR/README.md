@@ -21,6 +21,7 @@ This is a separate native Unreal project scaffold. The existing Three.js browser
 - Left Shift: sprint
 - Left Ctrl: crouch
 - Right mouse: aim
+- E: begin a 4-second revive on a nearby knocked allied bot (within 280 cm); the player must remain close to complete it.
 
 ## Current scope
 Implemented as source scaffolding: project descriptor, C++ game module, third-person movement/camera, basic combat and two weapon slots, procedural Bihta island greybox, 39 offline AI bots, pickups, armor, shrinking safe zone, local match flow/HUD, and configurable Solo/Duo/Squad follower-team logic.
@@ -122,3 +123,10 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - HUD displays the selected format and team size.
 - Still missing: teammate health/name markers, revive/knock system, friendly-fire rules for all damage sources, bot-vs-bot combat, team placement scoring, squad matchmaking, online replication and server authority.
 - **Source logic updated; not compiled or tested in Unreal Editor.** Verify TeamFormat selection in GameMode defaults, allied follower behavior, hostile ALIVE count and victory transition in the actual UE5 project.
+
+ 
+## Teammate knock and revive source milestone
+- Allied bots (TeamId 0) enter a knocked-down state at zero health instead of being immediately eliminated; their movement AI stops and their placeholder body lowers to the ground.
+- Press E within 280 cm to begin a four-second revive. The player is temporarily held in place; revive completes only if the player remains alive and within 320 cm. The ally returns with 45 health.
+- A further hit while knocked eliminates the ally. Hostile bot elimination and ALIVE counting remain separate from allied knock/revive.
+- This is an offline prototype mechanic. No player knock state, bleed-out timer, revive animation, progress bar, audio, network replication or server authority is implemented. Compile and test in Unreal Editor before treating it as verified.
