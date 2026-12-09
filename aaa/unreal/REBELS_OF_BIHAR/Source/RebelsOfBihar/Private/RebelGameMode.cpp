@@ -81,6 +81,17 @@ void ARebelGameMode::BeginPlay()
     }
 }
 
+void ARebelGameMode::StartLiveMatch()
+{
+    if (!GetWorld()) return;
+    APawn* PlayerPawn = GetWorld()->GetFirstPlayerController()
+        ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr;
+    if (PlayerPawn)
+        PlayerPawn->EnableInput(Cast<APlayerController>(PlayerPawn->GetController()));
+    MatchState = ERebelMatchState::InProgress;
+    GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 1.0f, true);
+}
+
 void ARebelGameMode::NotifyBotEliminated(AController* KillerController, int32 EliminatedTeamId)
 {
     if (bMatchResultLocked) return;
