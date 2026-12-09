@@ -53,7 +53,7 @@ void ARebelGameMode::BeginPlay()
         TeamFormat == ERebelTeamFormat::Duo ? 2 : 1;
     const int32 AlliedBotCount = TeamSize - 1;
     const int32 BotCount = 39;
-    RemainingCombatants = BotCount + 1;
+    RemainingCombatants = (BotCount - AlliedBotCount) + 1; // Hostile bots plus the player's team as one combatant unit.
     MatchState = ERebelMatchState::InProgress;
     GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 1.0f, true);
     const float Radius = 2600.0f;
@@ -74,10 +74,10 @@ void ARebelGameMode::BeginPlay()
     }
 }
 
-void ARebelGameMode::NotifyBotEliminated(AController* KillerController)
+void ARebelGameMode::NotifyBotEliminated(AController* KillerController, bool bWasHostile)
 {
     if (bMatchResultLocked) return;
-    RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
+    if (bWasHostile) RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
     APawn* KillerPawn = KillerController ? KillerController->GetPawn() : nullptr;
     if (Cast<ARebelCharacter>(KillerPawn))
     {
@@ -101,7 +101,7 @@ void ARebelGameMode::EvaluateMatchState()
     }
     ++SurvivalSeconds;
     if (SurvivalSeconds % 10 == 0) ++PrototypeRankPoints;
-    if (RemainingCombatants <= TeamSize)
+    if (RemainingCombatants <= 1)
     {
         FinalPlacement = 1;
         PrototypeRankPoints += 100;
