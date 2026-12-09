@@ -1,3 +1,10 @@
+## REBEL NEXUS V4 update — 2026-12-09
+
+- The TV dashboard now shares the NEXUS ambient motion background and cinematic hero treatment with the phone app.
+- Larger premium content rails and a brighter theme-aware D-pad focus outline improve couch-distance readability and remote selection.
+- Seven shared themes, launcher aliases, live poster/tile feeds, TV browser, MENU shortcuts, fullscreen media and hardware Play/Pause behavior remain supported.
+- CI compilation is required; physical Google TV/Android TV remote and display testing remains mandatory.
+
 # Android TV / Google TV App
 
 ## Goal
