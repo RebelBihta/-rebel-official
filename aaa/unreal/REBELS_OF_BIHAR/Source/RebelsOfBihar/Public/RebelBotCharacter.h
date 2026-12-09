@@ -10,6 +10,8 @@ class REBELS_OF_BIHAR_API ARebelBotCharacter : public ACharacter
     GENERATED_BODY()
 public:
     ARebelBotCharacter();
+    void SetTeamId(int32 NewTeamId) { TeamId = NewTeamId; }
+    int32 GetTeamId() const { return TeamId; }
     virtual void Tick(float DeltaSeconds) override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 protected:
@@ -24,6 +26,7 @@ private:
     FTimerHandle ThinkTimer;
     float FireCooldown = 0.0f;
     bool bEliminated = false;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Team") int32 TeamId = 1;
     UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* BodyVisual;
     UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* HeadVisual;
 };
