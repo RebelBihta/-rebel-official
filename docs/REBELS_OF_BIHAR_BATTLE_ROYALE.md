@@ -18,14 +18,14 @@
 ## Current browser prototype — 2026-12-09
 - Route: `aaa/battle-royale.html`; linked from `aaa/universe.html`.
 - Three.js WebGL third-person camera and player movement.
-- Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local practice score.
+- Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local test score.
 - Bihta-inspired visual landmarks added: railway corridor/platform, town road cross, Education & Tech campus blocks, industrial sheds/chimneys, heritage gateway, village compounds and tree belts.
 - Added the missing Reload control that the game script previously attempted to bind despite no matching button existing. This prevented later input setup from running; the control now exists.
 - Universe card now accurately describes the 40-combatant offline simulation and clearly says it is not online Ranked.
 
 ## Honest limitations
 - The 39 opponents are local AI bots, not human players.
-- Practice points are saved only in the browser on that device. They are not ranked points and cannot be used for a public leaderboard.
+- Test points are saved only in the browser on that device. They are not ranked points and cannot be used for a public leaderboard.
 - Duo and 4-player Squad are not implemented yet.
 - No online matchmaking, authoritative game server, anti-cheat, account-linked rank, voice chat or season system is currently active.
 - The browser prototype is a lightweight geometry-based milestone, not BGMI-level production graphics. Higher fidelity requires original optimized character, weapon, vehicle, environment and animation assets plus profiling on target phones.
