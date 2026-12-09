@@ -1,4 +1,6 @@
 ## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+- Follow-up: added a native Android home Live Modules tile labelled KART RACING, routed to `kart-racing.html`; updated `RebelLiveTiles.kt` destination allow-list and `content/live-tiles.json` feed together.
+- Android candidate bumped to 3.8.8 / versionCode 31. Android CI/device checks and permanent-signing verification are still required; do not update `app-update.json` or publish a release yet.
 
 - Working branch: feature/rebel-kart-racing-integration.
 - Adds kart-racing.html and kart-racing.css as a branded REBEL ARCADE launch page.
