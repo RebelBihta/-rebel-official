@@ -51,7 +51,7 @@ void ARebelGameMode::BeginPlay()
     const int32 BotCount = 39;
     RemainingCombatants = BotCount + 1;
     MatchState = ERebelMatchState::InProgress;
-    GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 0.5f, true);
+    GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 1.0f, true);
     const float Radius = 2600.0f;
     for (int32 Index=0; Index<BotCount; ++Index)
     {
@@ -73,7 +73,11 @@ void ARebelGameMode::NotifyBotEliminated(AController* KillerController)
     if (bMatchResultLocked) return;
     RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
     APawn* KillerPawn = KillerController ? KillerController->GetPawn() : nullptr;
-    if (Cast<ARebelCharacter>(KillerPawn)) ++PlayerKills;
+    if (Cast<ARebelCharacter>(KillerPawn))
+    {
+        ++PlayerKills;
+        PrototypeRankPoints += 20;
+    }
     EvaluateMatchState();
 }
 void ARebelGameMode::EvaluateMatchState()
@@ -83,13 +87,18 @@ void ARebelGameMode::EvaluateMatchState()
     for (TActorIterator<ARebelCharacter> It(GetWorld()); It; ++It) { Player = *It; break; }
     if (!Player || Player->GetHealth() <= 0.0f)
     {
+        FinalPlacement = FMath::Clamp(RemainingCombatants, 1, 40);
         MatchState = ERebelMatchState::Defeat;
         bMatchResultLocked = true;
         GetWorldTimerManager().ClearTimer(MatchCheckTimer);
         return;
     }
+    ++SurvivalSeconds;
+    if (SurvivalSeconds % 10 == 0) ++PrototypeRankPoints;
     if (RemainingCombatants <= 1)
     {
+        FinalPlacement = 1;
+        PrototypeRankPoints += 100;
         MatchState = ERebelMatchState::Victory;
         bMatchResultLocked = true;
         GetWorldTimerManager().ClearTimer(MatchCheckTimer);
