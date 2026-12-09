@@ -1,3 +1,12 @@
+## REBEL NEXUS UI V4 — Android 3.8.0 (versionCode 23) — development
+- Rebuilds the native phone home as a cinematic discovery dashboard with a layered hero, glass-like cards, featured poster rails, live destinations, quick access and a floating five-item dock.
+- Adds a lightweight ambient motion layer with drifting particles and a slow light sweep. It runs only while the view is attached and visible and respects the system animator setting.
+- Refines the native browser toolbar and bottom navigation with theme-aware glass surfaces, accent borders and selected states.
+- Refreshes Android TV home with the shared ambient visual language, larger NEXUS hero, clearer content rails and higher-contrast D-pad focus rings.
+- Keeps the existing seven themes and theme-aware launcher aliases, remote catalogue feeds and cached fallback, WebView navigation, search, downloads, favourites, media playback/fullscreen, playback resume and app updater.
+- Version target: 3.8.0 / versionCode 23. The release workflow must reuse the existing permanent production signing certificate; release manifest must not be advanced until a signed APK is verified and published.
+- Validation status: source/CI build and release checks pending; physical Android phone and Android TV testing remain required.
+
 # THE REBEL OFFICIAL Android — V3.2.0
 
 ## Professional interface refresh
@@ -15,11 +24,3 @@
 - The website app-update manifest remains on the last published version until a verified APK is intentionally released. Do not point it at an unverified build.
 
 
-## REBEL NEXUS UI V4 — Android 3.8.0 (versionCode 23) — development
-- Rebuilds the native phone home as a cinematic discovery dashboard with a layered hero, glass-like cards, featured poster rails, live destinations, quick access and a floating five-item dock.
-- Adds a lightweight ambient motion layer with drifting particles and a slow light sweep. It runs only while the view is attached and visible and respects the system animator setting.
-- Refines the native browser toolbar and bottom navigation with theme-aware glass surfaces, accent borders and selected states.
-- Refreshes Android TV home with the shared ambient visual language, larger NEXUS hero, clearer content rails and higher-contrast D-pad focus rings.
-- Keeps the existing seven themes and theme-aware launcher aliases, remote catalogue feeds and cached fallback, WebView navigation, search, downloads, favourites, media playback/fullscreen, playback resume and app updater.
-- Version target: 3.8.0 / versionCode 23. The release workflow must reuse the existing permanent production signing certificate; release manifest must not be advanced until a signed APK is verified and published.
-- Validation status: source/CI build and release checks pending; physical Android phone and Android TV testing remain required.
