@@ -4,6 +4,7 @@
 #include "RebelPickup.h"
 #include "RebelSafeZone.h"
 #include "RebelIsland.h"
+#include "RebelHUD.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
@@ -13,6 +14,7 @@
 ARebelGameMode::ARebelGameMode()
 {
     DefaultPawnClass = ARebelCharacter::StaticClass();
+    HUDClass = ARebelHUD::StaticClass();
 }
 
 void ARebelGameMode::BeginPlay()
