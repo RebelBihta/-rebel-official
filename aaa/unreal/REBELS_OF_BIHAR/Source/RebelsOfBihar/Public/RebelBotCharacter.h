@@ -24,6 +24,7 @@ private:
     void UpdateCombatAI();
     void FireAtTarget(class ARebelCharacter* Target);
     void MoveTowardLocation(const FVector& Destination, float DirectInputScale);
+    bool FindCoverFromTarget(const class ARebelCharacter* Target, FVector& OutCoverLocation) const;
     UPROPERTY(VisibleAnywhere, Category="AI") float Health = 100.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float DetectionRange = 4200.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float AttackRange = 1900.0f;
@@ -31,6 +32,9 @@ private:
     FTimerHandle ThinkTimer;
     float FireCooldown = 0.0f;
     float MoveRequestCooldown = 0.0f;
+    float CoverSearchCooldown = 0.0f;
+    FVector CoverLocation = FVector::ZeroVector;
+    bool bSeekingCover = false;
     bool bEliminated = false;
     bool bKnockedDown = false;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Team") int32 TeamId = 1;
