@@ -192,3 +192,12 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - There is not yet a separate pause/settings modal; these controls remain on the in-game HUD.
 - Graphics profiles map to Unreal scalability groups, not guaranteed device-specific presets. Resolution scaling, thermal throttling, GPU frame-time and memory still require profiling.
 - **Not compiled or device-tested.** Validate UHT, SaveGame persistence, Android save path, and scalability changes on target hardware.
+
+## In-game pause/settings and mobile HUD controls — 2026-12-09
+- Added a native C++ pause/settings overlay for Android (MENU/BACK touch target) and PC (Escape). Menu options resume play, cycle LOW/MID/HIGH scalability, toggle gyro, cycle touch-look sensitivity, change joystick dead-zone, and cycle HUD size presets.
+- HUD size presets are 80%, 100%, and 120%; the virtual joystick, touch-button visuals, joystick radius and touch hit zones scale together. The selected size is stored in the existing `RebelMobileSettings` SaveGame slot.
+- Existing SaveGame settings now also persist HUD scale alongside gyro, touch sensitivity, joystick dead-zone and graphics preset.
+- Added a lightweight HUD diagnostic line for average FPS and available physical RAM. This is not a GPU profiler and does not report GPU frame time, thermal throttling or network latency.
+- When the menu is open, movement/look input is ignored and fire/reload/switch/interact actions are guarded. The overlay is a simple Canvas-drawn prototype, not a final UMG settings screen.
+- Current HUD customization is size presets only; drag-to-reposition, individual button opacity/size, safe-area editing and layout profiles are not implemented.
+- **Not compiled or device-tested.** Verify C++ build, Escape/touch menu toggling, all menu hit targets, save/load persistence, Android landscape safe areas, multitouch, FPS/RAM display and pause/resume behaviour in UE5 on PC and Android.
