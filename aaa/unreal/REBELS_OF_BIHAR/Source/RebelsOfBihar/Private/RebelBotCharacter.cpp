@@ -125,7 +125,11 @@ void ARebelBotCharacter::UpdateCombatAI()
         if (bSeekingCover)
         {
             if (FVector::Dist2D(GetActorLocation(), CoverLocation) > 140.0f) MoveTowardLocation(CoverLocation, 0.8f);
-            else if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+            else
+            {
+                if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+                if (FireCooldown <= 0.0f) FireAtTarget(Target);
+            }
             return;
         }
     }
