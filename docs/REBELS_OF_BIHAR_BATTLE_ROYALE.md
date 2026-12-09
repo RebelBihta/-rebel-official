@@ -58,3 +58,10 @@
 ## Testing phase readiness
 - Added a dedicated GitHub Actions pre-test gate checking inline Three.js module syntax, required HUD/control elements, gameplay-system presence, mobile input hooks and explicit offline Solo disclosure.
 - Added the manual Android/desktop test plan at `tests/BATTLE_ROYALE_TEST_PLAN.md`. Automated checks are static; real-device gameplay, performance and browser-console testing remain required.
+
+
+## Unreal Engine 5 migration decision — 2026-12-09
+- The current browser edition is a Three.js/WebGL prototype, not an Unreal Engine game. Visual fidelity cannot be upgraded to UE5 simply by editing the browser game.
+- A separate native UE5 project is the chosen path for the higher-fidelity edition. Preserve the browser prototype and all existing site routes/backups while the UE5 edition is developed and tested independently.
+- First target is a Windows Third Person vertical slice; Android packaging is a later milestone after PC gameplay and performance are stable.
+- No Unreal project has yet been generated, compiled or packaged. See `docs/UNREAL_ENGINE_5_MIGRATION_PLAN.md` for the complete phases, constraints and known laptop hardware limits.
