@@ -58,7 +58,7 @@ void ARebelHUD::DrawHUD()
     if (Player->IsSettingsMenuOpen())
     {
         Canvas->SetDrawColor(FColor(5,7,12,235));
-        Canvas->DrawRect(SW*0.28f,SH*0.20f,SW*0.44f,SH*0.68f);
+        Canvas->DrawRect(SW*0.28f,SH*0.20f,SW*0.44f,SH*0.76f);
         Canvas->SetDrawColor(FColor(190,35,45,255));
         Canvas->DrawRect(SW*0.28f,SH*0.20f,SW*0.44f,5.0f);
         Canvas->SetDrawColor(FColor::White);
