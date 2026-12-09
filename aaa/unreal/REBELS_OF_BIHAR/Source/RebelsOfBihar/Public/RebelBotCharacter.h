@@ -14,6 +14,8 @@ public:
     int32 GetTeamId() const { return TeamId; }
     float GetHealth() const { return Health; }
     bool IsEliminated() const { return bEliminated; }
+    bool IsKnockedDown() const { return bKnockedDown; }
+    void Revive(float RestoreHealth);
     virtual void Tick(float DeltaSeconds) override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
 protected:
@@ -28,6 +30,7 @@ private:
     FTimerHandle ThinkTimer;
     float FireCooldown = 0.0f;
     bool bEliminated = false;
+    bool bKnockedDown = false;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Team") int32 TeamId = 1;
     UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* BodyVisual;
     UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* HeadVisual;
