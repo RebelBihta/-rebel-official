@@ -45,7 +45,7 @@ void ARebelBotCharacter::Tick(float DeltaSeconds)
 }
 void ARebelBotCharacter::UpdateCombatAI()
 {
-    if (bEliminated || !GetWorld()) return;
+    if (bEliminated || bKnockedDown || !GetWorld()) return;
     ARebelCharacter* Target = nullptr;
     for (TActorIterator<ARebelCharacter> It(GetWorld()); It; ++It)
     {
@@ -89,8 +89,27 @@ void ARebelBotCharacter::FireAtTarget(ARebelCharacter* Target)
 float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AController* Instigator, AActor* Causer)
 {
     if (bEliminated || Amount <= 0.0f) return 0.0f;
+    if (bKnockedDown)
+    {
+        bKnockedDown = false;
+        bEliminated = true;
+        GetWorldTimerManager().ClearTimer(ThinkTimer);
+        SetActorEnableCollision(false);
+        SetLifeSpan(4.0f);
+        return Amount;
+    }
     const float Applied = FMath::Min(Health, Amount);
     Health -= Applied;
+    if (Health <= 0.0f && TeamId == 0)
+    {
+        bKnockedDown = true;
+        Health = 0.0f;
+        GetWorldTimerManager().ClearTimer(ThinkTimer);
+        GetCharacterMovement()->DisableMovement();
+        SetActorEnableCollision(true);
+        SetActorScale3D(FVector(1.0f, 1.0f, 0.35f));
+        return Applied;
+    }
     if (Health <= 0.0f)
     {
         bEliminated = true;
@@ -104,4 +123,15 @@ float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AC
         SetLifeSpan(4.0f);
     }
     return Applied;
+}
+
+void ARebelBotCharacter::Revive(float RestoreHealth)
+{
+    if (!bKnockedDown || bEliminated) return;
+    bKnockedDown = false;
+    Health = FMath::Clamp(RestoreHealth, 1.0f, 100.0f);
+    SetActorScale3D(FVector::OneVector);
+    SetActorEnableCollision(true);
+    GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    GetWorldTimerManager().SetTimer(ThinkTimer, this, &ARebelBotCharacter::UpdateCombatAI, 0.35f, true);
 }
