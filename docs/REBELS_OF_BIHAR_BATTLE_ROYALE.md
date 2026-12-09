@@ -43,7 +43,7 @@
 1. Validate startup, Reload, weapon switching, explicit loot pickup, medkit use, movement, firing, zone damage, vehicle enter/exit, pause/resume and match-end behavior on Android Chrome and the Android app WebView.
 2. Profile the 40-combatant simulation on low/mid-range Android devices; tune draw calls, geometry reuse, resolution and AI update cadence.
 3. Replace generic placeholder meshes with original low-poly-to-high-detail modular assets, materials, character rig/animations, weapon models and sound; add LODs and texture budgets.
-4. Expand the loot tables with weapon attachments and distinct ammunition types; add item feedback, inventory slots and a tested interaction prompt.
+4. Expand the inventory with distinct ammo types, attachment slots, equipment UI and more detailed loot interactions; add item feedback and a tested interaction prompt.
 5. Implement Duo and four-player Squad local/team logic, then network replication only after a real backend is available.
 6. Add secure server-authoritative Ranked matchmaking, results validation, points, tiers and season resets. Keep these disabled until load, abuse and persistence tests pass.
 7. Evaluate a Godot 4 + Blender standalone pipeline for a richer Android/Windows client; preserve the browser prototype as the instant-play website edition unless a tested replacement is ready.
