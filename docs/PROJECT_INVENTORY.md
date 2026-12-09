@@ -361,3 +361,14 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - `cloudflare-worker/rebel-admin.js` adds public GET `/api/music/search`, reading `YOUTUBE_API_KEY` only from Worker Secret storage.
 - Required deployment config: Worker Secret `YOUTUBE_API_KEY`; existing `SITE_ORIGIN` must exactly match the live Pages origin `https://rebelbihta.github.io`. Deploy the updated Worker and Pages site before testing.
 - V22 and existing Music Hub features are retained. Search uses YouTube Data API v3 and official YouTube IFrame playback; API quota and embed restrictions apply.
+
+
+## REBEL AI V1 — development branch
+
+- Feature branch: feature/rebel-ai-v1; safety branch: backup/pre-rebel-ai-2026-12-09; PR #198 targets main.
+- Website: ai.html, rebel-ai.css, rebel-ai.js; homepage navigation and PWA shortcut are connected.
+- Worker: /api/ai/status, /api/ai/chat, private /api/admin/ai/status and /api/admin/ai/toggle; Workers AI primary/fallback, optional Claude secondary, catalogue grounding, hashed-IP KV limits.
+- Admin: private diagnostics and emergency pause/resume switch use the existing GitHub OAuth session.
+- Android: More-menu entry plus host-guarded Hindi speech recognition and TextToSpeech; female-labelled Hindi voices are preferred when installed.
+- Worker config: cloudflare-worker/wrangler.toml declares AI binding; deploy workflow includes REBEL AI chat smoke test.
+- Release gate: Site Quality passed; Android build passed on the same Android source revision. Final latest-head CI and post-merge Worker deployment smoke test still need completion. Physical Android voice QA remains pending.
