@@ -22,6 +22,9 @@ public:
     void NotifyBotEliminated(AController* KillerController);
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 RemainingCombatants = 40;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 PlayerKills = 0;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 PrototypeRankPoints = 0;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 SurvivalSeconds = 0;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 FinalPlacement = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") ERebelMatchState MatchState = ERebelMatchState::Waiting;
 private:
     void EvaluateMatchState();
