@@ -214,6 +214,7 @@ class RebelHomeView(
 
         val fallbackTiles = listOf(
             RebelLiveTiles.Entry("GAMING", "Games, worlds and discoveries", "gaming.html", "🎮", ""),
+            RebelLiveTiles.Entry("KART RACING", "3D kart racing in REBEL ARCADE", "kart-racing.html", "🏎", ""),
             RebelLiveTiles.Entry("ARCADE", "Quick games. Instant play.", "arcade.html", "▦", ""),
             RebelLiveTiles.Entry("MUSIC", "Listen, search and discover", "music.html", "♫", ""),
             RebelLiveTiles.Entry("REBEL LIVE", "Live experiences and destinations", "live.html", "◉", "")
