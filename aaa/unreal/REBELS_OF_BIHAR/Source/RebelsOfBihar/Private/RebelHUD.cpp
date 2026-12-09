@@ -37,6 +37,21 @@ void ARebelHUD::DrawHUD()
     Canvas->SetDrawColor(FColor::White);
     Canvas->DrawText(GEngine->GetSmallFont(), AmmoText, X, Y + 52.0f);
 
+    // Show surviving allied follower bots in Duo/Squad.
+    float AllyY = Y + 78.0f;
+    int32 AllyNumber = 0;
+    for (TActorIterator<ARebelBotCharacter> BotIt(GetWorld()); BotIt; ++BotIt)
+    {
+        ARebelBotCharacter* Ally = *BotIt;
+        if (!Ally || Ally->GetTeamId() != 0 || Ally->IsEliminated()) continue;
+        ++AllyNumber;
+        const FString AllyText = FString::Printf(TEXT("ALLY %d   HP %d"), AllyNumber,
+            FMath::RoundToInt(Ally->GetHealth()));
+        Canvas->SetDrawColor(FColor(90,220,145,255));
+        Canvas->DrawText(GEngine->GetSmallFont(), AllyText, X, AllyY);
+        AllyY += 19.0f;
+    }
+
     const FString MatchText = FString::Printf(TEXT("ALIVE %d   KILLS %d"),
         GM->RemainingCombatants, GM->PlayerKills);
     Canvas->DrawText(GEngine->GetSmallFont(), MatchText, Canvas->ClipX - 230.0f, 38.0f);
