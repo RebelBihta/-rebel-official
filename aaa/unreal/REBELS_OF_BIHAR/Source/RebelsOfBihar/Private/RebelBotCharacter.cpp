@@ -7,6 +7,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "TimerManager.h"
+#include "RebelGameMode.h"
 
 ARebelBotCharacter::ARebelBotCharacter()
 {
@@ -85,6 +86,11 @@ float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AC
     if (Health <= 0.0f)
     {
         bEliminated = true;
+        if (GetWorld())
+        {
+            if (ARebelGameMode* GM = Cast<ARebelGameMode>(GetWorld()->GetAuthGameMode()))
+                GM->NotifyBotEliminated(Instigator);
+        }
         GetWorldTimerManager().ClearTimer(ThinkTimer);
         SetActorEnableCollision(false);
         SetLifeSpan(4.0f);
