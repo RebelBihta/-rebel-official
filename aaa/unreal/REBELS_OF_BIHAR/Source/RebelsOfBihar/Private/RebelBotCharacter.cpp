@@ -2,6 +2,8 @@
 #include "RebelCharacter.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
+#include "AIController.h"
 #include "TimerManager.h"
 
 ARebelBotCharacter::ARebelBotCharacter()
