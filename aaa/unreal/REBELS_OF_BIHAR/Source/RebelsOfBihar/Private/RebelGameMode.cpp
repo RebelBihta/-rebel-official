@@ -7,6 +7,8 @@
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "TimerManager.h"
+#include "EngineUtils.h"
 
 ARebelGameMode::ARebelGameMode()
 {
@@ -45,6 +47,9 @@ void ARebelGameMode::BeginPlay()
     }
 
     const int32 BotCount = 39;
+    RemainingCombatants = BotCount + 1;
+    MatchState = ERebelMatchState::InProgress;
+    GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 0.5f, true);
     const float Radius = 2600.0f;
     for (int32 Index=0; Index<BotCount; ++Index)
     {
@@ -58,5 +63,33 @@ void ARebelGameMode::BeginPlay()
         FActorSpawnParameters Params;
         Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
         GetWorld()->SpawnActor<ARebelBotCharacter>(ARebelBotCharacter::StaticClass(), SpawnLocation, SpawnRotation, Params);
+    }
+}
+
+void ARebelGameMode::NotifyBotEliminated(AController* KillerController)
+{
+    if (bMatchResultLocked) return;
+    RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
+    APawn* KillerPawn = KillerController ? KillerController->GetPawn() : nullptr;
+    if (Cast<ARebelCharacter>(KillerPawn)) ++PlayerKills;
+    EvaluateMatchState();
+}
+void ARebelGameMode::EvaluateMatchState()
+{
+    if (bMatchResultLocked || !GetWorld()) return;
+    ARebelCharacter* Player = nullptr;
+    for (TActorIterator<ARebelCharacter> It(GetWorld()); It; ++It) { Player = *It; break; }
+    if (!Player || Player->GetHealth() <= 0.0f)
+    {
+        MatchState = ERebelMatchState::Defeat;
+        bMatchResultLocked = true;
+        GetWorldTimerManager().ClearTimer(MatchCheckTimer);
+        return;
+    }
+    if (RemainingCombatants <= 1)
+    {
+        MatchState = ERebelMatchState::Victory;
+        bMatchResultLocked = true;
+        GetWorldTimerManager().ClearTimer(MatchCheckTimer);
     }
 }
