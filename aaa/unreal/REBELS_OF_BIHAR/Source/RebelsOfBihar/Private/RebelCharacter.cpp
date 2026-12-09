@@ -168,3 +168,9 @@ void ARebelCharacter::ApplyWeaponSlot()
         MagazineAmmo = SecondaryMagazineAmmo;
     }
 }
+
+float ARebelCharacter::TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser)
+{
+    ReceiveDamage(DamageAmount);
+    return FMath::Max(0.0f, DamageAmount);
+}
