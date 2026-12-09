@@ -94,8 +94,7 @@ const musicHub=fs.existsSync(path.join(root,'music-hub.js'))?fs.readFileSync(pat
 const musicLibrary=fs.existsSync(path.join(root,'music-library.js'))?fs.readFileSync(path.join(root,'music-library.js'),'utf8'):'';
 const miniBrowser=fs.existsSync(path.join(root,'rebel-mini-browser.js'))?fs.readFileSync(path.join(root,'rebel-mini-browser.js'),'utf8'):'';
 for(const asset of ['music-hub.css?v=6','music-hub.js?v=2','music-library.js?v=7','rebel-mini-browser.css?v=2','rebel-mini-browser.js?v=2'])if(!musicPage.includes(asset))errors.push('Music page asset version missing: '+asset);
-const escapedNewline='\\'+'
-';
+const escapedNewline='\\'+'\n';
 if(musicPage.includes(escapedNewline))errors.push('Music page contains escaped newline text instead of markup whitespace');if(!musicHub.includes("rebel:music-search"))errors.push('Music quick search is not connected to the in-page mini browser');
 if(!musicLibrary.includes("rebel:music-search"))errors.push('Song rows are missing in-page YouTube Music search actions');
 if(!miniBrowser.includes("rebel:music-search"))errors.push('Mini browser is missing its music-search event handler');
@@ -126,9 +125,8 @@ if(!wallpaperPage.includes('wallpapers.css?v=1')||!wallpaperPage.includes('wallp
 if(!wallpaperJs.includes('content/wallpapers.json')||!wallpaperJs.includes('downloadUrl')||!wallpaperJs.includes('wallpaper-search'))errors.push('REBEL WALLPAPERS gallery, search or download flow is incomplete');
 if(!fs.existsSync(wallpaperFeedPath))errors.push('Missing REBEL WALLPAPERS shared catalogue');
 else{try{const feed=JSON.parse(fs.readFileSync(wallpaperFeedPath,'utf8'));if(feed.schema!=='rebel-wallpapers-v1'||!Array.isArray(feed.items))errors.push('REBEL WALLPAPERS catalogue schema is invalid');for(const item of feed.items||[])if(!item.title||!(item.previewUrl||'').startsWith('https://')||!(item.downloadUrl||'').startsWith('https://'))errors.push('Wallpaper entry is missing title or safe HTTPS image URLs');}catch(error){errors.push('REBEL WALLPAPERS catalogue JSON is invalid: '+error.message)}}
-if(!nativeHomeSource.includes('"wallpapers.html"'))errors.push('Android dashboard must link directly to REBEL WALLPAPERS');
+if(!nativeHome.includes('wallpapers.html'))errors.push('Android dashboard must link directly to REBEL WALLPAPERS');
 if(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('wallpapers.html')||!sw.includes('content/wallpapers.json'))errors.push('PWA shell is missing REBEL WALLPAPERS assets or cache version');
-
 const updateManifestPath=path.join(root,'app-update.json');
 if(!fs.existsSync(updateManifestPath))errors.push('Missing Android update manifest');
 else{
@@ -191,8 +189,7 @@ for(const file of pages){
 const livePage=fs.existsSync(path.join(root,'live.html'))?fs.readFileSync(path.join(root,'live.html'),'utf8'):'';
 const liveJs=fs.existsSync(path.join(root,'live.js'))?fs.readFileSync(path.join(root,'live.js'),'utf8'):'';
 if(!livePage.includes('live.css?v=7')||!livePage.includes('live.js?v=9')||!livePage.includes('load-hindi-github')||!livePage.includes('id="channel-search"')||!livePage.includes('id="channel-count"')||!livePage.includes('id="channel-tabs"')||!livePage.includes('id="channel-categories"')||!livePage.includes('id="channel-sort"')||!livePage.includes('id="channel-language"')||!livePage.includes('id="channel-quality"')||!livePage.includes('id="epg-url"')||!livePage.includes('id="load-epg"'))errors.push('Live TV playlist controls, search, category or view controls are missing');
-if(!liveJs.includes('https://iptv-org.github.io/iptv/countries/in.m3u')||!liveJs.includes('raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/in.m3u')||!liveJs.includes('parseM3U')||!liveJs.includes('mode:\'cors\'')||!liveJs.includes("split(/\\r?
-/)")||!liveJs.includes("video.canPlayType('application/vnd.apple.mpegurl')")||!liveJs.includes("$('channel-search').addEventListener('input',render)")||!liveJs.includes('let filtered=channels.filter')||!liveJs.includes('function toggleFavourite')||!liveJs.includes('function recordRecent')||!liveJs.includes('function renderCategories')||!liveJs.includes("channel-sort').addEventListener")||!liveJs.includes("activeSort==='az'")||!liveJs.includes("activeSort==='za'")||!liveJs.includes('function loadEpg')||!liveJs.includes('function xmltvTime')||!liveJs.includes("$('channel-language').addEventListener")||!liveJs.includes("$('channel-quality').addEventListener")||!liveJs.includes('tvg-logo=')||!liveJs.includes('STORE_FAV')||!liveJs.includes('STORE_RECENT'))errors.push('IPTV loader, search, logos, categories, favourites or recent history is missing');
+if(!liveJs.includes('https://iptv-org.github.io/iptv/countries/in.m3u')||!liveJs.includes('raw.githubusercontent.com/iptv-org/iptv/gh-pages/countries/in.m3u')||!liveJs.includes('parseM3U')||!liveJs.includes('mode:\'cors\'')||!liveJs.includes("split(/\\r?\\n/)")||!liveJs.includes("video.canPlayType('application/vnd.apple.mpegurl')")||!liveJs.includes("$('channel-search').addEventListener('input',render)")||!liveJs.includes('let filtered=channels.filter')||!liveJs.includes('function toggleFavourite')||!liveJs.includes('function recordRecent')||!liveJs.includes('function renderCategories')||!liveJs.includes("channel-sort').addEventListener")||!liveJs.includes("activeSort==='az'")||!liveJs.includes("activeSort==='za'")||!liveJs.includes('function loadEpg')||!liveJs.includes('function xmltvTime')||!liveJs.includes("$('channel-language').addEventListener")||!liveJs.includes("$('channel-quality').addEventListener")||!liveJs.includes('tvg-logo=')||!liveJs.includes('STORE_FAV')||!liveJs.includes('STORE_RECENT'))errors.push('IPTV loader, search, logos, categories, favourites or recent history is missing');
 
 const libraryPage=fs.existsSync(path.join(root,'my-list.html'))?fs.readFileSync(path.join(root,'my-list.html'),'utf8'):'';
 const libraryCss=fs.existsSync(path.join(root,'my-list.css'))?fs.readFileSync(path.join(root,'my-list.css'),'utf8'):'';
