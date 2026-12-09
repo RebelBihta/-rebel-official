@@ -106,3 +106,9 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Loot spawn positions are now offset from the player's spawn center rather than being fixed to world origin.
 - **This is not a live ranked rating system.** Points are temporary local match values; no account persistence, season rating, placement database, matchmaking, anti-cheat or server-authoritative validation exists.
 - **Not compiled or runtime-tested in Unreal Editor.** Confirm that the GameMode timer, HUD font/drawing calls, match-end transitions and kill attribution compile and behave correctly in the installed UE5 version.
+
+
+## Safe-zone HUD status
+- Exposed the current safe-zone radius and elapsed shrink time from the zone actor.
+- Added the live safe-zone radius in meters to the prototype match HUD.
+- The display is informational only; a world-space zone wall/ring, minimap circle, countdown warnings and staged shrink phases are still pending.
