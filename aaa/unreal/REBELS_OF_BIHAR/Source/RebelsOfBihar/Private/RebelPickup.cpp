@@ -26,7 +26,10 @@ ARebelPickup::ARebelPickup()
 void ARebelPickup::HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
     UPrimitiveComponent* OtherComponent, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult)
 {
-    ARebelCharacter* Player = Cast<ARebelCharacter>(OtherActor);
+    // Items are collected deliberately using the Interact key.
+}
+void ARebelPickup::Interact(ARebelCharacter* Player)
+{
     if (!Player || Player->GetHealth() <= 0.0f) return;
     switch (PickupType)
     {
@@ -34,6 +37,8 @@ void ARebelPickup::HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
         case ERebelPickupType::Armor: Player->AddArmor(PickupAmount); break;
         case ERebelPickupType::RifleAmmo: Player->AddAmmo(FMath::RoundToInt(PickupAmount), true); break;
         case ERebelPickupType::SidearmAmmo: Player->AddAmmo(FMath::RoundToInt(PickupAmount), false); break;
+        case ERebelPickupType::WeaponRifle: Player->EquipPickupWeapon(true); break;
+        case ERebelPickupType::WeaponSidearm: Player->EquipPickupWeapon(false); break;
         default: return;
     }
     Destroy();
