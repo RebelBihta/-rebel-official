@@ -1,6 +1,7 @@
 #include "RebelGameMode.h"
 #include "RebelCharacter.h"
 #include "RebelBotCharacter.h"
+#include "RebelPickup.h"
 #include "RebelIsland.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
@@ -20,6 +21,27 @@ void ARebelGameMode::BeginPlay()
     APawn* PlayerPawn = GetWorld()->GetFirstPlayerController()
         ? GetWorld()->GetFirstPlayerController()->GetPawn() : nullptr;
     const FVector Center = PlayerPawn ? PlayerPawn->GetActorLocation() : FVector::ZeroVector;
+    const FVector PickupSpots[] = {
+        FVector(450,350,150), FVector(-700,600,150), FVector(1100,-500,150),
+        FVector(-1500,900,150), FVector(2200,500,150), FVector(-2500,-1200,150),
+        FVector(300,-2100,150), FVector(3300,1800,150), FVector(-3600,2500,150),
+        FVector(800,3300,150), FVector(-900,-3400,150), FVector(3900,-900,150)
+    };
+    for (int32 I=0; I<12; ++I)
+    {
+        FActorSpawnParameters PickupParams;
+        PickupParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+        ARebelPickup* Pickup = GetWorld()->SpawnActor<ARebelPickup>(ARebelPickup::StaticClass(),
+            PickupSpots[I], FRotator::ZeroRotator, PickupParams);
+        if (Pickup)
+        {
+            const ERebelPickupType Type = static_cast<ERebelPickupType>(I % 4);
+            const float Amount = Type == ERebelPickupType::Health ? 35.0f :
+                Type == ERebelPickupType::Armor ? 35.0f : Type == ERebelPickupType::RifleAmmo ? 60.0f : 14.0f;
+            Pickup->ConfigurePickup(Type, Amount);
+        }
+    }
+
     const int32 BotCount = 39;
     const float Radius = 2600.0f;
     for (int32 Index=0; Index<BotCount; ++Index)
