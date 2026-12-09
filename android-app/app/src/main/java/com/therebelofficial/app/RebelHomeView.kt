@@ -125,7 +125,7 @@ class RebelHomeView(
         hero.addView(label("YOUR WORLD.\nYOUR RULES.", 35, white, true).apply {
             letterSpacing = -.035f
             setLineSpacing(dp(1).toFloat(), .94f)
-            shadowLayer(dp(16).toFloat(), 0f, 0f, 0x8843dfff.toInt())
+            setShadowLayer(dp(16).toFloat(), 0f, 0f, 0x8843dfff.toInt())
         })
         hero.addView(space(10))
         hero.addView(label("MOVIES  /  SERIES  /  MUSIC  /  GAMING", 9, 0xffb7d5e2.toInt(), true).apply {
