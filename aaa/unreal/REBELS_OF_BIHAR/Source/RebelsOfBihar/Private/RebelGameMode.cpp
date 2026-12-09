@@ -53,7 +53,7 @@ void ARebelGameMode::BeginPlay()
         TeamFormat == ERebelTeamFormat::Duo ? 2 : 1;
     const int32 AlliedBotCount = TeamSize - 1;
     const int32 BotCount = 39;
-    RemainingCombatants = (BotCount - AlliedBotCount) + 1; // Hostile bots plus the player's team as one combatant unit.
+    RemainingCombatants = 1 + FMath::DivideAndRoundUp(BotCount - AlliedBotCount, 4); // Player team plus hostile four-player squads.
     MatchState = ERebelMatchState::InProgress;
     GetWorldTimerManager().SetTimer(MatchCheckTimer, this, &ARebelGameMode::EvaluateMatchState, 1.0f, true);
     const float Radius = 2600.0f;
@@ -70,16 +70,26 @@ void ARebelGameMode::BeginPlay()
         Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
         ARebelBotCharacter* Bot = GetWorld()->SpawnActor<ARebelBotCharacter>(
             ARebelBotCharacter::StaticClass(), SpawnLocation, SpawnRotation, Params);
-        if (Bot && Index < AlliedBotCount) Bot->SetTeamId(0);
+        if (Bot)
+        {
+            if (Index < AlliedBotCount) Bot->SetTeamId(0);
+            else Bot->SetTeamId(1 + ((Index - AlliedBotCount) / 4));
+        }
     }
 }
 
-void ARebelGameMode::NotifyBotEliminated(AController* KillerController, bool bWasHostile)
+void ARebelGameMode::NotifyBotEliminated(AController* KillerController, int32 EliminatedTeamId)
 {
     if (bMatchResultLocked) return;
-    if (bWasHostile) RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
+    bool bSquadStillAlive = false;
+    for (TActorIterator<ARebelBotCharacter> It(GetWorld()); It; ++It)
+    {
+        if (!It->IsEliminated() && It->GetTeamId() == EliminatedTeamId) { bSquadStillAlive = true; break; }
+    }
+    const bool bSquadWiped = EliminatedTeamId != 0 && !bSquadStillAlive;
+    if (bSquadWiped) RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
     APawn* KillerPawn = KillerController ? KillerController->GetPawn() : nullptr;
-    if (bWasHostile && Cast<ARebelCharacter>(KillerPawn))
+    if (EliminatedTeamId != 0 && Cast<ARebelCharacter>(KillerPawn))
     {
         ++PlayerKills;
         PrototypeRankPoints += 20;
