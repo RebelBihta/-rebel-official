@@ -1,6 +1,8 @@
 #include "RebelHUD.h"
 #include "RebelCharacter.h"
 #include "RebelGameMode.h"
+#include "RebelSafeZone.h"
+#include "EngineUtils.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "GameFramework/PlayerController.h"
@@ -41,6 +43,13 @@ void ARebelHUD::DrawHUD()
     const FString ScoreText = FString::Printf(TEXT("MATCH PTS %d   TIME %02d:%02d"),
         GM->PrototypeRankPoints, GM->SurvivalSeconds / 60, GM->SurvivalSeconds % 60);
     Canvas->DrawText(GEngine->GetSmallFont(), ScoreText, Canvas->ClipX - 230.0f, 60.0f);
+    for (TActorIterator<ARebelSafeZone> It(GetWorld()); It; ++It)
+    {
+        const FString ZoneText = FString::Printf(TEXT("SAFE ZONE %.0f m"),
+            It->GetCurrentRadius() / 100.0f);
+        Canvas->DrawText(GEngine->GetSmallFont(), ZoneText, Canvas->ClipX - 230.0f, 82.0f);
+        break;
+    }
 
     if (GM->MatchState == ERebelMatchState::Victory || GM->MatchState == ERebelMatchState::Defeat)
     {
