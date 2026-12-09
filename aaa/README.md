@@ -2,6 +2,15 @@
 
 The browser game is the primary target and runs directly in Android/desktop browsers using WebGL. No EXE or installation is required. Existing website pages and REBEL REALMS remain untouched.
 
+## REBELS OF BIHAR — Battle Royale browser prototype
+
+- Route: `battle-royale.html`; listed in `universe.html`.
+- Current milestone: Solo offline simulation with 39 AI bots (40 combatants total), TPP follow camera, shrinking zone, loot, medkits, ammo, two main weapon slots, reload and local practice scoring.
+- Bihta-inspired landmark pass: railway corridor/platform, town road cross, Education & Tech campus, industrial yard, heritage gateway, village compounds and tree belts.
+- Local points are practice-only. This is not online Ranked matchmaking; Duo and four-player Squad are not yet implemented.
+- Physical Android / desktop QA and 40-combatant performance profiling remain pending.
+- Full requirements and roadmap: `docs/REBELS_OF_BIHAR_BATTLE_ROYALE.md`.
+
 ## Browser edition — /aaa/
 Built with Three.js/WebGL for Android and desktop browsers.
 
