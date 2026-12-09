@@ -38,6 +38,8 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") ERebelMatchState MatchState = ERebelMatchState::Waiting;
 private:
     void EvaluateMatchState();
+    void StartLiveMatch();
+    FTimerHandle StartMatchTimer;
     FTimerHandle MatchCheckTimer;
     bool bMatchResultLocked = false;
 };
