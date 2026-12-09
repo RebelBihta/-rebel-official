@@ -146,11 +146,15 @@ void ARebelCharacter::FinishReload()
     const int32 Load = FMath::Min(WeaponMagazineSize - MagazineAmmo, Reserve);
     MagazineAmmo += Load;
     Reserve -= Load;
+    if (ActiveWeaponSlot == 0) PrimaryMagazineAmmo = MagazineAmmo;
+    else SecondaryMagazineAmmo = MagazineAmmo;
     bIsReloading = false;
 }
 void ARebelCharacter::SwitchWeapon()
 {
     if (bIsReloading) return;
+    if (ActiveWeaponSlot == 0) PrimaryMagazineAmmo = MagazineAmmo;
+    else SecondaryMagazineAmmo = MagazineAmmo;
     ActiveWeaponSlot = 1 - ActiveWeaponSlot;
     ApplyWeaponSlot();
 }
@@ -158,7 +162,7 @@ void ARebelCharacter::ApplyWeaponSlot()
 {
     if (ActiveWeaponSlot == 0) {
         WeaponMagazineSize = 30; WeaponDamage = 18.0f; FireInterval = 0.12f;
-        MagazineAmmo = FMath::Clamp(MagazineAmmo, 0, WeaponMagazineSize);
+        MagazineAmmo = FMath::Clamp(PrimaryMagazineAmmo, 0, WeaponMagazineSize);
     } else {
         WeaponMagazineSize = 7; WeaponDamage = 42.0f; FireInterval = 0.38f;
         MagazineAmmo = SecondaryMagazineAmmo;
