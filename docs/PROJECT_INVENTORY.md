@@ -1,3 +1,14 @@
+## 2026-12-09 — REBEL NEXUS UI V4 Android redesign (development branch)
+
+- Branch: feature/rebel-nexus-ui-v4; baseline: latest published Android v3.7.1 / versionCode 22; target: v3.8.0 / versionCode 23.
+- Redesigned the native Android phone dashboard with a cinematic NEXUS hero, theme-aware glass panels, premium quick-access rail, refreshed featured/live poster rails, Continue Watching, and a floating five-item dock.
+- Added RebelAmbientView.kt: lightweight Canvas particles, ambient radial glow and slow light sweep. Motion is attached/visible-only and respects Android's animator setting; no network calls or new dependencies.
+- Refreshed Android TV dashboard with the same ambient visual language, larger hero, clearer rails and stronger D-pad focus ring. Seven themes and theme-aware launcher aliases remain.
+- Updated native browser toolbar/navigation styling and release workflow notes for in-place update continuity.
+- Preserved website WebView routes, search, favourites, downloads, HTML5 playback/fullscreen, playback resume, update checker, live poster/tile feeds, cached fallbacks, seven themes and the configured permanent signing key.
+- Release target is intended as in-place for v3.6.2+ only when CI verifies the same permanent production certificate. Root app-update.json deliberately remains on published v3.7.1 until a signed v3.8.0 release asset exists.
+- CI compilation and physical Android/Android TV visual/interaction tests are pending. Do not claim a public APK or live update until build, signer verification and release publication succeed.
+
 ## REALMS live-source audit and first fix (2026-12-08)
 
 - Working branch: `feature/realms-live-v1` (based on current `main`; production branch not changed).

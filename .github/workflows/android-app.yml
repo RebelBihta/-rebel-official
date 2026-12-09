@@ -129,7 +129,7 @@ jobs:
           target_commitish: main
           body: |
             Version: ${{ steps.version.outputs.name }} (versionCode ${{ steps.version.outputs.code }}).
-            Fresh-install release for users moving from v3.6.1 because that release used a different signing certificate. This APK is signed with the configured permanent production key. Future releases signed with this same certificate can use in-place updates from v3.6.2 onward, subject to Android install confirmation.
+            In-place update for existing v3.6.2+ installations when signed with the same configured permanent production certificate. Users still on v3.6.1 must follow the documented one-time fresh-install transition. Android requires user confirmation to install.
           files: android-app/dist/REBEL-OFFICIAL.apk
           overwrite_files: false
           make_latest: true
