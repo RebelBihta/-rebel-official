@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "TimerManager.h"
 #include "RebelCharacter.generated.h"
 
 UCLASS()
@@ -21,6 +22,11 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 ActiveWeaponSlot = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 MagazineAmmo = 30;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 RifleReserveAmmo = 120;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 SecondaryMagazineAmmo = 5;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Combat") int32 SecondaryReserveAmmo = 30;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Movement") bool bIsSprinting = false;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Movement") bool bIsAiming = false;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Movement") bool bIsCrouchedLocal = false;
 protected:
     virtual void BeginPlay() override;
     void MoveForward(float Value);
@@ -29,4 +35,24 @@ protected:
     void LookUp(float Value);
     void StartJump();
     void StopJump();
+    void StartSprint();
+    void StopSprint();
+    void ToggleCrouch();
+    void StartAim();
+    void StopAim();
+    void FinishReload();
+    void FinishShotCooldown();
+    void ApplyWeaponSlot();
+    FTimerHandle ReloadTimer;
+    FTimerHandle FireCooldownTimer;
+    bool bCanFire = true;
+    bool bIsReloading = false;
+    float HipWalkSpeed = 520.0f;
+    float SprintWalkSpeed = 760.0f;
+    float AimWalkSpeed = 300.0f;
+    float HipCameraFOV = 90.0f;
+    float AimCameraFOV = 68.0f;
+    float FireInterval = 0.12f;
+    float WeaponDamage = 18.0f;
+    int32 WeaponMagazineSize = 30;
 };
