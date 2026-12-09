@@ -3,7 +3,7 @@
 const root=document.getElementById('home-live-tiles');
 const rail=document.getElementById('featured-shelf');
 const base='/-rebel-official/';
-const safeDestinations=new Set(['movies.html','anime.html','gaming.html','arcade.html','music.html','live.html','realms.html','reels.html','community.html','photography.html','connect.html','quotes.html','trailers.html','series.html','rebel-stream.html']);
+const safeDestinations=new Set(['movies.html','anime.html','gaming.html','arcade.html','music.html','live.html','realms.html','reels.html','community.html','photography.html','connect.html','quotes.html','trailers.html','series.html','rebel-stream.html','kart-racing.html']);
 const safePosterDestinations=new Set(['movies.html','anime.html','trailers.html','series.html']);
 const getJson=async path=>{const response=await fetch(base+path,{cache:'no-store',credentials:'same-origin'});if(!response.ok)throw new Error('Feed unavailable');return response.json()};
 const el=(tag,cls,text)=>{const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node};
