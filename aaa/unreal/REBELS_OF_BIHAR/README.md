@@ -34,3 +34,13 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - GameMode now spawns the procedural island actor when play begins.
 - This is a greybox terrain/blockout pass, not a finished realistic art environment. The current landmark meshes are placeholders; custom materials, foliage, roads, rail assets, buildings, water, sky and lighting still need an editor-authored art pass.
 - The procedural actor source has not been compiled in Unreal Editor. Verify plugin availability and C++ build before treating it as runnable.
+
+
+## Bihta Island blockout expansion
+- Rebuilt the procedural terrain generation to clear the previous mesh section before regenerating.
+- Added a road-cross network, railway rails/sleepers, platform and station hall blockout.
+- Expanded named areas into grouped building blockouts: Bihta Town, Industrial Yard, Heritage Gate, Education & Tech Corridor and Station.
+- Added small village house clusters and simple trunk/canopy vegetation blockouts.
+- Generated components are tracked and cleared before reconstruction to avoid accumulating duplicates in the editor.
+- These are functional greybox primitives, not realistic final art. Replace with authored modular meshes, Nanite-ready assets only where supported, proper materials, foliage instancing, landscape layers, lighting and audio after the first compile.
+- **Not yet compiled or tested in Unreal Editor.** This source milestone must pass a real UE5 compile before use.
