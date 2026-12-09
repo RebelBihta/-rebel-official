@@ -211,7 +211,14 @@ class MainActivity : Activity() {
         setContentView(root)
         registerUpdateDownloadReceiver()
         updateDownloadId = prefs.getLong("rebel_update_download_id", -1L)
-        applyNativeTheme(prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red")
+        if (!prefs.getBoolean("rebel_iron_hud_migrated", false)) {
+            val savedTheme = prefs.getString("rebel_theme", null)
+            if (savedTheme.isNullOrBlank() || savedTheme == "rebel-red") {
+                prefs.edit().putString("rebel_theme", "iron-hud").apply()
+            }
+            prefs.edit().putBoolean("rebel_iron_hud_migrated", true).apply()
+        }
+        applyNativeTheme(prefs.getString("rebel_theme", "iron-hud") ?: "iron-hud")
 
         homeView = buildHomeView()
         if (savedInstanceState != null) {
@@ -566,7 +573,7 @@ class MainActivity : Activity() {
         onFavorites = { showFavorites() },
         onSettings = { showSettings() },
         lastTitle = prefs.getString("last_title", null),
-        theme = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
+        theme = prefs.getString("rebel_theme", "iron-hud") ?: "iron-hud"
     )
 
     private fun showHome() {
@@ -602,7 +609,7 @@ class MainActivity : Activity() {
 
 
     private fun injectThemePreference() {
-        val theme = (prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red").replace(Regex("[^a-z-]"), "")
+        val theme = (prefs.getString("rebel_theme", "iron-hud") ?: "iron-hud").replace(Regex("[^a-z-]"), "")
         val script = "try{localStorage.setItem('rebelThemeChoiceV1','" + theme + "');document.documentElement.setAttribute('data-rebel-theme','" + theme + "');if(window.RebelTheme){window.RebelTheme.apply('" + theme + "',localStorage.getItem('rebelGlassAccentV1')||'red');}}catch(e){}"
         webView.evaluateJavascript(script, null)
     }
@@ -754,8 +761,8 @@ class MainActivity : Activity() {
 
 
     private fun showThemeChooser() {
-        val ids = arrayOf("rebel-red", "royal-gold", "cyber-neon", "midnight", "pure-light", "emerald", "liquid-glass")
-        val names = arrayOf("REBEL RED", "ROYAL GOLD", "CYBER NEON", "MIDNIGHT", "PURE LIGHT", "EMERALD", "LIQUID GLASS")
+        val ids = arrayOf("iron-hud", "rebel-red", "royal-gold", "cyber-neon", "midnight", "pure-light", "emerald", "liquid-glass")
+        val names = arrayOf("IRON HUD", "REBEL RED", "ROYAL GOLD", "CYBER NEON", "MIDNIGHT", "PURE LIGHT", "EMERALD", "LIQUID GLASS")
         val selected = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
         val checked = ids.indexOf(selected).coerceAtLeast(0)
         AlertDialog.Builder(this).setTitle("REBEL Theme Studio")
@@ -786,8 +793,14 @@ class MainActivity : Activity() {
         window.navigationBarColor = palette.background
         window.decorView.systemUiVisibility = if (theme == "pure-light") View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR or View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR else immersiveFlags()
         root.setBackgroundColor(palette.background)
-        toolbarView?.setBackgroundColor(Color.argb(218, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
-        bottomBarView?.setBackgroundColor(Color.argb(226, Color.red(palette.background), Color.green(palette.background), Color.blue(palette.background)))
+        toolbarView?.background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(palette.surface, palette.background)).apply {
+            cornerRadius = dp(13).toFloat()
+            setStroke(dp(1), Color.argb(105, Color.red(palette.hudAccent), Color.green(palette.hudAccent), Color.blue(palette.hudAccent)))
+        }
+        bottomBarView?.background = GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(Color.rgb(7, 13, 22), palette.surface, Color.rgb(7, 13, 22))).apply {
+            cornerRadius = dp(16).toFloat()
+            setStroke(dp(1), Color.argb(115, Color.red(palette.hudAccent), Color.green(palette.hudAccent), Color.blue(palette.hudAccent)))
+        }
         brandMarkView?.background = GradientDrawable().apply {
             setColor(palette.accent)
             cornerRadius = dp(13).toFloat()
@@ -821,11 +834,13 @@ class MainActivity : Activity() {
         for (index in 0 until bar.childCount) {
             val child = bar.getChildAt(index) as? LinearLayout ?: continue
             val selected = index == selectedNavIndex
-            child.background = GradientDrawable().apply {
-                setColor(if (selected) activePalette.accentDeep else Color.TRANSPARENT)
-                cornerRadius = dp(12).toFloat()
+            child.background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                if (selected) intArrayOf(activePalette.accentDeep, activePalette.surface) else intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT)
+            ).apply {
+                cornerRadius = dp(11).toFloat()
+                setStroke(dp(1), if (selected) Color.argb(190, Color.red(activePalette.hudAccent), Color.green(activePalette.hudAccent), Color.blue(activePalette.hudAccent)) else Color.TRANSPARENT)
             }
-            val textColor = if (selected) Color.WHITE else activePalette.muted
+            val textColor = if (selected) activePalette.hudAccent else activePalette.muted
             (child.getChildAt(0) as? TextView)?.setTextColor(textColor)
             (child.getChildAt(1) as? TextView)?.setTextColor(textColor)
         }
@@ -951,10 +966,9 @@ class MainActivity : Activity() {
         textSize = 19f
         isAllCaps = false
         setTextColor(Color.WHITE)
-        background = GradientDrawable().apply {
-            setColor(Color.argb(190, 24, 25, 30))
-            cornerRadius = dp(12).toFloat()
-            setStroke(dp(1), Color.argb(115, 100, 103, 115))
+        background = GradientDrawable(GradientDrawable.Orientation.TL_BR, intArrayOf(activePalette.surface, activePalette.background)).apply {
+            cornerRadius = dp(11).toFloat()
+            setStroke(dp(1), Color.argb(150, Color.red(activePalette.hudAccent), Color.green(activePalette.hudAccent), Color.blue(activePalette.hudAccent)))
         }
         minWidth = dp(34)
         minHeight = dp(34)
