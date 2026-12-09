@@ -4,6 +4,7 @@
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "AIController.h"
+#include "Navigation/PathFollowingComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "TimerManager.h"
@@ -43,6 +44,17 @@ void ARebelBotCharacter::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     FireCooldown = FMath::Max(0.0f, FireCooldown - DeltaSeconds);
 }
+void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float DirectInputScale)
+{
+    AAIController* AI = Cast<AAIController>(GetController());
+    if (AI)
+    {
+        const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Destination, 110.0f);
+        if (Result != EPathFollowingRequestResult::Failed) return;
+    }
+    const FVector Delta = Destination - GetActorLocation();
+    AddMovementInput(Delta.GetSafeNormal2D(), DirectInputScale);
+}
 void ARebelBotCharacter::UpdateCombatAI()
 {
     if (bEliminated || bKnockedDown || !GetWorld()) return;
@@ -56,7 +68,7 @@ void ARebelBotCharacter::UpdateCombatAI()
     {
         const FVector FollowDelta = Target->GetActorLocation() - GetActorLocation();
         if (FollowDelta.Size2D() > 420.0f)
-            AddMovementInput(FollowDelta.GetSafeNormal2D(), 0.65f);
+            MoveTowardLocation(Target->GetActorLocation(), 0.65f);
         return;
     }
     const FVector Delta = Target->GetActorLocation() - GetActorLocation();
@@ -66,11 +78,12 @@ void ARebelBotCharacter::UpdateCombatAI()
     SetActorRotation(FMath::RInterpTo(GetActorRotation(), FaceRotation, 0.35f, 5.0f));
     if (Distance > AttackRange)
     {
-        AddMovementInput(Delta.GetSafeNormal2D(), 0.75f);
+        MoveTowardLocation(Target->GetActorLocation(), 0.75f);
     }
-    else if (FireCooldown <= 0.0f)
+    else
     {
-        FireAtTarget(Target);
+        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        if (FireCooldown <= 0.0f) FireAtTarget(Target);
     }
 }
 void ARebelBotCharacter::FireAtTarget(ARebelCharacter* Target)
