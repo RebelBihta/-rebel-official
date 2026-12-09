@@ -1,0 +1,7 @@
+name = "rebel-admin"
+main = "rebel-admin.js"
+compatibility_date = "2026-12-09"
+
+[[kv_namespaces]]
+binding = "SESSION_KV"
+id = "b8981e58851841f8ba0d7dee6ac2b9e9"
