@@ -44,6 +44,7 @@ void ARebelBotCharacter::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     FireCooldown = FMath::Max(0.0f, FireCooldown - DeltaSeconds);
     MoveRequestCooldown = FMath::Max(0.0f, MoveRequestCooldown - DeltaSeconds);
+    CoverSearchCooldown = FMath::Max(0.0f, CoverSearchCooldown - DeltaSeconds);
 }
 void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float DirectInputScale)
 {
@@ -63,6 +64,28 @@ void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float Di
     }
     const FVector Delta = Destination - GetActorLocation();
     AddMovementInput(Delta.GetSafeNormal2D(), DirectInputScale);
+}
+bool ARebelBotCharacter::FindCoverFromTarget(const ARebelCharacter* Target, FVector& OutCoverLocation) const
+{
+    if (!Target || !GetWorld()) return false;
+    const FVector TargetPoint = Target->GetActorLocation() + FVector(0, 0, 55);
+    const FVector Origin = GetActorLocation();
+    const FVector Directions[] = { FVector(1,0,0), FVector(-1,0,0), FVector(0,1,0), FVector(0,-1,0), FVector(0.707f,0.707f,0), FVector(-0.707f,0.707f,0), FVector(0.707f,-0.707f,0), FVector(-0.707f,-0.707f,0) };
+    float BestDistance = TNumericLimits<float>::Max();
+    bool bFoundCover = false;
+    for (const FVector& Direction : Directions)
+    {
+        const FVector Candidate = Origin + Direction * 420.0f;
+        FHitResult Hit;
+        FCollisionQueryParams Params(SCENE_QUERY_STAT(RebelBotCoverCheck), true, this);
+        Params.AddIgnoredActor(Target);
+        if (GetWorld()->LineTraceSingleByChannel(Hit, Candidate + FVector(0,0,55), TargetPoint, ECC_Visibility, Params) && Hit.bBlockingHit)
+        {
+            const float CandidateDistance = FVector::DistSquared2D(Origin, Candidate);
+            if (CandidateDistance < BestDistance) { BestDistance = CandidateDistance; OutCoverLocation = Candidate; bFoundCover = true; }
+        }
+    }
+    return bFoundCover;
 }
 void ARebelBotCharacter::UpdateCombatAI()
 {
