@@ -5,6 +5,8 @@
 #include "GameFramework/PlayerController.h"
 #include "Engine/World.h"
 #include "TimerManager.h"
+#include "RebelBotCharacter.h"
+#include "EngineUtils.h"
 
 ARebelCharacter::ARebelCharacter()
 {
@@ -49,6 +51,36 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction("Crouch", IE_Pressed, this, &ARebelCharacter::ToggleCrouch);
     Input->BindAction("Aim", IE_Pressed, this, &ARebelCharacter::StartAim);
     Input->BindAction("Aim", IE_Released, this, &ARebelCharacter::StopAim);
+    Input->BindAction("Interact", IE_Pressed, this, &ARebelCharacter::TryReviveAlly);
+}
+void ARebelCharacter::TryReviveAlly()
+{
+    if (Health <= 0.0f || GetWorldTimerManager().IsTimerActive(AllyReviveTimer)) return;
+    ARebelBotCharacter* NearestDownedAlly = nullptr;
+    float BestDistance = 280.0f;
+    for (TActorIterator<ARebelBotCharacter> It(GetWorld()); It; ++It)
+    {
+        ARebelBotCharacter* Ally = *It;
+        if (!Ally || Ally->GetTeamId() != 0 || !Ally->IsKnockedDown()) continue;
+        const float Distance = FVector::Dist(GetActorLocation(), Ally->GetActorLocation());
+        if (Distance < BestDistance) { BestDistance = Distance; NearestDownedAlly = Ally; }
+    }
+    if (!NearestDownedAlly) return;
+    ReviveTarget = NearestDownedAlly;
+    GetCharacterMovement()->MaxWalkSpeed = 0.0f;
+    GetWorldTimerManager().SetTimer(AllyReviveTimer, this, &ARebelCharacter::CompleteAllyRevive, 4.0f, false);
+}
+void ARebelCharacter::CompleteAllyRevive()
+{
+    ARebelBotCharacter* Ally = ReviveTarget.Get();
+    if (Health > 0.0f && Ally && Ally->IsKnockedDown() &&
+        FVector::Dist(GetActorLocation(), Ally->GetActorLocation()) <= 320.0f)
+    {
+        Ally->Revive(45.0f);
+    }
+    ReviveTarget.Reset();
+    if (Health > 0.0f)
+        GetCharacterMovement()->MaxWalkSpeed = bIsCrouchedLocal ? 220.0f : bIsAiming ? AimWalkSpeed : bIsSprinting ? SprintWalkSpeed : HipWalkSpeed;
 }
 void ARebelCharacter::MoveForward(float V)
 {
