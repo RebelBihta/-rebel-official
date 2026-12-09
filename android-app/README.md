@@ -1,3 +1,13 @@
+# REBEL CINEMA — Android App
+
+## V3.7.2 — Iron HUD native interface (development)
+- Rebuilds the native mobile dashboard in a cinematic Iron HUD visual language: deep graphite/navy surfaces, crimson REBEL identity, cyan telemetry accents, technical labels and framed panels.
+- Adds a lightweight animated radar/scanner overlay that runs only while the home dashboard is attached and visible.
+- Refreshes hero actions, live module tiles, telemetry strip, resume session card and poster rails.
+- Preserves the existing catalogue feeds, remote featured posters/live tiles, navigation callbacks, WebView playback, downloads, favourites, themes and update checker.
+- Version candidate: 3.7.2 / versionCode 23. Keep the public app-update manifest on the verified v3.7.1 release until the new APK is built, validated and published.
+- Existing production signing identity must remain unchanged. Never create a replacement keystore or overwrite historical releases/backups.
+
 ## Android signing and release safety — v3.7.0 candidate (2026-12-07)
 
 - Production releases require the four existing GitHub Actions secrets documented in `docs/BUILD_AND_RELEASE.md`.
