@@ -1,9 +1,9 @@
 {
-  "versionCode": 23,
-  "versionName": "3.8.0",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.0/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL NEXUS UI V4: premium cinematic Android and Android TV redesign with ambient particle motion, glass surfaces, floating mobile navigation and improved TV focus. Preserves all seven themes, playback, downloads, favourites, WebView features and permanent signing identity.",
+  "versionCode": 24,
+  "versionName": "3.8.1",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.1/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL CINEMA v3.8.1: Pure Sci-Fi Iron HUD redesign with a cinematic dashboard, live telemetry, animated radar scanner and refreshed poster rails. Preserves playback, downloads, favourites, all seven themes, Android TV and existing app features.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.0",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.1",
   "forceUpdate": true
 }
