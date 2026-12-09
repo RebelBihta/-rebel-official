@@ -23,8 +23,11 @@ void ARebelHUD::DrawHUD()
     const float StickX = SW * 0.18f, StickY = SH * 0.79f, StickR = Unit * 0.105f;
     Canvas->SetDrawColor(FColor(220,220,230,65));
     Canvas->DrawRect(StickX-StickR,StickY-StickR,StickR*2,StickR*2);
-    Canvas->SetDrawColor(FColor(220,220,230,125));
-    Canvas->DrawRect(StickX-Unit*0.032f,StickY-Unit*0.032f,Unit*0.064f,Unit*0.064f);
+    const FVector2D StickAxis = Player->GetMobileStickAxis();
+    const float KnobX = StickX + StickAxis.X * StickR * 0.62f;
+    const float KnobY = StickY + StickAxis.Y * StickR * 0.62f;
+    Canvas->SetDrawColor(FColor(220,220,230,Player->IsMobileStickActive() ? 210 : 125));
+    Canvas->DrawRect(KnobX-Unit*0.032f,KnobY-Unit*0.032f,Unit*0.064f,Unit*0.064f);
     const auto TouchButton = [this,Unit](float NX,float NY,const TCHAR* Label,bool bPrimary)
     {
         const float Size = Unit * (bPrimary ? 0.105f : 0.075f);
