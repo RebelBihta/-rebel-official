@@ -1,0 +1,46 @@
+# REBELS OF BIHAR — Battle Royale
+
+## Product direction
+- Original REBEL third-person survival battle royale inspired by the pacing and presentation quality of BGMI, without copying protected maps, characters, UI artwork, sounds or assets.
+- Hybrid realistic + Bihar-inspired futuristic world.
+- ₹0 development budget: prioritize open-source tools, original procedural assets and free hosting tiers. Never assume free tiers provide reliable production multiplayer capacity.
+- Browser prototype is playable from the existing AAA Universe route at `aaa/battle-royale.html`; it loads inside the website and existing Android WebView route without a separate game APK.
+
+## Locked gameplay requirements
+- **Modes:** Ranked only. Do not add Unranked, Casual or a separate practice queue as a public competitive mode.
+- **Team formats:** Solo (1), Duo (2), Squad (4). Four players per squad.
+- **Perspective:** Third-person (TPP).
+- **Match target:** 40 combatants for the first performance target.
+- **Loadout:** Maximum two main weapons carried at once; keep weapon switching explicit.
+- **World:** Bihta / Bihar-inspired island including railway, town, villages, industrial areas, heritage grounds and an Education & Tech Corridor inspired by major institutes. Bihta PIN reference: 801103.
+- Ranked points, placement, kills and assists must be server-authoritative in a real online release. Never present client-side local points as competitive rank.
+
+## Current browser prototype — 2026-12-09
+- Route: `aaa/battle-royale.html`; linked from `aaa/universe.html`.
+- Three.js WebGL third-person camera and player movement.
+- Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local practice score.
+- Bihta-inspired visual landmarks added: railway corridor/platform, town road cross, Education & Tech campus blocks, industrial sheds/chimneys, heritage gateway, village compounds and tree belts.
+- Added the missing Reload control that the game script previously attempted to bind despite no matching button existing. This prevented later input setup from running; the control now exists.
+- Universe card now accurately describes the 40-combatant offline simulation and clearly says it is not online Ranked.
+
+## Honest limitations
+- The 39 opponents are local AI bots, not human players.
+- Practice points are saved only in the browser on that device. They are not ranked points and cannot be used for a public leaderboard.
+- Duo and 4-player Squad are not implemented yet.
+- No online matchmaking, authoritative game server, anti-cheat, account-linked rank, voice chat or season system is currently active.
+- The browser prototype is a lightweight geometry-based milestone, not BGMI-level production graphics. Higher fidelity requires original optimized character, weapon, vehicle, environment and animation assets plus profiling on target phones.
+- Real device QA and gameplay validation remain pending; do not claim tested until verified on physical Android and desktop browsers.
+
+## Next development sequence
+1. Validate startup, Reload, weapon switching, movement, firing, loot, zone damage, pause/resume and match-end behavior on Android Chrome and the Android app WebView.
+2. Profile the 40-combatant simulation on low/mid-range Android devices; tune draw calls, geometry reuse, resolution and AI update cadence.
+3. Replace generic placeholder meshes with original low-poly-to-high-detail modular assets, materials, character rig/animations, weapon models and sound; add LODs and texture budgets.
+4. Build a real minimap, named POIs, drop/spawn flow, loot tables, inventory and spectator/end-match flow.
+5. Implement Duo and four-player Squad local/team logic, then network replication only after a real backend is available.
+6. Add secure server-authoritative Ranked matchmaking, results validation, points, tiers and season resets. Keep these disabled until load, abuse and persistence tests pass.
+7. Evaluate a Godot 4 + Blender standalone pipeline for a richer Android/Windows client; preserve the browser prototype as the instant-play website edition unless a tested replacement is ready.
+
+## Release and archive rules
+- Keep the website and Android app routes working; no unrelated files or game releases should be overwritten.
+- Preserve every prior release backup and update this document with each material gameplay change.
+- Do not call the game online, multiplayer, ranked-live, BGMI-quality or finished until the corresponding implementation and tests exist.
