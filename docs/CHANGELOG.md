@@ -1,3 +1,12 @@
+## 2026-12-09 — REBEL CINEMA Hindi-first full expansion (development)
+
+- Adds an additive Hindi-first discovery layer on top of the existing 39-record official-upload Hindi Cinema shelf.
+- Promotes Hindi Free Cinema ahead of general featured discovery; adds genre filtering, title/year sorting, per-title local My List controls and a direct navigation shortcut.
+- Preserves the existing featured catalogue, Movie Box/Zoryva links, official YouTube embeds, Source Studio, direct MP4/HLS player, existing My Library and Android WebView route.
+- Direct MP4/HLS catalogue remains empty until authorized stream URLs are supplied; no third-party watch page is misrepresented as a playable stream.
+- Actor/director filters are not added because the current Hindi dataset does not contain verified cast/director metadata.
+- Website + Android WebView source change. CI, deployment and physical-device playback QA pending.
+
 ## 2026-12-09 — Premium compact Android update prompt (development)\n\n- Restyles the native APK update dialog as a compact dark REBEL panel with red accent, version chip, concise notes and install guidance. Keeps Download/Update and optional Later actions; does not change update delivery or Android's user-confirmed installer flow. PR #195 CI and deployment pending.\n\n## 2026-12-09 — REBEL WALLPAPERS V2 (merged + deployed)
 
 - PR #196 merged to `main` at `eee3f6374460e89a1ad580c9b652aeca8f241d2f`.
