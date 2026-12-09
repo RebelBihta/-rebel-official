@@ -93,7 +93,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     const float Unit = FMath::Min(W,H);
     const auto Near = [&P,W,H,Unit](float X,float Y,float RadiusScale)
     {
-        return FVector2D::Distance(P,FVector2D(W*X,H*Y)) <= Unit*RadiusScale;
+        return FVector2D::Distance(P,FVector2D(W*X,H*Y)) <= Unit*RadiusScale*MobileHudScale;
     };
     if (bSettingsMenuOpen) {
         if (Near(0.50f,0.34f,0.055f)) return 16;
@@ -176,7 +176,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             if (TouchRole[I] == 1)
             {
                 const FVector2D D = Current - TouchStart[I];
-                const float Radius = FMath::Max(45.0f, FMath::Min(ViewX,ViewY) * 0.105f);
+                const float Radius = FMath::Max(45.0f, FMath::Min(ViewX,ViewY) * 0.105f * MobileHudScale);
                 FVector2D Axis = D / Radius;
                 if (Axis.Size() > 1.0f) Axis.Normalize();
                 const float DeadZone = JoystickDeadZone;
