@@ -67,3 +67,7 @@ The browser edition is **not** an Unreal Engine 5 build. It uses Three.js/WebGL 
 - Run `node scripts/validate-battle-royale.mjs`; this static pre-test gate also runs in GitHub Actions.
 - Follow `tests/BATTLE_ROYALE_TEST_PLAN.md` for Android Chrome and desktop Chrome manual testing.
 - CI passing does not equal device QA passing. The current game remains an offline Solo prototype, not live multiplayer.
+
+
+## Unreal Engine 5 edition
+A separate native UE5 rebuild is now the planned high-fidelity direction for REBELS OF BIHAR. The existing Three.js browser prototype is preserved and remains a separate edition; it is not an Unreal build. The UE5 project has not yet been generated, compiled or packaged. See `docs/UNREAL_ENGINE_5_MIGRATION_PLAN.md` for the hardware-aware phased plan and honest status.
