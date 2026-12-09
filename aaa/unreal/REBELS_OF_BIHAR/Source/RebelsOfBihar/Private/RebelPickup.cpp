@@ -38,3 +38,8 @@ void ARebelPickup::HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
     }
     Destroy();
 }
+void ARebelPickup::ConfigurePickup(ERebelPickupType Type, float Amount)
+{
+    PickupType = Type;
+    PickupAmount = FMath::Max(1.0f, Amount);
+}
