@@ -12,7 +12,7 @@ function render(items){results.replaceChildren();if(!items.length){const p=docum
 function playVideo(item){player.replaceChildren();const frame=document.createElement('iframe');frame.title=item.title||'YouTube video';frame.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(item.videoId)+'?autoplay=1&rel=0&playsinline=1';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;player.append(frame)}
 form.addEventListener('submit',e=>{e.preventDefault();search(input.value)});
 document.getElementById('yt-back-browser').addEventListener('click',hidePanel);
-document.querySelector('.shortcuts button[data-url="https://www.youtube.com/"]').addEventListener('click',e=>{e.preventDefault();showPanel()},{capture:true});
+document.querySelector('.shortcuts button[data-url="https://www.youtube.com/"]').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showPanel()},{capture:true});
 document.getElementById('address-form').addEventListener('submit',e=>{const raw=address.value.trim();if(isYoutube(raw)){e.preventDefault();e.stopImmediatePropagation();showPanel(queryFromUrl(raw));}},{capture:true});
 const initial=new URLSearchParams(location.search).get('url');if(initial&&isYoutube(initial)){showPanel(queryFromUrl(initial));}
 })();
