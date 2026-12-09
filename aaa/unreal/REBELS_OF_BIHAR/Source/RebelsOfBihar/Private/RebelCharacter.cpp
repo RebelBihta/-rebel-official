@@ -86,6 +86,7 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction("Aim", IE_Released, this, &ARebelCharacter::StopAim);
     Input->BindAction("Interact", IE_Pressed, this, &ARebelCharacter::TryInteract);
     Input->BindAction("Parachute", IE_Pressed, this, &ARebelCharacter::ToggleParachute);
+    Input->BindAction("PauseMenu", IE_Pressed, this, &ARebelCharacter::ToggleSettingsMenu);
 }
 int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) const
 {
@@ -94,6 +95,15 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     {
         return FVector2D::Distance(P,FVector2D(W*X,H*Y)) <= Unit*RadiusScale;
     };
+    if (bSettingsMenuOpen) {
+        if (Near(0.50f,0.34f,0.055f)) return 16;
+        if (Near(0.50f,0.46f,0.055f)) return 17;
+        if (Near(0.50f,0.58f,0.055f)) return 18;
+        if (Near(0.50f,0.70f,0.055f)) return 19;
+        if (Near(0.50f,0.82f,0.055f)) return 20;
+        return 0;
+    }
+    if (Near(0.95f,0.08f,0.045f)) return 15;
     if (Near(0.88f,0.64f,0.060f)) return 3; // Fire
     if (Near(0.73f,0.72f,0.045f)) return 4; // Aim
     if (Near(0.91f,0.81f,0.045f)) return 5; // Jump
@@ -141,7 +151,12 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             TouchLast[I] = TouchStart[I];
             TouchRole[I] = GetMobileTouchRole(TouchStart[I], (float)ViewX, (float)ViewY);
             if (TouchRole[I] == 1) { TouchStart[I] = FVector2D(ViewX*0.18f,ViewY*0.79f); bMobileStickActive = true; }
-            if (TouchRole[I] == 4) StartAim();
+            if (TouchRole[I] == 15 || TouchRole[I] == 16) ToggleSettingsMenu();
+                        else if (TouchRole[I] == 17) CycleMobileGraphicsPreset();
+                        else if (TouchRole[I] == 18) ToggleGyroAim();
+                        else if (TouchRole[I] == 19) CycleTouchSensitivity();
+                        else if (TouchRole[I] == 20) CycleJoystickDeadZone();
+                        else if (TouchRole[I] == 4) StartAim();
             else if (TouchRole[I] == 5) StartJump();
             else if (TouchRole[I] == 6) ToggleCrouch();
             else if (TouchRole[I] == 7) ReloadWeapon();
@@ -187,6 +202,20 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
         }
         bTouchWasDown[I] = bPressed;
     }
+}
+void ARebelCharacter::ToggleSettingsMenu()
+{
+    bSettingsMenuOpen = !bSettingsMenuOpen;
+    if (bSettingsMenuOpen) { StopSprint(); StopAim(); MoveForward(0.0f); MoveRight(0.0f); MobileStickAxis = FVector2D::ZeroVector; bMobileStickActive = false; }
+    if (APlayerController* PC = Cast<APlayerController>(Controller)) { PC->SetIgnoreMoveInput(bSettingsMenuOpen); PC->SetIgnoreLookInput(bSettingsMenuOpen); }
+}
+void ARebelCharacter::CycleJoystickDeadZone()
+{
+    static const float Values[5] = {0.08f,0.12f,0.16f,0.20f,0.24f};
+    int32 Index = 0;
+    for (int32 I=0; I<5; ++I) if (FMath::IsNearlyEqual(JoystickDeadZone,Values[I],0.005f)) Index = I;
+    JoystickDeadZone = Values[(Index+1)%5];
+    SaveMobileSettings();
 }
 void ARebelCharacter::ToggleGyroAim()
 {
@@ -252,6 +281,7 @@ void ARebelCharacter::SaveMobileSettings()
 }
 void ARebelCharacter::TryInteract()
 {
+    if (bSettingsMenuOpen) return;
     if (Health <= 0.0f || GetWorldTimerManager().IsTimerActive(AllyReviveTimer)) return;
     ARebelBotCharacter* NearestDownedAlly = nullptr;
     float BestAllyDistance = 280.0f;
@@ -404,6 +434,7 @@ void ARebelCharacter::ReceiveDamage(float Amount)
 }
 void ARebelCharacter::FireWeapon()
 {
+    if (bSettingsMenuOpen) return;
     if (Health <= 0.0f || MagazineAmmo <= 0 || !FollowCamera || !bCanFire || bIsReloading) return;
     --MagazineAmmo;
     bCanFire = false;
@@ -419,6 +450,7 @@ void ARebelCharacter::FireWeapon()
 void ARebelCharacter::FinishShotCooldown() { bCanFire = true; }
 void ARebelCharacter::ReloadWeapon()
 {
+    if (bSettingsMenuOpen) return;
     if (bIsReloading || Health <= 0.0f) return;
     const int32 Reserve = ActiveWeaponSlot == 0 ? RifleReserveAmmo : SecondaryReserveAmmo;
     const int32 Need = WeaponMagazineSize - MagazineAmmo;
@@ -438,6 +470,7 @@ void ARebelCharacter::FinishReload()
 }
 void ARebelCharacter::SwitchWeapon()
 {
+    if (bSettingsMenuOpen) return;
     if (bIsReloading) return;
     if (ActiveWeaponSlot == 0) PrimaryMagazineAmmo = MagazineAmmo;
     else SecondaryMagazineAmmo = MagazineAmmo;
