@@ -685,3 +685,13 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Website design/UI only. No content, backend, admin authentication, app functionality, game behavior, media providers, SEO metadata or deployment configuration intentionally changed.
 - Development branch: `design/rebel-ui-v21`. Main remains unchanged pending CI and visual review.
 - Automated and physical-device visual checks are pending; do not claim the production site has been updated until PR merge and Pages deployment succeed.
+
+
+## REBEL MUSIC UNIVERSE V22 — multi-source in-page playback (development)
+
+- Branch: `feature/rebel-music-universe-v22`; based on current main after V21.
+- Adds a paste-a-link player to `music.html` with official embeds for YouTube videos, Spotify tracks/albums/playlists/artists/shows/episodes, SoundCloud tracks/playlists and Apple Music links.
+- New resolver: `rebel-music-any.js`; styling appended to `music-hub.css`. Existing artist discovery, curated songs, favourites, recent history, queue, YouTube Music mini browser and all existing sections are preserved.
+- Existing quick search can search arbitrary song/artist names in the YouTube Music mini browser. Provider playback/sign-in/ads/region restrictions remain controlled by each provider; unsupported or short links receive clear guidance rather than being scraped or proxied.
+- Only HTTPS URLs are accepted. No copyrighted audio is downloaded, rehosted, DRM-bypassed or streamed from unauthorized mirrors. This does not create a universal unrestricted catalogue or guarantee every provider allows iframe playback.
+- CI, live deployment and physical Android/browser playback checks are pending. Do not call production updated until PR merge and Pages deployment pass.
