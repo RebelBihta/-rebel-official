@@ -38,10 +38,15 @@ void ARebelHUD::DrawHUD()
     const FString MatchText = FString::Printf(TEXT("ALIVE %d   KILLS %d"),
         GM->RemainingCombatants, GM->PlayerKills);
     Canvas->DrawText(GEngine->GetSmallFont(), MatchText, Canvas->ClipX - 230.0f, 38.0f);
+    const FString ScoreText = FString::Printf(TEXT("MATCH PTS %d   TIME %02d:%02d"),
+        GM->PrototypeRankPoints, GM->SurvivalSeconds / 60, GM->SurvivalSeconds % 60);
+    Canvas->DrawText(GEngine->GetSmallFont(), ScoreText, Canvas->ClipX - 230.0f, 60.0f);
 
     if (GM->MatchState == ERebelMatchState::Victory || GM->MatchState == ERebelMatchState::Defeat)
     {
-        const FString Result = GM->MatchState == ERebelMatchState::Victory ? TEXT("REBEL WINNER") : TEXT("ELIMINATED");
+        const FString Result = GM->MatchState == ERebelMatchState::Victory
+            ? FString::Printf(TEXT("REBEL WINNER  |  #1  |  %d PTS"), GM->PrototypeRankPoints)
+            : FString::Printf(TEXT("ELIMINATED  |  #%d  |  %d PTS"), GM->FinalPlacement, GM->PrototypeRankPoints);
         const float TextX = Canvas->ClipX * 0.5f - 90.0f;
         Canvas->SetDrawColor(FColor::White);
         Canvas->DrawText(GEngine->GetLargeFont(), Result, TextX, Canvas->ClipY * 0.35f);
