@@ -156,3 +156,12 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Allied bots now have a 25-second bleed-out timer after being knocked. Reviving clears that timer; another hit while down still eliminates them.
 - Existing navigation, low-health cover-seeking and cooldown behaviour are retained. This remains offline prototype AI, not networked squad matchmaking or server-authoritative combat.
 - **Not compiled or runtime-tested in Unreal Editor.** Test Solo/Duo/Squad faction counts, bot-vs-bot damage, squad-wipe placement, allied defence, revive/bleed-out timing, and AI performance with 39 bots. Ensure the test map has NavMesh coverage for pathfinding; otherwise the direct-movement fallback applies.
+
+
+## Drop, parachute and interactable loot update — 2026-12-09
+- Match entry places the player above the island for a high-altitude drop. A three-second Waiting phase precedes the In Progress match timer; player input is temporarily locked during countdown.
+- A basic parachute canopy placeholder is attached to the player. During the fall it auto-deploys at high downward speed; P can manually toggle it while airborne. Gravity and air control are reduced while deployed, and it retracts on landing.
+- E prioritizes reviving a nearby downed ally; otherwise it interacts with the nearest pickup within range. Loot is no longer collected automatically on overlap.
+- Added rifle and sidearm weapon pickup types. Interacting equips that weapon slot and replenishes its basic magazine/reserve ammo. The two-slot limit remains.
+- Expanded the world loot set with weapon pickups. Visuals remain placeholders; no cloth/cord animation, loot prompt, rarity, crate inventory or polished landing camera sequence exists.
+- Not compiled or runtime-tested in Unreal Editor. Verify spawn height, parachute deployment, countdown lock, E interaction priority, weapon slot state and pickup range.
