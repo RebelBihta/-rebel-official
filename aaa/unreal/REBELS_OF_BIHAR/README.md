@@ -55,3 +55,14 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Character still uses Unreal's default Character capsule with no skeletal mesh/animation asset assigned by this source scaffold. A real humanoid skeleton, locomotion blend space, aim offsets, reload/fire montages and retargeted licensed character model must be imported and configured in the Unreal Editor.
 - Controls now include WASD, mouse, Space, LMB, R, Q, Left Shift, Left Ctrl and RMB.
 - **Compile and play-test are still outstanding.** These source changes are not verified in an Unreal Editor build; test input mappings, movement, reload timers, traces and ammo switching after compiling.
+
+
+## Offline combat AI milestone
+- Added `ARebelBotCharacter` with a lightweight timer-driven combat loop.
+- Bots look for the player character, detect within a configurable radius, approach using character movement input, and fire a simple visibility line trace inside attack range.
+- Bot shots apply damage to the player's health; player hitscan damage can reduce bot health and eliminate bots.
+- Added simple cube/sphere silhouette meshes so bot placeholders are visible before a real character skeletal mesh is imported.
+- GameMode currently spawns 39 bots around the player, creating a 40-combatant **offline prototype** target (one player + 39 bots).
+- This is not online multiplayer, matchmaking, or server-authoritative ranked play. Bot movement currently uses direct movement input and does not use navigation pathfinding; bots can get stuck on obstacles and do not yet use cover, loot, squad tactics, parachutes or advanced perception.
+- No real bot/character animation, weapon meshes, audio or hit reactions exist yet.
+- **Unreal compile and runtime testing are still outstanding.** After opening the project in UE5, verify that 39 bots spawn, move, detect, attack and take damage; then profile frame time and memory before increasing AI complexity.
