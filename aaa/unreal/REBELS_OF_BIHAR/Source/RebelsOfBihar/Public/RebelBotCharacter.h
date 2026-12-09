@@ -23,6 +23,7 @@ protected:
 private:
     void UpdateCombatAI();
     void FireAtTarget(class ARebelCharacter* Target);
+    void MoveTowardLocation(const FVector& Destination, float DirectInputScale);
     UPROPERTY(VisibleAnywhere, Category="AI") float Health = 100.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float DetectionRange = 4200.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float AttackRange = 1900.0f;
