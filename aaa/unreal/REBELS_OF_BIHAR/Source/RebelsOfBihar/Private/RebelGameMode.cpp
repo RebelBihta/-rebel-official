@@ -38,7 +38,7 @@ void ARebelGameMode::BeginPlay()
         FActorSpawnParameters PickupParams;
         PickupParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
         ARebelPickup* Pickup = GetWorld()->SpawnActor<ARebelPickup>(ARebelPickup::StaticClass(),
-            PickupSpots[I], FRotator::ZeroRotator, PickupParams);
+            Center + PickupSpots[I], FRotator::ZeroRotator, PickupParams);
         if (Pickup)
         {
             const ERebelPickupType Type = static_cast<ERebelPickupType>(I % 4);
