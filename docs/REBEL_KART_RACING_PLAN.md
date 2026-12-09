@@ -10,7 +10,7 @@
 - Android candidate version: 3.8.8 / versionCode 31. Latest site-quality and Android release-build workflows passed on PR head `8ff3d0759c0c8796ef659ea1c75dd4400563f237`; permanent signing verification passed and signed APK artifact was uploaded (Actions run 48327366994). Physical-device install/gameplay QA is still pending. Keep `app-update.json` and public releases unchanged until device QA and review pass.
 - kart-racing.html is the branded landing/launch page.
 - kart-racing.css supplies responsive REBEL styling.
-- The launch button points to an experimental third-party browser build of SuperTuxKart 1.5 at Source Quest. It is not self-hosted and is not a REBEL-operated multiplayer service.
+- The embedded player points to an experimental third-party browser build of SuperTuxKart 1.5 at Source Quest. It is not self-hosted and is not a REBEL-operated multiplayer service.
 - A direct official download link is provided as fallback.
 - First browser launch may download about 350 MB; WebGL 2, WebAssembly threads and hardware acceleration are required by the host's current description.
 - Game code is GPL-3.0-or-later; asset licenses vary. Preserve COPYING and each asset's license/attribution.
