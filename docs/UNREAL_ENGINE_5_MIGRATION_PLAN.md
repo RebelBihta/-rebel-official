@@ -49,8 +49,10 @@ Known development laptop: Ryzen 5 5600H, RTX 3050 Laptop GPU with 4 GB VRAM, 16 
 - Every milestone must record engine version, changed systems, test evidence, known limitations and commit.
 - Maintain a separate Unreal project README and keep this migration plan current.
 
-## Current status
-**Planning / setup decision only.** No Unreal Editor session, UE project generation, asset import, compile, package or physical-device test has been performed yet.
+## Current status — 2026-12-09
+**Native UE5 source vertical-slice scaffold exists on GitHub branch `unreal/vertical-slice`.** The project descriptor, C++ module, procedural Bihta island greybox, player movement/combat, offline AI bots, loot/armor, shrinking safe zone, local match/HUD and Solo/Duo/Squad follower-team logic have been added as source.
+
+No Unreal Editor compile, runtime play-test, asset import, package or physical-device test has been verified yet. GitHub source commits are not proof of a runnable game build.
 
 
 ## Unreal vertical-slice progress — Bihta environment blockout
@@ -58,3 +60,10 @@ Known development laptop: Ryzen 5 5600H, RTX 3050 Laptop GPU with 4 GB VRAM, 16 
 - This is greybox geometry for layout validation. It is not finished realistic art or a complete map.
 - Generated actor components are tracked and cleared during reconstruction to prevent duplicate component buildup.
 - Unreal Editor compilation, visual inspection, collision validation and packaged build remain outstanding.
+
+
+## Implemented source milestone — offline team match accounting
+- Added a configurable Solo (1), Duo (2) and Squad (4) team size in the UE GameMode; Duo/Squad spawn one/three allied follower bots.
+- Corrected the local ALIVE counter to count hostile bots plus the player's team as one competing unit. Allied follower eliminations, including safe-zone deaths, do not reduce the hostile-opponent count.
+- Victory is triggered when no hostile bots remain; this is local prototype team logic only, not team matchmaking or network replication.
+- Compile and runtime verification in Unreal Editor remain outstanding.
