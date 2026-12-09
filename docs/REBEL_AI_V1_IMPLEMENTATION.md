@@ -35,3 +35,7 @@ REBEL AI loads the current public featured-poster, wallpaper, live-tile, Hindi-f
 
 ## Private Admin controls
 The existing GitHub OAuth-protected Admin dashboard now includes a private REBEL AI status panel and an emergency pause/resume switch. Its endpoints verify the existing four-hour signed Admin session. The switch is stored in the existing SESSION_KV namespace; public AI chat is blocked while paused. Provider keys are never displayed or written by this UI.
+
+
+## Inference response compatibility fix
+Workers AI chat-completion responses may use the OpenAI-compatible choices[0].message.content shape. The Worker parser supports this alongside model-specific response fields. Gemma 4 calls explicitly disable thinking mode to keep normal chat responses concise. Provider failures are written to Worker logs without returning secrets to clients.
