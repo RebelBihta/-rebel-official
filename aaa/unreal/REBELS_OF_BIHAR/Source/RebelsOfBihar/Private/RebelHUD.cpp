@@ -43,6 +43,10 @@ void ARebelHUD::DrawHUD()
     const FString ScoreText = FString::Printf(TEXT("MATCH PTS %d   TIME %02d:%02d"),
         GM->PrototypeRankPoints, GM->SurvivalSeconds / 60, GM->SurvivalSeconds % 60);
     Canvas->DrawText(GEngine->GetSmallFont(), ScoreText, Canvas->ClipX - 230.0f, 60.0f);
+    const FString TeamText = FString::Printf(TEXT("FORMAT %s   TEAM SIZE %d"),
+        GM->TeamFormat == ERebelTeamFormat::Squad ? TEXT("SQUAD") :
+        GM->TeamFormat == ERebelTeamFormat::Duo ? TEXT("DUO") : TEXT("SOLO"), GM->TeamSize);
+    Canvas->DrawText(GEngine->GetSmallFont(), TeamText, Canvas->ClipX - 230.0f, 104.0f);
     for (TActorIterator<ARebelSafeZone> It(GetWorld()); It; ++It)
     {
         const FString ZoneText = FString::Printf(TEXT("SAFE ZONE %.0f m"),
