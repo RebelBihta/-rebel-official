@@ -78,7 +78,18 @@ void ARebelHUD::DrawHUD()
         MenuLine(0.58f,Player->IsGyroAimEnabled()?TEXT("GYRO: ON"):TEXT("GYRO: OFF"));
         MenuLine(0.70f,FString::Printf(TEXT("LOOK SENSITIVITY: %.2fx"),Player->GetTouchLookSensitivity()/0.075f));
         MenuLine(0.82f,FString::Printf(TEXT("JOYSTICK DEAD-ZONE: %.2f"),Player->GetJoystickDeadZone()));
-        MenuLine(0.90f,FString::Printf(TEXT("HUD SIZE: %.0f%%"),Player->GetMobileHudScale()*100.0f));
+        Canvas->SetDrawColor(FColor(40,48,62,245));
+        Canvas->DrawRect(SW*0.34f,SH*0.90f,SW*0.32f,SH*0.06f);
+        Canvas->SetDrawColor(FColor::White);
+        Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("HUD %.0f%%"),Player->GetMobileHudScale()*100.0f),SW*0.37f,SH*0.915f);
+        Canvas->DrawText(GEngine->GetSmallFont(),TEXT("EDIT HUD"),SW*0.56f,SH*0.915f);
+    }
+    if (Player->IsMobileHudEditMode())
+    {
+        Canvas->SetDrawColor(FColor(190,35,45,230));
+        Canvas->DrawRect(SW*0.28f,SH*0.16f,SW*0.44f,SH*0.055f);
+        Canvas->SetDrawColor(FColor::White);
+        Canvas->DrawText(GEngine->GetSmallFont(),TEXT("DRAG BUTTONS | TAP BACK WHEN DONE"),SW*0.31f,SH*0.175f);
     }
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("LOOK %.2fx"),Player->GetTouchLookSensitivity()/0.075f),SW*0.48f-35.0f,SH*0.73f);
