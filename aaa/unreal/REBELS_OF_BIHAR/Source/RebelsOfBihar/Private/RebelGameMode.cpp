@@ -101,7 +101,7 @@ void ARebelGameMode::EvaluateMatchState()
     }
     ++SurvivalSeconds;
     if (SurvivalSeconds % 10 == 0) ++PrototypeRankPoints;
-    if (RemainingCombatants <= 1)
+    if (RemainingCombatants <= TeamSize)
     {
         FinalPlacement = 1;
         PrototypeRankPoints += 100;
