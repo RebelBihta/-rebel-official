@@ -21,6 +21,8 @@ jobs:
         run: node scripts/validate-site.mjs
       - name: Audit every HTML page for responsive metadata and duplicate assets
         run: node scripts/audit-pages.mjs
+      - name: Run Battle Royale pre-test gate
+        run: node scripts/validate-battle-royale.mjs
       - name: Create versioned V18 source snapshot
         run: |
           ARCHIVE="THE-REBEL-OFFICIAL-V18-source-2026-12-07.zip"
