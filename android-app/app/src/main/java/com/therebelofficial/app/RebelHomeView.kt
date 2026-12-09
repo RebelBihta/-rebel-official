@@ -28,6 +28,7 @@ class RebelHomeView(
     private val onResume: () -> Unit,
     private val onFavorites: () -> Unit,
     private val onSettings: () -> Unit,
+    private val onMore: () -> Unit,
     lastTitle: String?,
     private val theme: String
 ) : ScrollView(context) {
@@ -250,6 +251,7 @@ class RebelHomeView(
             background = hudPanel(0x1427d9ef)
             addView(label("▣  MY LIST", 10, white, true), LinearLayout.LayoutParams(0, -2, 1f))
             addView(label("⚙  SETTINGS", 10, cyan, true).apply { setOnClickListener { onSettings() } })
+            addView(label("⋯  MORE", 10, cyan, true).apply { setPadding(dp(12), 0, 0, 0); setOnClickListener { onMore() } })
         }
         utilities.setOnClickListener { onFavorites() }
         page.addView(utilities, sideMargins())
