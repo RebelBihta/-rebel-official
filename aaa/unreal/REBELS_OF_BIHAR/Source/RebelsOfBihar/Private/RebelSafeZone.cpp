@@ -1,5 +1,6 @@
 #include "RebelSafeZone.h"
 #include "RebelCharacter.h"
+#include "RebelBotCharacter.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 
@@ -28,5 +29,13 @@ void ARebelSafeZone::Tick(float DeltaSeconds)
         if (!Player || Player->GetHealth() <= 0.0f) continue;
         const float Distance2D = FVector::Dist2D(Player->GetActorLocation(), GetActorLocation());
         if (Distance2D > CurrentRadius) Player->ReceiveDamage(DamagePerSecond * DamageStep);
+    }
+    for (TActorIterator<ARebelBotCharacter> It(GetWorld()); It; ++It)
+    {
+        ARebelBotCharacter* Bot = *It;
+        if (!Bot) continue;
+        const float Distance2D = FVector::Dist2D(Bot->GetActorLocation(), GetActorLocation());
+        if (Distance2D > CurrentRadius)
+            Bot->TakeDamage(DamagePerSecond * DamageStep, FDamageEvent(), nullptr, this);
     }
 }
