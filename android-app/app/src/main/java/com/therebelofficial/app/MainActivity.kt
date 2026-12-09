@@ -460,17 +460,118 @@ class MainActivity : Activity() {
 
     private fun showAppUpdateDialog(versionName: String, notes: String, apkUrl: String, installMode: String, forceUpdate: Boolean) {
         val installNotice = if (installMode == "in-place") {
-            "After download, REBEL will open Android's installer. Confirm the update to keep your app data. Android may ask you to allow installs from this app."
+            "Android will ask you to confirm the install. Your app data stays."
         } else {
-            "This release requires a fresh install because it uses a different signing key. Back up anything important, uninstall the current REBEL app, then install the downloaded APK from Downloads."
+            "Fresh install required: back up your data before replacing the app."
         }
-        AlertDialog.Builder(this)
-            .setTitle("NEW REBEL VERSION  $versionName")
-            .setMessage("A new REBEL app update is available!\n\n$notes\n\n$installNotice")
-            .setPositiveButton(if (forceUpdate) "UPDATE NOW" else "DOWNLOAD APK") { _, _ -> queueUpdateApk(apkUrl, versionName, installMode) }
+
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(17), dp(18), dp(14))
+            background = GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                intArrayOf(Color.rgb(24, 18, 21), Color.rgb(10, 10, 13))
+            ).apply {
+                cornerRadius = dp(20).toFloat()
+                setStroke(dp(1), Color.rgb(105, 39, 48))
+            }
+        }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val mark = TextView(this).apply {
+            text = "R"
+            textSize = 17f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            typeface = Typeface.create("sans-serif-black", Typeface.BOLD)
+            background = GradientDrawable().apply {
+                setColor(red)
+                cornerRadius = dp(10).toFloat()
+            }
+        }
+        header.addView(mark, LinearLayout.LayoutParams(dp(34), dp(34)))
+        val heading = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(10), 0, 0, 0)
+            addView(TextView(this@MainActivity).apply {
+                text = "REBEL UPDATE"
+                textSize = 13f
+                setTextColor(Color.WHITE)
+                typeface = Typeface.create("sans-serif", Typeface.BOLD)
+                letterSpacing = .08f
+            })
+            addView(TextView(this@MainActivity).apply {
+                text = "A fresh experience is ready"
+                textSize = 10f
+                setTextColor(Color.rgb(160, 157, 164))
+            })
+        }
+        header.addView(heading, LinearLayout.LayoutParams(0, -2, 1f))
+        val version = TextView(this).apply {
+            text = "V$versionName"
+            textSize = 10f
+            setTextColor(Color.rgb(255, 220, 224))
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(9), dp(6), dp(9), dp(6))
+            background = GradientDrawable().apply {
+                setColor(Color.rgb(91, 25, 36))
+                cornerRadius = dp(20).toFloat()
+            }
+        }
+        header.addView(version)
+        panel.addView(header)
+
+        val divider = View(this).apply { setBackgroundColor(Color.rgb(111, 39, 49)) }
+        panel.addView(divider, LinearLayout.LayoutParams(-1, dp(1)).apply {
+            topMargin = dp(14)
+            bottomMargin = dp(12)
+        })
+        panel.addView(TextView(this).apply {
+            text = notes.ifBlank { "Performance improvements and fixes." }
+            textSize = 12f
+            setTextColor(Color.rgb(225, 223, 228))
+            maxLines = 3
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            setLineSpacing(dp(2).toFloat(), 1f)
+        })
+        panel.addView(TextView(this).apply {
+            text = installNotice
+            textSize = 10f
+            setTextColor(Color.rgb(155, 153, 161))
+            setPadding(0, dp(9), 0, 0)
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(panel, dp(20), dp(18), dp(20), dp(8))
+            .setPositiveButton(if (forceUpdate) "UPDATE NOW" else "DOWNLOAD") { _, _ ->
+                queueUpdateApk(apkUrl, versionName, installMode)
+            }
             .setCancelable(!forceUpdate)
             .apply { if (!forceUpdate) setNegativeButton("LATER", null) }
-            .show()
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
+                setTextColor(Color.rgb(255, 255, 255))
+                isAllCaps = true
+                textSize = 12f
+                typeface = Typeface.DEFAULT_BOLD
+            }
+            dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
+                setTextColor(Color.rgb(170, 166, 174))
+                isAllCaps = true
+                textSize = 11f
+            }
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+            dialog.window?.setLayout(
+                (resources.displayMetrics.widthPixels * 0.90f).toInt().coerceAtMost(dp(380)),
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        dialog.show()
     }
 
     private fun queueUpdateApk(apkUrl: String, versionName: String, installMode: String) {
