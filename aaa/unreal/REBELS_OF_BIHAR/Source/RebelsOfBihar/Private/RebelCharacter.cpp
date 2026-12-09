@@ -116,15 +116,8 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
         return 0;
     }
     if (Near(0.95f,0.08f,0.045f)) return 15;
-    if (Near(0.88f,0.64f,0.060f)) return 3; // Fire
-    if (Near(0.73f,0.72f,0.045f)) return 4; // Aim
-    if (Near(0.91f,0.81f,0.045f)) return 5; // Jump
-    if (Near(0.77f,0.88f,0.045f)) return 6; // Crouch
-    if (Near(0.91f,0.93f,0.045f)) return 7; // Reload
-    if (Near(0.61f,0.88f,0.045f)) return 8; // Weapon switch
-    if (Near(0.61f,0.73f,0.045f)) return 9; // Interact
-    if (Near(0.90f,0.45f,0.045f)) return 10; // Parachute
-    if (Near(0.40f,0.68f,0.050f)) return 11; // Sprint
+    for (int32 I=0; I<9; ++I)
+        if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,I==0?0.060f:0.045f)) return 3+I;
     if (Near(0.48f,0.94f,0.045f)) return 12; // Gyro toggle
     if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
     if (Near(0.48f,0.72f,0.045f)) return 14; // Graphics preset
