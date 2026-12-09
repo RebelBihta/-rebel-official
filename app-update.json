@@ -1,9 +1,9 @@
 {
-  "versionCode": 29,
-  "versionName": "3.8.6",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.6/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL AI Always Listen: opt-in Hey REBEL wake phrase, Hindi voice prompt and command capture, foreground listening notification with STOP control, Android 13+ microphone and notification permission handling, plus stability improvements.",
+  "versionCode": 30,
+  "versionName": "3.8.7",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.7/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL AI wake-word recognition improvements: clearer listening and processing status, improved Hey REBEL phrase matching, Hindi voice response, recognition error handling and Always Listen stability.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.6",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.7",
   "forceUpdate": false
 }
