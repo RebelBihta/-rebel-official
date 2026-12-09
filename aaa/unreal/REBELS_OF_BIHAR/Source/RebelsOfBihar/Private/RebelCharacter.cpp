@@ -10,6 +10,9 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "RebelPickup.h"
+#include "Kismet/GameplayStatics.h"
+#include "GameFramework/GameUserSettings.h"
+#include "RebelMobileSettingsSaveGame.h"
 
 ARebelCharacter::ARebelCharacter()
 {
@@ -41,6 +44,7 @@ void ARebelCharacter::BeginPlay()
 {
     Super::BeginPlay();
     Health = MaxHealth;
+    LoadMobileSettings();
     ApplyWeaponSlot();
     OriginalGravityScale = GetCharacterMovement()->GravityScale;
     if (APlayerController* PC = Cast<APlayerController>(Controller)) PC->SetMotionControlsEnabled(true);
@@ -101,6 +105,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.40f,0.68f,0.050f)) return 11; // Sprint
     if (Near(0.48f,0.94f,0.045f)) return 12; // Gyro toggle
     if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
+    if (Near(0.48f,0.72f,0.045f)) return 14; // Graphics preset
     if (Near(0.18f,0.79f,0.15f)) return 1; // Fixed left movement stick
     if (P.X > W * 0.43f) return 2; // Right camera look
     return 0;
@@ -146,6 +151,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
             else if (TouchRole[I] == 11) StartSprint();
             else if (TouchRole[I] == 12) ToggleGyroAim();
             else if (TouchRole[I] == 13) CycleTouchSensitivity();
+            else if (TouchRole[I] == 14) CycleMobileGraphicsPreset();
         }
         if (bPressed)
         {
@@ -192,7 +198,56 @@ void ARebelCharacter::CycleTouchSensitivity()
 {
     static const float Presets[] = {0.045f,0.060f,0.075f,0.095f,0.120f};
     TouchSensitivityPreset = (TouchSensitivityPreset + 1) % 5;
+
     TouchLookSensitivity = Presets[TouchSensitivityPreset];
+    SaveMobileSettings();
+}
+void ARebelCharacter::CycleMobileGraphicsPreset()
+{
+    MobileGraphicsPreset = (MobileGraphicsPreset + 1) % 3;
+    if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
+    {
+        Settings->SetOverallScalabilityLevel(MobileGraphicsPreset);
+        Settings->ApplySettings(false);
+        Settings->SaveSettings();
+    }
+    SaveMobileSettings();
+}
+void ARebelCharacter::LoadMobileSettings()
+{
+    if (USaveGame* Base = UGameplayStatics::LoadGameFromSlot(TEXT("RebelMobileSettings"), 0))
+    {
+        if (URebelMobileSettingsSaveGame* Saved = Cast<URebelMobileSettingsSaveGame>(Base))
+        {
+            bGyroAimEnabled = Saved->bGyroEnabled;
+            bGyroOnlyWhileAiming = Saved->bGyroOnlyWhileAiming;
+            GyroSensitivity = Saved->GyroSensitivity;
+            GyroDeadZone = Saved->GyroDeadZone;
+            TouchLookSensitivity = Saved->TouchLookSensitivity;
+            JoystickDeadZone = Saved->JoystickDeadZone;
+            TouchSensitivityPreset = FMath::Clamp(Saved->TouchSensitivityPreset,0,4);
+            MobileGraphicsPreset = FMath::Clamp(Saved->GraphicsPreset,0,2);
+        }
+    }
+    if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
+    {
+        Settings->SetOverallScalabilityLevel(MobileGraphicsPreset);
+        Settings->ApplySettings(false);
+    }
+}
+void ARebelCharacter::SaveMobileSettings()
+{
+    URebelMobileSettingsSaveGame* Saved = Cast<URebelMobileSettingsSaveGame>(UGameplayStatics::CreateSaveGameObject(URebelMobileSettingsSaveGame::StaticClass()));
+    if (!Saved) return;
+    Saved->bGyroEnabled = bGyroAimEnabled;
+    Saved->bGyroOnlyWhileAiming = bGyroOnlyWhileAiming;
+    Saved->GyroSensitivity = GyroSensitivity;
+    Saved->GyroDeadZone = GyroDeadZone;
+    Saved->TouchLookSensitivity = TouchLookSensitivity;
+    Saved->JoystickDeadZone = JoystickDeadZone;
+    Saved->TouchSensitivityPreset = TouchSensitivityPreset;
+    Saved->GraphicsPreset = MobileGraphicsPreset;
+    UGameplayStatics::SaveGameToSlot(Saved,TEXT("RebelMobileSettings"),0);
 }
 void ARebelCharacter::TryInteract()
 {
