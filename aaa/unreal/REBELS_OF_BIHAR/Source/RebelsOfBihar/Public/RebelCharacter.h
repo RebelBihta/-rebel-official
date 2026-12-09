@@ -21,6 +21,10 @@ public:
     float GetTouchLookSensitivity() const { return TouchLookSensitivity; }
     void ToggleGyroAim();
     void CycleTouchSensitivity();
+    void CycleMobileGraphicsPreset();
+    int32 GetMobileGraphicsPreset() const { return MobileGraphicsPreset; }
+    void LoadMobileSettings();
+    void SaveMobileSettings();
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddHealth(float Amount);
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddArmor(float Amount);
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddAmmo(int32 Amount, bool bForPrimary);
@@ -80,6 +84,7 @@ protected:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.02",ClampMax="0.2")) float TouchLookSensitivity = 0.075f;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.05",ClampMax="0.35")) float JoystickDeadZone = 0.14f;
     int32 TouchSensitivityPreset = 2;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") int32 MobileGraphicsPreset = 0;
     FVector2D MobileStickAxis = FVector2D::ZeroVector;
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
