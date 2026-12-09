@@ -24,4 +24,6 @@ private:
     FTimerHandle ThinkTimer;
     float FireCooldown = 0.0f;
     bool bEliminated = false;
+    UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* BodyVisual;
+    UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* HeadVisual;
 };
