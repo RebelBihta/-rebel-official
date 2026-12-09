@@ -86,7 +86,18 @@ class RebelHomeView(
             setPadding(dp(9), dp(7), dp(9), dp(7))
             background = hudPanel(0x182cecff)
         }
+        live.setOnClickListener { onNavigate("live.html") }
         header.addView(live)
+        val search = TextView(context).apply {
+            text = "⌕"
+            textSize = 24f
+            gravity = Gravity.CENTER
+            setTextColor(white)
+            background = hudPanel(0x182cecff)
+            contentDescription = "Search REBEL"
+            setOnClickListener { onNavigate("search.html") }
+        }
+        header.addView(search, LinearLayout.LayoutParams(dp(40), dp(40)).apply { leftMargin = dp(9) })
         page.addView(header)
 
         val telemetry = LinearLayout(context).apply {
@@ -145,7 +156,37 @@ class RebelHomeView(
         hero.addView(actions)
         heroFrame.addView(hero, FrameLayout.LayoutParams(-1, -1))
         page.addView(heroFrame)
-        page.addView(space(14))
+        page.addView(space(18))
+
+        // Eight direct-entry destinations inspired by the REBEL Universe concept.
+        page.addView(sectionTitle("ENTER THE UNIVERSE", "Your favourite worlds, one tap away"))
+        val quickLinks = listOf(
+            Triple("▣", "MOVIES", "movies.html"),
+            Triple("♫", "SONGS", "music.html"),
+            Triple("▶", "CINEMA", "trailers.html"),
+            Triple("◉", "LIVE TV", "live.html"),
+            Triple("🎮", "GAMING", "gaming.html"),
+            Triple("▦", "ARCADE", "arcade.html"),
+            Triple("◇", "REALMS", "realms.html"),
+            Triple("•••", "MORE", "")
+        )
+        quickLinks.chunked(4).forEachIndexed { rowIndex, rowItems ->
+            val quickRow = LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(dp(20), 0, dp(20), 0)
+            }
+            rowItems.forEachIndexed { index, item ->
+                val tile = quickTile(item.first, item.second) {
+                    if (item.third.isBlank()) onMore() else onNavigate(item.third)
+                }
+                quickRow.addView(tile, LinearLayout.LayoutParams(0, dp(82), 1f).apply {
+                    if (index > 0) leftMargin = dp(8)
+                })
+            }
+            page.addView(quickRow)
+            if (rowIndex == 0) page.addView(space(8))
+        }
+        page.addView(space(20))
 
         val metrics = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -267,6 +308,40 @@ class RebelHomeView(
     private data class Poster(val title: String, val subtitle: String, val url: String, val color: Int,
         val imageUrl: String? = null, val trailerQuery: String? = null, val category: String = "FEATURED",
         val year: String = "", val icon: String = "✦")
+
+    private fun quickTile(icon: String, title: String, action: () -> Unit): View {
+        return LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(dp(4), dp(8), dp(4), dp(7))
+            background = GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                intArrayOf(0x1cffffff, 0x0dffffff)).apply {
+                cornerRadius = dp(15).toFloat()
+                setStroke(dp(1), 0x33ffffff)
+            }
+            isClickable = true
+            isFocusable = true
+            contentDescription = title
+            addView(TextView(context).apply {
+                text = icon
+                textSize = if (icon.length > 2) 20f else 23f
+                gravity = Gravity.CENTER
+                setTextColor(palette.accent)
+                typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            }, LinearLayout.LayoutParams(-1, dp(36)))
+            addView(label(title, 8, white, true).apply {
+                gravity = Gravity.CENTER
+                letterSpacing = .07f
+                maxLines = 1
+            })
+            setOnClickListener { action() }
+            setOnFocusChangeListener { view, focused ->
+                view.animate().scaleX(if (focused) 1.035f else 1f)
+                    .scaleY(if (focused) 1.035f else 1f)
+                    .setDuration(140L).start()
+            }
+        }
+    }
 
     private fun posterRail(items: List<Poster>): View {
         val row = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
