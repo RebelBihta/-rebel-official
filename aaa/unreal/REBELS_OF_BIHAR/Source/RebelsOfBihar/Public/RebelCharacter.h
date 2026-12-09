@@ -59,6 +59,13 @@ protected:
     void FinishShotCooldown();
     void StartParachuteDrop();
     void EndParachute();
+    void ProcessMobileTouch(float DeltaSeconds);
+    int32 GetMobileTouchRole(const FVector2D& Position, float ScreenW, float ScreenH) const;
+    bool bTouchWasDown[5] = {false,false,false,false,false};
+    int32 TouchRole[5] = {0,0,0,0,0};
+    FVector2D TouchStart[5];
+    FVector2D TouchLast[5];
+    bool bMobileFireHeld = false;
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
     FTimerHandle FireCooldownTimer;
