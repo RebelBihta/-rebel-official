@@ -1,0 +1,27 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
+#include "TimerManager.h"
+#include "RebelBotCharacter.generated.h"
+
+UCLASS()
+class REBELS_OF_BIHAR_API ARebelBotCharacter : public ACharacter
+{
+    GENERATED_BODY()
+public:
+    ARebelBotCharacter();
+    virtual void Tick(float DeltaSeconds) override;
+    virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+protected:
+    virtual void BeginPlay() override;
+private:
+    void UpdateCombatAI();
+    void FireAtTarget(class ARebelCharacter* Target);
+    UPROPERTY(VisibleAnywhere, Category="AI") float Health = 100.0f;
+    UPROPERTY(EditDefaultsOnly, Category="AI") float DetectionRange = 4200.0f;
+    UPROPERTY(EditDefaultsOnly, Category="AI") float AttackRange = 1900.0f;
+    UPROPERTY(EditDefaultsOnly, Category="AI") float MoveSpeed = 340.0f;
+    FTimerHandle ThinkTimer;
+    float FireCooldown = 0.0f;
+    bool bEliminated = false;
+};
