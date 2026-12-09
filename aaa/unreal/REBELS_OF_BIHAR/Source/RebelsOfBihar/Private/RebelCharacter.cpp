@@ -334,8 +334,11 @@ void ARebelCharacter::LoadMobileSettings()
             MobileHudScale = FMath::Clamp(Saved->HudScale,0.80f,1.20f);
             MobileHudLayoutProfile = FMath::Clamp(Saved->HudLayoutProfile,0,2);
             if (Saved->HudButtonPositions.Num() == 13) MobileHudButtonPositions = Saved->HudButtonPositions;
+            else if (Saved->HudButtonPositions.Num() == 10) for (int32 I=0; I<10; ++I) MobileHudButtonPositions[I] = Saved->HudButtonPositions[I];
             if (Saved->HudButtonScales.Num() == 13) MobileHudButtonScales = Saved->HudButtonScales;
+            else if (Saved->HudButtonScales.Num() == 10) for (int32 I=0; I<10; ++I) MobileHudButtonScales[I] = Saved->HudButtonScales[I];
             if (Saved->HudButtonOpacities.Num() == 13) MobileHudButtonOpacities = Saved->HudButtonOpacities;
+            else if (Saved->HudButtonOpacities.Num() == 10) for (int32 I=0; I<10; ++I) MobileHudButtonOpacities[I] = Saved->HudButtonOpacities[I];
         }
     }
     if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
