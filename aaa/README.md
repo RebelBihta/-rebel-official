@@ -61,3 +61,9 @@ The browser edition is **not** an Unreal Engine 5 build. It uses Three.js/WebGL 
 - No fake multiplayer, online leaderboards or nonfunctional download links.
 - Preserve all website pages, SEO metadata, existing game files and REBEL REALMS.
 - Test on real Android Chrome and desktop browsers before claiming controls are verified.
+
+
+## Battle Royale testing phase
+- Run `node scripts/validate-battle-royale.mjs`; this static pre-test gate also runs in GitHub Actions.
+- Follow `tests/BATTLE_ROYALE_TEST_PLAN.md` for Android Chrome and desktop Chrome manual testing.
+- CI passing does not equal device QA passing. The current game remains an offline Solo prototype, not live multiplayer.
