@@ -1,3 +1,13 @@
+## REBEL KART RACING — integration scaffold (development)
+
+- Gaming Zone / Arcade route: kart-racing.html; responsive REBEL landing page: kart-racing.css.
+- Linked from gaming.html and added as a Racing entry in arcade.html.
+- The current Launch button opens an experimental third-party SuperTuxKart 1.5 WebAssembly browser build at Source Quest; this is not self-hosted or operated by REBEL.
+- The Android app loads the same website through its WebView, so the new HTTPS route is available there too. A separate native dashboard shortcut is not included yet.
+- First browser load is about 350 MB according to the host. Requires compatible WebGL 2 / WebAssembly threads and hardware acceleration.
+- Attribution, asset licensing, limitations and remaining first-party build tasks: docs/REBEL_KART_RACING_PLAN.md.
+- No custom engine build, APK rebuild, device QA or production deployment is claimed.
+
 # THE REBEL OFFICIAL
 
 **Project:** The Rebel Official — Gaming Creator, Music and Visuals  
