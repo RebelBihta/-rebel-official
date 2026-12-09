@@ -101,6 +101,7 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
         if (Near(0.50f,0.58f,0.055f)) return 18;
         if (Near(0.50f,0.70f,0.055f)) return 19;
         if (Near(0.50f,0.82f,0.055f)) return 20;
+        if (Near(0.50f,0.90f,0.055f)) return 21;
         return 0;
     }
     if (Near(0.95f,0.08f,0.045f)) return 15;
@@ -156,6 +157,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
                         else if (TouchRole[I] == 18) ToggleGyroAim();
                         else if (TouchRole[I] == 19) CycleTouchSensitivity();
                         else if (TouchRole[I] == 20) CycleJoystickDeadZone();
+            else if (TouchRole[I] == 21) CycleMobileHudScale();
                         else if (TouchRole[I] == 4) StartAim();
             else if (TouchRole[I] == 5) StartJump();
             else if (TouchRole[I] == 6) ToggleCrouch();
@@ -209,6 +211,13 @@ void ARebelCharacter::ToggleSettingsMenu()
     if (bSettingsMenuOpen) { StopSprint(); StopAim(); MoveForward(0.0f); MoveRight(0.0f); MobileStickAxis = FVector2D::ZeroVector; bMobileStickActive = false; }
     if (APlayerController* PC = Cast<APlayerController>(Controller)) { PC->SetIgnoreMoveInput(bSettingsMenuOpen); PC->SetIgnoreLookInput(bSettingsMenuOpen); }
 }
+void ARebelCharacter::CycleMobileHudScale()
+{
+    if (MobileHudScale < 0.90f) MobileHudScale = 1.0f;
+    else if (MobileHudScale < 1.10f) MobileHudScale = 1.20f;
+    else MobileHudScale = 0.80f;
+    SaveMobileSettings();
+}
 void ARebelCharacter::CycleJoystickDeadZone()
 {
     static const float Values[5] = {0.08f,0.12f,0.16f,0.20f,0.24f};
@@ -257,6 +266,7 @@ void ARebelCharacter::LoadMobileSettings()
             JoystickDeadZone = Saved->JoystickDeadZone;
             TouchSensitivityPreset = FMath::Clamp(Saved->TouchSensitivityPreset,0,4);
             MobileGraphicsPreset = FMath::Clamp(Saved->GraphicsPreset,0,2);
+            MobileHudScale = FMath::Clamp(Saved->HudScale,0.80f,1.20f);
         }
     }
     if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
@@ -277,6 +287,7 @@ void ARebelCharacter::SaveMobileSettings()
     Saved->JoystickDeadZone = JoystickDeadZone;
     Saved->TouchSensitivityPreset = TouchSensitivityPreset;
     Saved->GraphicsPreset = MobileGraphicsPreset;
+    Saved->HudScale = MobileHudScale;
     UGameplayStatics::SaveGameToSlot(Saved,TEXT("RebelMobileSettings"),0);
 }
 void ARebelCharacter::TryInteract()
