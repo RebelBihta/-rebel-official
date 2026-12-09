@@ -17,6 +17,10 @@ public:
     bool IsParachuteDeployed() const { return bParachuteDeployed; }
     bool IsMobileStickActive() const { return bMobileStickActive; }
     FVector2D GetMobileStickAxis() const { return MobileStickAxis; }
+    bool IsGyroAimEnabled() const { return bGyroAimEnabled; }
+    float GetTouchLookSensitivity() const { return TouchLookSensitivity; }
+    void ToggleGyroAim();
+    void CycleTouchSensitivity();
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddHealth(float Amount);
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddArmor(float Amount);
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddAmmo(int32 Amount, bool bForPrimary);
@@ -69,6 +73,13 @@ protected:
     FVector2D TouchLast[5];
     bool bMobileFireHeld = false;
     bool bMobileStickActive = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls") bool bGyroAimEnabled = false;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls") bool bGyroOnlyWhileAiming = true;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.1",ClampMax="3.0")) float GyroSensitivity = 0.65f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.01",ClampMax="0.3")) float GyroDeadZone = 0.035f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.02",ClampMax="0.2")) float TouchLookSensitivity = 0.075f;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.05",ClampMax="0.35")) float JoystickDeadZone = 0.14f;
+    int32 TouchSensitivityPreset = 2;
     FVector2D MobileStickAxis = FVector2D::ZeroVector;
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
