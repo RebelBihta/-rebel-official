@@ -1,6 +1,9 @@
-## 2026-12-09 — REBEL NEXUS UI V4 Android redesign (development branch)
+## 2026-12-09 — REBEL NEXUS UI V4 Android redesign (merged + published)
 
-- Branch: feature/rebel-nexus-ui-v4; baseline: latest published Android v3.7.1 / versionCode 22; target: v3.8.0 / versionCode 23.
+- Merged PR #188 to main at f9aabd71398cd3f5afc003eb514ac32cd89166fb; published immutable GitHub Release app-v3.8.0 (Android 3.8.0 / versionCode 23), APK size 765,261 bytes.
+- Android CI build passed and verified the APK SHA-256 signer certificate against the existing permanent production keystore; signed APK artifact and GitHub Release publication succeeded (workflow run 48254294579).
+- REBEL Site Quality Checks passed (run 48254294580); GitHub Pages deployment passed (run 48254293830). Root app-update.json now points to the verified v3.8.0 release and keeps in-place install mode for v3.6.2+.
+- Physical Android phone and Android TV/Google TV visual, playback and remote-control testing remains outstanding; CI success is not a claim of physical-device QA.
 - Redesigned the native Android phone dashboard with a cinematic NEXUS hero, theme-aware glass panels, premium quick-access rail, refreshed featured/live poster rails, Continue Watching, and a floating five-item dock.
 - Added RebelAmbientView.kt: lightweight Canvas particles, ambient radial glow and slow light sweep. Motion is attached/visible-only and respects Android's animator setting; no network calls or new dependencies.
 - Refreshed Android TV dashboard with the same ambient visual language, larger hero, clearer rails and stronger D-pad focus ring. Seven themes and theme-aware launcher aliases remain.
