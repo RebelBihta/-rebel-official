@@ -18,6 +18,10 @@ public:
     bool IsMobileStickActive() const { return bMobileStickActive; }
     FVector2D GetMobileStickAxis() const { return MobileStickAxis; }
     bool IsGyroAimEnabled() const { return bGyroAimEnabled; }
+    bool IsSettingsMenuOpen() const { return bSettingsMenuOpen; }
+    void ToggleSettingsMenu();
+    void CycleJoystickDeadZone();
+    float GetJoystickDeadZone() const { return JoystickDeadZone; }
     float GetTouchLookSensitivity() const { return TouchLookSensitivity; }
     void ToggleGyroAim();
     void CycleTouchSensitivity();
@@ -77,6 +81,7 @@ protected:
     FVector2D TouchLast[5];
     bool bMobileFireHeld = false;
     bool bMobileStickActive = false;
+    bool bSettingsMenuOpen = false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls") bool bGyroAimEnabled = false;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls") bool bGyroOnlyWhileAiming = true;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Mobile Controls", meta=(ClampMin="0.1",ClampMax="3.0")) float GyroSensitivity = 0.65f;
