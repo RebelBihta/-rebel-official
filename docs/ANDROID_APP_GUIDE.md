@@ -1,11 +1,12 @@
-## Current NEXUS V4 candidate — 2026-12-09
+## Current NEXUS V4 published release — 2026-12-09
 
-- Latest published baseline: v3.7.1 / versionCode 22 (`app-v3.7.1`).
-- Current redesign branch targets v3.8.0 / versionCode 23 and package `com.therebelofficial.app`.
+- Latest published release: v3.8.0 / versionCode 23 (`app-v3.8.0`); package `com.therebelofficial.app`.
+- Previous release baseline: v3.7.1 / versionCode 22.
 - Scope: native phone dashboard, native TV dashboard, premium app chrome, theme-aware cards, ambient animation and D-pad focus. Seven themes and all existing WebView/media/update features are retained.
 - Ambient animation uses a small custom Canvas view; it starts only when attached/visible and stops when detached/hidden. It does not make network requests.
-- Release policy: use the exact existing permanent production signing key. The 3.8.0 update is intended for in-place updates from v3.6.2+ when certificate verification succeeds. Do not change the update manifest until a signed release asset is published and verified.
-- Physical Android phone/Android TV visual and interaction QA is still required after CI.
+- Release: signed APK published and CI verified the signer against the existing permanent production key. The root app-update.json now points to v3.8.0 in in-place mode for v3.6.2+ installs.
+- APK: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.0/REBEL-OFFICIAL.apk
+- Physical Android phone/Android TV visual and interaction QA is still required; no device-level test is claimed.
 
 # Android App Guide — THE REBEL OFFICIAL
 
