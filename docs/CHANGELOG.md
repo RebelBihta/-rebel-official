@@ -1,3 +1,10 @@
+## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+
+- Adds a branded kart-racing launch page and responsive styling.
+- Adds Gaming Zone and REBEL ARCADE entry points; existing Android app can reach the same route through its website WebView.
+- Launch target is an experimental third-party SuperTuxKart 1.5 WebAssembly browser build; self-hosting, custom game branding, native shortcut and QA remain future work.
+- Not deployed; no APK rebuilt.
+
 ## 2026-12-09 — REBEL CINEMA Hindi-first full expansion (development)
 
 - Adds an additive Hindi-first discovery layer on top of the existing 39-record official-upload Hindi Cinema shelf.
