@@ -21,7 +21,8 @@ void ARebelHUD::DrawHUD()
     // Responsive touch HUD: left virtual stick + right-side combat cluster.
     const float SW = Canvas->ClipX, SH = Canvas->ClipY;
     const float Unit = FMath::Min(SW,SH);
-    const float StickX = SW * 0.18f, StickY = SH * 0.79f, StickR = Unit * 0.105f * Player->GetMobileHudScale();
+    const FVector2D StickPos = Player->GetMobileHudButtonPosition(9);
+    const float StickX = SW * StickPos.X, StickY = SH * StickPos.Y, StickR = Unit * 0.105f * Player->GetMobileHudScale();
     Canvas->SetDrawColor(FColor(220,220,230,65));
     Canvas->DrawRect(StickX-StickR,StickY-StickR,StickR*2,StickR*2);
     const FVector2D StickAxis = Player->GetMobileStickAxis();
