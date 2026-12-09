@@ -54,3 +54,6 @@
 /* REBEL MUSIC LIBRARY V2 — compact language and genre filters */
 .ml-genre-filters{display:flex;gap:7px;flex-wrap:wrap;width:100%;margin:2px 0 8px}.ml-genre-chip{border:1px solid #56333d;background:#171116;color:#eee;border-radius:99px;padding:8px 12px;font-size:10px;font-weight:900;letter-spacing:.7px;cursor:pointer}.ml-genre-chip[aria-pressed=true]{background:#a51d2b;border-color:#ef5360;color:#fff}.ml-library-count{color:#ff8796;font-size:10px;font-weight:900;letter-spacing:1.4px;margin:8px 2px}.ml-genre-chip:focus-visible,.ml-fav-toggle:focus-visible{outline:2px solid #f6d18c;outline-offset:3px}
 @media(max-width:620px){.ml-genre-filters{gap:6px}.ml-genre-chip{padding:8px 10px;font-size:9px}}
+
+/* Artist cards: in-site REBEL search action */
+.mh-actions button{font-size:10px;padding:8px 10px;border-radius:8px;border:1px solid #d43c4a;color:#fff;background:#a51d2b;font-weight:900;cursor:pointer}.mh-actions button:focus-visible{outline:2px solid #f6d18c;outline-offset:3px}
