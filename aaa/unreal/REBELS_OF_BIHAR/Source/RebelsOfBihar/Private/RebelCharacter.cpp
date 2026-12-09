@@ -39,13 +39,14 @@ ARebelCharacter::ARebelCharacter()
     ParachuteCanopy->SetRelativeScale3D(FVector(2.8f,2.8f,0.18f));
     ParachuteCanopy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     ParachuteCanopy->SetVisibility(false);
-    MobileHudButtonPositions.SetNum(10);
+    MobileHudButtonPositions.SetNum(13);
     MobileHudButtonPositions[0]=FVector2D(0.88f,0.64f); MobileHudButtonPositions[1]=FVector2D(0.73f,0.72f); MobileHudButtonPositions[2]=FVector2D(0.91f,0.81f);
     MobileHudButtonPositions[3]=FVector2D(0.77f,0.88f); MobileHudButtonPositions[4]=FVector2D(0.91f,0.93f); MobileHudButtonPositions[5]=FVector2D(0.61f,0.88f);
     MobileHudButtonPositions[6]=FVector2D(0.61f,0.73f); MobileHudButtonPositions[7]=FVector2D(0.90f,0.45f); MobileHudButtonPositions[8]=FVector2D(0.40f,0.68f);
-    MobileHudButtonPositions[9]=FVector2D(0.18f,0.79f);
-    MobileHudButtonScales.Init(1.0f,10);
-    MobileHudButtonOpacities.Init(0.70f,10);
+    MobileHudButtonPositions[9]=FVector2D(0.18f,0.79f); MobileHudButtonPositions[10]=FVector2D(0.48f,0.83f);
+    MobileHudButtonPositions[11]=FVector2D(0.48f,0.72f); MobileHudButtonPositions[12]=FVector2D(0.48f,0.94f);
+    MobileHudButtonScales.Init(1.0f,13);
+    MobileHudButtonOpacities.Init(0.70f,13);
 }
 void ARebelCharacter::BeginPlay()
 {
@@ -119,6 +120,9 @@ int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) 
     if (Near(0.95f,0.08f,0.045f)) return 15;
     for (int32 I=0; I<9; ++I)
         if (Near(MobileHudButtonPositions[I].X,MobileHudButtonPositions[I].Y,(I==0?0.060f:0.045f)*GetMobileHudButtonScale(I))) return 3+I;
+    if (Near(MobileHudButtonPositions[10].X,MobileHudButtonPositions[10].Y,0.045f*GetMobileHudButtonScale(10))) return 13;
+    if (Near(MobileHudButtonPositions[11].X,MobileHudButtonPositions[11].Y,0.045f*GetMobileHudButtonScale(11))) return 14;
+    if (Near(MobileHudButtonPositions[12].X,MobileHudButtonPositions[12].Y,0.045f*GetMobileHudButtonScale(12))) return 12;
     if (Near(0.48f,0.65f,0.045f)) return 21; // HUD scale
     if (Near(0.48f,0.94f,0.045f)) return 12; // Gyro toggle
     if (Near(0.48f,0.83f,0.045f)) return 13; // Sensitivity cycle
@@ -266,10 +270,10 @@ void ARebelCharacter::ToggleMobileHudEditMode()
 void ARebelCharacter::CycleMobileHudLayoutProfile()
 {
     MobileHudLayoutProfile = (MobileHudLayoutProfile + 1) % 3;
-    static const FVector2D DefaultLayout[10] = { FVector2D(0.88f,0.64f),FVector2D(0.73f,0.72f),FVector2D(0.91f,0.81f),FVector2D(0.77f,0.88f),FVector2D(0.91f,0.93f),FVector2D(0.61f,0.88f),FVector2D(0.61f,0.73f),FVector2D(0.90f,0.45f),FVector2D(0.40f,0.68f),FVector2D(0.18f,0.79f) };
-    static const FVector2D LeftHandedLayout[10] = { FVector2D(0.15f,0.64f),FVector2D(0.28f,0.72f),FVector2D(0.10f,0.81f),FVector2D(0.25f,0.88f),FVector2D(0.10f,0.93f),FVector2D(0.42f,0.88f),FVector2D(0.42f,0.73f),FVector2D(0.12f,0.45f),FVector2D(0.60f,0.68f),FVector2D(0.82f,0.79f) };
+    static const FVector2D DefaultLayout[13] = { FVector2D(0.88f,0.64f),FVector2D(0.73f,0.72f),FVector2D(0.91f,0.81f),FVector2D(0.77f,0.88f),FVector2D(0.91f,0.93f),FVector2D(0.61f,0.88f),FVector2D(0.61f,0.73f),FVector2D(0.90f,0.45f),FVector2D(0.40f,0.68f),FVector2D(0.18f,0.79f),FVector2D(0.48f,0.83f),FVector2D(0.48f,0.72f),FVector2D(0.48f,0.94f) };
+    static const FVector2D LeftHandedLayout[13] = { FVector2D(0.15f,0.64f),FVector2D(0.28f,0.72f),FVector2D(0.10f,0.81f),FVector2D(0.25f,0.88f),FVector2D(0.10f,0.93f),FVector2D(0.42f,0.88f),FVector2D(0.42f,0.73f),FVector2D(0.12f,0.45f),FVector2D(0.60f,0.68f),FVector2D(0.82f,0.79f),FVector2D(0.52f,0.83f),FVector2D(0.52f,0.72f),FVector2D(0.52f,0.94f) };
     const FVector2D* Layout = MobileHudLayoutProfile == 1 ? LeftHandedLayout : DefaultLayout;
-    for (int32 I=0; I<10; ++I) { MobileHudButtonPositions[I] = Layout[I]; MobileHudButtonScales[I] = MobileHudLayoutProfile == 2 ? 0.80f : 1.0f; }
+    for (int32 I=0; I<13; ++I) { MobileHudButtonPositions[I] = Layout[I]; MobileHudButtonScales[I] = MobileHudLayoutProfile == 2 ? 0.80f : 1.0f; }
     SaveMobileSettings();
 }
 void ARebelCharacter::CycleMobileHudScale()
@@ -329,9 +333,9 @@ void ARebelCharacter::LoadMobileSettings()
             MobileGraphicsPreset = FMath::Clamp(Saved->GraphicsPreset,0,2);
             MobileHudScale = FMath::Clamp(Saved->HudScale,0.80f,1.20f);
             MobileHudLayoutProfile = FMath::Clamp(Saved->HudLayoutProfile,0,2);
-            if (Saved->HudButtonPositions.Num() == 10) MobileHudButtonPositions = Saved->HudButtonPositions;
-            if (Saved->HudButtonScales.Num() == 10) MobileHudButtonScales = Saved->HudButtonScales;
-            if (Saved->HudButtonOpacities.Num() == 10) MobileHudButtonOpacities = Saved->HudButtonOpacities;
+            if (Saved->HudButtonPositions.Num() == 13) MobileHudButtonPositions = Saved->HudButtonPositions;
+            if (Saved->HudButtonScales.Num() == 13) MobileHudButtonScales = Saved->HudButtonScales;
+            if (Saved->HudButtonOpacities.Num() == 13) MobileHudButtonOpacities = Saved->HudButtonOpacities;
         }
     }
     if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
