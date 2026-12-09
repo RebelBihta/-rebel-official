@@ -35,6 +35,13 @@
   /* Some pages include Theme Studio explicitly. Wait until parsing finishes before
      adding a fallback, preventing a second Theme Studio instance on those pages. */
   function ensureThemeAssets() {
+    if (!hasAsset('link[href*="rebel-ui-v21.css"]')) {
+      var uiCss = D.createElement('link');
+      uiCss.id = 'rebel-ui-v21-styles';
+      uiCss.rel = 'stylesheet';
+      uiCss.href = '/-rebel-official/rebel-ui-v21.css?v=1';
+      D.head.appendChild(uiCss);
+    }
     if (!hasAsset('link[href*="theme-studio.css"]')) {
       var themeCss = D.createElement('link');
       themeCss.id = 'rebel-theme-styles';
