@@ -97,7 +97,7 @@ float ARebelBotCharacter::TakeDamage(float Amount, FDamageEvent const& Event, AC
         if (GetWorld())
         {
             if (ARebelGameMode* GM = Cast<ARebelGameMode>(GetWorld()->GetAuthGameMode()))
-                GM->NotifyBotEliminated(Instigator);
+                GM->NotifyBotEliminated(Instigator, TeamId != 0);
         }
         GetWorldTimerManager().ClearTimer(ThinkTimer);
         SetActorEnableCollision(false);
