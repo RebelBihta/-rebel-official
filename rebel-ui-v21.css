@@ -1,0 +1,100 @@
+/* THE REBEL OFFICIAL — V21 shared visual refinement
+   A progressive UI layer: preserves page structure, content, themes and interactions. */
+:root{
+  --rebel-ui-accent:var(--rebel-accent-2,#e2c58e);
+  --rebel-ui-line:var(--rebel-border,rgba(226,190,126,.2));
+  --rebel-ui-panel:var(--rebel-surface,#121319);
+  --rebel-ui-muted:var(--rebel-muted,#a9abb4);
+  --rebel-ui-radius:14px;
+}
+html{scroll-padding-top:88px}
+body{ text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased }
+::selection{background:var(--rebel-ui-accent);color:#090a0d}
+:where(a,button,input,select,textarea){-webkit-tap-highlight-color:transparent}
+:where(a,button):focus-visible{outline:2px solid var(--rebel-ui-accent)!important;outline-offset:4px!important}
+.cinema-header{border-bottom:1px solid var(--rebel-ui-line)!important;box-shadow:0 8px 30px #0003}
+.cinema-header nav{min-height:72px;height:auto;gap:clamp(12px,2vw,28px)}
+.cinema-header .brand{flex:0 0 auto;gap:10px;letter-spacing:.12em}
+.cinema-header .links{flex:1 1 auto;min-width:0;justify-content:flex-end;gap:clamp(8px,1.15vw,17px);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
+.cinema-header .links::-webkit-scrollbar{display:none}
+.cinema-header .links a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:7px 2px;border-bottom:1px solid transparent!important;color:var(--rebel-muted,#c9c5bc)!important;transition:color .2s,border-color .2s,background .2s}
+.cinema-header .links a:hover,.cinema-header .links a[aria-current=page]{color:var(--rebel-text,#fff)!important;border-color:var(--rebel-ui-accent)!important}
+.cinema-header .links .realm-nav-link{padding:8px 12px;border:1px solid var(--rebel-ui-line)!important;border-radius:999px;background:linear-gradient(135deg,#7c1c2b,#32151c);color:#fff!important}
+.cinema-header .menu{flex:0 0 auto;border-color:var(--rebel-ui-line);border-radius:10px}
+.cinema-hero{isolation:isolate}
+.cinema-hero-bg{filter:saturate(.92) contrast(1.05)}
+.cinema-hero-shade{background:linear-gradient(90deg,rgba(5,6,9,.97) 0%,rgba(5,6,9,.78) 42%,rgba(5,6,9,.2) 100%),linear-gradient(0deg,#08090c 0%,transparent 38%)}
+.cinema-hero-content{width:min(1280px,92%);padding-block:clamp(54px,8vw,100px)}
+.cinema-hero h1{max-width:900px;font-size:clamp(58px,9.2vw,124px);letter-spacing:-.065em;line-height:.9}
+.hero-copy{max-width:540px;line-height:1.65}
+.hero-actions{gap:12px}
+.watch-btn,.info-btn{min-height:50px;padding-inline:22px;border-radius:9px}
+.watch-btn{box-shadow:0 10px 30px #e5091430}
+.info-btn{background:rgba(255,255,255,.08)}
+.hero-bottom-note{max-width:620px}
+.quick-strip{padding-block:13px!important;background:rgba(13,15,21,.92)!important}
+.quick-links{gap:7px;scrollbar-width:none}
+.quick-links a{min-height:40px;padding:9px 13px;border:1px solid transparent;border-radius:999px;color:var(--rebel-muted,#c7c9d0);transition:background .2s,border-color .2s,color .2s}
+.quick-links a:hover{background:rgba(255,255,255,.06);border-color:var(--rebel-ui-line);color:var(--rebel-text,#fff)}
+.cinema-home .shelf-section{padding-block:clamp(34px,5vw,64px)!important}
+.shelf-heading{margin-bottom:22px!important}
+.shelf-heading h2,.home-showcase-heading h2,.rui-heading h2{letter-spacing:-.045em}
+.shelf-sub{max-width:620px;line-height:1.6}
+.poster,.poster-live,.feature-tile,.discover-grid>a,.rui-card,.home-live-tile,.card,.social{
+  border-color:var(--rebel-ui-line)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.2);
+}
+.poster,.feature-tile,.discover-grid>a,.rui-card,.home-live-tile,.card.item,.social{
+  border-radius:var(--rebel-ui-radius);
+}
+.home-live-tile{min-height:166px;padding:20px;background-color:var(--rebel-ui-panel)}
+.home-live-tile:hover,.rui-card:hover,.social:hover{border-color:var(--rebel-ui-accent)!important;box-shadow:0 18px 42px #0007,0 0 24px rgba(190,37,57,.1)}
+.home-showcase-heading,.rui-heading{margin-bottom:26px}
+.home-showcase-heading p:not(.section-kicker),.rui-heading p:not(.section-kicker){line-height:1.7}
+.home-showcase-all,.rui-all{min-height:42px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px}
+.rebel-universe-index{padding-block:clamp(54px,7vw,92px)}
+.rui-grid{gap:14px}
+.rui-card{padding:22px;min-height:178px}
+.rui-card small{line-height:1.65}
+.rebel-social-band{padding-block:clamp(46px,6vw,76px)}
+:where(.btn,.watch-btn,.info-btn,.arc-btn,.home-showcase-all,.rui-all){transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+:where(.btn,.watch-btn,.info-btn,.arc-btn):active{transform:scale(.985)}
+:where(input,select,textarea){min-height:44px;border-radius:10px}
+:where(input,select,textarea):focus-visible{outline:2px solid var(--rebel-ui-accent)!important;outline-offset:2px!important}
+footer{border-top:1px solid var(--rebel-ui-line)!important;background:rgba(5,6,9,.45)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .home-live-tile:hover,.rui-card:hover,.feature-tile:hover,.social:hover{transform:translateY(-4px)}
+  .watch-btn:hover,.info-btn:hover,.btn:hover{transform:translateY(-2px)}
+}
+@media(max-width:900px){
+  .cinema-header nav{gap:10px}
+  .cinema-header .links{justify-content:flex-start}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:70px}
+  .cinema-header nav{min-height:62px}
+  .cinema-header .links.open{flex:initial;min-width:0;max-height:calc(100dvh - 70px);overflow-y:auto;overflow-x:hidden;gap:5px;padding:12px 5% max(18px,env(safe-area-inset-bottom));background:rgba(6,7,11,.98);border-bottom:1px solid var(--rebel-ui-line)}
+  .cinema-header .links.open a{width:100%;min-height:44px;padding:9px 4px}
+  .cinema-header .links.open .realm-nav-link{width:max-content;padding-inline:14px}
+  .cinema-hero{height:auto;min-height:590px}
+  .cinema-hero-content{padding-block:76px 56px}
+  .cinema-hero h1{font-size:clamp(52px,13vw,86px);line-height:.92}
+  .hero-bottom-note{margin-top:58px;gap:12px;flex-wrap:wrap}
+  .quick-strip{padding-block:9px!important}
+  .quick-links a{font-size:11px;padding:8px 11px}
+  .home-live-tile{min-height:145px;padding:15px}
+  .rui-grid{gap:10px}
+  .rui-card{min-height:154px;padding:16px}
+  .cinema-home .shelf-section{padding-block:34px 22px!important}
+  .poster-rail{gap:12px!important}
+}
+@media(max-width:380px){
+  .cinema-hero h1{font-size:clamp(46px,12.5vw,58px)}
+  .hero-actions>a{flex-basis:100%}
+  .home-live-tiles,.rui-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .home-live-tile{min-height:132px;padding:12px}
+  .rui-card{min-height:142px;padding:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
