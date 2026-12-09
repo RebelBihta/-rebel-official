@@ -1,9 +1,9 @@
 {
-  "versionCode": 24,
-  "versionName": "3.8.1",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.1/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL CINEMA v3.8.1: Pure Sci-Fi Iron HUD redesign with a cinematic dashboard, live telemetry, animated radar scanner and refreshed poster rails. Preserves playback, downloads, favourites, all seven themes, Android TV and existing app features.",
+  "versionCode": 25,
+  "versionName": "3.8.2",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.2/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL CINEMA v3.8.2: FEATURED INTEL opens the selected title directly in REBEL Browser with YouTube search results. Preserves playback, downloads, favourites, all seven themes, Android TV and existing app features.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.1",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.2",
   "forceUpdate": true
 }

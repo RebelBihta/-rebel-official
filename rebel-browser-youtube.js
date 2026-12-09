@@ -14,5 +14,5 @@ form.addEventListener('submit',e=>{e.preventDefault();search(input.value)});
 document.getElementById('yt-back-browser').addEventListener('click',hidePanel);
 document.querySelector('.shortcuts button[data-url="https://www.youtube.com/"]').addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();showPanel()},{capture:true});
 document.getElementById('address-form').addEventListener('submit',e=>{const raw=address.value.trim();if(isYoutube(raw)){e.preventDefault();e.stopImmediatePropagation();showPanel(queryFromUrl(raw));}},{capture:true});
-const initial=new URLSearchParams(location.search).get('url');if(initial&&isYoutube(initial)){showPanel(queryFromUrl(initial));}
+const params=new URLSearchParams(location.search);const youtubeQuery=params.get('youtube');if(youtubeQuery)showPanel(youtubeQuery);const initial=params.get('url');if(initial&&isYoutube(initial)){showPanel(queryFromUrl(initial));}
 })();

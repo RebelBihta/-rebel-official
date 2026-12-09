@@ -722,3 +722,10 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - CI, Worker deployment and physical Android playback checks pending. Do not claim production rollout until Worker and Pages are deployed and tested.
 
 - REBEL Browser YouTube shortcut now uses the existing secure Cloudflare Worker route `GET /api/music/search?q=...` (`YOUTUBE_API_KEY` Worker Secret) to render in-app video search results; it does not embed YouTube's blocked search webpage. Video playback uses the official `youtube-nocookie.com` embed and remains subject to owner/region/embed restrictions. Assets: `rebel-browser-youtube.js` and `rebel-browser-youtube.css`. Website deployment only; no APK rebuild required.
+
+
+## 2026-12-09 — Android FEATURED INTEL direct YouTube handoff
+- Android REBEL CINEMA FEATURED INTEL poster taps now open `rebel-browser.html?youtube=<encoded trailer query>` instead of the separate Trailers catalogue page.
+- REBEL Browser reads the `youtube` query parameter, opens its custom YouTube search panel and automatically searches through the existing Cloudflare Worker YouTube Data API route.
+- Results continue to show official YouTube metadata and use the official YouTube embed for playback; video owner/region/embed restrictions remain respected.
+- Bumped Browser JS to v2 and PWA shell cache to `rebel-official-v83-featured-intel-youtube`. Website and Android source changed; Android APK build/release and physical-device verification are required before users receive the native app change.
