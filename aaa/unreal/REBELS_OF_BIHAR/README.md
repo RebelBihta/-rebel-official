@@ -147,3 +147,12 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - A bot with a candidate cover point attempts to pathfind there; once close, it stops and only fires when its shot trace has a clear line to the player.
 - Cover checks are throttled to avoid repeated expensive scans. If no cover point is found, the bot continues its normal combat behaviour.
 - This is a lightweight prototype heuristic, not a full tactical cover system: no cover-slot reservations, peeking animations, squad coordination or editor-authored cover nodes exist. Map obstacles must block the Visibility channel. Compile and test in Unreal Editor; no build/runtime verification has been performed.
+
+
+## Batch AI and squad-combat update — 2026-12-09
+- The 39 offline bots are now assigned to hostile four-member factions (the final faction may contain fewer bots); player allies remain TeamId 0. Match ALIVE/placement counts hostile squads, not individual hostile bots.
+- Hostile bots can select and fight nearby bots from other factions as well as the player. Same-team bots are ignored as targets. Allied bots follow the player when no enemy is nearby and can engage hostile bots to defend the team.
+- Bot weapon traces can damage either the player character or another bot. A hostile squad is removed from the alive count only when its last living bot is eliminated; player kills of hostile bots still award local prototype kill points.
+- Allied bots now have a 25-second bleed-out timer after being knocked. Reviving clears that timer; another hit while down still eliminates them.
+- Existing navigation, low-health cover-seeking and cooldown behaviour are retained. This remains offline prototype AI, not networked squad matchmaking or server-authoritative combat.
+- **Not compiled or runtime-tested in Unreal Editor.** Test Solo/Duo/Squad faction counts, bot-vs-bot damage, squad-wipe placement, allied defence, revive/bleed-out timing, and AI performance with 39 bots. Ensure the test map has NavMesh coverage for pathfinding; otherwise the direct-movement fallback applies.
