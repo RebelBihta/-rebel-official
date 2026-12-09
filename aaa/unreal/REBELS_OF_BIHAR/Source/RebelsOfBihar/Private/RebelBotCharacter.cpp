@@ -43,14 +43,23 @@ void ARebelBotCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
     FireCooldown = FMath::Max(0.0f, FireCooldown - DeltaSeconds);
+    MoveRequestCooldown = FMath::Max(0.0f, MoveRequestCooldown - DeltaSeconds);
 }
 void ARebelBotCharacter::MoveTowardLocation(const FVector& Destination, float DirectInputScale)
 {
     AAIController* AI = Cast<AAIController>(GetController());
-    if (AI)
+    if (AI && MoveRequestCooldown <= 0.0f)
     {
         const EPathFollowingRequestResult::Type Result = AI->MoveToLocation(Destination, 110.0f);
-        if (Result != EPathFollowingRequestResult::Failed) return;
+        if (Result != EPathFollowingRequestResult::Failed)
+        {
+            MoveRequestCooldown = 0.8f;
+            return;
+        }
+    }
+    else if (AI && AI->GetMoveStatus() != EPathFollowingStatus::Idle)
+    {
+        return;
     }
     const FVector Delta = Destination - GetActorLocation();
     AddMovementInput(Delta.GetSafeNormal2D(), DirectInputScale);
@@ -69,11 +78,17 @@ void ARebelBotCharacter::UpdateCombatAI()
         const FVector FollowDelta = Target->GetActorLocation() - GetActorLocation();
         if (FollowDelta.Size2D() > 420.0f)
             MoveTowardLocation(Target->GetActorLocation(), 0.65f);
+        else if (AAIController* AI = Cast<AAIController>(GetController()))
+            AI->StopMovement();
         return;
     }
     const FVector Delta = Target->GetActorLocation() - GetActorLocation();
     const float Distance = Delta.Size();
-    if (Distance > DetectionRange) return;
+    if (Distance > DetectionRange)
+    {
+        if (AAIController* AI = Cast<AAIController>(GetController())) AI->StopMovement();
+        return;
+    }
     const FRotator FaceRotation = FRotationMatrix::MakeFromX(FVector(Delta.X, Delta.Y, 0.0f)).Rotator();
     SetActorRotation(FMath::RInterpTo(GetActorRotation(), FaceRotation, 0.35f, 5.0f));
     if (Distance > AttackRange)
