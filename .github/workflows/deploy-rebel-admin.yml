@@ -39,7 +39,7 @@ jobs:
             if (accounts.length !== 1) {
               throw new Error('Expected exactly one Cloudflare account visible to this token, but found ' + accounts.length + '. Restrict the token to the intended account or set an explicit account ID.');
             }
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'account_id=' + accounts[0].id + '\\n');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'account_id=' + accounts[0].id + '\n');
             console.log('Cloudflare account resolved successfully.');
           })().catch(error => { console.error(error.message); process.exit(1); });
           NODE
