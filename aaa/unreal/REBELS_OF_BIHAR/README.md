@@ -183,3 +183,12 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Added a conservative Android scalability baseline: reduced shadows/post-process/foliage and moderate texture/resolution settings, intended as a starting point rather than a guaranteed FPS profile.
 - These runtime touch presets currently reset when the player character is recreated; a persistent settings menu/save profile is still pending.
 - **Not compiled or tested on a phone.** Verify exact UE version API compatibility, gyroscope axis orientation/sign, sensor availability, multi-touch, safe areas, landscape aspect ratios, and GPU/thermal performance before treating this as device-ready.
+
+
+## Persistent Android settings and graphics presets — 2026-12-09
+- Added a dedicated Unreal SaveGame class and slot `RebelMobileSettings`.
+- Gyro enabled state, gyro aim-only setting, gyro sensitivity/dead-zone, touch-look sensitivity, joystick dead-zone, sensitivity preset index, and graphics preset are loaded at character start and saved when settings are changed.
+- Added an in-game GFX LOW / GFX MID / GFX HIGH cycle control. It applies Unreal overall scalability levels 0/1/2 and saves engine user settings.
+- There is not yet a separate pause/settings modal; these controls remain on the in-game HUD.
+- Graphics profiles map to Unreal scalability groups, not guaranteed device-specific presets. Resolution scaling, thermal throttling, GPU frame-time and memory still require profiling.
+- **Not compiled or device-tested.** Validate UHT, SaveGame persistence, Android save path, and scalability changes on target hardware.
