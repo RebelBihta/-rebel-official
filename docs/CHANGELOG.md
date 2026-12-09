@@ -1,5 +1,7 @@
 ## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
+- Adds Pexels and Pixabay discovery/search links alongside Zedge; source content stays on its original platform and is not republished as standalone wallpapers.
+
 - Zedge category links open in the current page/current Android WebView instead of a separate tab; Zedge-hosted content remains on Zedge and is not copied or embedded without permission.
 
 - Adds responsive wallpaper gallery with category filters, search, preview and high-resolution download links.
