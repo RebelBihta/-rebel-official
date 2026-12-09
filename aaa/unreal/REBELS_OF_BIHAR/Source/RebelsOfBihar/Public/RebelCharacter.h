@@ -24,6 +24,8 @@ public:
     float GetJoystickDeadZone() const { return JoystickDeadZone; }
     float GetMobileHudScale() const { return MobileHudScale; }
     void CycleMobileHudScale();
+    void CycleMobileHudLayoutProfile();
+    int32 GetMobileHudLayoutProfile() const { return MobileHudLayoutProfile; }
     void ToggleMobileHudEditMode();
     bool IsMobileHudEditMode() const { return bMobileHudEditMode; }
     FVector2D GetMobileHudButtonPosition(int32 Index) const;
@@ -101,6 +103,7 @@ protected:
     int32 TouchSensitivityPreset = 2;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") int32 MobileGraphicsPreset = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") float MobileHudScale = 1.0f;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") int32 MobileHudLayoutProfile = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<FVector2D> MobileHudButtonPositions;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<float> MobileHudButtonScales;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<float> MobileHudButtonOpacities;
