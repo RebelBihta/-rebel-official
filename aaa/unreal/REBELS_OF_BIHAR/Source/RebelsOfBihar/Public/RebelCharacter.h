@@ -22,6 +22,8 @@ public:
     UFUNCTION(BlueprintCallable, Category="Combat") void FireWeapon();
     UFUNCTION(BlueprintCallable, Category="Combat") void ReloadWeapon();
     UFUNCTION(BlueprintCallable, Category="Combat") void SwitchWeapon();
+    void TryReviveAlly();
+    void CompleteAllyRevive();
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera") class USpringArmComponent* CameraBoom;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera") class UCameraComponent* FollowCamera;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Combat") float MaxHealth = 100.0f;
@@ -53,6 +55,8 @@ protected:
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
     FTimerHandle FireCooldownTimer;
+    FTimerHandle AllyReviveTimer;
+    TWeakObjectPtr<class ARebelBotCharacter> ReviveTarget;
     bool bCanFire = true;
     bool bIsReloading = false;
     float HipWalkSpeed = 520.0f;
