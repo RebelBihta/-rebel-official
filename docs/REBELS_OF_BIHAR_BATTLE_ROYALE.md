@@ -18,7 +18,8 @@
 ## Current browser prototype — 2026-12-09
 - Route: `aaa/battle-royale.html`; linked from `aaa/universe.html`.
 - Three.js WebGL third-person camera and player movement.
-- Player and AI combatants now have separate arm/leg geometry with simple procedural run cycles; the player has a visible rifle/shotgun-style weapon mesh.
+- Player and AI combatants now have separate arm/leg geometry with simple procedural run cycles; the player has a visible weapon mesh that changes scale by weapon slot.
+- Added a centered aiming reticle, hit confirmation flash, held-fire for touch and keyboard, and a short weapon recoil/recovery response.
 - Added a tactical minimap showing the player, nearby AI opponents, map grid/roads and the current safe-zone boundary.
 - Fixed the initial HUD count so the pre-deploy display correctly shows 40 rather than 15.
 - Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local test score.
