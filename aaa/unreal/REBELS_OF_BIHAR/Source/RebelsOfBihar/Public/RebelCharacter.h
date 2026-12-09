@@ -15,6 +15,8 @@ public:
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
     float GetHealth() const { return Health; }
     bool IsParachuteDeployed() const { return bParachuteDeployed; }
+    bool IsMobileStickActive() const { return bMobileStickActive; }
+    FVector2D GetMobileStickAxis() const { return MobileStickAxis; }
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddHealth(float Amount);
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddArmor(float Amount);
     UFUNCTION(BlueprintCallable, Category="Inventory") void AddAmmo(int32 Amount, bool bForPrimary);
@@ -66,6 +68,8 @@ protected:
     FVector2D TouchStart[5];
     FVector2D TouchLast[5];
     bool bMobileFireHeld = false;
+    bool bMobileStickActive = false;
+    FVector2D MobileStickAxis = FVector2D::ZeroVector;
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
     FTimerHandle FireCooldownTimer;
