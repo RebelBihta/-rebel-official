@@ -4,6 +4,14 @@
 #include "TimerManager.h"
 #include "RebelGameMode.generated.h"
 UENUM(BlueprintType)
+enum class ERebelTeamFormat : uint8
+{
+    Solo UMETA(DisplayName="Solo"),
+    Duo UMETA(DisplayName="Duo"),
+    Squad UMETA(DisplayName="Squad")
+};
+
+UENUM(BlueprintType)
 enum class ERebelMatchState : uint8
 {
     Waiting UMETA(DisplayName="Waiting"),
@@ -20,6 +28,8 @@ public:
     ARebelGameMode();
     virtual void BeginPlay() override;
     void NotifyBotEliminated(AController* KillerController);
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Match") ERebelTeamFormat TeamFormat = ERebelTeamFormat::Solo;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 TeamSize = 1;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 RemainingCombatants = 40;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 PlayerKills = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 PrototypeRankPoints = 0;
