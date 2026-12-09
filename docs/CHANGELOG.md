@@ -1,4 +1,4 @@
-## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
+## 2026-12-09 — REBEL WALLPAPERS visual category catalogue (development)\n\n- Adds category tiles for All Wallpapers, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City. Counts are calculated from the current JSON feed; selecting a tile filters the existing gallery and scrolls to results. Empty categories remain visible with a zero count until matching wallpapers are added.\n- Responsive grid: five columns on desktop and two on mobile. Existing search, category chips, preview/download and external source links are preserved.\n- Updates AI handoff and changelog. PR #195 CI and deployment still required.\n\n## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
 - Adds Pexels and Pixabay discovery/search links alongside Zedge; source content stays on its original platform and is not republished as standalone wallpapers.
 
