@@ -1,10 +1,10 @@
-## REBEL Universe Home refresh — native Android candidate (2026-12-09)
+## Android v3.8.9 / versionCode 32 — REBEL Universe native home refresh (2026-12-09)
 
 - Adds an eight-destination native quick-launch grid for Movies, Songs, Cinema, Live TV, Gaming, Arcade, Realms and More, directly below the cinematic hero.
 - Adds a native header search shortcut and makes the LIVE status chip open the live destination.
 - Retains the existing remote featured-poster catalogue, live-module feed, Continue Watching, favourites, settings, themes, WebView routes and Android TV implementation.
-- This is a native-code candidate; a new APK is required for the change. Android CI must pass before distributing it, and physical phone testing remains outstanding.
-- No version bump or public release is made by this candidate change.
+- Version bumped from 3.8.8 / versionCode 31 so this UI update can be delivered as a proper in-place APK update with the same permanent signing certificate.
+- CI build and signing verification are required before release. Physical phone and Android TV checks remain outstanding.
 
 ## Android v3.8.8 / versionCode 31 — REBEL KART RACING native shortcut (candidate)
 - Adds a dedicated KART RACING destination to the native Android home dashboard's Live Modules rail.
