@@ -10,6 +10,8 @@ class REBELS_OF_BIHAR_API ARebelSafeZone : public AActor
 public:
     ARebelSafeZone();
     virtual void Tick(float DeltaSeconds) override;
+    float GetCurrentRadius() const { return CurrentRadius; }
+    float GetElapsedTime() const { return ElapsedTime; }
 protected:
     virtual void BeginPlay() override;
 private:
