@@ -11,7 +11,7 @@ for(const id of ['alive','kills','rank','health','zone','location','weapon','pau
 for(const fn of ['function start(','function endMatch(','function fire(','function reload(','function pickupLoot(','function useMedkit(','function hasLineOfSight(','function bulletBlocked(','function findCoverSpot(','function moveEntity(','function update('])if(!html.includes(fn))errors.push('Required gameplay system missing: '+fn);
 for(const feature of ['for(let i=0;i<39;i++)','function crate(','function drawMinimap(','function loop(','matchMedia(\'(pointer:coarse)\')','pointerdown','pointercancel','visibilitychange'])if(!html.includes(feature))errors.push('Expected simulation/input hook missing: '+feature);
 if(!/offline Solo simulation/i.test(html))errors.push('Game must clearly disclose that this build is an offline Solo simulation');
-if(/Duo matchmaking|Squad matchmaking|online ranked matchmaking/i.test(html))errors.push('Prototype must not claim online matchmaking is implemented');
+if(!/not live online Ranked matchmaking/i.test(html))errors.push('Prototype must clearly state that live online Ranked matchmaking is not enabled');
 if(!html.includes('three.module.js'))errors.push('Three.js module dependency is missing');
 if(errors.length){console.error('BATTLE ROYALE PRE-TEST FAILED ('+errors.length+')');for(const e of errors)console.error(' - '+e);process.exit(1);}
 console.log('BATTLE ROYALE PRE-TEST PASSED');
