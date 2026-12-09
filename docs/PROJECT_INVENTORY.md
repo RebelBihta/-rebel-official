@@ -1,3 +1,14 @@
+## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+- Follow-up Android integration: native dashboard Live Modules rail includes KART RACING, backed by the validated `kart-racing.html` destination in `RebelLiveTiles.kt` and `content/live-tiles.json`.
+- Android candidate 3.8.8 / versionCode 31; release metadata intentionally unchanged pending CI, signing and device verification.
+
+- Branch: feature/rebel-kart-racing-integration.
+- New files: kart-racing.html, kart-racing.css, docs/REBEL_KART_RACING_PLAN.md.
+- Added a Kart Racing promo section to gaming.html and a Racing game card plus navigation link in arcade.html.
+- Android access includes a native KART RACING Live Modules shortcut routed through the existing WebView; candidate APK 3.8.8 / versionCode 31 awaits CI, signing and device verification.
+- Launch currently points to a third-party experimental SuperTuxKart 1.5 WebAssembly browser build; no game binaries are self-hosted by REBEL.
+- No build, gameplay/device QA or production deployment claimed. See the plan document for next gates.
+
 ## 2026-12-09 — REBEL NEXUS UI V4 Android redesign (merged + published)
 
 - Merged PR #188 to main at f9aabd71398cd3f5afc003eb514ac32cd89166fb; published immutable GitHub Release app-v3.8.0 (Android 3.8.0 / versionCode 23), APK size 765,261 bytes.

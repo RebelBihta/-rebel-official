@@ -1,3 +1,14 @@
+## 2026-12-09 — REBEL KART RACING Android shortcut candidate
+- Adds a dedicated Kart Racing tile to the native Android home Live Modules rail and permits its route through the safe destination allow-list.
+- Updates the remote live tile feed and Android candidate to 3.8.8 / versionCode 31. Site quality checks, signed Android build and permanent signer verification passed (Actions runs 48327366996 and 48327366994). Physical-device QA remains pending; no public APK release or updater manifest change.
+
+## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+
+- Adds a branded kart-racing launch page and responsive styling.
+- Adds Gaming Zone and REBEL ARCADE entry points; existing Android app can reach the same route through its website WebView.
+- Launch target is an experimental third-party SuperTuxKart 1.5 WebAssembly browser build; self-hosting, custom game branding and physical-device QA remain future work; the native Android Live Modules shortcut is included in candidate source.
+- Not deployed; no APK rebuilt.
+
 ## 2026-12-09 — REBEL CINEMA Hindi-first full expansion (development)
 
 - Adds an additive Hindi-first discovery layer on top of the existing 39-record official-upload Hindi Cinema shelf.

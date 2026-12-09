@@ -1,3 +1,9 @@
+## Android v3.8.8 / versionCode 31 — REBEL KART RACING native shortcut (candidate)
+- Adds a dedicated KART RACING destination to the native Android home dashboard's Live Modules rail.
+- The remote live-tile feed and strict destination allow-list both include `kart-racing.html`; the shortcut opens the branded website route inside the existing trusted WebView.
+- This is a navigation shortcut only. The browser game remains a third-party experimental SuperTuxKart WebAssembly build; no custom engine, self-hosted game binary or REBEL multiplayer backend is included.
+- Candidate build only. Do not update `app-update.json` or publish a release until Android CI, signing continuity and device checks are verified.
+
 ## Android v3.8.6 / versionCode 29 — Always Listen permission polish
 - Requests microphone and notification permissions before enabling Hey REBEL on Android 13+; mic permission is checked by its named index in the permission callback.
 - Includes the v3.8.5 opt-in wake phrase foreground service and Hindi command handoff.

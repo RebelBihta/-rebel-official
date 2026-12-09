@@ -1,3 +1,16 @@
+## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+- Follow-up: added a native Android home Live Modules tile labelled KART RACING, routed to `kart-racing.html`; updated `RebelLiveTiles.kt` destination allow-list and `content/live-tiles.json` feed together.
+- Android candidate bumped to 3.8.8 / versionCode 31. Latest site quality checks and Android release build passed on PR head `8ff3d0759c0c8796ef659ea1c75dd4400563f237`; permanent signer verification passed and signed APK artifact is available in Actions run 48327366994. Physical-device install/gameplay QA remains required; do not update `app-update.json` or publish a release yet.
+
+- Working branch: feature/rebel-kart-racing-integration.
+- Adds kart-racing.html and kart-racing.css as a branded REBEL ARCADE launch page.
+- Adds entry points from Gaming Zone (gaming.html) and REBEL ARCADE library (arcade.html).
+- Browser launch currently links to Source Quest's experimental SuperTuxKart 1.5 WebAssembly build; it is third-party hosted, not a REBEL-hosted game service.
+- The native Android home Live Modules rail includes a KART RACING shortcut routed to `kart-racing.html` through the existing trusted WebView.
+- First launch may download ~350 MB and requires a compatible browser, WebGL 2/WebAssembly threads and hardware acceleration.
+- Do not claim REBEL multiplayer, self-hosted game files, a custom branded engine, APK integration, physical device testing or production deployment until each is actually completed.
+- Full roadmap and license notes: docs/REBEL_KART_RACING_PLAN.md.
+
 ## 2026-12-09 — REBEL AI V4 Android 3.8.6 permission polish
 - Android 13+ explicitly requests POST_NOTIFICATIONS together with RECORD_AUDIO when enabling Always Listen; mic grant is evaluated by permission name/index.
 - Version 3.8.6 / versionCode 29; 3.8.5 release remains preserved.
