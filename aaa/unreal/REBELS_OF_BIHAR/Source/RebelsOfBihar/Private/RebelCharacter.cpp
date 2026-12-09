@@ -7,10 +7,13 @@
 #include "TimerManager.h"
 #include "RebelBotCharacter.h"
 #include "EngineUtils.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMesh.h"
+#include "RebelPickup.h"
 
 ARebelCharacter::ARebelCharacter()
 {
-    PrimaryActorTick.bCanEverTick = false;
+    PrimaryActorTick.bCanEverTick = true;
     bUseControllerRotationYaw = false;
     GetCharacterMovement()->bOrientRotationToMovement = true;
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
@@ -26,12 +29,36 @@ ARebelCharacter::ARebelCharacter()
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
     FollowCamera->FieldOfView = HipCameraFOV;
+    ParachuteCanopy = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ParachuteCanopy"));
+    ParachuteCanopy->SetupAttachment(RootComponent);
+    ParachuteCanopy->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere")));
+    ParachuteCanopy->SetRelativeLocation(FVector(0,0,205));
+    ParachuteCanopy->SetRelativeScale3D(FVector(2.8f,2.8f,0.18f));
+    ParachuteCanopy->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    ParachuteCanopy->SetVisibility(false);
 }
 void ARebelCharacter::BeginPlay()
 {
     Super::BeginPlay();
     Health = MaxHealth;
     ApplyWeaponSlot();
+    OriginalGravityScale = GetCharacterMovement()->GravityScale;
+    GetWorldTimerManager().SetTimer(DropStartTimer, this, &ARebelCharacter::StartParachuteDrop, 1.5f, false);
+}
+void ARebelCharacter::Tick(float DeltaSeconds)
+{
+    Super::Tick(DeltaSeconds);
+    if (!GetCharacterMovement()->IsFalling())
+    {
+        if (bParachuteDeployed) EndParachute();
+        bDropStarted = false;
+    }
+    else if (bDropStarted && !bParachuteDeployed && GetVelocity().Z < -950.0f)
+    {
+        ToggleParachute();
+    }
+    if (bParachuteDeployed && GetVelocity().Z < -520.0f)
+        GetCharacterMovement()->Velocity.Z = -520.0f;
 }
 void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
 {
@@ -51,7 +78,62 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction("Crouch", IE_Pressed, this, &ARebelCharacter::ToggleCrouch);
     Input->BindAction("Aim", IE_Pressed, this, &ARebelCharacter::StartAim);
     Input->BindAction("Aim", IE_Released, this, &ARebelCharacter::StopAim);
-    Input->BindAction("Interact", IE_Pressed, this, &ARebelCharacter::TryReviveAlly);
+    Input->BindAction("Interact", IE_Pressed, this, &ARebelCharacter::TryInteract);
+    Input->BindAction("Parachute", IE_Pressed, this, &ARebelCharacter::ToggleParachute);
+}
+void ARebelCharacter::TryInteract()
+{
+    if (Health <= 0.0f || GetWorldTimerManager().IsTimerActive(AllyReviveTimer)) return;
+    ARebelBotCharacter* NearestDownedAlly = nullptr;
+    float BestAllyDistance = 280.0f;
+    for (TActorIterator<ARebelBotCharacter> It(GetWorld()); It; ++It)
+    {
+        ARebelBotCharacter* Ally = *It;
+        if (!Ally || Ally->GetTeamId() != 0 || !Ally->IsKnockedDown()) continue;
+        const float D = FVector::Dist(GetActorLocation(), Ally->GetActorLocation());
+        if (D < BestAllyDistance) { BestAllyDistance = D; NearestDownedAlly = Ally; }
+    }
+    if (NearestDownedAlly) { TryReviveAlly(); return; }
+    ARebelPickup* NearestPickup = nullptr;
+    float BestPickupDistance = 260.0f;
+    for (TActorIterator<ARebelPickup> It(GetWorld()); It; ++It)
+    {
+        const float D = FVector::Dist(GetActorLocation(), It->GetActorLocation());
+        if (D < BestPickupDistance) { BestPickupDistance = D; NearestPickup = *It; }
+    }
+    if (NearestPickup) NearestPickup->Interact(this);
+}
+void ARebelCharacter::EquipPickupWeapon(bool bPrimaryWeapon)
+{
+    if (bIsReloading) return;
+    if (ActiveWeaponSlot == 0) PrimaryMagazineAmmo = MagazineAmmo;
+    else SecondaryMagazineAmmo = MagazineAmmo;
+    ActiveWeaponSlot = bPrimaryWeapon ? 0 : 1;
+    if (bPrimaryWeapon) { PrimaryMagazineAmmo = 30; RifleReserveAmmo = FMath::Max(RifleReserveAmmo, 60); }
+    else { SecondaryMagazineAmmo = 7; SecondaryReserveAmmo = FMath::Max(SecondaryReserveAmmo, 21); }
+    ApplyWeaponSlot();
+}
+void ARebelCharacter::StartParachuteDrop()
+{
+    if (Health <= 0.0f || !GetCharacterMovement()->IsFalling()) return;
+    bDropStarted = true;
+}
+void ARebelCharacter::ToggleParachute()
+{
+    if (Health <= 0.0f || !GetCharacterMovement()->IsFalling()) return;
+    if (bParachuteDeployed) { EndParachute(); return; }
+    bParachuteDeployed = true;
+    GetCharacterMovement()->GravityScale = OriginalGravityScale * 0.28f;
+    GetCharacterMovement()->AirControl = 0.85f;
+    GetCharacterMovement()->Velocity.Z = FMath::Max(GetVelocity().Z, -360.0f);
+    if (ParachuteCanopy) ParachuteCanopy->SetVisibility(true);
+}
+void ARebelCharacter::EndParachute()
+{
+    bParachuteDeployed = false;
+    GetCharacterMovement()->GravityScale = OriginalGravityScale;
+    GetCharacterMovement()->AirControl = 0.28f;
+    if (ParachuteCanopy) ParachuteCanopy->SetVisibility(false);
 }
 void ARebelCharacter::TryReviveAlly()
 {
