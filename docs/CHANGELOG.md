@@ -929,3 +929,11 @@ Earlier version notes are present in root files `V5_1_FIX_NOTES.txt`, `V5_2_NOTE
 - Browser opens its YouTube search panel automatically and searches via the existing Worker API; no YouTube search iframe is loaded.
 - Browser JavaScript cache bumped to v2 and PWA shell cache to `rebel-official-v83-featured-intel-youtube`.
 - Playback remains subject to YouTube's video-owner, regional and embedding restrictions. Android CI build, new signed release and device test remain pending.
+
+
+## 2026-12-09 — REBEL WALLPAPERS V2 source discovery
+- Expanded the wallpaper category filter to include Anime, Space and City alongside the existing collections.
+- External source links now adapt to the selected category and open searches on Pexels and Pixabay, with Zedge available as an outbound browse destination.
+- Third-party images remain hosted and downloaded by their original providers; this site does not scrape, mirror, hotlink into its local gallery, or redistribute their image files.
+- Existing eight locally curated entries are preserved. Category-aware external discovery supplements the small local collection; it does not falsely inflate local wallpaper counts or claim verified 4K resolution.
+- Website-only change; no Android APK, signing configuration, or historical release backup changed. Original REBEL-exclusive artwork is a separate future asset batch and is not represented as completed in this update.
