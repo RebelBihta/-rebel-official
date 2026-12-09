@@ -217,13 +217,13 @@ class RebelHomeView(
 
         page.addView(space(24))
         page.addView(sectionTitle("THE REBEL UNIVERSE", "More systems to explore"))
-        posterRail(listOf(
+        page.addView(posterRail(listOf(
             Poster("REALMS", "Gaming worlds", "realms.html", 0xff3a1d25.toInt(), icon = "⌘"),
             Poster("REELS", "Short-form video", "reels.html", 0xff25344b.toInt(), icon = "▶"),
             Poster("CREATOR", "Create and connect", "community.html", 0xff343024.toInt(), icon = "✦"),
             Poster("PHOTOS", "Visual stories", "photography.html", 0xff1d3b39.toInt(), icon = "▧"),
             Poster("CONNECT", "Private chat & calls", "connect.html", 0xff3b1c2a.toInt(), icon = "◉")
-        ))
+        )))
         page.addView(space(24))
 
         val utilities = LinearLayout(context).apply {
