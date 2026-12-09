@@ -4,6 +4,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
 #include "Engine/World.h"
+#include "TimerManager.h"
 
 ARebelCharacter::ARebelCharacter()
 {
@@ -11,9 +12,10 @@ ARebelCharacter::ARebelCharacter()
     bUseControllerRotationYaw = false;
     GetCharacterMovement()->bOrientRotationToMovement = true;
     GetCharacterMovement()->RotationRate = FRotator(0.0f, 540.0f, 0.0f);
-    GetCharacterMovement()->MaxWalkSpeed = 520.0f;
+    GetCharacterMovement()->MaxWalkSpeed = HipWalkSpeed;
     GetCharacterMovement()->JumpZVelocity = 460.0f;
     GetCharacterMovement()->AirControl = 0.28f;
+    GetCharacterMovement()->MaxWalkSpeedCrouched = 220.0f;
     CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
     CameraBoom->SetupAttachment(RootComponent);
     CameraBoom->TargetArmLength = 360.0f;
@@ -21,8 +23,14 @@ ARebelCharacter::ARebelCharacter()
     CameraBoom->SocketOffset = FVector(0.0f, 65.0f, 65.0f);
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
     FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName);
+    FollowCamera->FieldOfView = HipCameraFOV;
 }
-void ARebelCharacter::BeginPlay() { Super::BeginPlay(); Health = MaxHealth; }
+void ARebelCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    Health = MaxHealth;
+    ApplyWeaponSlot();
+}
 void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
 {
     Super::SetupPlayerInputComponent(Input);
@@ -36,6 +44,11 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction("Fire", IE_Pressed, this, &ARebelCharacter::FireWeapon);
     Input->BindAction("Reload", IE_Pressed, this, &ARebelCharacter::ReloadWeapon);
     Input->BindAction("SwitchWeapon", IE_Pressed, this, &ARebelCharacter::SwitchWeapon);
+    Input->BindAction("Sprint", IE_Pressed, this, &ARebelCharacter::StartSprint);
+    Input->BindAction("Sprint", IE_Released, this, &ARebelCharacter::StopSprint);
+    Input->BindAction("Crouch", IE_Pressed, this, &ARebelCharacter::ToggleCrouch);
+    Input->BindAction("Aim", IE_Pressed, this, &ARebelCharacter::StartAim);
+    Input->BindAction("Aim", IE_Released, this, &ARebelCharacter::StopAim);
 }
 void ARebelCharacter::MoveForward(float V)
 {
@@ -53,35 +66,101 @@ void ARebelCharacter::MoveRight(float V)
 }
 void ARebelCharacter::Turn(float V) { AddControllerYawInput(V); }
 void ARebelCharacter::LookUp(float V) { AddControllerPitchInput(V); }
-void ARebelCharacter::StartJump() { Jump(); }
+void ARebelCharacter::StartJump() { if (!bIsCrouchedLocal) Jump(); }
 void ARebelCharacter::StopJump() { StopJumping(); }
+void ARebelCharacter::StartSprint()
+{
+    if (bIsAiming || bIsCrouchedLocal || Health <= 0.0f) return;
+    bIsSprinting = true;
+    GetCharacterMovement()->MaxWalkSpeed = SprintWalkSpeed;
+}
+void ARebelCharacter::StopSprint()
+{
+    bIsSprinting = false;
+    GetCharacterMovement()->MaxWalkSpeed = bIsAiming ? AimWalkSpeed : bIsCrouchedLocal ? 220.0f : HipWalkSpeed;
+}
+void ARebelCharacter::ToggleCrouch()
+{
+    if (bIsCrouchedLocal) UnCrouch();
+    else Crouch();
+    bIsCrouchedLocal = !bIsCrouchedLocal;
+    if (bIsCrouchedLocal) { StopSprint(); StopAim(); }
+    GetCharacterMovement()->MaxWalkSpeed = bIsCrouchedLocal ? 220.0f : bIsSprinting ? SprintWalkSpeed : bIsAiming ? AimWalkSpeed : HipWalkSpeed;
+}
+void ARebelCharacter::StartAim()
+{
+    if (bIsCrouchedLocal || Health <= 0.0f || !FollowCamera) return;
+    bIsAiming = true;
+    bIsSprinting = false;
+    GetCharacterMovement()->MaxWalkSpeed = AimWalkSpeed;
+    FollowCamera->SetFieldOfView(AimCameraFOV);
+    CameraBoom->TargetArmLength = 250.0f;
+    CameraBoom->SocketOffset = FVector(0.0f, 45.0f, 55.0f);
+}
+void ARebelCharacter::StopAim()
+{
+    bIsAiming = false;
+    if (!FollowCamera) return;
+    FollowCamera->SetFieldOfView(HipCameraFOV);
+    CameraBoom->TargetArmLength = 360.0f;
+    CameraBoom->SocketOffset = FVector(0.0f, 65.0f, 65.0f);
+    GetCharacterMovement()->MaxWalkSpeed = bIsCrouchedLocal ? 220.0f : bIsSprinting ? SprintWalkSpeed : HipWalkSpeed;
+}
 void ARebelCharacter::ReceiveDamage(float Amount)
 {
     if (Amount <= 0.0f || Health <= 0.0f) return;
     Health = FMath::Clamp(Health - Amount, 0.0f, MaxHealth);
-    if (Health <= 0.0f) DisableInput(Cast<APlayerController>(Controller));
+    if (Health <= 0.0f) {
+        StopSprint();
+        StopAim();
+        DisableInput(Cast<APlayerController>(Controller));
+    }
 }
 void ARebelCharacter::FireWeapon()
 {
-    if (Health <= 0.0f || MagazineAmmo <= 0 || !FollowCamera) return;
+    if (Health <= 0.0f || MagazineAmmo <= 0 || !FollowCamera || !bCanFire || bIsReloading) return;
     --MagazineAmmo;
+    bCanFire = false;
+    GetWorldTimerManager().SetTimer(FireCooldownTimer, this, &ARebelCharacter::FinishShotCooldown, FireInterval, false);
     const FVector Start = FollowCamera->GetComponentLocation();
     const FVector End = Start + FollowCamera->GetForwardVector() * 12000.0f;
     FHitResult Hit;
     FCollisionQueryParams Params(SCENE_QUERY_STAT(RebelWeaponTrace), true, this);
     if (GetWorld()->LineTraceSingleByChannel(Hit, Start, End, ECC_Visibility, Params)) {
-        if (AActor* Target = Hit.GetActor()) Target->TakeDamage(18.0f, FDamageEvent(), Controller, this);
+        if (AActor* Target = Hit.GetActor()) Target->TakeDamage(WeaponDamage, FDamageEvent(), Controller, this);
     }
 }
+void ARebelCharacter::FinishShotCooldown() { bCanFire = true; }
 void ARebelCharacter::ReloadWeapon()
 {
-    const int32 Need = 30 - MagazineAmmo;
-    const int32 Load = FMath::Min(Need, RifleReserveAmmo);
+    if (bIsReloading || Health <= 0.0f) return;
+    const int32 Reserve = ActiveWeaponSlot == 0 ? RifleReserveAmmo : SecondaryReserveAmmo;
+    const int32 Need = WeaponMagazineSize - MagazineAmmo;
+    if (Need <= 0 || Reserve <= 0) return;
+    bIsReloading = true;
+    GetWorldTimerManager().SetTimer(ReloadTimer, this, &ARebelCharacter::FinishReload, ActiveWeaponSlot == 0 ? 1.8f : 1.3f, false);
+}
+void ARebelCharacter::FinishReload()
+{
+    int32& Reserve = ActiveWeaponSlot == 0 ? RifleReserveAmmo : SecondaryReserveAmmo;
+    const int32 Load = FMath::Min(WeaponMagazineSize - MagazineAmmo, Reserve);
     MagazineAmmo += Load;
-    RifleReserveAmmo -= Load;
+    Reserve -= Load;
+    bIsReloading = false;
 }
 void ARebelCharacter::SwitchWeapon()
 {
+    if (bIsReloading) return;
     ActiveWeaponSlot = 1 - ActiveWeaponSlot;
-    MagazineAmmo = (ActiveWeaponSlot == 0) ? 30 : 5;
+    ApplyWeaponSlot();
+}
+void ARebelCharacter::ApplyWeaponSlot()
+{
+    if (ActiveWeaponSlot == 0) {
+        WeaponMagazineSize = 30; WeaponDamage = 18.0f; FireInterval = 0.12f;
+        MagazineAmmo = FMath::Clamp(MagazineAmmo, 0, WeaponMagazineSize);
+    } else {
+        WeaponMagazineSize = 7; WeaponDamage = 42.0f; FireInterval = 0.38f;
+        MagazineAmmo = SecondaryMagazineAmmo;
+    }
 }
