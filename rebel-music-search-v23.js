@@ -1,6 +1,6 @@
 /* REBEL MUSIC V23 — official YouTube search + embedded playback */
 (()=>{"use strict";
-const API="https://rebel-admin-v2.shekharsumanbihta.workers.dev";
+const API="https://rebel-admin.shekharsumanbihta.workers.dev";
 const $=id=>document.getElementById(id);
 const form=$("rms-search-form"),input=$("rms-search-input"),status=$("rms-search-status"),results=$("rms-results"),player=$("rms-player"),now=$("rms-now-playing");
 if(!form||!input||!status||!results||!player)return;
