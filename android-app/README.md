@@ -102,3 +102,12 @@ A debug APK is for direct installation. A signed release APK requires a private 
 - Preserves the latest main-branch WebView/update improvements, seven themes, catalogue/live feeds, playback, downloads, favourites and existing Android TV code.
 - Candidate version 3.8.1 / versionCode 24. Public `app-update.json` must be updated only after signed APK release v3.8.1 is published and verified.
 - Reuses the permanent production signing certificate. Physical-device validation remains required before treating this as fully tested.
+
+
+## REBEL AI V1 — Android 3.8.4 release (2026-12-09)
+
+- Adds REBEL AI to the Explore / More menu, opening the shared Hindi-first AI assistant hosted on the official website.
+- Adds native Android Hindi speech recognition and TextToSpeech. A Hindi voice with a female-identifying installed voice name is preferred when available; otherwise the device's default Hindi voice is used.
+- Native JavaScript bridge methods are restricted to the official ai.html page and trusted site host; other embedded pages cannot invoke the voice bridge.
+- Version 3.8.4 / versionCode 27. Permanent signing certificate remains unchanged; in-place update from v3.8.3.
+- Physical phone voice testing remains recommended after installing the release.
