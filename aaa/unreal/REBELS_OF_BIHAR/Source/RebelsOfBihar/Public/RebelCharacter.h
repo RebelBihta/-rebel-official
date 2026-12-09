@@ -13,6 +13,11 @@ public:
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
     float GetHealth() const { return Health; }
+    UFUNCTION(BlueprintCallable, Category="Inventory") void AddHealth(float Amount);
+    UFUNCTION(BlueprintCallable, Category="Inventory") void AddArmor(float Amount);
+    UFUNCTION(BlueprintCallable, Category="Inventory") void AddAmmo(int32 Amount, bool bForPrimary);
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Inventory") float Armor = 0.0f;
+    UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Inventory") float MaxArmor = 100.0f;
     UFUNCTION(BlueprintCallable, Category="Combat") void ReceiveDamage(float Amount);
     UFUNCTION(BlueprintCallable, Category="Combat") void FireWeapon();
     UFUNCTION(BlueprintCallable, Category="Combat") void ReloadWeapon();
