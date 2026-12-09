@@ -11,6 +11,7 @@ class REBELS_OF_BIHAR_API ARebelBotCharacter : public ACharacter
 public:
     ARebelBotCharacter();
     void SetTeamId(int32 NewTeamId) { TeamId = NewTeamId; }
+    void SetSquadId(int32 NewSquadId) { TeamId = NewSquadId; }
     int32 GetTeamId() const { return TeamId; }
     float GetHealth() const { return Health; }
     bool IsEliminated() const { return bEliminated; }
@@ -22,14 +23,16 @@ protected:
     virtual void BeginPlay() override;
 private:
     void UpdateCombatAI();
-    void FireAtTarget(class ARebelCharacter* Target);
+    void FireAtTarget(AActor* Target);
+    void HandleBleedOut();
     void MoveTowardLocation(const FVector& Destination, float DirectInputScale);
-    bool FindCoverFromTarget(const class ARebelCharacter* Target, FVector& OutCoverLocation) const;
+    bool FindCoverFromTarget(const AActor* Target, FVector& OutCoverLocation) const;
     UPROPERTY(VisibleAnywhere, Category="AI") float Health = 100.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float DetectionRange = 4200.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float AttackRange = 1900.0f;
     UPROPERTY(EditDefaultsOnly, Category="AI") float MoveSpeed = 340.0f;
     FTimerHandle ThinkTimer;
+    FTimerHandle BleedOutTimer;
     float FireCooldown = 0.0f;
     float MoveRequestCooldown = 0.0f;
     float CoverSearchCooldown = 0.0f;
