@@ -10,6 +10,7 @@ class REBELS_OF_BIHAR_API ARebelCharacter : public ACharacter
     GENERATED_BODY()
 public:
     ARebelCharacter();
+    virtual void Tick(float DeltaSeconds) override;
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
     virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
     float GetHealth() const { return Health; }
@@ -23,6 +24,9 @@ public:
     UFUNCTION(BlueprintCallable, Category="Combat") void ReloadWeapon();
     UFUNCTION(BlueprintCallable, Category="Combat") void SwitchWeapon();
     void TryReviveAlly();
+    void TryInteract();
+    void EquipPickupWeapon(bool bPrimaryWeapon);
+    void ToggleParachute();
     void CompleteAllyRevive();
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera") class USpringArmComponent* CameraBoom;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Camera") class UCameraComponent* FollowCamera;
@@ -52,10 +56,17 @@ protected:
     void StopAim();
     void FinishReload();
     void FinishShotCooldown();
+    void StartParachuteDrop();
+    void EndParachute();
     void ApplyWeaponSlot();
     FTimerHandle ReloadTimer;
     FTimerHandle FireCooldownTimer;
     FTimerHandle AllyReviveTimer;
+    FTimerHandle DropStartTimer;
+    UPROPERTY(VisibleAnywhere, Category="Movement") class UStaticMeshComponent* ParachuteCanopy;
+    bool bParachuteDeployed = false;
+    bool bDropStarted = false;
+    float OriginalGravityScale = 1.0f;
     TWeakObjectPtr<class ARebelBotCharacter> ReviveTarget;
     bool bCanFire = true;
     bool bIsReloading = false;
