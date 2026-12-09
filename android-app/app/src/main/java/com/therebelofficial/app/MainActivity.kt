@@ -261,8 +261,8 @@ class MainActivity : Activity() {
         webView.settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
         webView.settings.userAgentString = webView.settings.userAgentString + " REBELAndroidApp/2.0 RebelApp/" + BuildConfig.VERSION_NAME
         webView.addJavascriptInterface(object {
-            @JavascriptInterface fun speak(text: String) { runOnUiThread { if (Uri.parse(webView.url ?: "").host == siteHost) rebelAiTts?.speak(text.take(1500), TextToSpeech.QUEUE_FLUSH, null, "rebel-ai-response") } }
-            @JavascriptInterface fun listen() { runOnUiThread { if (Uri.parse(webView.url ?: "").host != siteHost) return@runOnUiThread; val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply { putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM); putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN"); putExtra(RecognizerIntent.EXTRA_PROMPT, "REBEL AI se baat karein") }; try { startActivityForResult(intent, aiVoiceRequestCode) } catch (_: Exception) { Toast.makeText(this@MainActivity, "Voice input unavailable", Toast.LENGTH_SHORT).show() } } }
+            @JavascriptInterface fun speak(text: String) { runOnUiThread { if (Uri.parse(webView.url ?: "").let { it.host == siteHost && it.path?.endsWith("/ai.html") == true }) rebelAiTts?.speak(text.take(1500), TextToSpeech.QUEUE_FLUSH, null, "rebel-ai-response") } }
+            @JavascriptInterface fun listen() { runOnUiThread { if (!Uri.parse(webView.url ?: "").let { it.host == siteHost && it.path?.endsWith("/ai.html") == true }) return@runOnUiThread; val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply { putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM); putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN"); putExtra(RecognizerIntent.EXTRA_PROMPT, "REBEL AI se baat karein") }; try { startActivityForResult(intent, aiVoiceRequestCode) } catch (_: Exception) { Toast.makeText(this@MainActivity, "Voice input unavailable", Toast.LENGTH_SHORT).show() } } }
         }, "RebelNative")
 
         webView.webChromeClient = object : WebChromeClient() {
