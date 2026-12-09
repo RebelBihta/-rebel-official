@@ -28,6 +28,10 @@ public:
     bool IsMobileHudEditMode() const { return bMobileHudEditMode; }
     FVector2D GetMobileHudButtonPosition(int32 Index) const;
     void SetMobileHudButtonPosition(int32 Index, const FVector2D& Position);
+    float GetMobileHudButtonScale(int32 Index) const;
+    float GetMobileHudButtonOpacity(int32 Index) const;
+    void CycleMobileHudButtonScale(int32 Index);
+    void CycleMobileHudButtonOpacity(int32 Index);
     float GetTouchLookSensitivity() const { return TouchLookSensitivity; }
     void ToggleGyroAim();
     void CycleTouchSensitivity();
@@ -98,6 +102,9 @@ protected:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") int32 MobileGraphicsPreset = 0;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") float MobileHudScale = 1.0f;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<FVector2D> MobileHudButtonPositions;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<float> MobileHudButtonScales;
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Mobile Controls") TArray<float> MobileHudButtonOpacities;
+    float TouchHoldSeconds[5] = {0,0,0,0,0};
     bool bMobileHudEditMode = false;
     int32 ActiveHudDragIndex = INDEX_NONE;
     FVector2D MobileStickAxis = FVector2D::ZeroVector;
