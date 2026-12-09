@@ -8,6 +8,7 @@
 #include "Engine/StaticMesh.h"
 #include "TimerManager.h"
 #include "RebelGameMode.h"
+#include "GameFramework/Controller.h"
 
 ARebelBotCharacter::ARebelBotCharacter()
 {
@@ -51,6 +52,13 @@ void ARebelBotCharacter::UpdateCombatAI()
         if (It->GetHealth() > 0.0f) { Target = *It; break; }
     }
     if (!Target) return;
+    if (TeamId == 0)
+    {
+        const FVector FollowDelta = Target->GetActorLocation() - GetActorLocation();
+        if (FollowDelta.Size2D() > 420.0f)
+            AddMovementInput(FollowDelta.GetSafeNormal2D(), 0.65f);
+        return;
+    }
     const FVector Delta = Target->GetActorLocation() - GetActorLocation();
     const float Distance = Delta.Size();
     if (Distance > DetectionRange) return;
