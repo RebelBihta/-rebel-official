@@ -8,4 +8,5 @@ class REBELS_OF_BIHAR_API ARebelGameMode : public AGameModeBase
     GENERATED_BODY()
 public:
     ARebelGameMode();
+    virtual void BeginPlay() override;
 };
