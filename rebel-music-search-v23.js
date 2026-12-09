@@ -1,0 +1,14 @@
+/* REBEL MUSIC V23 — official YouTube search + embedded playback */
+(()=>{"use strict";
+const API="https://rebel-admin-v2.shekharsumanbihta.workers.dev";
+const $=id=>document.getElementById(id);
+const form=$("rms-search-form"),input=$("rms-search-input"),status=$("rms-search-status"),results=$("rms-results"),player=$("rms-player"),now=$("rms-now-playing");
+if(!form||!input||!status||!results||!player)return;
+let queue=[],index=-1,requestNo=0;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function play(i){if(i<0||i>=queue.length)return;index=i;const item=queue[index];now.textContent=item.title+" · "+item.channel;player.innerHTML='<iframe title="'+esc(item.title)+'" src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(item.videoId)+'?autoplay=1&rel=0&playsinline=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';render();}
+function render(){results.querySelectorAll("[data-play]").forEach(b=>{const active=Number(b.dataset.play)===index;b.classList.toggle("is-playing",active);b.setAttribute("aria-pressed",String(active));});$("rms-prev").disabled=index<=0;$("rms-next").disabled=index<0||index>=queue.length-1;}
+function show(items){queue=items;index=-1;if(!items.length){results.innerHTML='<p class="rms-empty-results">No results found. Try another song or singer.</p>';return;}results.innerHTML=items.map((x,i)=>'<article class="rms-result"><img loading="lazy" src="'+esc(x.thumbnail)+'" alt=""><div class="rms-result-info"><strong>'+esc(x.title)+'</strong><small>'+esc(x.channel)+'</small></div><button type="button" data-play="'+i+'" aria-label="Play '+esc(x.title)+'">▶ PLAY</button></article>').join("");results.querySelectorAll("[data-play]").forEach(b=>b.addEventListener("click",()=>play(Number(b.dataset.play))));}
+form.addEventListener("submit",async e=>{e.preventDefault();const q=input.value.trim();if(q.length<2){status.textContent="Enter at least 2 characters.";return;}const id=++requestNo;status.textContent="SEARCHING YOUTUBE…";results.innerHTML="";try{const u=new URL(API+"/api/music/search");u.searchParams.set("q",q);const r=await fetch(u.href,{headers:{"x-rebel-request":"1","accept":"application/json"}});const data=await r.json();if(id!==requestNo)return;if(!r.ok)throw new Error(data.error||"Search failed.");show(data.items||[]);status.textContent=(data.items?.length||0)+" RESULTS · "+q;}catch(err){if(id!==requestNo)return;status.textContent=err.message||"Search unavailable. Please try again.";results.innerHTML="";}});
+$("rms-prev").addEventListener("click",()=>play(index-1));$("rms-next").addEventListener("click",()=>play(index+1));
+})();

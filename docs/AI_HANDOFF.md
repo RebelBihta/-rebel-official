@@ -695,3 +695,14 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Existing quick search can search arbitrary song/artist names in the YouTube Music mini browser. Provider playback/sign-in/ads/region restrictions remain controlled by each provider; unsupported or short links receive clear guidance rather than being scraped or proxied.
 - Only HTTPS URLs are accepted. No copyrighted audio is downloaded, rehosted, DRM-bypassed or streamed from unauthorized mirrors. This does not create a universal unrestricted catalogue or guarantee every provider allows iframe playback.
 - CI, live deployment and physical Android/browser playback checks are pending. Do not call production updated until PR merge and Pages deployment pass.
+
+
+
+## REBEL MUSIC V23 — Universal YouTube song search (development)
+
+- Adds a dedicated song/singer/album search section to Music Zone. Results are queried from the official YouTube Data API v3 through the existing Cloudflare Worker; the browser never receives the API key.
+- Worker route: GET /api/music/search?q=...; requires the configured SITE_ORIGIN, matching Origin and x-rebel-request header, validates query length, limits result count to 12 and returns only video IDs plus public snippet metadata.
+- Browser plays selected results using YouTube's official youtube-nocookie IFrame embed. Includes result thumbnails, channel names and Previous/Next navigation within the current result queue.
+- Required Worker Secret: YOUTUBE_API_KEY. Existing admin OAuth routes/session checks remain unchanged. Public endpoint does not require admin login; it is origin-gated but this is not a full anti-abuse/rate-limiting system. Monitor Google quota and consider edge rate limiting if abused.
+- YouTube API quota, copyright/region restrictions, embed availability, ads and provider policies still apply. Not every song has an embeddable official video. YouTube Music has no separate public search API used here.
+- CI, Worker deployment and physical Android playback checks pending. Do not claim production rollout until Worker and Pages are deployed and tested.
