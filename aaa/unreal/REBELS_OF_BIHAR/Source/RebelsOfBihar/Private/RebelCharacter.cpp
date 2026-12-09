@@ -131,7 +131,7 @@ void ARebelCharacter::ProcessMobileTouch(float DeltaSeconds)
     if (!PC || !PC->IsLocalController()) return;
 #if PLATFORM_ANDROID
     PC->SetMotionControlsEnabled(true);
-    if (bGyroAimEnabled && (!bGyroOnlyWhileAiming || bIsAiming))
+    if (!bSettingsMenuOpen && !bMobileHudEditMode && bGyroAimEnabled && (!bGyroOnlyWhileAiming || bIsAiming))
     {
         FVector Tilt=FVector::ZeroVector, RotationRate=FVector::ZeroVector;
         FVector Gravity=FVector::ZeroVector, Acceleration=FVector::ZeroVector;
