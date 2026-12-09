@@ -31,6 +31,10 @@ void ARebelPickup::HandleOverlap(UPrimitiveComponent* OverlappedComponent, AActo
 void ARebelPickup::Interact(ARebelCharacter* Player)
 {
     if (!Player || Player->GetHealth() <= 0.0f) return;
+    if (PickupType == ERebelPickupType::Health && Player->GetHealth() >= Player->MaxHealth) return;
+    if (PickupType == ERebelPickupType::Armor && Player->Armor >= Player->MaxArmor) return;
+    if (PickupType == ERebelPickupType::RifleAmmo && Player->RifleReserveAmmo >= 240) return;
+    if (PickupType == ERebelPickupType::SidearmAmmo && Player->SecondaryReserveAmmo >= 90) return;
     switch (PickupType)
     {
         case ERebelPickupType::Health: Player->AddHealth(PickupAmount); break;
