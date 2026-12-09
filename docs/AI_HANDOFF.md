@@ -675,3 +675,13 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Every protected API requires the exact GitHub Pages Origin, `x-rebel-request: 1`, and a valid unexpired signed session. Manifest and Creator Studio publish paths preserve schema validation and timestamped pre-publish backups.
 - Admin Console and Creator Studio now expose GitHub sign-in, session check and local sign-out controls. Public GitHub Pages still serves the static Admin HTML, but it exposes no private data/actions without authenticated Worker API access.
 - Cloudflare deployment, OAuth App registration, Worker secrets/vars, CI, PR merge and live authentication tests remain pending. No secrets are committed.
+
+
+## 2026-12-09 — REBEL V21 shared website UI refinement (development PR)
+
+- Adds `rebel-ui-v21.css`, a progressive shared visual layer for the existing site: refined cinematic navigation, hero typography/spacing, quick-link chips, card surfaces, section rhythm, buttons, form focus states and responsive layouts.
+- Loads the V21 stylesheet through the existing shared `app.js` asset bootstrap, after page parsing/theme assets, for pages using the shared app shell.
+- Uses existing theme variables where available and does not remove or replace the seven Theme Studio themes.
+- Website design/UI only. No content, backend, admin authentication, app functionality, game behavior, media providers, SEO metadata or deployment configuration intentionally changed.
+- Development branch: `design/rebel-ui-v21`. Main remains unchanged pending CI and visual review.
+- Automated and physical-device visual checks are pending; do not claim the production site has been updated until PR merge and Pages deployment succeed.
