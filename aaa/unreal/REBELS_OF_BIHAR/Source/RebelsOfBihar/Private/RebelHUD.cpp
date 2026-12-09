@@ -53,6 +53,8 @@ void ARebelHUD::DrawHUD()
         AllyY += 19.0f;
     }
 
+    Canvas->SetDrawColor(FColor(230,230,235,255));
+    Canvas->DrawText(GEngine->GetSmallFont(), TEXT("E  INTERACT / REVIVE     P  PARACHUTE"), X, Canvas->ClipY - 28.0f);
     const FString MatchText = FString::Printf(TEXT("ALIVE %d   KILLS %d"),
         GM->RemainingCombatants, GM->PlayerKills);
     Canvas->DrawText(GEngine->GetSmallFont(), MatchText, Canvas->ClipX - 230.0f, 38.0f);
@@ -71,7 +73,12 @@ void ARebelHUD::DrawHUD()
         break;
     }
 
-    if (GM->MatchState == ERebelMatchState::Victory || GM->MatchState == ERebelMatchState::Defeat)
+    if (GM->MatchState == ERebelMatchState::Waiting)
+    {
+        Canvas->SetDrawColor(FColor(255,220,130,255));
+        Canvas->DrawText(GEngine->GetLargeFont(), TEXT("DROP SEQUENCE - PREPARE TO LAND"), Canvas->ClipX * 0.5f - 180.0f, Canvas->ClipY * 0.28f);
+    }
+    else if (GM->MatchState == ERebelMatchState::Victory || GM->MatchState == ERebelMatchState::Defeat)
     {
         const FString Result = GM->MatchState == ERebelMatchState::Victory
             ? FString::Printf(TEXT("REBEL WINNER  |  #1  |  %d PTS"), GM->PrototypeRankPoints)
