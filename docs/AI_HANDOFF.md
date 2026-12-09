@@ -3,8 +3,7 @@
 - Adds a responsive REBEL WALLPAPERS gallery for the website and Android app WebView route, with search, category filters, preview overlay and high-resolution download links.
 - Adds a shared `content/wallpapers.json` catalogue, initially seeded with eight Unsplash-hosted sample entries. Resolution is source-dependent; do not claim every image is native 4K without checking its original dimensions.
 - Adds a direct WALLPAPERS shortcut to the native Android dashboard and homepage directory. Android Set Wallpaper remains a Gallery handoff after download; direct system wallpaper-setting API is not yet implemented.
-- Updates the PWA shell/cache, sitemap and automated validation. Development branch; PR/CI/Pages deployment and physical Android QA are pending.
-
+- Updates the PWA shell/cache, sitemap and automated validation. Android source version is prepared as 3.8.3 / versionCode 26; signed release and deployment remain pending.
 ## 2026-12-09 — REBEL NEXUS UI V4 Android redesign (merged + published)
 
 - Merged PR #188 to main at f9aabd71398cd3f5afc003eb514ac32cd89166fb; published immutable GitHub Release app-v3.8.0 (Android 3.8.0 / versionCode 23), APK size 765,261 bytes.
