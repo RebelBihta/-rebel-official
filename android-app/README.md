@@ -95,3 +95,10 @@ A debug APK is for direct installation. A signed release APK requires a private 
 - REBEL CONNECT is available only through the website page loaded in the Android phone app WebView; Android TV is not in scope.
 - The manifest declares optional camera and microphone capabilities. `MainActivity` grants WebView capture only for HTTPS `rebelbihta.github.io` and requests Android runtime CAMERA / RECORD_AUDIO permissions when the browser requests them.
 - PeerJS cloud signalling is external. No custom app backend, OTP, chat database or offline message delivery is used. Physical-device call testing is still required.
+
+
+## V3.8.1 — REBEL CINEMA Iron HUD (release candidate)
+- Refreshes the native mobile home dashboard with an original Pure Sci-Fi / Iron HUD design: dark graphite/navy, crimson REBEL identity, cyan telemetry, radar scanner and cinematic poster rails.
+- Preserves the latest main-branch WebView/update improvements, seven themes, catalogue/live feeds, playback, downloads, favourites and existing Android TV code.
+- Candidate version 3.8.1 / versionCode 24. Public `app-update.json` must be updated only after signed APK release v3.8.1 is published and verified.
+- Reuses the permanent production signing certificate. Physical-device validation remains required before treating this as fully tested.
