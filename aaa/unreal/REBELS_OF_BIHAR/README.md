@@ -97,3 +97,12 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Added a C++ HUD showing health, armor, current magazine/reserve ammo, alive count and kills; a large result label appears after match end.
 - HUD values are local prototype data. There is no persistent ranked score, placement reward, season system, squad/duo logic, server authority, replication or online anti-cheat.
 - **Not compiled or tested in Unreal Editor.** Verify HUD rendering, controller ownership, damage attribution, match-state transitions and bot count in a real UE5 session.
+
+
+## Offline ranked-scoring and placement prototype
+- Added a local prototype match-points counter: +20 for a player-credited bot elimination, +1 for every 10 seconds survived, and +100 for a first-place win.
+- Added survival time and final placement tracking. On defeat, placement is derived from the remaining-combatant count; on victory it is #1.
+- HUD now displays match points, survival clock and final placement in the end-of-match result.
+- Loot spawn positions are now offset from the player's spawn center rather than being fixed to world origin.
+- **This is not a live ranked rating system.** Points are temporary local match values; no account persistence, season rating, placement database, matchmaking, anti-cheat or server-authoritative validation exists.
+- **Not compiled or runtime-tested in Unreal Editor.** Confirm that the GameMode timer, HUD font/drawing calls, match-end transitions and kill attribution compile and behave correctly in the installed UE5 version.
