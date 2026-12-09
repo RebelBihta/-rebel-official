@@ -18,6 +18,7 @@ class REBELS_OF_BIHAR_API ARebelPickup : public AActor
     GENERATED_BODY()
 public:
     ARebelPickup();
+    void ConfigurePickup(ERebelPickupType Type, float Amount);
 protected:
     UPROPERTY(VisibleAnywhere) class USphereComponent* Trigger;
     UPROPERTY(VisibleAnywhere) class UStaticMeshComponent* Visual;
