@@ -546,7 +546,7 @@ class MainActivity : Activity() {
         })
 
         val dialog = AlertDialog.Builder(this)
-            .setView(panel, dp(20), dp(18), dp(20), dp(8))
+            .setView(panel)
             .setPositiveButton(if (forceUpdate) "UPDATE NOW" else "DOWNLOAD") { _, _ ->
                 queueUpdateApk(apkUrl, versionName, installMode)
             }
