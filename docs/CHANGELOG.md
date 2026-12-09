@@ -1,4 +1,4 @@
-## 2026-12-07 — REBEL V17 homepage live showcase (merged + deployed)
+## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)\n\n- Adds responsive wallpaper gallery with category filters, search, preview and high-resolution download links.\n- Shares a JSON wallpaper catalogue between the website and native Android dashboard WebView route.\n- Adds homepage and Android dashboard shortcuts; refreshes PWA shell cache and sitemap; extends site validation.\n- Initial sample image resolution depends on source availability; direct Android system wallpaper application is not yet included. PR validation and deployment pending.\n\n## 2026-12-07 — REBEL V17 homepage live showcase (merged + deployed)
 
 - Adds feed-driven homepage Live Tiles and featured poster artwork using the existing JSON catalogues.
 - Adds responsive visual hierarchy, lazy-loaded poster images, safe local destination allowlists and fallback rendering.
