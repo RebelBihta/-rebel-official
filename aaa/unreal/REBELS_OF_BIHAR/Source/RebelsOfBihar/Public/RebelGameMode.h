@@ -27,7 +27,7 @@ class REBELS_OF_BIHAR_API ARebelGameMode : public AGameModeBase
 public:
     ARebelGameMode();
     virtual void BeginPlay() override;
-    void NotifyBotEliminated(AController* KillerController);
+    void NotifyBotEliminated(AController* KillerController, bool bWasHostile);
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Match") ERebelTeamFormat TeamFormat = ERebelTeamFormat::Solo;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 TeamSize = 1;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Match") int32 RemainingCombatants = 40;
