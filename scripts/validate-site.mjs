@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const root=process.cwd();
 const ignored=new Set(['.git','node_modules']);
-const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','privacy.html','terms.html'];
+const required=['index.html','tv-home.html','entertainment.html','gaming.html','arcade.html','realms.html','movies.html','anime.html','quotes.html','music.html','creator-studio.html','reels.html','rebel-journal.html','wallpapers.html','privacy.html','terms.html'];
 const errors=[];
 const featuredCataloguePath=path.join(root,'content','featured-posters.json');
 if(!fs.existsSync(featuredCataloguePath))errors.push('Missing shared featured poster catalogue');
@@ -118,7 +118,7 @@ if(!goldminesPage.includes('id="gm-search"')||!goldminesPage.includes('id="gm-fi
 if(!goldminesJs.includes("search.addEventListener('input',render)")||!goldminesJs.includes('buildFilters()'))errors.push('Goldmines catalogue search or genre filtering is not wired');
 if(!sw.includes('goldmines.js?v=9')||!sw.includes('goldmines.css?v=4'))errors.push('PWA shell is missing current Goldmines assets');
 for(const file of required){if(!fs.existsSync(path.join(root,file)))errors.push('Missing required page: '+file);}
-const updateManifestPath=path.join(root,'app-update.json');
+const wallpaperPage=fs.existsSync(path.join(root,'wallpapers.html'))?fs.readFileSync(path.join(root,'wallpapers.html'),'utf8'):'';\nconst wallpaperJs=fs.existsSync(path.join(root,'wallpapers.js'))?fs.readFileSync(path.join(root,'wallpapers.js'),'utf8'):'';\nconst wallpaperFeedPath=path.join(root,'content','wallpapers.json');\nif(!wallpaperPage.includes('wallpapers.css?v=1')||!wallpaperPage.includes('wallpapers.js?v=1'))errors.push('REBEL WALLPAPERS page assets are not linked');\nif(!wallpaperJs.includes('content/wallpapers.json')||!wallpaperJs.includes('downloadUrl')||!wallpaperJs.includes('wallpaper-search'))errors.push('REBEL WALLPAPERS gallery, search or download flow is incomplete');\nif(!fs.existsSync(wallpaperFeedPath))errors.push('Missing REBEL WALLPAPERS shared catalogue');\nelse{try{const feed=JSON.parse(fs.readFileSync(wallpaperFeedPath,'utf8'));if(feed.schema!=='rebel-wallpapers-v1'||!Array.isArray(feed.items))errors.push('REBEL WALLPAPERS catalogue schema is invalid');for(const item of feed.items||[])if(!item.title||!/^https:\\/\\//.test(item.previewUrl||'')||!/^https:\\/\\//.test(item.downloadUrl||''))errors.push('Wallpaper entry is missing title or safe HTTPS image URLs');}catch(error){errors.push('REBEL WALLPAPERS catalogue JSON is invalid: '+error.message)}}\nif(!nativeHomeSource.includes('"wallpapers.html"'))errors.push('Android dashboard must link directly to REBEL WALLPAPERS');\nif(!sw.includes('rebel-official-v84-rebel-wallpapers')||!sw.includes('wallpapers.html')||!sw.includes('content/wallpapers.json'))errors.push('PWA shell is missing REBEL WALLPAPERS assets or cache version');\n\nconst updateManifestPath=path.join(root,'app-update.json');
 if(!fs.existsSync(updateManifestPath))errors.push('Missing Android update manifest');
 else{
  try{
