@@ -70,6 +70,25 @@ jobs:
           })().catch(error => { console.error(error.message); process.exit(1); });
           NODE
 
+      - name: Smoke test REBEL Web Search
+        run: |
+          node <<'NODE'
+          (async () => {
+            const base = 'https://rebel-admin.shekharsumanbihta.workers.dev';
+            const origin = 'https://rebelbihta.github.io';
+            const response = await fetch(base + '/api/ai/search', {
+              method: 'POST',
+              headers: { Origin: origin, 'x-rebel-request': '1', 'content-type': 'application/json', Accept: 'application/json' },
+              body: JSON.stringify({ query: 'Bihar India' })
+            });
+            const body = await response.json();
+            if (!response.ok || !Array.isArray(body.results)) {
+              throw new Error('REBEL Web Search failed: HTTP ' + response.status + ' — ' + (body.error || 'Missing results array'));
+            }
+            console.log('REBEL Web Search endpoint passed. Provider: ' + body.provider + '; results: ' + body.results.length);
+          })().catch(error => { console.error(error.message); process.exit(1); });
+          NODE
+
       - name: Smoke test REBEL AI
         run: |
           node <<'NODE'
