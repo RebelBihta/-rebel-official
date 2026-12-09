@@ -1,4 +1,9 @@
-## 2026-12-09 — REBEL WALLPAPERS category catalogue (development)\n\n- Adds a visual Wallpaper Catalogue section with All, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City category tiles. Tiles display live counts from the shared JSON feed and filter the same gallery; unavailable categories show zero results until content is added.\n- Keeps the existing search, filter chips, preview/download behavior and external Zedge/Pexels/Pixabay source links. Responsive five-column desktop / two-column mobile layout.\n\n## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
+## 2026-12-09 — REBEL WALLPAPERS category catalogue (development)
+
+- Adds a visual Wallpaper Catalogue section with All, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City category tiles. Tiles display live counts from the shared JSON feed and filter the same gallery; unavailable categories show zero results until content is added.
+- Keeps the existing search, filter chips, preview/download behavior and external Zedge/Pexels/Pixabay source links. Responsive five-column desktop / two-column mobile layout.
+
+## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
 
 - Adds outbound discovery links for Pexels and Pixabay (plus category searches) alongside Zedge. These sources open in the current REBEL view; assets are previewed/downloaded on their original platforms, not mirrored into REBEL. Pexels prohibits redistribution on wallpaper platforms; Pixabay prohibits standalone distribution, so do not copy their originals into our catalogue.
 
