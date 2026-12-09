@@ -24,7 +24,7 @@ object RebelLiveTiles {
     private val destinations = setOf(
         "movies.html", "anime.html", "gaming.html", "arcade.html", "music.html",
         "live.html", "realms.html", "reels.html", "community.html", "photography.html",
-        "connect.html", "quotes.html", "trailers.html", "series.html"
+        "connect.html", "quotes.html", "trailers.html", "series.html", "kart-racing.html"
     )
     private val executor = Executors.newSingleThreadExecutor { task ->
         Thread(task, "rebel-live-tiles").apply { isDaemon = true }
