@@ -18,4 +18,6 @@ public:
     UPROPERTY() int32 GraphicsPreset = 0;
     UPROPERTY() float HudScale = 1.0f;
     UPROPERTY() TArray<FVector2D> HudButtonPositions;
+    UPROPERTY() TArray<float> HudButtonScales;
+    UPROPERTY() TArray<float> HudButtonOpacities;
 };
