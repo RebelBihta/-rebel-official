@@ -4,7 +4,8 @@
 - Adds a native header search shortcut and makes the LIVE status chip open the live destination.
 - Retains the existing remote featured-poster catalogue, live-module feed, Continue Watching, favourites, settings, themes, WebView routes and Android TV implementation.
 - Version bumped from 3.8.8 / versionCode 31 so this UI update can be delivered as a proper in-place APK update with the same permanent signing certificate.
-- CI build and signing verification are required before release. Physical phone and Android TV checks remain outstanding.
+- Published as `app-v3.8.9`; GitHub Actions release build and permanent signing-certificate verification passed. The root `app-update.json` now advertises versionCode 32 / versionName 3.8.9 with `in-place` install mode.
+- Physical phone and Android TV checks remain outstanding.
 
 ## Android v3.8.8 / versionCode 31 — REBEL KART RACING native shortcut (candidate)
 - Adds a dedicated KART RACING destination to the native Android home dashboard's Live Modules rail.
