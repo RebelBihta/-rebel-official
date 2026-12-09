@@ -794,6 +794,7 @@ class MainActivity : Activity() {
         brandMarkView?.background = GradientDrawable().apply {
             setColor(palette.accent)
             cornerRadius = dp(13).toFloat()
+            setStroke(dp(1), Color.argb(150, 255, 255, 255))
         }
         brandTitleView?.setTextColor(palette.foreground)
         brandSubtitleView?.setTextColor(palette.muted)
