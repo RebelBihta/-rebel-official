@@ -140,3 +140,10 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Offline AI only; bot-vs-bot faction combat, cover tactics and advanced perception remain unimplemented. Compile and play-test in UE5 before treating navigation as verified.
 
 - Follow-up AI tuning: repeated MoveToLocation requests are throttled to avoid resetting active paths every 0.35-second think cycle; bots stop moving when the player is outside detection range or a follower reaches its follow distance. This is source-level tuning and still needs in-editor profiling.
+
+
+## Tactical enemy cover behaviour — 2026-12-09
+- Hostile bots at or below 40 health now scan eight nearby directions for candidate positions where world geometry blocks the line trace toward the player.
+- A bot with a candidate cover point attempts to pathfind there; once close, it stops and only fires when its shot trace has a clear line to the player.
+- Cover checks are throttled to avoid repeated expensive scans. If no cover point is found, the bot continues its normal combat behaviour.
+- This is a lightweight prototype heuristic, not a full tactical cover system: no cover-slot reservations, peeking animations, squad coordination or editor-authored cover nodes exist. Map obstacles must block the Visibility channel. Compile and test in Unreal Editor; no build/runtime verification has been performed.
