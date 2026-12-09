@@ -51,3 +51,10 @@ Known development laptop: Ryzen 5 5600H, RTX 3050 Laptop GPU with 4 GB VRAM, 16 
 
 ## Current status
 **Planning / setup decision only.** No Unreal Editor session, UE project generation, asset import, compile, package or physical-device test has been performed yet.
+
+
+## Unreal vertical-slice progress — Bihta environment blockout
+- Added procedural road cross, railway corridor with rails and sleepers, station/platform blockout, clustered town/industrial/heritage/education buildings, village houses and basic tree blockouts to the separate UE5 branch `unreal/vertical-slice`.
+- This is greybox geometry for layout validation. It is not finished realistic art or a complete map.
+- Generated actor components are tracked and cleared during reconstruction to prevent duplicate component buildup.
+- Unreal Editor compilation, visual inspection, collision validation and packaged build remain outstanding.
