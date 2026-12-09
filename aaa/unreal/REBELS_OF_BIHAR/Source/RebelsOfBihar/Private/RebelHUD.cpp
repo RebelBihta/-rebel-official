@@ -21,7 +21,7 @@ void ARebelHUD::DrawHUD()
     // Responsive touch HUD: left virtual stick + right-side combat cluster.
     const float SW = Canvas->ClipX, SH = Canvas->ClipY;
     const float Unit = FMath::Min(SW,SH);
-    const float StickX = SW * 0.18f, StickY = SH * 0.79f, StickR = Unit * 0.105f;
+    const float StickX = SW * 0.18f, StickY = SH * 0.79f, StickR = Unit * 0.105f * Player->GetMobileHudScale();
     Canvas->SetDrawColor(FColor(220,220,230,65));
     Canvas->DrawRect(StickX-StickR,StickY-StickR,StickR*2,StickR*2);
     const FVector2D StickAxis = Player->GetMobileStickAxis();
@@ -31,7 +31,7 @@ void ARebelHUD::DrawHUD()
     Canvas->DrawRect(KnobX-Unit*0.032f,KnobY-Unit*0.032f,Unit*0.064f,Unit*0.064f);
     const auto TouchButton = [this,Unit](float NX,float NY,const TCHAR* Label,bool bPrimary)
     {
-        const float Size = Unit * (bPrimary ? 0.105f : 0.075f);
+        const float Size = Unit * (bPrimary ? 0.105f : 0.075f) * Player->GetMobileHudScale();
         const float BX = Canvas->ClipX*NX, BY = Canvas->ClipY*NY;
         Canvas->SetDrawColor(bPrimary ? FColor(190,35,45,155) : FColor(35,42,55,155));
         Canvas->DrawRect(BX-Size*0.5f,BY-Size*0.5f,Size,Size);
@@ -75,6 +75,7 @@ void ARebelHUD::DrawHUD()
         MenuLine(0.58f,Player->IsGyroAimEnabled()?TEXT("GYRO: ON"):TEXT("GYRO: OFF"));
         MenuLine(0.70f,FString::Printf(TEXT("LOOK SENSITIVITY: %.2fx"),Player->GetTouchLookSensitivity()/0.075f));
         MenuLine(0.82f,FString::Printf(TEXT("JOYSTICK DEAD-ZONE: %.2f"),Player->GetJoystickDeadZone()));
+        MenuLine(0.90f,FString::Printf(TEXT("HUD SIZE: %.0f%%"),Player->GetMobileHudScale()*100.0f));
     }
     Canvas->SetDrawColor(FColor(235,235,245,220));
     Canvas->DrawText(GEngine->GetSmallFont(),FString::Printf(TEXT("LOOK %.2fx"),Player->GetTouchLookSensitivity()/0.075f),SW*0.48f-35.0f,SH*0.73f);
