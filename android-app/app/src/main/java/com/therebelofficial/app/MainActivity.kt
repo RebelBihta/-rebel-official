@@ -609,7 +609,8 @@ class MainActivity : Activity() {
 
 
     private fun injectThemePreference() {
-        val theme = (prefs.getString("rebel_theme", "iron-hud") ?: "iron-hud").replace(Regex("[^a-z-]"), "")
+        val storedTheme = prefs.getString("rebel_theme", "iron-hud") ?: "iron-hud"
+        val theme = if (storedTheme == "iron-hud") "rebel-red" else storedTheme.replace(Regex("[^a-z-]"), "")
         val script = "try{localStorage.setItem('rebelThemeChoiceV1','" + theme + "');document.documentElement.setAttribute('data-rebel-theme','" + theme + "');if(window.RebelTheme){window.RebelTheme.apply('" + theme + "',localStorage.getItem('rebelGlassAccentV1')||'red');}}catch(e){}"
         webView.evaluateJavascript(script, null)
     }
@@ -763,7 +764,7 @@ class MainActivity : Activity() {
     private fun showThemeChooser() {
         val ids = arrayOf("iron-hud", "rebel-red", "royal-gold", "cyber-neon", "midnight", "pure-light", "emerald", "liquid-glass")
         val names = arrayOf("IRON HUD", "REBEL RED", "ROYAL GOLD", "CYBER NEON", "MIDNIGHT", "PURE LIGHT", "EMERALD", "LIQUID GLASS")
-        val selected = prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red"
+        val selected = prefs.getString("rebel_theme", "iron-hud") ?: "iron-hud"
         val checked = ids.indexOf(selected).coerceAtLeast(0)
         AlertDialog.Builder(this).setTitle("REBEL Theme Studio")
             .setSingleChoiceItems(names, checked) { dialog, which ->
@@ -776,7 +777,8 @@ class MainActivity : Activity() {
                     if (webView.visibility != View.VISIBLE) showHome()
                 }
                 if (::webView.isInitialized) {
-                    webView.evaluateJavascript("localStorage.setItem('rebelThemeChoiceV1','" + theme + "');document.documentElement.setAttribute('data-rebel-theme','" + theme + "');", null)
+                    val websiteTheme = if (theme == "iron-hud") "rebel-red" else theme
+                    webView.evaluateJavascript("localStorage.setItem('rebelThemeChoiceV1','" + websiteTheme + "');document.documentElement.setAttribute('data-rebel-theme','" + websiteTheme + "');", null)
                 }
                 Toast.makeText(this, names[which] + " theme saved", Toast.LENGTH_SHORT).show()
                 dialog.dismiss()
@@ -823,7 +825,7 @@ class MainActivity : Activity() {
             homeView.invalidate()
         }
         if (::webView.isInitialized) {
-            val safeTheme = theme.replace(Regex("[^a-z-]"), "")
+            val safeTheme = if (theme == "iron-hud") "rebel-red" else theme.replace(Regex("[^a-z-]"), "")
             val js = "try{localStorage.setItem('rebelThemeChoiceV1','$safeTheme');document.documentElement.setAttribute('data-rebel-theme','$safeTheme');if(window.RebelTheme)window.RebelTheme.apply('$safeTheme',localStorage.getItem('rebelGlassAccentV1')||'red');}catch(e){}"
             webView.evaluateJavascript(js, null)
         }
