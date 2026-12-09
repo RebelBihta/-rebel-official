@@ -6,6 +6,7 @@
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "GameFramework/PlayerController.h"
+#include "HAL/Platform.h"
 
 void ARebelHUD::DrawHUD()
 {
@@ -14,6 +15,34 @@ void ARebelHUD::DrawHUD()
     ARebelCharacter* Player = Cast<ARebelCharacter>(PlayerOwner->GetPawn());
     ARebelGameMode* GM = GetWorld() ? Cast<ARebelGameMode>(GetWorld()->GetAuthGameMode()) : nullptr;
     if (!Player || !GM || !GEngine) return;
+
+#if PLATFORM_ANDROID
+    // Responsive touch HUD: left virtual stick + right-side combat cluster.
+    const float SW = Canvas->ClipX, SH = Canvas->ClipY;
+    const float Unit = FMath::Min(SW,SH);
+    const float StickX = SW * 0.18f, StickY = SH * 0.79f, StickR = Unit * 0.105f;
+    Canvas->SetDrawColor(FColor(220,220,230,65));
+    Canvas->DrawRect(StickX-StickR,StickY-StickR,StickR*2,StickR*2);
+    Canvas->SetDrawColor(FColor(220,220,230,125));
+    Canvas->DrawRect(StickX-Unit*0.032f,StickY-Unit*0.032f,Unit*0.064f,Unit*0.064f);
+    const auto TouchButton = [this,Unit](float NX,float NY,const TCHAR* Label,bool bPrimary)
+    {
+        const float Size = Unit * (bPrimary ? 0.105f : 0.075f);
+        const float BX = Canvas->ClipX*NX, BY = Canvas->ClipY*NY;
+        Canvas->SetDrawColor(bPrimary ? FColor(190,35,45,155) : FColor(35,42,55,155));
+        Canvas->DrawRect(BX-Size*0.5f,BY-Size*0.5f,Size,Size);
+        Canvas->SetDrawColor(FColor::White);
+        Canvas->DrawText(GEngine->GetSmallFont(),Label,BX-Size*0.34f,BY-8.0f);
+    };
+    TouchButton(0.88f,0.64f,TEXT("FIRE"),true);
+    TouchButton(0.73f,0.72f,TEXT("ADS"),false);
+    TouchButton(0.91f,0.81f,TEXT("JUMP"),false);
+    TouchButton(0.77f,0.88f,TEXT("CROUCH"),false);
+    TouchButton(0.91f,0.93f,TEXT("RELOAD"),false);
+    TouchButton(0.61f,0.88f,TEXT("SWAP"),false);
+    TouchButton(0.61f,0.73f,TEXT("USE"),false);
+    TouchButton(0.90f,0.45f,TEXT("CHUTE"),false);
+#endif
 
     const float X = 36.0f;
     const float Y = Canvas->ClipY - 116.0f;
