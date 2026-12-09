@@ -30,6 +30,7 @@ private:
     UPROPERTY(EditDefaultsOnly, Category="AI") float MoveSpeed = 340.0f;
     FTimerHandle ThinkTimer;
     float FireCooldown = 0.0f;
+    float MoveRequestCooldown = 0.0f;
     bool bEliminated = false;
     bool bKnockedDown = false;
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Team") int32 TeamId = 1;
