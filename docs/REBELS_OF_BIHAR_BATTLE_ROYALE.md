@@ -22,7 +22,7 @@
 - Added a centered aiming reticle, hit confirmation flash, held-fire for touch and keyboard, and a short weapon recoil/recovery response.
 - Added a tactical minimap showing the player, nearby AI opponents, map grid/roads, named point-of-interest markers and the current safe-zone boundary.
 - Added world-space landmark nameplates and a nearest-POI distance indicator for Bihta Town, Bihta Station, Education & Tech Corridor, Industrial Yard and Heritage Gate.
-- Added a basic enterable off-road vehicle prototype with a procedural body, cabin, wheels, headlights, faster driving movement, follow camera and enter/exit control. This is an early arcade vehicle placeholder, not final vehicle physics.
+- Added a basic enterable off-road vehicle prototype with a procedural body, cabin, wheels, headlights, faster driving movement, follow camera and enter/exit control. The vehicle now has throttle acceleration, reverse, steering based on speed, rolling wheel animation, and a speed HUD. It remains an early arcade prototype rather than final simulation-grade vehicle physics.
 - Fixed the initial HUD count so the pre-deploy display correctly shows 40 rather than 15.
 - Solo offline simulation with 39 AI bots (40 total combatants), shrinking safe zone, health, loot crates, medkits, ammo, rifle and shotgun slots, reload, pause and local test score.
 - Bihta-inspired visual landmarks added: railway corridor/platform, town road cross, Education & Tech campus blocks, industrial sheds/chimneys, heritage gateway, village compounds and tree belts.
