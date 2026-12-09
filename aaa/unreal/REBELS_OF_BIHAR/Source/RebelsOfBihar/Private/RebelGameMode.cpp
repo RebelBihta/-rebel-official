@@ -79,7 +79,7 @@ void ARebelGameMode::NotifyBotEliminated(AController* KillerController, bool bWa
     if (bMatchResultLocked) return;
     if (bWasHostile) RemainingCombatants = FMath::Max(1, RemainingCombatants - 1);
     APawn* KillerPawn = KillerController ? KillerController->GetPawn() : nullptr;
-    if (Cast<ARebelCharacter>(KillerPawn))
+    if (bWasHostile && Cast<ARebelCharacter>(KillerPawn))
     {
         ++PlayerKills;
         PrototypeRankPoints += 20;
