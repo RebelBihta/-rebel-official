@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
+#include "TimerManager.h"
 #include "RebelGameMode.generated.h"
 UENUM(BlueprintType)
 enum class ERebelMatchState : uint8
