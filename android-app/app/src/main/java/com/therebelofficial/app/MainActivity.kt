@@ -70,6 +70,17 @@ class MainActivity : Activity() {
     private val siteHost = "rebelbihta.github.io"
     private val chooserRequest = 4102
     private val aiVoiceRequestCode = 4208
+    private val wakePermissionRequestCode = 4209
+    private var wakeReceiverRegistered = false
+    private val wakeReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val text = intent?.getStringExtra(RebelWakeService.EXTRA_COMMAND).orEmpty()
+            if (text.isNotBlank() && ::webView.isInitialized && Uri.parse(webView.url ?: "").path?.endsWith("/ai.html") == true) {
+                prefs.edit().remove("rebel_wake_pending_text").apply()
+                webView.post { webView.evaluateJavascript("window.REBEL_AI&&window.REBEL_AI.onNativeWakeCommand(${JSONObject.quote(text)});", null) }
+            }
+        }
+    }
     private var rebelAiTts: TextToSpeech? = null
     private val prefs by lazy { getSharedPreferences("rebel_app_v2", MODE_PRIVATE) }
     private val red = Color.rgb(225, 29, 42)
@@ -219,6 +230,9 @@ class MainActivity : Activity() {
         bottomBarView = bottom
         setContentView(root)
         registerUpdateDownloadReceiver()
+        val wakeFilter = IntentFilter(RebelWakeService.ACTION_COMMAND)
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(wakeReceiver, wakeFilter, Context.RECEIVER_NOT_EXPORTED) else registerReceiver(wakeReceiver, wakeFilter)
+        wakeReceiverRegistered = true
         updateDownloadId = prefs.getLong("rebel_update_download_id", -1L)
         applyNativeTheme(prefs.getString("rebel_theme", "rebel-red") ?: "rebel-red")
 
@@ -263,6 +277,10 @@ class MainActivity : Activity() {
         webView.addJavascriptInterface(object {
             @JavascriptInterface fun speak(text: String) { runOnUiThread { if (Uri.parse(webView.url ?: "").let { it.host == siteHost && it.path?.endsWith("/ai.html") == true }) rebelAiTts?.speak(text.take(1500), TextToSpeech.QUEUE_FLUSH, null, "rebel-ai-response") } }
             @JavascriptInterface fun listen() { runOnUiThread { if (!Uri.parse(webView.url ?: "").let { it.host == siteHost && it.path?.endsWith("/ai.html") == true }) return@runOnUiThread; val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply { putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM); putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN"); putExtra(RecognizerIntent.EXTRA_PROMPT, "REBEL AI se baat karein") }; try { startActivityForResult(intent, aiVoiceRequestCode) } catch (_: Exception) { Toast.makeText(this@MainActivity, "Voice input unavailable", Toast.LENGTH_SHORT).show() } } }
+            @JavascriptInterface fun startAlwaysListen() { runOnUiThread { if (Uri.parse(webView.url ?: "").let { it.host == siteHost && it.path?.endsWith("/ai.html") == true }) startRebelWakeService() } }
+            @JavascriptInterface fun stopAlwaysListen() { runOnUiThread { stopRebelWakeService() } }
+            @JavascriptInterface fun isAlwaysListening(): Boolean = prefs.getBoolean("rebel_wake_enabled", false)
+            @JavascriptInterface fun consumeWakeCommand(): String { val value = prefs.getString("rebel_wake_pending_text", "").orEmpty(); prefs.edit().remove("rebel_wake_pending_text").apply(); return value }
         }, "RebelNative")
 
         webView.webChromeClient = object : WebChromeClient() {
@@ -1011,6 +1029,10 @@ class MainActivity : Activity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == wakePermissionRequestCode) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) startRebelWakeService() else Toast.makeText(this, "Microphone permission is required for Hey REBEL.", Toast.LENGTH_LONG).show()
+            return
+        }
         if (requestCode != webPermissionRequestCode) return
         val request = pendingWebPermission
         pendingWebPermission = null
@@ -1037,6 +1059,7 @@ class MainActivity : Activity() {
         super.onResume()
         installPendingUpdateIfAllowed()
         checkForAppUpdate()
+        if (intent?.getBooleanExtra("rebel_open_ai", false) == true) { intent?.removeExtra("rebel_open_ai"); openPage("ai.html") }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -1044,7 +1067,15 @@ class MainActivity : Activity() {
         super.onSaveInstanceState(outState)
     }
 
+    private fun startRebelWakeService() {
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) { requestPermissions(arrayOf(Manifest.permission.RECORD_AUDIO), wakePermissionRequestCode); return }
+        val serviceIntent = Intent(this, RebelWakeService::class.java).setAction(RebelWakeService.ACTION_START)
+        try { if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(serviceIntent) else startService(serviceIntent); prefs.edit().putBoolean("rebel_wake_enabled", true).apply(); Toast.makeText(this, "Hey REBEL listening enabled", Toast.LENGTH_SHORT).show() }
+        catch (e: Exception) { Toast.makeText(this, "Could not start listening: ${e.message ?: "Android restriction"}", Toast.LENGTH_LONG).show() }
+    }
+    private fun stopRebelWakeService() { stopService(Intent(this, RebelWakeService::class.java)); prefs.edit().putBoolean("rebel_wake_enabled", false).apply(); Toast.makeText(this, "Hey REBEL listening paused", Toast.LENGTH_SHORT).show() }
     override fun onDestroy() {
+        if (wakeReceiverRegistered) { try { unregisterReceiver(wakeReceiver) } catch (_: Exception) {}; wakeReceiverRegistered = false }
         if (updateReceiverRegistered) {
             try { unregisterReceiver(updateReceiver) } catch (_: Exception) {}
             updateReceiverRegistered = false

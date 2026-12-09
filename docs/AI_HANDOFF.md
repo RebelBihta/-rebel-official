@@ -1,3 +1,11 @@
+## 2026-12-09 — REBEL AI V4 Always Listen (development)
+
+- Branch: `feature/rebel-ai-v4-always-listen`.
+- Adds a user-initiated microphone foreground service, persistent notification with STOP action, wake phrase detection (`Hey REBEL` / Hindi variants), Hindi voice prompt and command handoff to AI chat.
+- Adds microphone foreground-service declarations and an explicit AI-page enable/pause control. No auto-start at boot.
+- SpeechRecognizer offline behavior and screen-off reliability vary by Android version, OEM and speech service. Physical phone QA is mandatory; do not claim guaranteed offline recognition or production reliability yet.
+- Existing AI backend, Admin controls, memory and web search remain intact.
+
 ## 2026-12-09 — Compact premium Android update prompt (development)\n\n- Replaces the default large text-only APK update alert with a compact REBEL-branded dark panel, red accent, version chip, trimmed release notes and concise install guidance. Download/update and LATER behavior remains intact; force-update metadata still controls dismissal.\n\n## 2026-12-09 — REBEL WALLPAPERS V2 (merged + deployed)
 
 - PR #196 merged to `main` at `eee3f6374460e89a1ad580c9b652aeca8f241d2f`.

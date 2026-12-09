@@ -1,3 +1,8 @@
+## Android v3.8.5 / versionCode 28 — REBEL AI Always Listen candidate
+- Adds an opt-in Hey REBEL wake phrase foreground service, Hindi wake response, voice command handoff, persistent notification and STOP control.
+- Requires microphone permission and explicit activation from the AI page. Recognition provider, offline behavior and background reliability require physical-device validation.
+- Existing permanent signing key must remain unchanged for in-place updates. Publish only after Android CI and signer verification pass.
+
 ## REBEL NEXUS UI V4 — Android 3.8.0 published (2026-12-09)
 
 - Native Android phone and Android TV dashboard redesign: cinematic NEXUS hero, ambient particle/light motion, premium glass-like surfaces, improved poster/live rails, floating phone navigation and clearer TV focus states.
