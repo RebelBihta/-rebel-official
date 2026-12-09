@@ -1,3 +1,12 @@
+## 2026-12-09 — Ultimate ecosystem audit and next implementation branch
+
+- Isolated branch: `feature/rebel-ultimate-ecosystem-2026-12-09`, based on main commit `49164f7d8b3d54efa733ab689f07648dab04e5f4`.
+- Read `docs/ULTIMATE_ECOSYSTEM_AUDIT_2026-12-09.md` before continuing. It records source-verified modules, confirmed blockers, current CI evidence and implementation gates.
+- Main already contains the multi-page website, REALMS V20, ARCADE, Music/Quotes, Creator Studio, GitHub-OAuth-based Admin + Cloudflare Worker source, Android 3.7.1/code 22, PWA assets and Supabase starter SQL/functions.
+- Important: public creator feed is empty; Worker deployment/secrets/KV and Supabase deployment are not proven. Admin currently uses allowlisted GitHub OAuth, not simple password login. Android docs are stale versus Gradle and `app-update.json`; manifest currently has `forceUpdate: true`.
+- Main Site Quality run 47915405373 passed. No Android workflow run was returned for the audited website-only commit. Physical-device QA remains outstanding.
+- Keep all implementation isolated on the feature branch. Do not change production main, secrets, auth model, signing key, published content or forced-update policy without validating the impact. Preserve every historical backup.
+
 ## 2026-12-07 — REBEL V17 homepage live showcase (merged + deployed)
 
 - PR #176 merged to `main` at `1a1ef058e5eff8d1c6ea77196e2a88c066576b1a`.

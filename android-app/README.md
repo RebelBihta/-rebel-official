@@ -1,3 +1,13 @@
+## Current release state — verified 2026-12-09
+
+- Gradle source version: **3.7.1** / versionCode **22**.
+- Root website update manifest `app-update.json`: **3.7.1** / code **22**, `installMode: in-place`, `forceUpdate: true`.
+- Published APK: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.7.1/REBEL-OFFICIAL.apk
+- Release notes: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.7.1
+- The v3.6.1 to permanent-signing-key transition requires the documented fresh-install path; later in-place updates depend on retaining the same production signing identity.
+- Historical v3.6.2 / v3.7.0 notes elsewhere in this README are release history and must not be treated as the current manifest target.
+- The manifest currently forces an update prompt. Verify this is intentional and that the release asset is available before changing the manifest or relying on the prompt. Real-device installation remains a manual test.
+
 ## Android signing and release safety — v3.7.0 candidate (2026-12-07)
 
 - Production releases require the four existing GitHub Actions secrets documented in `docs/BUILD_AND_RELEASE.md`.

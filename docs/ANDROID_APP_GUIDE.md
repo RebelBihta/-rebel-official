@@ -1,3 +1,13 @@
+## Current repository release — verified 2026-12-09
+
+- Current Gradle source: versionName **3.7.1**, versionCode **22**, application ID `com.therebelofficial.app`.
+- Current root update manifest: `app-update.json` also declares versionName **3.7.1**, versionCode **22**, install mode `in-place`, and `forceUpdate: true`.
+- Published release URL: https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.7.1
+- APK URL: https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.7.1/REBEL-OFFICIAL.apk
+- The release notes say this is the permanent production signing identity and support in-place updates from v3.6.2 onward. Users moving from v3.6.1 must follow the release's fresh-install transition instructions.
+- **Important:** The older v3.6.2 transition details below are historical context, not the current update target. Confirm the installed version/signing certificate and the force-update policy before changing or installing an APK.
+- Physical phone/TV testing and live update verification are not proven by repository source inspection alone.
+
 # Android App Guide — THE REBEL OFFICIAL
 
 Last repository inspection: 2026-12-07.

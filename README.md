@@ -18,6 +18,10 @@ This repository is the canonical source of truth for the website and its compani
 - Architecture, test steps and release gates: `docs/REBEL_CONNECT_PLAN.md` and `docs/REBEL_CONNECT_SETUP.md`.
 
 ## Start here — required reading
+## Latest integrated upgrade audit
+
+- [REBEL Ultimate Ecosystem Audit — 2026-12-09](docs/ULTIMATE_ECOSYSTEM_AUDIT_2026-12-09.md) — verified module inventory, confirmed gaps, CI evidence and safe integrated upgrade gates. This is a source audit, not a claim that external services are deployed.
+
 
 1. [AI Handoff](docs/AI_HANDOFF.md) — project mission, history, rules and current status.
 2. [Project Inventory](docs/PROJECT_INVENTORY.md) — source tree, Android configuration and existing ZIP archives.
