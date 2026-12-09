@@ -754,3 +754,12 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - REBEL Browser reads the `youtube` query parameter, opens its custom YouTube search panel and automatically searches through the existing Cloudflare Worker YouTube Data API route.
 - Results continue to show official YouTube metadata and use the official YouTube embed for playback; video owner/region/embed restrictions remain respected.
 - Bumped Browser JS to v2 and PWA shell cache to `rebel-official-v83-featured-intel-youtube`. Website and Android source changed; Android APK build/release and physical-device verification are required before users receive the native app change.
+
+
+## 2026-12-09 — REBEL AI V1 implementation (development branch)
+
+- Created backup/pre-rebel-ai-2026-12-09 and feature/rebel-ai-v1 from verified main before editing; production main remains unchanged.
+- Added ai.html, rebel-ai.css and rebel-ai.js with Hindi-first chat, local-only chat history and safe section navigation.
+- Added /api/ai/status and /api/ai/chat to existing Worker with exact Origin/header checks, bounded input, hashed-IP KV rate limit, Workers AI primary/fallback and optional Claude secrets.
+- Added AI binding to Wrangler, homepage/Admin links, PWA cache, Android More shortcut and guarded native Hindi voice bridge.
+- CI, Worker deployment/binding readiness, model response tests and physical Android voice QA remain required before merge or production-live claims.

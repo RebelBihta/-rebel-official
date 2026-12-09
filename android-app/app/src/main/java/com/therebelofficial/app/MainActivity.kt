@@ -33,6 +33,10 @@ import android.webkit.PermissionRequest
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.JavascriptInterface
+import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.LinearLayout
@@ -65,6 +69,8 @@ class MainActivity : Activity() {
     private val baseUrl = "https://rebelbihta.github.io/-rebel-official/"
     private val siteHost = "rebelbihta.github.io"
     private val chooserRequest = 4102
+    private val aiVoiceRequestCode = 4208
+    private var rebelAiTts: TextToSpeech? = null
     private val prefs by lazy { getSharedPreferences("rebel_app_v2", MODE_PRIVATE) }
     private val red = Color.rgb(225, 29, 42)
     private var updateReceiverRegistered = false
@@ -153,6 +159,7 @@ class MainActivity : Activity() {
         root.addView(contentFrame, LinearLayout.LayoutParams(-1, 0, 1f))
 
         webView = WebView(this)
+        rebelAiTts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { val r = rebelAiTts?.setLanguage(Locale("hi", "IN")); if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) rebelAiTts?.setLanguage(Locale.US) } }
         configureWebView()
         contentFrame.addView(webView, FrameLayout.LayoutParams(-1, -1))
         webView.visibility = View.GONE
@@ -253,6 +260,10 @@ class MainActivity : Activity() {
         webView.settings.builtInZoomControls = false
         webView.settings.cacheMode = android.webkit.WebSettings.LOAD_DEFAULT
         webView.settings.userAgentString = webView.settings.userAgentString + " REBELAndroidApp/2.0 RebelApp/" + BuildConfig.VERSION_NAME
+        webView.addJavascriptInterface(object {
+            @JavascriptInterface fun speak(text: String) { runOnUiThread { if (Uri.parse(webView.url ?: "").host == siteHost) rebelAiTts?.speak(text.take(1500), TextToSpeech.QUEUE_FLUSH, null, "rebel-ai-response") } }
+            @JavascriptInterface fun listen() { runOnUiThread { if (Uri.parse(webView.url ?: "").host != siteHost) return@runOnUiThread; val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply { putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM); putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN"); putExtra(RecognizerIntent.EXTRA_PROMPT, "REBEL AI se baat karein") }; try { startActivityForResult(intent, aiVoiceRequestCode) } catch (_: Exception) { Toast.makeText(this@MainActivity, "Voice input unavailable", Toast.LENGTH_SHORT).show() } } }
+        }, "RebelNative")
 
         webView.webChromeClient = object : WebChromeClient() {
             override fun onPermissionRequest(request: PermissionRequest?) {
@@ -939,7 +950,7 @@ class MainActivity : Activity() {
     }
 
     private fun showMore() {
-        val options = arrayOf("REBEL LIVE · TV & CRICKET", "REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings")
+        val options = arrayOf("REBEL LIVE · TV & CRICKET", "REBEL STREAM", "Trailers", "Anime", "REELS", "Gaming", "Arcade", "Music", "Realms", "Photography", "Quotes", "Creator Studio", "My Favourites", "Settings", "REBEL AI")
         AlertDialog.Builder(this).setTitle("Explore REBEL")
             .setItems(options) { _, which ->
                 when (which) {
@@ -957,6 +968,7 @@ class MainActivity : Activity() {
                     11 -> openPage("creator-studio.html")
                     12 -> showFavorites()
                     13 -> showSettings()
+                    14 -> openPage("ai.html")
                 }
             }.setNegativeButton("Close", null).show()
     }
@@ -1009,6 +1021,7 @@ class MainActivity : Activity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == aiVoiceRequestCode) { if (resultCode == Activity.RESULT_OK) { val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull().orEmpty(); if (spoken.isNotBlank()) webView.evaluateJavascript("window.REBEL_AI&&window.REBEL_AI.onNativeSpeech(${JSONObject.quote(spoken)});", null) }; return }
         if (requestCode == chooserRequest) {
             val result = if (resultCode == Activity.RESULT_OK) {
                 data?.clipData?.let { clip ->
@@ -1037,6 +1050,7 @@ class MainActivity : Activity() {
             updateReceiverRegistered = false
         }
         uploadCallback?.onReceiveValue(null)
+        rebelAiTts?.stop(); rebelAiTts?.shutdown(); rebelAiTts = null
         pendingWebPermission?.deny()
         pendingWebPermission = null
         if (::webView.isInitialized) {
