@@ -86,7 +86,6 @@ void ARebelCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction("Aim", IE_Released, this, &ARebelCharacter::StopAim);
     Input->BindAction("Interact", IE_Pressed, this, &ARebelCharacter::TryInteract);
     Input->BindAction("Parachute", IE_Pressed, this, &ARebelCharacter::ToggleParachute);
-    Input->BindAction("PauseMenu", IE_Pressed, this, &ARebelCharacter::ToggleSettingsMenu);
 }
 int32 ARebelCharacter::GetMobileTouchRole(const FVector2D& P, float W, float H) const
 {
