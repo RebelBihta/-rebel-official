@@ -44,3 +44,14 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - Generated components are tracked and cleared before reconstruction to avoid accumulating duplicates in the editor.
 - These are functional greybox primitives, not realistic final art. Replace with authored modular meshes, Nanite-ready assets only where supported, proper materials, foliage instancing, landscape layers, lighting and audio after the first compile.
 - **Not yet compiled or tested in Unreal Editor.** This source milestone must pass a real UE5 compile before use.
+
+
+## Player controller/combat prototype milestone
+- Added sprint (Left Shift), crouch toggle (Left Ctrl) and aim-down-sights (Right Mouse) movement states.
+- Aim adjusts camera FOV and shoulder camera offset; sprint and crouch adjust movement speed.
+- Added fire cadence cooldown and timed reload rather than instant reload.
+- Two weapon slots now have separate magazine/reserve ammo tracking: prototype rifle (30-round magazine) and heavy sidearm (7-round magazine).
+- Weapon slot switching preserves each weapon's magazine state. The current weapons are gameplay placeholders; no 3D weapon meshes, recoil animation, muzzle flash, sound, shell ejection or proper weapon attachment exists yet.
+- Character still uses Unreal's default Character capsule with no skeletal mesh/animation asset assigned by this source scaffold. A real humanoid skeleton, locomotion blend space, aim offsets, reload/fire montages and retargeted licensed character model must be imported and configured in the Unreal Editor.
+- Controls now include WASD, mouse, Space, LMB, R, Q, Left Shift, Left Ctrl and RMB.
+- **Compile and play-test are still outstanding.** These source changes are not verified in an Unreal Editor build; test input mappings, movement, reload timers, traces and ammo switching after compiling.
