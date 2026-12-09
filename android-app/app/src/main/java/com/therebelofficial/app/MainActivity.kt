@@ -159,7 +159,7 @@ class MainActivity : Activity() {
         root.addView(contentFrame, LinearLayout.LayoutParams(-1, 0, 1f))
 
         webView = WebView(this)
-        rebelAiTts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { val r = rebelAiTts?.setLanguage(Locale("hi", "IN")); if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) rebelAiTts?.setLanguage(Locale.US) } }
+        rebelAiTts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { val r = rebelAiTts?.setLanguage(Locale("hi", "IN")); val femaleVoice = rebelAiTts?.voices?.firstOrNull { it.locale.language == "hi" && Regex("female|woman|kalpana|lekha|swara|aarti|priya", RegexOption.IGNORE_CASE).containsMatchIn(it.name) }; if (femaleVoice != null) rebelAiTts?.voice = femaleVoice; if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) rebelAiTts?.setLanguage(Locale.US) } }
         configureWebView()
         contentFrame.addView(webView, FrameLayout.LayoutParams(-1, -1))
         webView.visibility = View.GONE
