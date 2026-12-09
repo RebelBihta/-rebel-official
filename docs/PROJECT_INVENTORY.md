@@ -321,3 +321,10 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - Hub headline count is clarified as 24 total experiences: 20 core catalogue games plus Neon Drift and three Realm Ops experiences. Existing per-realm game route strings and localStorage score keys are unchanged.
 - Loaded V20 assets on both `realms.html` and `realm.html`; all prior scripts remain in place.
 - Validation pending: source syntax, link/route checks, CI and real-device visual/gameplay QA. No production deployment until checks pass.
+
+
+## V21 UI refinement — 2026-12-09
+- New shared stylesheet: `rebel-ui-v21.css`.
+- Shared loader: `app.js` injects the stylesheet after parsing/theme assets on pages using the shared app shell.
+- Scope: navigation, hero, homepage quick links, cards, section rhythm, buttons, forms, responsive/mobile behavior and focus states.
+- No feature/data/backend changes. Pending CI and visual QA.
