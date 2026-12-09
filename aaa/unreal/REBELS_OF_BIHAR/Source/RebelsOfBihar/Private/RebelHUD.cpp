@@ -45,9 +45,10 @@ void ARebelHUD::DrawHUD()
         ARebelBotCharacter* Ally = *BotIt;
         if (!Ally || Ally->GetTeamId() != 0 || Ally->IsEliminated()) continue;
         ++AllyNumber;
-        const FString AllyText = FString::Printf(TEXT("ALLY %d   HP %d"), AllyNumber,
-            FMath::RoundToInt(Ally->GetHealth()));
-        Canvas->SetDrawColor(FColor(90,220,145,255));
+        const FString AllyText = Ally->IsKnockedDown()
+            ? FString::Printf(TEXT("ALLY %d   DOWN - PRESS E"), AllyNumber)
+            : FString::Printf(TEXT("ALLY %d   HP %d"), AllyNumber, FMath::RoundToInt(Ally->GetHealth()));
+        Canvas->SetDrawColor(Ally->IsKnockedDown() ? FColor(245,175,65,255) : FColor(90,220,145,255));
         Canvas->DrawText(GEngine->GetSmallFont(), AllyText, X, AllyY);
         AllyY += 19.0f;
     }
