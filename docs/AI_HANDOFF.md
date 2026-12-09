@@ -1,3 +1,19 @@
+## 2026-12-09 — Compact premium Android update prompt (development)\n\n- Replaces the default large text-only APK update alert with a compact REBEL-branded dark panel, red accent, version chip, trimmed release notes and concise install guidance. Download/update and LATER behavior remains intact; force-update metadata still controls dismissal.\n\n## 2026-12-09 — REBEL WALLPAPERS category catalogue (development)
+
+- Adds a visual Wallpaper Catalogue section with All, Cars, Bikes, Nature, Gaming, AMOLED, Anime, Abstract, Space and City category tiles. Tiles display live counts from the shared JSON feed and filter the same gallery; unavailable categories show zero results until content is added.
+- Keeps the existing search, filter chips, preview/download behavior and external Zedge/Pexels/Pixabay source links. Responsive five-column desktop / two-column mobile layout.
+
+## 2026-12-09 — REBEL WALLPAPERS HD/4K foundation (development)
+
+- Adds outbound discovery links for Pexels and Pixabay (plus category searches) alongside Zedge. These sources open in the current REBEL view; assets are previewed/downloaded on their original platforms, not mirrored into REBEL. Pexels prohibits redistribution on wallpaper platforms; Pixabay prohibits standalone distribution, so do not copy their originals into our catalogue.
+
+- Zedge category links navigate in the current page rather than opening a new tab, so the Android app's existing WebView keeps the destination inside REBEL where Zedge permits WebView access; ordinary browsers stay on the Zedge site. Zedge thumbnails/content are not embedded or mirrored without an authorized feed/license.
+
+- Adds a responsive REBEL WALLPAPERS gallery for the website and Android app WebView route, with search, category filters, preview overlay and high-resolution download links.
+- Adds a shared `content/wallpapers.json` catalogue, initially seeded with eight Unsplash-hosted sample entries. Resolution is source-dependent; do not claim every image is native 4K without checking its original dimensions.
+- Adds direct external Zedge discovery links for all wallpapers, Anime, Cars, Gaming and Nature. Zedge content is not copied, hotlinked or redistributed; users open Zedge to preview/download under its own terms because Zedge states its content is owned by Zedge or its licensors and does not grant reuse rights by default.
+- Adds a direct WALLPAPERS shortcut to the native Android dashboard and homepage directory. Android Set Wallpaper remains a Gallery handoff after download; direct system wallpaper-setting API is not yet implemented.
+- Updates the PWA shell/cache, sitemap and automated validation. Android source version is prepared as 3.8.3 / versionCode 26; signed release and deployment remain pending.
 ## 2026-12-09 — REBEL NEXUS UI V4 Android redesign (merged + published)
 
 - Merged PR #188 to main at f9aabd71398cd3f5afc003eb514ac32cd89166fb; published immutable GitHub Release app-v3.8.0 (Android 3.8.0 / versionCode 23), APK size 765,261 bytes.

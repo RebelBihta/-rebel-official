@@ -1,9 +1,9 @@
 {
-  "versionCode": 25,
-  "versionName": "3.8.2",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.2/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL CINEMA v3.8.2: FEATURED INTEL opens the selected title directly in REBEL Browser with YouTube search results. Preserves playback, downloads, favourites, all seven themes, Android TV and existing app features.",
+  "versionCode": 26,
+  "versionName": "3.8.3",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.3/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL CINEMA v3.8.3 adds REBEL WALLPAPERS HD/4K gallery access from the Android dashboard, with search, categories, preview and high-resolution downloads. Existing features and permanent signing identity are preserved.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.2",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.3",
   "forceUpdate": true
 }

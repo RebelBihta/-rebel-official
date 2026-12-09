@@ -1,8 +1,8 @@
 /* REBEL OFFICIAL V12 PWA shell. Never cache third-party pages or streamed media. */
 'use strict';
-const CACHE='rebel-official-v83-featured-intel-youtube';
+const CACHE='rebel-official-v84-rebel-wallpapers';
 const SHELL=[
- './','./index.html','./rebel-browser.html','./rebel-browser-youtube.css?v=1','./rebel-browser-youtube.js?v=2','./rebel-browser-bridge.js?v=2','./rebel-v11-home.css?v=1','./home-performance.css?v=1','./tv-home.html','./tv-home.css?v=1','./tv-home.js?v=1','./entertainment.html','./series.html','./entertainment-home.css?v=1','./entertainment-home.js?v=1','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./moviebox-inspired.css?v=1','./rebel-moviebox-redirect.js?v=2','./rebel-hindi-movies.js?v=2','./trailers.html','./source-studio.html','./music.html','./quotes.html',
+ './','./index.html','./rebel-browser.html','./rebel-browser-youtube.css?v=1','./rebel-browser-youtube.js?v=2','./rebel-browser-bridge.js?v=2','./rebel-v11-home.css?v=1','./home-performance.css?v=1','./tv-home.html','./tv-home.css?v=1','./tv-home.js?v=1','./entertainment.html','./series.html','./entertainment-home.css?v=1','./entertainment-home.js?v=1','./netmirror.html','./my-list.html','./explore.html','./goldmines.html','./search.html','./offline.html','./about.html','./gaming.html','./movies.html','./moviebox-inspired.css?v=1','./rebel-moviebox-redirect.js?v=2','./rebel-hindi-movies.js?v=2','./trailers.html','./source-studio.html','./music.html','./quotes.html','./wallpapers.html','./wallpapers.css?v=1','./wallpapers.js?v=1','./content/wallpapers.json',
  './arcade.html','./game-details.html','./realm-game.html','./realms.html','./community.html','./creator-studio.html','./connect.html','./REBEL_CONNECT_PRIVACY.html','./rebel-stream.html','./rebel-player.html','./tv-player-controls.css?v=2','./tv-player-controls.js?v=2','./live.html',
  './manifest.webmanifest','./app-icon.svg','./favicon.png','./logo.png','./profile.jpg','./banner.jpg',
  './connect.css?v=6','./connect.js?v=10','./style.css?v=4','./my-list.css?v=2','./my-list.js?v=2','./device-optimization.css?v=2','./rebel-v16-premium.css?v=1','./home-live-showcase.css?v=1','./home-live-showcase.js?v=1','./device-optimization.js?v=1','./device-optimization.js?v=3','./premium-ott.css?v=1','./ott-motion.js?v=1','./rebel-cinema-home.css?v=1','./rebel-cinema-home.js?v=1','./rebel-cinema-filters.css?v=1','./rebel-cinema-filters.js?v=1','./rebel-cinema-details.css?v=1','./rebel-cinema-details.js?v=3','./search.css?v=2','./search.js?v=2','./search.js?v=3','./theme-studio.css?v=9','./theme-layouts.css?v=3','./rebel-v17.css?v=17','./realms-v18.css?v=18','./realms-v19.css?v=19','./rebel-aaa-showcase.css?v=1','./arcade-cinema.css?v=1','./arcade-nextgen.css?v=1','./theme-studio.js?v=10','./rebel-trailer-studio.js?v=2','./extras.css?v=4','./luxury.css?v=1','./rebel-v11.css?v=11','./rebel-v11.js?v=11',
@@ -20,7 +20,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url);
  if(req.method!=='GET'||url.origin!==self.location.origin)return;
  if(url.pathname.endsWith('/app-update.json')){event.respondWith(fetch(req,{cache:'no-store'}));return}
- if(url.pathname.endsWith('/content/featured-posters.json')||url.pathname.endsWith('/content/live-tiles.json')){
+ if(url.pathname.endsWith('/content/featured-posters.json')||url.pathname.endsWith('/content/live-tiles.json')||url.pathname.endsWith('/content/wallpapers.json')){
   event.respondWith(fetch(req,{cache:'no-store'}).then(response=>{
    if(response&&response.ok)caches.open(CACHE).then(cache=>cache.put(req,response.clone()));
    return response;

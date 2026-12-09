@@ -1,0 +1,118 @@
+{
+  "schema": "rebel-wallpapers-v1",
+  "updated": "2026-12-09",
+  "items": [
+    {
+      "id": "night-sky",
+      "title": "Midnight Sky",
+      "category": "Nature",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "stars",
+        "night",
+        "sky"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "mountain-dawn",
+      "title": "Mountain Escape",
+      "category": "Nature",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "mountain",
+        "landscape",
+        "travel"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "ocean-blue",
+      "title": "Deep Blue Ocean",
+      "category": "Nature",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "sea",
+        "blue",
+        "water"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "supercar",
+      "title": "Automotive Focus",
+      "category": "Cars",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "car",
+        "automotive",
+        "speed"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "motorcycle",
+      "title": "Ride After Dark",
+      "category": "Bikes",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "motorcycle",
+        "bike",
+        "ride"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "tech-neon",
+      "title": "Future Circuit",
+      "category": "Gaming",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "tech",
+        "gaming",
+        "neon"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "abstract-dark",
+      "title": "Dark Geometry",
+      "category": "AMOLED",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "dark",
+        "amoled",
+        "abstract"
+      ],
+      "credit": "Unsplash"
+    },
+    {
+      "id": "neon-abstract",
+      "title": "Neon Flow",
+      "category": "Abstract",
+      "quality": "HD / 4K source",
+      "previewUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=85",
+      "downloadUrl": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=max&w=3840&q=95",
+      "tags": [
+        "neon",
+        "retro",
+        "abstract"
+      ],
+      "credit": "Unsplash"
+    }
+  ]
+}

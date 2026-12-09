@@ -236,6 +236,7 @@ class RebelHomeView(
 
         page.addView(sectionTitle("THE REBEL UNIVERSE", "Additional systems and experiences"))
         posterRail(listOf(
+            Poster("WALLPAPERS", "HD / 4K Android backgrounds", "wallpapers.html", 0xff3a1d25.toInt()),
             Poster("REALMS", "Gaming worlds", "realms.html", 0xff3a1d25.toInt()),
             Poster("REELS", "Short-form video", "reels.html", 0xff25344b.toInt()),
             Poster("CREATOR", "Create and connect", "community.html", 0xff343024.toInt()),
