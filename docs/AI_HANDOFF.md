@@ -763,3 +763,11 @@ Update relevant guide(s) and `docs/CHANGELOG.md` in the same PR/commit.
 - Added /api/ai/status and /api/ai/chat to existing Worker with exact Origin/header checks, bounded input, hashed-IP KV rate limit, Workers AI primary/fallback and optional Claude secrets.
 - Added AI binding to Wrangler, homepage/Admin links, PWA cache, Android More shortcut and guarded native Hindi voice bridge.
 - CI, Worker deployment/binding readiness, model response tests and physical Android voice QA remain required before merge or production-live claims.
+
+
+## 2026-12-09 — REBEL AI Android release 3.8.4
+
+- Bumped Android version to 3.8.4 / versionCode 27 so existing 3.8.3 installations can receive the AI feature through the existing signed in-place updater.
+- Updated app-update.json to the immutable app-v3.8.4 release URL and REBEL AI release notes.
+- Hardened the native JavaScript bridge: speak/listen now work only when the top-level WebView is the official ai.html page, not arbitrary embedded pages.
+- Permanent signing identity must remain the existing production keystore. CI must verify certificate continuity before publishing.

@@ -1,9 +1,9 @@
 {
-  "versionCode": 26,
-  "versionName": "3.8.3",
-  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.3/REBEL-OFFICIAL.apk",
-  "releaseNotes": "REBEL CINEMA v3.8.3 adds REBEL WALLPAPERS HD/4K gallery access from the Android dashboard, with search, categories, preview and high-resolution downloads. Existing features and permanent signing identity are preserved.",
+  "versionCode": 27,
+  "versionName": "3.8.4",
+  "apkUrl": "https://github.com/RebelBihta/-rebel-official/releases/download/app-v3.8.4/REBEL-OFFICIAL.apk",
+  "releaseNotes": "REBEL AI V1 adds Hindi-first AI chat, REBEL catalogue discovery, female Hindi voice preference, Android voice input and private Admin emergency controls. Existing features and permanent signing identity are preserved.",
   "installMode": "in-place",
-  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.3",
+  "releaseUrl": "https://github.com/RebelBihta/-rebel-official/releases/tag/app-v3.8.4",
   "forceUpdate": true
 }

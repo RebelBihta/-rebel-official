@@ -372,3 +372,10 @@ PR #146 current status (2026-12-07): site-quality workflow run 47793931808 passe
 - Android: More-menu entry plus host-guarded Hindi speech recognition and TextToSpeech; female-labelled Hindi voices are preferred when installed.
 - Worker config: cloudflare-worker/wrangler.toml declares AI binding; deploy workflow includes REBEL AI chat smoke test.
 - Release gate: Site Quality passed; Android build passed on the same Android source revision. Final latest-head CI and post-merge Worker deployment smoke test still need completion. Physical Android voice QA remains pending.
+
+
+## Android REBEL AI release 3.8.4 candidate
+
+- VersionName 3.8.4 / versionCode 27; app-update.json points to app-v3.8.4.
+- Android More menu opens ai.html; native voice bridge is host- and ai.html-path-restricted.
+- Existing permanent signing key retained; release CI and certificate verification required before publication.
