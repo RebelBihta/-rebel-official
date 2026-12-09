@@ -11,6 +11,8 @@ class REBELS_OF_BIHAR_API ARebelCharacter : public ACharacter
 public:
     ARebelCharacter();
     virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
+    virtual float TakeDamage(float DamageAmount, FDamageEvent const& DamageEvent, AController* EventInstigator, AActor* DamageCauser) override;
+    float GetHealth() const { return Health; }
     UFUNCTION(BlueprintCallable, Category="Combat") void ReceiveDamage(float Amount);
     UFUNCTION(BlueprintCallable, Category="Combat") void FireWeapon();
     UFUNCTION(BlueprintCallable, Category="Combat") void ReloadWeapon();
