@@ -66,3 +66,13 @@ The scaffold requires a real Unreal Engine 5 installation and compile test. GitH
 - This is not online multiplayer, matchmaking, or server-authoritative ranked play. Bot movement currently uses direct movement input and does not use navigation pathfinding; bots can get stuck on obstacles and do not yet use cover, loot, squad tactics, parachutes or advanced perception.
 - No real bot/character animation, weapon meshes, audio or hit reactions exist yet.
 - **Unreal compile and runtime testing are still outstanding.** After opening the project in UE5, verify that 39 bots spawn, move, detect, attack and take damage; then profile frame time and memory before increasing AI complexity.
+
+
+## Loot, armor and pickup milestone
+- Added an overlap-triggered pickup actor with Health, Armor, Rifle Ammo and Sidearm Ammo types.
+- Player health can be restored up to 100; armor is capped at 100 and absorbs part of incoming damage before health is reduced.
+- Ammo pickups add to capped reserve pools (rifle up to 240, sidearm up to 90).
+- GameMode places a small spread of 12 prototype pickups around the island at match start.
+- Pickups are collected automatically by walking into their trigger. A proper interaction prompt, pickup animation, rarity tiers, backpack capacity, loot containers and UI are not yet implemented.
+- **Important:** Pickup visuals currently share a generic sphere placeholder; no final art/materials/audio are present.
+- **Not compiled or runtime-tested in Unreal Editor.** Verify overlap collision, pickup collection, armor damage math and ammo caps after compiling.
