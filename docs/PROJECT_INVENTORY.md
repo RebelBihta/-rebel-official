@@ -1,4 +1,6 @@
 ## 2026-12-09 — REBEL KART RACING integration scaffold (development)
+- Follow-up Android integration: native dashboard Live Modules rail includes KART RACING, backed by the validated `kart-racing.html` destination in `RebelLiveTiles.kt` and `content/live-tiles.json`.
+- Android candidate 3.8.8 / versionCode 31; release metadata intentionally unchanged pending CI, signing and device verification.
 
 - Branch: feature/rebel-kart-racing-integration.
 - New files: kart-racing.html, kart-racing.css, docs/REBEL_KART_RACING_PLAN.md.
